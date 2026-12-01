@@ -68,7 +68,8 @@ async function dispatchAll(subs: Sub[], payload: { title: string; body: string; 
 const idsCache = new Map<string, string[]>()
 async function studentIdsFor(audience: string): Promise<string[]> {
   if (idsCache.has(audience)) return idsCache.get(audience)!
-  let q = `${REST}/profiles?select=id&role=eq.student`
+  // Solo studenti ATTIVI: scaduti/bloccati/in attesa non ricevono i promemoria.
+  let q = `${REST}/profiles?select=id&role=eq.student&status=eq.active`
   if (audience === 'free') q += '&tier=eq.free'
   else if (audience === 'full') q += '&or=(tier.eq.full,tier.is.null)'
   const rows = await getJson<{ id: string }[]>(q)

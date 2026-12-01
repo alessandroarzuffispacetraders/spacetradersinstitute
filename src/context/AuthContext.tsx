@@ -3,6 +3,8 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { User, UserRole } from '../types'
 import { recordAccess } from '../lib/accessLog'
+import { releaseNativePush } from '../lib/nativePush'
+import { releaseWebPush } from '../lib/push'
 import { logAuthEvent, markExplicitSignOut, wasExplicitSignOut } from '../lib/authDebug'
 import {
   recoveryUrl,
@@ -243,6 +245,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const logout = async () => {
+    // Prima di chiudere la sessione: questo telefono/browser non deve più
+    // ricevere le notifiche dell'account che esce. Massimo 3 s, poi si esce
+    // comunque (rete assente → il logout non resta appeso).
+    await Promise.race([
+      Promise.allSettled([releaseNativePush(), releaseWebPush()]),
+      new Promise(resolve => setTimeout(resolve, 3000)),
+    ])
     markExplicitSignOut() // così la strumentazione sa che il SIGNED_OUT è VOLUTO
     await supabase.auth.signOut()
     setUser(null)

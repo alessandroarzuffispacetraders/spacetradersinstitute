@@ -453,7 +453,7 @@ export function useChatMessages(channelId: string | null, userId: string) {
       }
       const preview = p.content
         || (m.audioUrl ? '🎤 Messaggio vocale' : m.fileUrl ? `📎 ${m.fileName ?? 'File'}` : m.imageUrl ? '📷 Foto' : m.lessonId ? `🎬 ${m.lessonTitle ?? 'Video'}` : '')
-      triggerPushNotifications({ channel_id: p.channelId, user_id: userId, author_name: p.authorName, content: preview })
+      triggerPushNotifications({ id: done.id, channel_id: p.channelId, user_id: userId, author_name: p.authorName, content: preview })
     } finally {
       sendingRef.current.delete(tempId)
     }

@@ -60,6 +60,9 @@ for (const u of USERS) {
     password: PASSWORD,
     email_confirm: true,
     user_metadata: { name: u.name, role: u.role },
+    // Il ruolo vero lo legge handle_new_user da app_metadata (solo service
+    // role): i user_metadata li sceglie chiunque si registri (phase_chat_privacy).
+    app_metadata: { role: u.role, tier: 'full' },
   })
 
   if (error) {

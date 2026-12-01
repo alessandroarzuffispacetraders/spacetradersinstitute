@@ -11,6 +11,17 @@ const isNative = () => Capacitor.isNativePlatform()
 
 let listenersReady = false
 
+// Ultimo device token registrato per l'utente loggato: serve al logout per
+// sganciare QUESTO dispositivo dall'account (altrimenti, uscendo da un account
+// pagante, il telefono continuerebbe a riceverne le notifiche).
+const TOKEN_KEY = 'ist_native_push_token'
+function rememberToken(token: string) {
+  try { localStorage.setItem(TOKEN_KEY, token) } catch { /* storage pieno/negato */ }
+}
+function lastToken(): string | null {
+  try { return localStorage.getItem(TOKEN_KEY) } catch { return null }
+}
+
 // Prepara i listener (una sola volta) e chiede il permesso notifiche. Il tap su
 // una notifica (app in background/chiusa) chiama onNavigate col deep-link.
 export async function ensureNativePushReady(onNavigate: (url: string) => void) {
@@ -20,6 +31,7 @@ export async function ensureNativePushReady(onNavigate: (url: string) => void) {
   // I listener vanno registrati PRIMA di register(), o si perde 'registration'.
   await PushNotifications.addListener('registration', async (token) => {
     // token.value = device token APNs → lo rivendichiamo per l'utente corrente.
+    rememberToken(token.value)
     try {
       await supabase.rpc('register_native_push_subscription', {
         p_token: token.value,
@@ -68,5 +80,19 @@ export async function claimNativePush() {
     if (perm.receive === 'granted') await PushNotifications.register()
   } catch (err) {
     console.warn('claimNativePush:', err)
+  }
+}
+
+// Logout: questo dispositivo smette di ricevere le notifiche dell'account che
+// esce. Va chiamata PRIMA del signOut (la DELETE passa dalla RLS: solo le
+// proprie righe). Al prossimo login claimNativePush lo riassegna.
+export async function releaseNativePush() {
+  if (!isNative()) return
+  const token = lastToken()
+  if (!token) return
+  try {
+    await supabase.from('push_subscriptions').delete().eq('native_token', token)
+  } catch (err) {
+    console.warn('releaseNativePush:', err)
   }
 }

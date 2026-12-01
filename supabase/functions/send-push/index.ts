@@ -91,6 +91,8 @@ async function dispatch(subscriptions: Sub[], payload: PushPayload) {
   return { sent, total: subscriptions.length }
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 function jsonRes(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
 }
@@ -165,7 +167,8 @@ async function handleNotify(notify: NotifyBody, req: Request) {
     const body = (notify.body ?? '').trim()
     if (!body) return jsonRes({ error: 'missing body' }, 400)
     const title = (notify.title ?? '').trim() || '📢 Annuncio IST'
-    let q = `${SUPABASE_URL}/rest/v1/profiles?role=eq.student&select=id`
+    // Solo studenti ATTIVI: scaduti/bloccati/in attesa non ricevono annunci.
+    let q = `${SUPABASE_URL}/rest/v1/profiles?role=eq.student&status=eq.active&select=id`
     if (notify.tier === 'free') q += '&tier=eq.free'
     else if (notify.tier === 'full') q += '&or=(tier.eq.full,tier.is.null)'
     const res = await fetch(q, { headers: REST_HEADERS })
@@ -185,66 +188,66 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS })
 
   try {
+    // `message`: dal client conta solo chi lo manda (JWT) e quale messaggio è
+    // (id, o canale per le app vecchie); author_name/content sono ignorati.
     const payload = await req.json() as {
-      message?: { channel_id: string; user_id: string; author_name: string; content: string }
+      message?: { id?: string; channel_id?: string; user_id?: string; author_name?: string; content?: string }
       notify?: NotifyBody
     }
 
     // Modalità notifica di sistema per le segnalazioni (verifica il ruolo del chiamante).
     if (payload.notify) return await handleNotify(payload.notify, req)
 
-    const message = payload.message!
+    const message = payload.message
+    if (!message) return jsonRes({ error: 'missing message' }, 400)
 
-    // Verifica crittografica del chiamante: deve essere l'AUTORE del messaggio
-    // (niente push falsificate a nome di altri utenti / canali arbitrari). Il
-    // titolo usa il nome REALE dal profilo, non quello passato dal client.
+    // Verifica crittografica del chiamante: deve essere l'AUTORE del messaggio.
     const caller = await verifyCaller(req)
     if (!caller) return jsonRes({ error: 'unauthenticated' }, 401)
-    if (caller.id !== message.user_id) return jsonRes({ error: 'forbidden' }, 403)
-    const senderName = (await getProfile(caller.id))?.name?.trim() || 'Nuovo messaggio'
+    if (message.user_id && caller.id !== message.user_id) return jsonRes({ error: 'forbidden' }, 403)
 
-    // Determina a chi mandare la notifica
-    let userFilter = `user_id=neq.${message.user_id}`
-
-    // Per DM (channel_id: "dm_uid1_uid2"), notifica solo l'altro utente
-    if (message.channel_id.startsWith('dm_')) {
-      const parts = message.channel_id.replace('dm_', '').split('_')
-      const recipient = parts.find((id: string) => id !== message.user_id)
-      if (recipient) userFilter = `user_id=eq.${recipient}`
+    // Destinatari, testo e canale li decide il DATABASE (claim_message_push,
+    // phase_chat_privacy.sql), non il client:
+    //  • il messaggio dev'essere davvero salvato e del chiamante (le app
+    //    vecchie non mandano l'id: si prende il suo ultimo messaggio in quel
+    //    canale degli ultimi 2 minuti);
+    //  • riceve la push SOLO chi può leggere quel canale — un utente gratuito
+    //    non riceve più i canali a pagamento, uno studente scaduto/bloccato
+    //    nulla — meno chi l'ha silenziato;
+    //  • una notifica per messaggio, anche se questa funzione viene richiamata.
+    const claimRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/claim_message_push`, {
+      method: 'POST',
+      headers: { ...REST_HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_sender: caller.id,
+        p_message_id: typeof message.id === 'string' && UUID_RE.test(message.id) ? message.id : null,
+        p_channel_id: typeof message.channel_id === 'string' && message.channel_id ? message.channel_id : null,
+      }),
+    })
+    if (!claimRes.ok) {
+      // Mai ripiegare sul vecchio invio "a tutti": meglio nessuna notifica.
+      console.error('claim_message_push failed:', claimRes.status, await claimRes.text().catch(() => ''))
+      return jsonRes({ error: 'claim failed' }, 500)
     }
-
-    // Chi ha SILENZIATO questo canale (channel_mutes, stile WhatsApp) non riceve
-    // la push — resta escluso dai destinatari.
-    const mutedRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/channel_mutes?channel_id=eq.${encodeURIComponent(message.channel_id)}&select=user_id`,
-      { headers: REST_HEADERS },
-    )
-    const mutedRows = await mutedRes.json().catch(() => [])
-    const mutedIds = Array.isArray(mutedRows) ? mutedRows.map((m: { user_id: string }) => m.user_id) : []
-    if (mutedIds.length > 0) userFilter += `&user_id=not.in.(${mutedIds.join(',')})`
-
-    // Recupera le subscription (web + native) di tutti i destinatari
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/push_subscriptions?${userFilter}&select=endpoint,keys,platform,native_token`,
-      { headers: REST_HEADERS },
-    )
-    const subscriptions: Sub[] = await res.json()
-
-    if (!Array.isArray(subscriptions) || subscriptions.length === 0) {
-      return new Response(JSON.stringify({ sent: 0 }), { headers: { ...CORS, 'Content-Type': 'application/json' } })
+    const claim = await claimRes.json() as {
+      ok: boolean; reason?: string; channel_id?: string; sender_name?: string; preview?: string; subs?: Sub[]
     }
+    if (!claim.ok || !claim.channel_id) return jsonRes({ sent: 0, reason: claim.reason ?? 'not_sent' })
 
-    const body = message.content.length > 100 ? message.content.slice(0, 100) + '…' : message.content
+    const subscriptions = Array.isArray(claim.subs) ? claim.subs : []
+    if (subscriptions.length === 0) return jsonRes({ sent: 0 })
 
     // La chat "d'uso" (community + DM) è /student/chat per tutti i ruoli:
     // click sulla notifica → apre direttamente il canale/DM interessato.
-    const url = `/student/chat?c=${encodeURIComponent(message.channel_id)}`
+    const url = `/student/chat?c=${encodeURIComponent(claim.channel_id)}`
 
-    const result = await dispatch(subscriptions, { title: senderName, body, url, channel_id: message.channel_id })
-
-    return new Response(JSON.stringify(result), {
-      headers: { ...CORS, 'Content-Type': 'application/json' },
+    const result = await dispatch(subscriptions, {
+      title: claim.sender_name || 'Nuovo messaggio',
+      body: claim.preview || 'Nuovo messaggio',
+      url,
+      channel_id: claim.channel_id,
     })
+    return jsonRes(result)
   } catch (err) {
     console.error('send-push error:', err)
     return new Response(JSON.stringify({ error: String(err) }), {

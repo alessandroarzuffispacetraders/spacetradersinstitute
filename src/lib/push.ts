@@ -58,8 +58,27 @@ export async function unsubscribeFromPush(userId: string): Promise<void> {
   }
 }
 
-// Chiamato dal client dopo ogni invio di messaggio — fire & forget
+// Logout: questo browser smette di ricevere le notifiche dell'account che esce.
+// Cancella solo la riga dell'endpoint (la subscription del browser resta: al
+// prossimo login AppPrompts la rivendica per il nuovo utente). Va chiamata
+// PRIMA del signOut, finché la sessione permette la DELETE (RLS: solo le proprie).
+export async function releaseWebPush(): Promise<void> {
+  try {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return
+    const reg = await navigator.serviceWorker.getRegistration()
+    const sub = await reg?.pushManager.getSubscription()
+    if (!sub) return
+    await supabase.from('push_subscriptions').delete().eq('endpoint', sub.endpoint)
+  } catch (err) {
+    console.warn('releaseWebPush:', err)
+  }
+}
+
+// Chiamato dal client dopo ogni invio di messaggio — fire & forget.
+// Destinatari e testo li decide il server dal messaggio salvato (`id`):
+// author_name/content restano solo per compatibilità e vengono ignorati.
 export function triggerPushNotifications(message: {
+  id: string
   channel_id: string
   user_id: string
   author_name: string
