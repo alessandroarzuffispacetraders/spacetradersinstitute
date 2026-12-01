@@ -84,10 +84,16 @@ scritto** e no-op finché non lo attivi:
    supabase secrets set APNS_AUTH_KEY="$(cat ~/Downloads/AuthKey_XXXXXXXXXX.p8)"
    supabase secrets set APNS_PRODUCTION=false   # false = build da Xcode (sandbox);
                                                  # true  = TestFlight / App Store
-   supabase functions deploy send-push --use-api
+   supabase functions deploy send-push --use-api --no-verify-jwt
    ```
 4. Run su iPhone → concedi le notifiche → il device token viene salvato. Test:
    manda un messaggio da un altro account → arriva la push nativa.
+
+⚠️ `--no-verify-jwt` sempre, per `send-push` e `live-reminders`: girano con
+verify_jwt=false (send-push verifica da sé il JWT con getUser; live-reminders è
+chiamata dal cron con l'header x-cron-secret). Senza il flag la CLI lo rimette a true.
+`send-push` richiede la migrazione `phase_chat_privacy.sql` (claim_message_push):
+destinatari e testo delle notifiche li decide il database.
 
 ⚠️ `APNS_PRODUCTION`: i token di una build fatta da Xcode valgono solo su **sandbox**
 (`false`); quelli di TestFlight/App Store solo su **produzione** (`true`). Se le push
