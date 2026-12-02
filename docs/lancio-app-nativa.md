@@ -92,8 +92,11 @@ scritto** e no-op finché non lo attivi:
 ⚠️ `--no-verify-jwt` sempre, per `send-push` e `live-reminders`: girano con
 verify_jwt=false (send-push verifica da sé il JWT con getUser; live-reminders è
 chiamata dal cron con l'header x-cron-secret). Senza il flag la CLI lo rimette a true.
-`send-push` richiede la migrazione `phase_chat_privacy.sql` (claim_message_push):
-destinatari e testo delle notifiche li decide il database.
+`send-push` richiede le migrazioni `phase_chat_privacy.sql` (claim_message_push) e
+`phase_bacheca_push.sql` (notifiche dei post in bacheca, annunci admin):
+destinatari e testo delle notifiche li decide il database. I post in bacheca li
+notifica il database stesso chiamando `send-push` senza JWT (trigger + pg_net):
+un motivo in più per non perdere `--no-verify-jwt`.
 
 ⚠️ `APNS_PRODUCTION`: i token di una build fatta da Xcode valgono solo su **sandbox**
 (`false`); quelli di TestFlight/App Store solo su **produzione** (`true`). Se le push
