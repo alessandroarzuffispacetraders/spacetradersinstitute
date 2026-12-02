@@ -1,6 +1,7 @@
 import webPush from 'npm:web-push@3.6.7'
 import { sendApns } from '../send-push/apns.ts'
 import { sendFcm } from '../send-push/fcm.ts'
+import { tiersOf, urlFor, ZOOM_BOARD_URL } from './targets.ts'
 
 const VAPID_PUBLIC_KEY = Deno.env.get('VAPID_PUBLIC_KEY')!
 const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY')!
@@ -113,6 +114,9 @@ async function cleanupDead(endpoints: string[], tokens: string[]) {
 
 // Posta il link Zoom nella bacheca "Link Zoom" a nome del primo admin (service role
 // → bypassa la RLS, quindi funziona anche per live create da coach/mental).
+// Il post è legato alla live (live_event_id): lo vede solo chi può parteciparvi
+// (phase_link_zoom.sql). Inserito dal service role, non fa partire la notifica
+// automatica dei post in bacheca: la manda questa funzione, al pubblico della live.
 async function postZoomToBacheca(live: LiveRow) {
   const admins = await getJson<{ id: string; name: string | null }[]>(
     `${REST}/profiles?select=id,name&role=eq.admin&order=created_at.asc&limit=1`,
@@ -121,13 +125,14 @@ async function postZoomToBacheca(live: LiveRow) {
   if (!admin) return
   const when = new Date(live.starts_at).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
   const content = `🔗 Entra nella live su Zoom:\n${live.zoom_url}\n\n🕒 Inizio: ${when}`
-  await fetch(`${REST}/bacheca_posts`, {
+  const res = await fetch(`${REST}/bacheca_posts`, {
     method: 'POST', headers: HEADERS,
     body: JSON.stringify({
       channel_id: 'link-zoom', author_id: admin.id, author_name: admin.name ?? 'Admin',
-      author_role: 'admin', title: live.title, content, pinned: false,
+      author_role: 'admin', title: live.title, content, pinned: false, live_event_id: live.id,
     }),
-  }).catch(() => {/* ignora */})
+  }).catch((e) => { console.error('link zoom: post non riuscito', live.id, String(e)); return null })
+  if (res && !res.ok) console.error('link zoom: post non riuscito', live.id, res.status, await res.text().catch(() => ''))
 }
 
 Deno.serve(async (req) => {
@@ -174,7 +179,7 @@ Deno.serve(async (req) => {
     const deadTokens: string[] = []
     let totalSent = 0
 
-    // ── Reminder normali: a TUTTI gli studenti (web + native) ──
+    // ── Reminder normali: al pubblico della live (targets.ts), web + native ──
     for (const item of dueNormal) {
       if (!(await claim(item.live.id, item.kind))) continue
       const isRem = item.live.event_type === 'reminder'
@@ -184,21 +189,24 @@ Deno.serve(async (req) => {
       const body = isRem
         ? `«${item.live.title}»`
         : (item.kind === 'start' ? `«${item.live.title}» è in diretta ora. Entra!` : `«${item.live.title}» ${item.label}`)
-      const url = isRem ? '/student/calendario' : `/student/live/${item.live.id}`
-      const r = await dispatchAll(await subsFor('all'), { title, body, url })
-      totalSent += r.sent; deadEndpoints.push(...r.deadEndpoints); deadTokens.push(...r.deadTokens)
+      for (const tier of tiersOf(item.live)) {
+        const r = await dispatchAll(await subsFor(tier), { title, body, url: urlFor(item.live, item.kind, tier) })
+        totalSent += r.sent; deadEndpoints.push(...r.deadEndpoints); deadTokens.push(...r.deadTokens)
+      }
     }
 
     // ── Annuncio Zoom (live esterne): post in bacheca "Link Zoom" + push all'audience ──
     for (const live of dueZoom) {
       if (!(await claim(live.id, 'zoom'))) continue
       await postZoomToBacheca(live)
-      const r = await dispatchAll(await subsFor(live.audience ?? 'all'), {
-        title: `🔗 Link Zoom — ${live.title}`,
-        body: 'La live sta per iniziare su Zoom. Tocca per il link e partecipa.',
-        url: '/student/chat?c=link-zoom',
-      })
-      totalSent += r.sent; deadEndpoints.push(...r.deadEndpoints); deadTokens.push(...r.deadTokens)
+      for (const tier of tiersOf(live)) {
+        const r = await dispatchAll(await subsFor(tier), {
+          title: `🔗 Link Zoom — ${live.title}`,
+          body: 'La live sta per iniziare su Zoom. Tocca per il link e partecipa.',
+          url: ZOOM_BOARD_URL,
+        })
+        totalSent += r.sent; deadEndpoints.push(...r.deadEndpoints); deadTokens.push(...r.deadTokens)
+      }
     }
 
     await cleanupDead(deadEndpoints, deadTokens)
