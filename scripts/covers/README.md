@@ -77,6 +77,26 @@ in `cover_pool` (`theme, chart, tags, url_dark, url_light, poster_dark,
 poster_light`). Novembre 2026: 47 voci in tutto (20 della prima scorta, 27
 della seconda).
 
+## Rifornimento con versioni nuove (dicembre 2026)
+
+A fine novembre la scorta era finita (47 voci, ognuna con un grafico diverso
+disegnato a mano). Da dicembre si riempie con `plan_refill.py`: ogni grafico
+della libreria che cambia col seme è una «famiglia» (108: 77 trading, 31 mente)
+e ogni versione ha dati, forme e grafici di contorno diversi, nello stesso stile.
+
+```
+python3 plan_refill.py out 2 3   # 2 versioni per famiglia di trading, 3 per la mente
+```
+
+→ `out/{famiglia}-v{n}-dark.webp`, `-light.webp` (e le locandine per la prima
+versione di ogni famiglia) + `out/refill.json`. Si caricano in
+`video-covers/curated/pool/` e si inseriscono in `cover_pool` (la colonna
+`family` si ricava dal nome). Le funzioni `claim_*` (`phase_cover_refill.sql`)
+scelgono prima le famiglie usate meno volte, poi i tag del titolo; se la scorta
+finisce riusano l'immagine del tema assegnata da più tempo, quindi «Genera» non
+risponde più «scorta finita». Per rifornire ancora: rilancia con più versioni
+(i nomi già caricati danno la stessa immagine e vanno saltati).
+
 ## Sfondo degli avvisi
 
 `draw_broadcast` (onde di trasmissione) è lo sfondo della slide "Avvisi" della
