@@ -167,18 +167,26 @@ async function handleNotify(notify: NotifyBody, req: Request) {
     const body = (notify.body ?? '').trim()
     if (!body) return jsonRes({ error: 'missing body' }, 400)
     const title = (notify.title ?? '').trim() || '📢 Annuncio IST'
-    // Solo studenti ATTIVI: scaduti/bloccati/in attesa non ricevono annunci.
-    let q = `${SUPABASE_URL}/rest/v1/profiles?role=eq.student&status=eq.active&select=id`
-    if (notify.tier === 'free') q += '&tier=eq.free'
-    else if (notify.tier === 'full') q += '&or=(tier.eq.full,tier.is.null)'
-    const res = await fetch(q, { headers: REST_HEADERS })
-    const students = await res.json().catch(() => [])
-    const ids = (Array.isArray(students) ? students : []).map((s: { id: string }) => s.id)
-    const subs = await subsForUserIds(ids)
-    if (subs.length === 0) return jsonRes({ sent: 0, total: 0 })
     const url = (notify.url ?? '').trim() || '/student'
+    // Destinatari decisi dal database (broadcast_push_subs, phase_bacheca_push.sql):
+    // solo studenti ATTIVI del segmento; chi riceve già la notifica del post in
+    // bacheca appena pubblicato (stessa bacheca o stessa live) non la riceve due volte.
+    const targetsRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/broadcast_push_subs`, {
+      method: 'POST',
+      headers: { ...REST_HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_caller: caller.id, p_tier: notify.tier ?? 'all', p_url: url }),
+    })
+    if (!targetsRes.ok) {
+      console.error('broadcast_push_subs failed:', targetsRes.status, await targetsRes.text().catch(() => ''))
+      return jsonRes({ error: 'targets failed' }, 500)
+    }
+    const targets = await targetsRes.json() as { subs?: Sub[]; via_bacheca?: number }
+    const subs = Array.isArray(targets.subs) ? targets.subs : []
+    const viaBacheca = typeof targets.via_bacheca === 'number' ? targets.via_bacheca : 0
     const shortBody = body.length > 140 ? body.slice(0, 140) + '…' : body
-    return jsonRes(await dispatch(subs, { title, body: shortBody, url }))
+    const result = subs.length > 0 ? await dispatch(subs, { title, body: shortBody, url }) : { sent: 0, total: 0 }
+    // Il conteggio mostrato all'admin include i dispositivi avvisati dal post in bacheca.
+    return jsonRes({ sent: result.sent + viaBacheca, total: result.total + viaBacheca, via_bacheca: viaBacheca })
   }
 
   return jsonRes({ error: 'unknown notify type' }, 400)
@@ -193,6 +201,40 @@ Deno.serve(async (req) => {
     const payload = await req.json() as {
       message?: { id?: string; channel_id?: string; user_id?: string; author_name?: string; content?: string }
       notify?: NotifyBody
+      bacheca_post?: { id?: string; nonce?: string }
+    }
+
+    // Nuovo post in bacheca: chiamata dal DATABASE (trigger su bacheca_posts,
+    // phase_bacheca_push.sql) con id del post + codice monouso. Destinatari e
+    // testo li decide claim_bacheca_push: chi può leggere quella bacheca, tranne
+    // l'autore e chi l'ha silenziata. Una sola notifica per post.
+    if (payload.bacheca_post) {
+      const { id, nonce } = payload.bacheca_post
+      if (typeof id !== 'string' || !UUID_RE.test(id) || typeof nonce !== 'string' || !UUID_RE.test(nonce)) {
+        return jsonRes({ error: 'bad request' }, 400)
+      }
+      const claimRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/claim_bacheca_push`, {
+        method: 'POST',
+        headers: { ...REST_HEADERS, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_post_id: id, p_nonce: nonce }),
+      })
+      if (!claimRes.ok) {
+        // Il claim non è avvenuto: il cron del database riproverà.
+        console.error('claim_bacheca_push failed:', claimRes.status, await claimRes.text().catch(() => ''))
+        return jsonRes({ error: 'claim failed' }, 500)
+      }
+      const claim = await claimRes.json() as {
+        ok: boolean; reason?: string; channel_id?: string; title?: string; body?: string; subs?: Sub[]
+      }
+      if (!claim.ok || !claim.channel_id) return jsonRes({ sent: 0, reason: claim.reason ?? 'not_sent' })
+      const subs = Array.isArray(claim.subs) ? claim.subs : []
+      if (subs.length === 0) return jsonRes({ sent: 0 })
+      return jsonRes(await dispatch(subs, {
+        title: claim.title || '📢 Nuovo avviso',
+        body: claim.body || 'Tocca per leggerlo',
+        url: `/student/chat?c=${encodeURIComponent(claim.channel_id)}`,
+        channel_id: claim.channel_id,
+      }))
     }
 
     // Modalità notifica di sistema per le segnalazioni (verifica il ruolo del chiamante).
