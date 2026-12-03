@@ -2,13 +2,16 @@ import { useState, useEffect } from 'react'
 import { X, Bell, Download, Share2 } from 'lucide-react'
 import { subscribeToPush } from '../../lib/push'
 import { useAuth } from '../../context/AuthContext'
+import { phoneOS } from '../../lib/appStores'
 
 const LS_INSTALL_DISMISSED = 'ist_install_dismissed'
 const LS_NOTIF_DISMISSED = 'ist_notif_dismissed'
 
-// L'app nativa iOS è pubblicata: su iOS web preferiamo invitare a scaricarla
-// (ci pensa AppDownloadPrompt) invece del "Aggiungi alla home" PWA.
+// L'app nativa è pubblicata su App Store e Google Play: sul browser di iPhone e
+// telefoni Android preferiamo invitare a scaricarla (ci pensa AppDownloadPrompt)
+// invece del "Aggiungi alla home" PWA.
 const HAS_NATIVE_APP = true
+const LS_APP_PROMO_SEEN = 'ist_app_promo_seen' // scritto da AppDownloadPrompt
 
 type ActivePrompt = 'install' | 'ios-install' | 'notification' | null
 
@@ -54,7 +57,8 @@ export default function AppPrompts() {
     const handler = (e: Event) => {
       e.preventDefault()
       setDeferredEvent(e)
-      if (!localStorage.getItem(LS_INSTALL_DISMISSED) && !isStandalone()) {
+      if (!localStorage.getItem(LS_INSTALL_DISMISSED) && !isStandalone()
+          && !(HAS_NATIVE_APP && phoneOS() === 'android')) {
         show('install')
       }
     }
@@ -77,6 +81,11 @@ export default function AppPrompts() {
       } else if (isIOS() && !HAS_NATIVE_APP) {
         // Con l'app nativa disponibile ci pensa AppDownloadPrompt.
         show('ios-install')
+      } else if (HAS_NATIVE_APP && phoneOS() === 'android' && localStorage.getItem(LS_APP_PROMO_SEEN)) {
+        // Android senza la scheda "Aggiungi alla home": chi ha già visto l'invito
+        // a scaricare l'app e continua dal browser riceve l'invito alle notifiche
+        // web (al primo ingresso no, per non sovrapporlo al popup dell'app).
+        if (shouldShowNotification()) show('notification')
       }
     }, 4000)
     return () => clearTimeout(t)

@@ -4,27 +4,14 @@ import { X, Download, Smartphone } from 'lucide-react'
 import { useUI } from '../../context/UIContext'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
+import { APP_STORE_URL, PLAY_STORE_URL, phoneOS } from '../../lib/appStores'
 
 // Invito a scaricare l'app nativa — mostrato SOLO sul sito aperto dal browser di
-// un iPhone (mai su desktop, mai dentro l'app nativa) e solo a chi non risulta
-// avere già l'app. Al primo ingresso apre un popup una-tantum a tutto schermo;
-// poi resta un tasto sempre visibile per riaprirlo, che porta allo store.
-//
-// URL store: usa VITE_IOS_APP_URL se è un link reale, altrimenti il link App
-// Store noto (così funziona in produzione anche senza env impostata). L'Android
-// verrà aggiunto quando sarà pubblica.
-const REAL_APP_STORE_URL = 'https://apps.apple.com/it/app/space-traders-institute/id6787509791'
-const CONFIGURED = (import.meta.env.VITE_IOS_APP_URL as string | undefined)?.trim()
-const APP_STORE_URL = CONFIGURED && !/id0+$/.test(CONFIGURED) ? CONFIGURED : REAL_APP_STORE_URL
-
+// uno smartphone (iPhone o Android; mai su desktop o tablet, mai dentro l'app
+// nativa) e solo a chi non risulta avere già l'app. Al primo ingresso apre un
+// popup una-tantum a tutto schermo; poi resta un tasto sempre visibile per
+// riaprirlo, che porta allo store del telefono (App Store o Google Play).
 const LS_SEEN = 'ist_app_promo_seen'
-
-// Solo smartphone, e per ora solo iPhone: esiste il link App Store ma non ancora
-// quello Play Store (quando ci sarà si aggiunge Android). Su desktop e tablet
-// non compare.
-function isIPhoneWeb() {
-  return /iphone|ipod/i.test(navigator.userAgent)
-}
 
 // L'utente ha già l'app? Quando apre l'app nativa e accetta le notifiche, il
 // dispositivo viene registrato in push_subscriptions con platform 'ios' o
@@ -52,7 +39,8 @@ export default function AppDownloadPrompt() {
   const { hideDownloadPrompt } = useUI()
   const { user } = useAuth()
 
-  const target = !Capacitor.isNativePlatform() && isIPhoneWeb()
+  const os = Capacitor.isNativePlatform() ? null : phoneOS()
+  const target = os !== null
   const hasApp = useHasNativeApp(user?.id, target)
   const hidden = !target || hasApp !== false || hideDownloadPrompt
 
@@ -64,13 +52,14 @@ export default function AppDownloadPrompt() {
     return () => clearTimeout(t)
   }, [hidden])
 
-  // Fuori da iPhone web, con l'app già installata o su una pagina full-bleed che
+  // Fuori dal browser di un telefono, con l'app già installata o su una pagina full-bleed che
   // lo nasconde esplicitamente (come SpaceQuant) non deve comparire nulla.
   if (hidden) return null
 
   const markSeen = () => { try { localStorage.setItem(LS_SEEN, '1') } catch { /* storage non disponibile */ } }
   const dismiss = () => { markSeen(); setOpen(false) }
-  const openStore = () => { window.open(APP_STORE_URL, '_blank', 'noopener'); markSeen() }
+  const storeUrl = os === 'android' ? PLAY_STORE_URL : APP_STORE_URL
+  const openStore = () => { window.open(storeUrl, '_blank', 'noopener'); markSeen() }
 
   return (
     <>
@@ -137,7 +126,7 @@ export default function AppDownloadPrompt() {
                 style={{ background: 'linear-gradient(135deg, #5A9AB1, #286680)', boxShadow: '0 4px 20px rgba(40,102,128,0.4)' }}
               >
                 <Download size={17} strokeWidth={2} />
-                Scarica su App Store
+                {os === 'android' ? 'Scarica su Google Play' : 'Scarica su App Store'}
               </button>
               <button
                 onClick={dismiss}
