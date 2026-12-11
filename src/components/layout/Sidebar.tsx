@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, Map, BookOpen, BookMarked, MessageCircle,
   Brain, Radio, TrendingUp, ExternalLink, Users, ClipboardList,
-  AlertTriangle, CalendarDays, FileText, Package, BarChart3,
+  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library,
   LogOut, Sun, Moon, Compass, SlidersHorizontal, Lock,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -14,6 +14,7 @@ import {
 } from '../../router/navConfig'
 import { isPathLockedForFree } from '../../lib/freeTier'
 import { useSpaceQuantAccess } from '../../lib/spacequant'
+import { useResearchAccess } from '../../lib/research'
 import ISTLogo from '../ui/ISTLogo'
 import UserAvatar from '../ui/UserAvatar'
 import QuantBrainIcon from '../icons/QuantBrainIcon'
@@ -24,7 +25,7 @@ import { useNews, NewsDot } from '../../context/NewsContext'
 const ICON_MAP: Record<string, ElementType> = {
   LayoutDashboard, Map, BookOpen, BookMarked, MessageCircle,
   Brain, Radio, TrendingUp, ExternalLink, Users, ClipboardList,
-  AlertTriangle, CalendarDays, FileText, Package, BarChart3, QuantBrain: QuantBrainIcon,
+  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library, QuantBrain: QuantBrainIcon,
 }
 
 function NavIcon({ name, dot = false, locked = false }: { name: string; dot?: boolean; locked?: boolean }) {
@@ -67,13 +68,16 @@ export default function Sidebar() {
   const { hasNews } = useNews()
   const navigate = useNavigate()
   const spaceQuantAccess = useSpaceQuantAccess()
+  const researchAccess = useResearchAccess()
   if (!user) return null
 
   const roles     = normalizeRoles(user.role, user.roles)
   const canManage = hasManagement(roles)
   const mode      = canManage ? navMode : 'use'
   // Beta ristretta: la voce compare solo per chi ha accesso (verificato server-side).
-  const items     = getNavForMode(mode, roles).filter(i => i.path !== '/student/spacequant' || spaceQuantAccess)
+  const items     = getNavForMode(mode, roles)
+    .filter(i => i.path !== '/student/spacequant' || spaceQuantAccess)
+    .filter(i => i.path !== '/student/research' || researchAccess)
 
   const switchMode = (target: 'use' | 'manage') => {
     if (target === mode) return

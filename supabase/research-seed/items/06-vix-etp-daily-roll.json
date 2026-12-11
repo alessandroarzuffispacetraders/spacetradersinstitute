@@ -1,0 +1,690 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Roll giornaliero (calendar rebalancing) degli ETP sui futures VIX a scadenza costante: diverso dal ribilanciamento della leva degli ETF azionari, dal roll mensile degli indici di materie prime e dalla liquidazione SOQ dei derivati VIX."
+  },
+  "title": "ETP sui futures VIX: il roll giornaliero dal primo al secondo contratto",
+  "subtitle": "Gli ETF a scadenza media costante di un mese vendono ogni giorno una frazione del future VIX in scadenza e comprano il successivo, vicino al calcolo delle 16:00 ET",
+  "summary": "Gli ETP che replicano indici di futures VIX a scadenza media costante di un mese (VIXY, UVXY, SVXY sull'S&P 500 VIX Short-Term Futures Index; UVIX e SVIX su indici Cboe) spostano ogni giorno una frazione fissa dell'esposizione dal primo al secondo future. Uno studio BIS trova che questo roll spinge i due contratti in direzioni opposte, ma con effetti molto minori del ribilanciamento della leva.",
+  "executive_summary": "Il prospetto ProShares Trust II (27 marzo 2026) descrive l'indice di VIXY, UVXY (1,5x) e SVXY (−0,5x): una posizione che ogni giorno sposta in frazioni uguali il future VIX più vicino sul successivo, con una scadenza media ponderata costante di un mese; il NAV si calcola tipicamente alle 16:00 ET. Il prospetto VS Trust (15 settembre 2026) per UVIX (2x) e SVIX (−1x) è più preciso: la frazione rollata ogni giorno è proporzionale ai contratti del primo mese e inversamente proporzionale ai giorni del Roll Period, e il roll avviene tra le 15:45 e le 16:00 ET (periodo TWAP).\n\nSe gli ETP sono netti lunghi, ogni giorno vendono parte del primo mese e comprano il secondo; se sono netti corti accade il contrario. Todorov (BIS Working Paper 952, dati 2009–2018) trova che questo calendar rebalancing spinge al rialzo la componente non fondamentale del prezzo del secondo mese e al ribasso quella del primo, con coefficienti molto più piccoli di quelli del ribilanciamento della leva. Lo stesso prospetto ProShares avverte che roll e ribilanciamento di posizioni concentrate possono influire sui prezzi; nel 2025 le posizioni nette dei quattro fondi VIX ProShares sono oscillate tra l'1% e il 157% del livello di accountability. Nel 2018 BIS e Bank of England descrivono il ribilanciamento di fine giornata, ma divergono sulla trasmissione all'S&P 500.\n\nSi propongono test sulla struttura a termine VX (dati giornalieri Cboe), sulla finestra 15:45–16:00 ET del CFD VIX e sull'US500. Sono ipotesi da verificare, non segnali operativi.",
+  "canonical_en": "VIX futures ETPs tracking constant one-month-maturity indices (S&P 500 VIX Short-Term Futures Index; Cboe Long/Short VIX Futures Indices) must every business day sell a fixed fraction of their first-month VIX futures and buy the second-month contract, around the 4:00 p.m. ET NAV/index calculation (15:45–16:00 ET TWAP for the Cboe indices).",
+  "keywords": [
+    "futures VIX",
+    "ETP sulla volatilità",
+    "roll giornaliero",
+    "VIXY UVXY SVXY",
+    "UVIX SVIX",
+    "struttura a termine VIX",
+    "contango",
+    "finestra TWAP"
+  ],
+  "classification": {
+    "primary_mechanism": "settlement_rollover",
+    "mechanisms": [
+      "settlement_rollover",
+      "institutional_rebalancing",
+      "derivatives_expiration"
+    ],
+    "participants": [
+      "leveraged_etfs",
+      "index_funds",
+      "market_makers"
+    ],
+    "markets": [
+      "volatility",
+      "derivatives",
+      "equity_indices"
+    ],
+    "constraints": [
+      "contractual",
+      "mathematical"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Sponsor di ETP su futures VIX. ProShare Capital Management LLC gestisce ProShares Trust II: VIXY (1x), UVXY (1,5x) e SVXY (−0,5x), tutti sull'S&P 500 VIX Short-Term Futures Index. Volatility Shares LLC gestisce VS Trust: UVIX (2x) e SVIX (−1x) su indici di futures VIX calcolati da Cboe Global Indexes. Dall'altro lato operano i market maker e gli arbitraggisti sui futures VX.",
+    "obligation_or_incentive": "Gli ETP cercano di replicare indici che per regola mantengono una scadenza media di circa un mese. Per l'indice S&P ogni giorno la posizione passa in frazioni uguali dal future più vicino al successivo (prospetto ProShares). Per gli indici Cboe la frazione giornaliera è proporzionale ai contratti del primo mese e inversamente proporzionale ai giorni del Roll Period; il roll avviene nel periodo TWAP 15:45–16:00 ET (prospetto VS Trust). Il fondo non è obbligato a eseguire esattamente come l'indice, ma ogni scostamento produce tracking error rispetto al benchmark dichiarato.",
+    "why_it_exists": "I futures VIX scadono ogni mese. Per offrire un'esposizione continua alla volatilità attesa a un mese, l'indice deve passare gradualmente dal contratto in scadenza al successivo; il passaggio distribuito su tutti i giorni evita di concentrare il roll in un'unica seduta.",
+    "activation_conditions": "Ogni giorno lavorativo dell'indice. Per gli indici Cboe il Roll Period inizia il giorno di scadenza del primo mese e termina il giorno prima della scadenza successiva, quando tutto il residuo è già rollato (prospetto VS Trust). La quantità giornaliera dipende da patrimonio e leva dei fondi; il verso netto dipende dalla posizione netta complessiva degli ETP, lunga o corta (BIS WP 952).",
+    "timing": "Indici Cboe (UVIX, SVIX): roll nel periodo TWAP 15:45–16:00 ET. Fondi ProShares: NAV tipicamente alle 16:00 ET; tempi e modalità del ribilanciamento sono a discrezione dello sponsor. Nel 2018 la BIS indicava ribilanciamenti appena prima delle 16:15, allora orario di pubblicazione del NAV: gli orari vanno verificati periodo per periodo.",
+    "exposure_to_adjust": "Posizioni in futures VX sul primo e sul secondo mese (ed eventuali swap equivalenti).",
+    "market_pressure": "Con ETP netti lunghi: vendite quotidiane sul primo mese e acquisti sul secondo, quindi pressione ad allargare lo spread tra secondo e primo mese (contango più ripido) e a indebolire il primo mese rispetto al secondo. Con ETP netti corti l'effetto è opposto. Nei dati BIS il segno è coerente, ma i coefficienti sono molto inferiori a quelli del ribilanciamento della leva.",
+    "capital_involved": "Documentato solo in parte. NAV al 31/12/2025 (prospetto ProShares): SVXY 243,4 milioni di dollari, UVXY 395,2 milioni, VIXY 225,4 milioni. Nel 2025 le posizioni nette in futures VIX dei quattro fondi VIX ProShares sono oscillate tra l'1% e il 157% del livello di accountability. Il patrimonio dei fondi VS Trust e degli ETN analoghi non è documentato nelle fonti lette. A fine 2017 il patrimonio di una selezione di ETP sulla volatilità a leva e inversi era di circa 4 miliardi di dollari (BIS, 2018).",
+    "opposing_flows": "I fondi inversi (SVXY, SVIX) rollano posizioni corte nel verso opposto. Dealer e arbitraggisti prendono l'altro lato e chiudono prima della scadenza (BIS WP 952). Operano inoltre i trader di spread di calendario. Il ribilanciamento della leva e i flussi di sottoscrizione dello stesso intervallo possono prevalere sul roll.",
+    "statements": [
+      {
+        "text": "L'S&P 500 VIX Short-Term Futures Index replica una posizione che ogni giorno sposta, in frazioni uguali, il future VIX del mese più vicino sul mese successivo, con scadenza media ponderata costante di un mese.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Per i fondi ProShares sui futures VIX il NAV si calcola tipicamente alle 16:00 ET. UVXY punta a 1,5 volte e SVXY a −0,5 volte la performance giornaliera dell'indice.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il prospetto ProShares avverte che il roll o il ribilanciamento quotidiano di posizioni concentrate e di grandi dimensioni può influire negativamente sul prezzo dei futures detenuti.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nel 2025 le posizioni nette in futures VIX dei quattro fondi VIX ProShares sono oscillate tra l'1% e il 157% del livello di accountability applicabile.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Negli indici Cboe di UVIX e SVIX la frazione rollata ogni giorno è proporzionale ai contratti del primo mese e inversamente proporzionale ai giorni del Roll Period; il roll avviene tra le 15:45 e le 16:00 ET.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il Roll Period degli indici Cboe ricomincia il giorno di scadenza del primo mese; il giorno prima della scadenza tutto il residuo del contratto in scadenza risulta rollato.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il calendar rebalancing degli ETF spinge al rialzo la componente non fondamentale del secondo mese e al ribasso quella del primo (campione febbraio 2009–febbraio 2018).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nelle stime BIS il calendar rebalancing ha coefficienti molto più piccoli di quelli del ribilanciamento della leva, che è la componente con l'impatto maggiore.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "In alcuni periodi tra fine 2014 e 2016 la domanda netta degli ETF era corta, e il roll agiva nel verso opposto: vendite del secondo mese e acquisti del primo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nel 2018 gli emittenti di ETP sulla volatilità a leva e inversi ribilanciavano ogni giorno, di solito nell'ultima ora di negoziazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il 5 febbraio 2018 la BIS descrive una trasmissione all'azionario tramite i dealer, che coprivano le vendite di futures VIX agli ETP vendendo futures E-mini.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Secondo i contatti di mercato della Bank of England, gli sviluppi degli ETP sul VIX tendono a non trasmettersi all'S&P 500.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Se gli altri operatori anticipano il roll noto, la pressione può comparire prima della finestra TWAP o distribuirsi nella giornata.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "I prospetti di due sponsor (ProShares, marzo 2026; Volatility Shares, settembre 2026) descrivono lo stesso schema: roll quotidiano dal primo al secondo future per mantenere circa un mese di scadenza media.",
+      "Le fonti concordano che le operazioni si concentrano vicino al calcolo di fine giornata (16:00 ET; finestra TWAP 15:45–16:00 ET per gli indici Cboe; ultima ora nel 2018).",
+      "BIS WP 952 conferma il segno atteso dell'effetto del roll sui due contratti."
+    ],
+    "conflicting_behaviors": [
+      "BIS WP 952 trova effetti del roll molto più piccoli di quelli del ribilanciamento della leva: il roll da solo potrebbe essere poco rilevante.",
+      "La posizione netta degli ETP può cambiare segno (netta corta in alcuni periodi 2014–2016) e invertire il verso del roll.",
+      "Sulla trasmissione all'S&P 500 la BIS descrive spillover il 5 febbraio 2018; i contatti della Bank of England dicono il contrario."
+    ],
+    "notes": "Il campione BIS si ferma a febbraio 2018. Dopo quella data leva, dimensione e orari dei prodotti sono cambiati (oggi UVXY 1,5x e SVXY −0,5x; nel 2018 la BIS indicava il NAV alle 16:15): le stime storiche vanno ricontrollate. La metodologia S&P dell'indice non è stata letta perché il sito blocca il download automatico; le regole qui riportate vengono dai prospetti degli emittenti."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.proshares.com/globalassets/proshares/prospectuses/proshares_trustii_prospectus_s3b3.pdf",
+      "publisher": "ProShares Trust II (sponsor ProShare Capital Management LLC)",
+      "title": "ProShares Trust II – Prospectus (VIXY, UVXY, SVXY)",
+      "published": "March 27, 2026",
+      "version": "Rule 424(b)(3), Registration No. 333-284923",
+      "section": "Description of each Fund's Benchmark",
+      "excerpt": "replicating a position that rolls the nearest month VIX futures to the next month VIX futures on a daily basis in equal fractional amounts. This results in a constant weighted average maturity of one month.",
+      "relevance": "Fonte primaria: regola di roll dell'indice, leve attuali, orario del NAV, rischi di impatto sul prezzo, dimensione dei fondi e posizioni rispetto all'accountability level.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.volatilityshares.com/uploads/fund/2prospectus-ea0301881-01VS-Trust424B3EFinal.pdf",
+      "publisher": "VS Trust (sponsor Volatility Shares LLC)",
+      "title": "VS Trust – Prospectus (SVIX, UVIX)",
+      "published": "September 15, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "The fraction of the Funds’ portfolios rolled each Business Day is proportional to the number of first-month futures contracts held and inversely proportional to the number of days in the Roll Period.",
+      "relevance": "Fonte primaria aggiornata: quantità giornaliera del roll, inizio e fine del Roll Period, finestra TWAP 15:45–16:00 ET degli indici Cboe.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.bis.org/publications/working-paper-952-passive-funds-affect-prices-evidence-most-etf-dominated-asset-classes.pdf",
+      "publisher": "Bank for International Settlements – Karamfil Todorov",
+      "title": "Passive funds affect prices: Evidence from the most ETF-dominated asset classes (BIS Working Papers No 952)",
+      "published": "July 2021",
+      "version": "BIS Working Papers No 952",
+      "section": "",
+      "excerpt": "Calendar rebalancing puts upward pressure on the second-month EFG and downward pressure on the first-month EFG.",
+      "relevance": "Unica stima empirica letta dell'effetto del roll degli ETF sui futures VIX; ne indica il segno e la dimensione relativa, minore di quella della leva.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1803t.htm",
+      "publisher": "Bank for International Settlements – BIS Quarterly Review",
+      "title": "The equity market turbulence of 5 February – the role of exchange-traded volatility products",
+      "published": "March 2018",
+      "version": "",
+      "section": "Riquadro, pp. 4-6 della BIS Quarterly Review di marzo 2018",
+      "excerpt": "To maintain target exposure, issuers of leveraged and inverse ETPs rebalance portfolios on a daily basis by trading VIX-related derivatives, usually in the last hour of the trading day.",
+      "relevance": "Nota di banca centrale su orario e feedback del ribilanciamento di fine giornata e sulla trasmissione ai futures E-mini (2018).",
+      "role": "context"
+    },
+    {
+      "ref": "S5",
+      "url": "https://bankunderground.co.uk/2018/04/24/is-the-tail-wagging-the-dog-the-impact-of-vix-exchange-traded-products-on-equity-volatility/",
+      "publisher": "Bank of England – Bank Underground (blog dello staff)",
+      "title": "Is the tail wagging the dog? The impact of VIX exchange traded products on equity volatility",
+      "published": "24/04/2018",
+      "version": "",
+      "section": "",
+      "excerpt": "according to the Bank’s contacts, developments in VIX ETPs tend not to spill over to the S&P 500",
+      "relevance": "Ridimensiona la trasmissione degli ETP sul VIX all'S&P 500, cioè all'US500.",
+      "role": "contrary"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Spread tra secondo e primo future VIX e roll netto degli ETP",
+      "description": "La variazione giornaliera dello spread relativo tra secondo e primo future VX è legata in modo positivo al roll netto stimato degli ETP (contratti del primo mese venduti e del secondo comprati). La relazione deve reggere al controllo per ribilanciamento della leva, variazione del VIX e rendimento dell'S&P 500.",
+      "rationale": "Il roll è meccanico e la sua quantità è prevedibile in base a posizioni e giorni residui (S1, S2). Chi prende l'altro lato deve chiudere prima della scadenza e chiede un premio (BIS WP 952). L'effetto atteso è piccolo, per cui va separato dal ribilanciamento della leva, che nei dati BIS domina.",
+      "activation_conditions": "Ogni giorno lavorativo Cboe escluso il giorno di scadenza del primo mese. Il segno atteso dipende dalla posizione netta degli ETP (netti lunghi: spread in aumento).",
+      "independent_variables": [
+        "R_t: roll netto stimato in contratti = somma sui fondi della posizione netta sul primo mese divisa per i giorni residui del Roll Period (il prospetto parla di giorni del Roll Period: verificare); segno + se gli ETP vendono il primo mese",
+        "LevReb_t: ribilanciamento della leva stimato = somma di NAV × L × (L−1) × rendimento dell'indice del giorno (controllo)",
+        "Variazione del VIX e rendimento dell'S&P 500 del giorno (controlli)"
+      ],
+      "dependent_variable": "ΔS_t: variazione giornaliera di S = F2/F1 − 1, calcolata sui prezzi di settlement dei futures VX",
+      "market": "Futures VX primo e secondo mese (dati Cboe); CFD VIX come verifica dove disponibile",
+      "time_window": "Da settlement a settlement giornaliero, escluso il giorno di scadenza",
+      "expected_effect": "Coefficiente di R_t positivo: con ETP netti lunghi lo spread si allarga. L'effetto atteso è piccolo rispetto a quello di LevReb_t (BIS).",
+      "null_hypothesis": "Dopo i controlli per LevReb_t, variazione del VIX e rendimento dell'S&P 500, il coefficiente di R_t è nullo.",
+      "control_group": "La stessa regressione con un R_t placebo, calcolato su date spostate di 10 giorni lavorativi, e i sottoperiodi in cui la posizione netta degli ETP è vicina a zero.",
+      "confounders": [
+        "Ribilanciamento della leva e flussi di sottoscrizione nello stesso orario",
+        "Shock di volatilità che spostano tutta la curva",
+        "Ultimi giorni prima della liquidazione del mercoledì (convergenza al valore SOQ)",
+        "Coperture dei dealer in opzioni VIX e SPX",
+        "Cambi di leva dei prodotti nel tempo"
+      ],
+      "invalidation": [
+        "Coefficiente di R_t non significativo o di segno opposto in più sottoperiodi",
+        "Effetto uguale con l'R_t placebo",
+        "Effetto che scompare dopo il controllo per LevReb_t"
+      ],
+      "test_plan": {
+        "instruments": [
+          "Futures VX primo mese",
+          "Futures VX secondo mese",
+          "VIX (indice)",
+          "US500 (controllo)"
+        ],
+        "timeframe": "D1",
+        "datasets": [
+          "Cboe: prezzi e volumi giornalieri dei futures VX dal 2013 (pagina Historical Data, gratuita)",
+          "Posizioni giornaliere dei fondi dai siti di ProShares e Volatility Shares: lo storico va raccolto ogni giorno o acquistato",
+          "NAV e azioni in circolazione dei fondi"
+        ],
+        "conditions": [
+          "Serie primo/secondo mese costruite con il calendario di scadenza VX",
+          "Esclusione del giorno di scadenza",
+          "R_t calcolato solo con le posizioni note a fine giornata precedente"
+        ],
+        "horizon": "Dal 2013 a oggi per i prezzi; per R_t, il periodo coperto da dati di posizione affidabili",
+        "metrics": [
+          "Coefficiente di R_t con errori robusti",
+          "Contributo di R_t all'R² rispetto a LevReb_t",
+          "Variazione media di ΔS per decile di R_t"
+        ],
+        "sample_size": "Circa 250 giorni l'anno: con 10 anni circa 2.500 osservazioni.",
+        "baseline_comparison": "Il modello con soli controlli (LevReb_t, VIX, S&P 500) confrontato con il modello che aggiunge R_t.",
+        "robustness": [
+          "Sottoperiodi prima e dopo febbraio 2018",
+          "Spread assoluto F2 − F1 invece di quello relativo",
+          "Esclusione dei giorni con variazione del VIX superiore al 95° percentile passato"
+        ],
+        "bias_controls": [
+          "Posizioni e calendario noti prima della finestra",
+          "Specifiche fissate prima del test",
+          "Periodo out-of-sample separato"
+        ],
+        "costs_impact": "È un test descrittivo sui futures. Spread denaro-lettera VX, commissioni e margini contano solo se lo si traduce in operatività. Sul CFD VIX spread e finanziamento possono essere alti, e il roll del broker crea salti di prezzo."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "VX primo mese",
+          "VX secondo mese",
+          "VIX",
+          "US500"
+        ],
+        "variables": [
+          {
+            "name": "R_t",
+            "role": "independent",
+            "definition": "Roll netto stimato degli ETP sul primo mese (contratti), con segno + se vendono il primo mese"
+          },
+          {
+            "name": "LevReb_t",
+            "role": "control",
+            "definition": "Somma di NAV × L × (L−1) × rendimento giornaliero dell'indice di riferimento dei fondi"
+          },
+          {
+            "name": "dS_t",
+            "role": "dependent",
+            "definition": "Variazione giornaliera di F2/F1 − 1 sui prezzi di settlement VX"
+          },
+          {
+            "name": "dVIX_t",
+            "role": "control",
+            "definition": "Variazione giornaliera del VIX"
+          },
+          {
+            "name": "expiry_day",
+            "role": "filter",
+            "definition": "1 nel giorno di liquidazione del primo mese (escluso)"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Esclusione del giorno di liquidazione",
+          "Posizioni dei fondi note a fine giornata precedente"
+        ],
+        "events": [
+          {
+            "name": "Giorno di roll degli indici VIX a un mese",
+            "rule": "Ogni giorno lavorativo Cboe dal giorno di liquidazione del primo mese (incluso) al giorno precedente la liquidazione successiva. La liquidazione mensile VX cade il mercoledì 30 giorni prima del terzo venerdì del mese successivo a quello di scadenza (fact sheet Cboe); per le festività verificare il calendario ufficiale CFE."
+          }
+        ],
+        "horizon": "2013–oggi (D1)",
+        "control_groups": [
+          "R_t placebo con date spostate di 10 giorni lavorativi",
+          "Periodi con posizione netta degli ETP vicina a zero"
+        ],
+        "datasets": [
+          "Cboe Historical Data futures VX (D1)",
+          "Posizioni giornaliere dei fondi VIX (siti degli emittenti)"
+        ],
+        "expected_behavior": "Se il roll conta, il coefficiente di R_t è positivo e piccolo, e resta significativo dopo il controllo per LevReb_t. Altrimenti è indistinguibile dal placebo.",
+        "metrics": [
+          "Coefficiente e t-stat robusti",
+          "R² incrementale",
+          "Media di dS per decile di R_t"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Finestra TWAP 15:45–16:00 ET sul CFD VIX",
+      "description": "Se il roll degli ETP netti lunghi si esegue nella finestra TWAP, il future del primo mese, seguito dal CFD VIX, dovrebbe mostrare in media un rendimento residuo negativo tra le 15:45 e le 16:00 ET rispetto alle finestre di controllo. Il residuo si calcola togliendo il co-movimento con US500 nella stessa finestra. Il segno dovrebbe invertirsi nei periodi in cui gli ETP sono netti corti.",
+      "rationale": "La finestra è documentata per gli indici Cboe (S2) e coerente con il NAV delle 16:00 ET dei fondi ProShares (S1). La vendita del primo mese dovrebbe pesare su quel contratto rispetto al resto della giornata. Effetti piccoli e confondenti forti (leva, chiusura cash) rendono necessario un controllo stretto.",
+      "activation_conditions": "Giorni lavorativi con sessione regolare fino alle 16:00 ET, nei quali il CFD fa riferimento al primo mese, cioè prima del roll del broker.",
+      "independent_variables": [
+        "Indicatore della finestra TWAP 15:45–15:59 ET",
+        "Segno della posizione netta degli ETP (dai dati di posizione)",
+        "Rendimento di US500 nella stessa finestra (controllo del beta)"
+      ],
+      "dependent_variable": "Rendimento del CFD VIX nella finestra, meno il beta verso US500 stimato su dati passati moltiplicato per il rendimento di US500 nella finestra",
+      "market": "CFD VIX basato sul future del primo mese (verificare la specifica del broker); US500 come controllo",
+      "time_window": "15:45–16:00 ET; controlli 15:15–15:30 e 15:30–15:45 ET",
+      "expected_effect": "Rendimento residuo medio negativo nella finestra TWAP quando gli ETP sono netti lunghi; positivo o nullo quando sono netti corti.",
+      "null_hypothesis": "Il rendimento residuo nella finestra TWAP non differisce da quello delle finestre di controllo, qualunque sia il segno della posizione netta degli ETP.",
+      "control_group": "Le finestre di 15 minuti precedenti dello stesso giorno, e i giorni in cui il CFD fa già riferimento al secondo mese (verifica sul contratto).",
+      "confounders": [
+        "Ribilanciamento della leva degli stessi ETP nella stessa finestra",
+        "Chiusura del mercato cash alle 16:00 ET e coperture in opzioni SPX",
+        "Notizie di fine giornata",
+        "Differenze tra future e CFD (roll del broker, prezzi sintetici, spread)"
+      ],
+      "invalidation": [
+        "Nessuna differenza rispetto alle finestre di controllo",
+        "Segno che non dipende dalla posizione netta degli ETP",
+        "Effetto uguale nei giorni in cui il CFD segue il secondo mese"
+      ],
+      "test_plan": {
+        "instruments": [
+          "VIX CFD (se offerto dal broker)",
+          "US500"
+        ],
+        "timeframe": "M1 aggregato in finestre di 15 minuti",
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Dati intraday VX a pagamento (es. Cboe DataShop) per verificare che il CFD segua il primo mese",
+          "Posizioni giornaliere degli ETP"
+        ],
+        "conditions": [
+          "Conversione ET verso l'ora del server con l'ora legale",
+          "Esclusione dei giorni di roll del CFD e dei giorni di chiusura anticipata",
+          "Beta verso US500 stimato su una finestra mobile passata"
+        ],
+        "horizon": "Tutto lo storico M1 del CFD (spesso 2-5 anni)",
+        "metrics": [
+          "Rendimento residuo medio per finestra",
+          "Differenza finestra TWAP meno controllo con test t robusto",
+          "Quota di giorni negativi",
+          "Analisi separata per segno della posizione netta"
+        ],
+        "sample_size": "Circa 250 giorni l'anno; con 3 anni circa 750 finestre TWAP, meno i giorni esclusi.",
+        "baseline_comparison": "Distribuzione dei rendimenti residui nelle finestre di 15 minuti dello stesso pomeriggio.",
+        "robustness": [
+          "Finestra 15:30–16:00 ET",
+          "Esclusione dei giorni con forte movimento del VIX",
+          "Uso dei dati VX intraday al posto del CFD"
+        ],
+        "bias_controls": [
+          "Beta e segno della posizione calcolati con informazioni precedenti",
+          "Finestre fissate prima del test",
+          "Correzione per test multipli sulle varianti"
+        ],
+        "costs_impact": "Sui CFD VIX lo spread è spesso ampio rispetto a movimenti di 15 minuti, e i costi di finanziamento e gli aggiustamenti di roll del broker sono rilevanti: un effetto statistico può non essere sfruttabile."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "VIX CFD",
+          "US500"
+        ],
+        "variables": [
+          {
+            "name": "twap_win",
+            "role": "independent",
+            "definition": "1 nell'intervallo 15:45:00–15:59:59 ET"
+          },
+          {
+            "name": "net_sign",
+            "role": "filter",
+            "definition": "Segno della posizione netta degli ETP VIX a fine giornata precedente"
+          },
+          {
+            "name": "r_res",
+            "role": "dependent",
+            "definition": "Rendimento del CFD VIX nella finestra meno beta passato moltiplicato per il rendimento US500 nella finestra"
+          },
+          {
+            "name": "r_us500",
+            "role": "control",
+            "definition": "Rendimento di US500 nella stessa finestra"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "CFD riferito al primo mese",
+          "Sessione regolare fino alle 16:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Finestra TWAP degli indici VIX Cboe",
+            "rule": "Ogni giorno lavorativo Cboe con sessione regolare fino alle 16:00 ET: intervallo 15:45:00–15:59:59 ET. Giorni di chiusura anticipata e giorni di roll del CFD del broker esclusi."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": [
+          "Finestre 15:15–15:30 e 15:30–15:45 ET",
+          "Giorni in cui il CFD segue il secondo mese"
+        ],
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Posizioni giornaliere degli ETP VIX"
+        ],
+        "expected_behavior": "Con ETP netti lunghi il residuo medio nella finestra TWAP è negativo e inferiore ai controlli; con ETP netti corti non lo è.",
+        "metrics": [
+          "Residuo medio per finestra",
+          "Differenza TWAP meno controllo",
+          "Quota di segni negativi"
+        ]
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Trasmissione all'US500 nei giorni di grande ribilanciamento degli ETP VIX",
+      "description": "Il test confronta due tesi opposte: spillover all'azionario (BIS, 5 febbraio 2018) e nessuno spillover (contatti della Bank of England). Nei giorni in cui, alle 15:30 ET, gli ETP VIX devono comprare molti futures, l'US500 dovrebbe avere un rendimento aggiuntivo negativo tra le 15:30 e le 16:00 ET rispetto a giorni con movimento simile dell'US500 ma fabbisogno minore.",
+      "rationale": "Secondo la BIS i dealer che vendevano futures VIX agli ETP si coprivano vendendo futures E-mini (S4). Secondo la Bank of England, invece, non c'è un legame meccanico diretto tra le coperture degli ETP VIX e i prezzi azionari (S5). Il fabbisogno a fine giornata combina roll e leva.",
+      "activation_conditions": "Giorni con fabbisogno di acquisto stimato alle 15:30 ET nel decile più alto della distribuzione passata.",
+      "independent_variables": [
+        "Need_1530: fabbisogno stimato di acquisto (o vendita) di futures VIX degli ETP alle 15:30 ET = roll netto + ribilanciamento della leva calcolato con il rendimento dell'indice fino alle 15:30",
+        "Rendimento di US500 dalla chiusura precedente alle 15:30 ET (controllo)"
+      ],
+      "dependent_variable": "Rendimento di US500 tra le 15:30 e le 16:00 ET",
+      "market": "US500 (CFD S&P 500); CFD VIX come variabile esplicativa dove disponibile",
+      "time_window": "15:30–16:00 ET",
+      "expected_effect": "Tesi BIS: rendimento più negativo nei giorni di forte fabbisogno di acquisto. Tesi Bank of England: nessuna differenza.",
+      "null_hypothesis": "Il rendimento di US500 tra le 15:30 e le 16:00 ET non dipende da Need_1530 una volta controllato il rendimento di US500 fino alle 15:30.",
+      "control_group": "Giorni con rendimento di US500 fino alle 15:30 nello stesso decile ma Need_1530 nei decili centrali (abbinamento).",
+      "confounders": [
+        "Ribilanciamento degli ETF azionari a leva nella stessa finestra (stesso segno nei giorni di ribasso)",
+        "Copertura gamma dei dealer di opzioni SPX",
+        "Notizie di fine giornata"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra giorni ad alto fabbisogno e giorni abbinati",
+        "Effetto spiegato interamente dal ribilanciamento degli ETF azionari a leva"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "VIX CFD (se disponibile)"
+        ],
+        "timeframe": "M1/M5",
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Posizioni e NAV giornalieri degli ETP VIX",
+          "Livello intraday dell'indice di riferimento o dei futures VX (a pagamento)"
+        ],
+        "conditions": [
+          "Need_1530 calcolato solo con dati disponibili alle 15:30 ET",
+          "Esclusione dei giorni di chiusura anticipata"
+        ],
+        "horizon": "Massimo storico disponibile; i giorni estremi sono pochi",
+        "metrics": [
+          "Differenza media di rendimento tra giorni ad alto fabbisogno e giorni abbinati",
+          "Coefficiente di Need_1530 con errori robusti"
+        ],
+        "sample_size": "Il decile più alto conta circa 25 giorni l'anno: servono molti anni, e i risultati possono dipendere da pochi episodi (es. febbraio 2018).",
+        "baseline_comparison": "Giorni abbinati per rendimento di US500 fino alle 15:30.",
+        "robustness": [
+          "Esclusione del 5 febbraio 2018 e dei giorni estremi",
+          "Soglia al 20% più alto invece del 10%",
+          "Controllo per il fabbisogno stimato degli ETF azionari a leva"
+        ],
+        "bias_controls": [
+          "Need_1530 senza dati successivi alle 15:30",
+          "Soglie calcolate su dati passati",
+          "Ipotesi e finestre fissate prima"
+        ],
+        "costs_impact": "Finestra di 30 minuti in chiusura: gli spread del CFD US500 possono allargarsi. Il test è descrittivo e di bassa frequenza."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "VIX CFD"
+        ],
+        "variables": [
+          {
+            "name": "Need_1530",
+            "role": "independent",
+            "definition": "Fabbisogno stimato di acquisto/vendita di futures VIX degli ETP alle 15:30 ET (roll netto + leva)"
+          },
+          {
+            "name": "r_pre1530",
+            "role": "control",
+            "definition": "Rendimento US500 dalla chiusura precedente alle 15:30 ET"
+          },
+          {
+            "name": "r_close30",
+            "role": "dependent",
+            "definition": "Rendimento US500 15:30–15:59 ET"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Sessione regolare completa",
+          "Need_1530 con dati disponibili alle 15:30 ET"
+        ],
+        "events": [
+          {
+            "name": "Giorno di forte fabbisogno degli ETP VIX",
+            "rule": "Giorno lavorativo NYSE in cui Need_1530 supera il 90° percentile dei 250 giorni precedenti; finestra di misura 15:30:00–15:59:59 ET."
+          }
+        ],
+        "horizon": "Massimo storico disponibile",
+        "control_groups": [
+          "Giorni abbinati per r_pre1530 con Need_1530 nei decili centrali"
+        ],
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Posizioni e NAV degli ETP VIX"
+        ],
+        "expected_behavior": "Tesi BIS: rendimento più negativo nei giorni di forte fabbisogno di acquisto. Tesi Bank of England: nessuna differenza.",
+        "metrics": [
+          "Differenza media",
+          "Coefficiente di Need_1530"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi giornalieri dei futures VX per singolo contratto (primo e secondo mese)",
+        "sources": "Cboe – Historical Data, futures (pagina che offre prezzi e volumi CFE per prodotto dal 2013)",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Dal 2013 secondo la pagina Cboe",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Le serie primo/secondo mese vanno costruite con il calendario di scadenza. È un dato esterno a MT5 da importare."
+      },
+      {
+        "data": "Prezzi intraday dei futures VX",
+        "sources": "Cboe DataShop o altri fornitori",
+        "cost": "paid",
+        "granularity": "Tick/M1",
+        "history_depth": "Pluriennale (a pagamento)",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Necessari per verificare la finestra TWAP sul contratto reale e la fedeltà del CFD."
+      },
+      {
+        "data": "CFD VIX del broker",
+        "sources": "Broker MT5 che offrono un CFD sul VIX",
+        "cost": "mixed",
+        "granularity": "M1",
+        "history_depth": "Di solito pochi anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "partial",
+        "limitations": "Non tutti i broker lo offrono. Sottostante (primo mese, media di contratti o prezzo sintetico) e date di roll del broker vanno verificati sulla specifica del contratto."
+      },
+      {
+        "data": "Posizioni giornaliere, NAV e leva degli ETP VIX",
+        "sources": "Siti di ProShares e Volatility Shares (posizioni giornaliere); prospetti; fornitori a pagamento per lo storico",
+        "cost": "mixed",
+        "granularity": "Giornaliera",
+        "history_depth": "Storico non garantito: da raccogliere ogni giorno o acquistare",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Senza posizioni storiche non si conoscono verso e quantità del roll netto."
+      },
+      {
+        "data": "Prezzi M1 di US500",
+        "sources": "Storico del broker MT5",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "Pochi anni presso molti broker",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Serve come controllo in H2 e come variabile dipendente in H3."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "BIS WP 952: il calendar rebalancing ha coefficienti molto più piccoli del ribilanciamento della leva.",
+      "Contatti della Bank of England (2018): gli sviluppi degli ETP sul VIX tendono a non trasmettersi all'S&P 500.",
+      "Il campione BIS si ferma a febbraio 2018: dopo quella data leva e dimensione dei prodotti sono cambiate."
+    ],
+    "data_limits": [
+      "Lo storico delle posizioni giornaliere degli ETP non è garantito gratuitamente.",
+      "I dati intraday VX sono a pagamento; il CFD VIX può non coincidere con il primo mese.",
+      "Lo storico M1 del CFD VIX presso i broker è in genere breve."
+    ],
+    "assumptions": [
+      "Gli ETP eseguono il roll vicino alla finestra dell'indice; è documentato per gli indici Cboe, non per l'orario esatto dei fondi ProShares.",
+      "Il CFD VIX del broker segue il primo mese nel periodo analizzato.",
+      "Le posizioni dei principali sponsor rappresentano la maggior parte della domanda di roll."
+    ],
+    "competing_mechanisms": [
+      "Ribilanciamento della leva e flussi di sottoscrizione nello stesso orario",
+      "Convergenza del future al VIX a pronti (roll yield), che in contango produce rendimenti negativi del primo mese indipendentemente dagli ETP",
+      "Coperture dei dealer in opzioni VIX e SPX",
+      "Effetti di scadenza e di liquidazione SOQ del mercoledì"
+    ],
+    "decay_risk": "La dimensione degli ETP VIX varia molto nel tempo per creazioni e riscatti e per i cambi di leva successivi al 2018. Se altri operatori anticipano il roll noto, l'effetto si sposta prima della finestra. Cambi di orario del NAV o della finestra TWAP spostano l'evento.",
+    "backtest_useless_if": [
+      "Il CFD del broker non segue il primo mese o rolla in date non ricostruibili.",
+      "Manca la posizione netta storica degli ETP, quindi il verso del roll è ignoto.",
+      "Lo spread del CFD VIX supera i movimenti tipici di 15 minuti."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 8,
+      "rationale": "Il roll quotidiano è una regola dell'indice descritta nei prospetti 2026 di due sponsor; il fondo può discostarsene solo accettando tracking error."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Avviene ogni giorno lavorativo."
+    },
+    "economic_relevance": {
+      "score": 4,
+      "rationale": "Patrimonio dei fondi ProShares documentato in centinaia di milioni; nei dati BIS l'effetto del roll è molto più piccolo di quello della leva."
+    },
+    "timing_predictability": {
+      "score": 7,
+      "rationale": "Finestra 15:45–16:00 ET documentata per gli indici Cboe; per i fondi ProShares l'orario è discrezionale vicino al NAV delle 16:00 ET."
+    },
+    "direction_predictability": {
+      "score": 6,
+      "rationale": "Il verso dipende dalla posizione netta degli ETP, ricostruibile dalle posizioni pubblicate ma variabile nel tempo."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Due prospetti primari aggiornati, un working paper BIS empirico e due note di banca centrale (2018) tra loro discordanti."
+    },
+    "data_availability": {
+      "score": 4,
+      "rationale": "Prezzi giornalieri VX gratuiti; dati intraday, posizioni storiche e CFD VIX limitati o a pagamento."
+    },
+    "automatability": {
+      "score": 5,
+      "rationale": "Calendario e finestra sono deterministici, ma servono dati esterni (posizioni dei fondi) e la verifica del sottostante del CFD."
+    }
+  },
+  "scientific_status": "documented"
+}

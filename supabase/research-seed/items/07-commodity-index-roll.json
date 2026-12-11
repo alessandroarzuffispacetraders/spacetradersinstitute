@@ -1,0 +1,683 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Roll mensile, a calendario fisso, degli indici di materie prime (S&P GSCI e BCOM): diverso dal roll giornaliero degli ETP sul VIX e dal ribilanciamento della leva degli ETF azionari."
+  },
+  "title": "Finestre di roll degli indici di materie prime: S&P GSCI (5°–9° giorno lavorativo) e Bloomberg Commodity Index (6°–10°)",
+  "subtitle": "Fondi e swap che replicano gli indici spostano ogni mese il 20% al giorno delle posizioni dal future in scadenza al successivo, in date note in anticipo",
+  "summary": "S&P GSCI e Bloomberg Commodity Index rinnovano i futures in scadenza secondo un calendario fisso: 20% al giorno dal 5° al 9° giorno lavorativo (GSCI) e dal 6° al 10° (BCOM). La letteratura è divisa: alcuni studi trovano effetti sugli spread tra scadenze, altri nessun effetto rilevabile sui rendimenti nei giorni di roll, in particolare per il petrolio.",
+  "executive_summary": "Il prospetto dell'iShares S&P GSCI Commodity-Indexed Trust (GSG, 22 maggio 2026) riporta la regola dell'indice: il roll avviene dal 5° al 9° giorno lavorativo di ogni mese, spostando il 20% al giorno dal contratto più vicino al successivo, e l'indice è calcolato come se ogni roll avvenisse a fine giornata ai prezzi di settlement. Per il Bloomberg Commodity Index (BCOM) il deposito CBOT alla CFTC del giugno 2024, basato sulla metodologia BCOM di febbraio 2024, fissa il Roll Period dal 6° al 10° giorno lavorativo, sempre al 20% al giorno. Non tutte le materie prime rollano ogni mese: ad esempio il gas naturale BCOM è passato da gennaio a marzo nel dicembre 2022. Nel prospetto GSG l'emittente avverte che chi anticipa le operazioni del trust può eseguire prima e peggiorarne i prezzi. Pesi S&P GSCI al 27 febbraio 2026: Brent 16,81%, WTI 15,76%, oro 11,16%, rame 6,90%, gas naturale 2,73%.\n\nLe evidenze sono discordanti. Brunetti e Reiffen (CFTC) trovano che lo spread tra scadenze cresce con la quota di posizioni degli index trader nel contratto successivo (mais, soia, frumento, 2003–2012). Todorov (BIS WP 952) trova effetti del roll degli ETF sulla base di gas, petrolio e argento. Hamilton e Wu (2013) non trovano invece effetti significativi nei giorni 5–10 per il petrolio (2006–2011) e solo risultati sporadici, talvolta di segno opposto, per le materie agricole.\n\nSi propongono test su USOIL, UKOIL e NATGAS (con XAUUSD a pronti come controllo) e sugli spread tra scadenze. Le metodologie S&P e Bloomberg non sono state lette direttamente (siti bloccati). Sono ipotesi da verificare, non segnali operativi.",
+  "canonical_en": "Commodity index trackers (S&P GSCI and Bloomberg Commodity Index funds and swap dealers) must roll long positions from the nearby to the next designated futures contract at 20% per day over the 5th–9th (S&P GSCI) or 6th–10th (BCOM) business day of each month.",
+  "keywords": [
+    "roll degli indici di materie prime",
+    "S&P GSCI",
+    "Bloomberg Commodity Index",
+    "Goldman roll",
+    "giorni lavorativi 5-10",
+    "spread tra scadenze",
+    "WTI e Brent",
+    "gas naturale"
+  ],
+  "classification": {
+    "primary_mechanism": "settlement_rollover",
+    "mechanisms": [
+      "settlement_rollover",
+      "institutional_rebalancing",
+      "derivatives_expiration"
+    ],
+    "participants": [
+      "index_funds",
+      "investment_banks",
+      "pension_funds",
+      "hedge_funds"
+    ],
+    "markets": [
+      "commodities",
+      "precious_metals",
+      "derivatives"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Fondi e trust che replicano indici di materie prime, come l'iShares S&P GSCI Commodity-Indexed Trust (GSG), che detiene futures sull'indice S&P GSCI-ER. Banche che offrono swap su indice e li coprono con futures (swap dealer). Investitori istituzionali con mandati indicizzati: secondo Hamilton e Wu una parte degli index trader sono fondi pensione. Dall'altro lato speculatori in spread e arbitraggisti.",
+    "obligation_or_incentive": "La metodologia dell'indice fissa quando e quanto si passa dal contratto più vicino al successivo. S&P GSCI: 20% al giorno dal 5° al 9° giorno lavorativo di ogni mese (prospetto GSG, maggio 2026). BCOM: 20% al giorno dal 6° al 10° giorno lavorativo (deposito CBOT del 2024 basato sulla metodologia di febbraio 2024). Chi vuole replicare l'indice senza tracking error deve rollare nelle stesse date; il trust GSG rinnova anche i propri futures sull'indice. È un vincolo contrattuale verso il benchmark, non un obbligo di legge.",
+    "why_it_exists": "I futures scadono e possono prevedere la consegna fisica: per mantenere un'esposizione continua il contratto in scadenza va sostituito con il successivo. Distribuire il roll su cinque giorni riduce l'impatto di una singola seduta.",
+    "activation_conditions": "Il roll di una materia prima scatta solo nei mesi in cui il suo contratto di riferimento cambia secondo il calendario dell'indice. Il deposito CBOT mostra ad esempio che il gas naturale BCOM ha rollato da gennaio a marzo 2023 nel dicembre 2022 (calendario non mensile). Hamilton e Wu trattano il petrolio, che ha un nuovo contratto ogni mese, come rollato ogni mese. Il calendario completo per materia prima è nelle tabelle delle metodologie, non leggibili nelle fonti consultate.",
+    "timing": "S&P GSCI: dal 5° al 9° giorno lavorativo, con l'indice calcolato come se il roll avvenisse alla fine di ogni giorno ai prezzi di settlement. BCOM: dal 6° al 10° giorno lavorativo. La finestra combinata va quindi dal 5° al 10° giorno lavorativo del mese. Poiché gli indici usano i prezzi di settlement, è plausibile che le esecuzioni si concentrino vicino al settlement (inferenza).",
+    "exposure_to_adjust": "Posizioni lunghe sul contratto più vicino, che viene venduto, e sul contratto successivo, che viene comprato, per ogni materia prima interessata.",
+    "market_pressure": "Vendite sul contratto in uscita e acquisti sul successivo: in teoria lo spread tra successivo e vicino si allarga durante la finestra (contango più ripido o backwardation meno marcata). Altri operatori possono anticipare il roll, rischio citato esplicitamente nel prospetto GSG.",
+    "capital_involved": "Documentato solo in parte: NAV del trust GSG pari a 997,4 milioni di dollari al 31 marzo 2026. Il capitale complessivo che replica S&P GSCI e BCOM (fondi, ETN, swap) non è documentato nelle fonti lette. Pesi S&P GSCI al 27 febbraio 2026: Brent 16,81%, WTI 15,76%, oro 11,16%, rame 6,90%, gas naturale 2,73%, argento 1,60%.",
+    "opposing_flows": "Speculatori e arbitraggisti in spread di calendario forniscono liquidità: secondo Brunetti e Reiffen gli speculatori fanno da controparte agli index trader sul contratto vicino e agli hedger sulle scadenze più lontane. Partecipano anche gli hedger commerciali. Altri prodotti rollano in date diverse o su scadenze lontane. I dealer possono anticipare il roll o compensare gli swap al proprio interno.",
+    "statements": [
+      {
+        "text": "Il roll dei contratti dell'S&P GSCI avviene dal 5° al 9° giorno lavorativo di ogni mese, spostando il 20% al giorno dal contratto con la scadenza più vicina al successivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "L'S&P GSCI è calcolato come se ogni roll avvenisse alla fine di ciascun giorno del periodo, ai prezzi di settlement.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il prospetto GSG avverte che, se altri operatori anticipano i tempi delle operazioni del trust, possono eseguire prima e peggiorare i prezzi ottenuti dal trust.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nella metodologia BCOM il Roll Period va dal 6° al 10° giorno lavorativo di ogni mese, con spostamento del 20% al giorno.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Esempio BCOM: i futures sul gas naturale di gennaio 2023 sono stati rollati su marzo 2023 tra il 6° e il 10° giorno lavorativo di dicembre 2022 (8–14 dicembre 2022).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il roll degli ETF su singole materie prime ha un impatto significativo sulla base di gas naturale, petrolio e argento, con il coefficiente maggiore per il gas (dati giornalieri fino a giugno 2020).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Lo spread tra scadenze aumenta con la quota di posizioni degli index trader nel primo contratto differito (mais, soia e frumento, luglio 2003–novembre 2012).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "I maggiori index trader annunciano pubblicamente le date in cui rinnovano le posizioni.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Nel campione aprile 2006–dicembre 2011 il rendimento del petrolio nei giorni di roll non è significativamente diverso dagli altri giorni. Per 12 materie agricole il risultato è significativo solo per la soia, e con segno opposto a quello previsto.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Se il roll viene anticipato, la pressione dovrebbe comparire nei giorni 1–4 del mese e invertirsi dopo il 10° giorno lavorativo.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      },
+      {
+        "text": "Su un CFD che segue il primo future la pressione è visibile solo se, durante la finestra, il CFD fa ancora riferimento al contratto venduto dagli indici.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Il prospetto GSG (2026) e il deposito CBOT (2024) descrivono finestre fisse di cinque giorni con spostamento del 20% al giorno; Hamilton e Wu riportano le stesse finestre per GSCI (5–9) e per l'indice Dow Jones-UBS, oggi BCOM (6–10).",
+      "Le date di roll sono pubbliche e note in anticipo: secondo Brunetti e Reiffen i maggiori index trader le annunciano.",
+      "Gli studi che trovano un effetto (Brunetti-Reiffen, Todorov) indicano soprattutto spread tra scadenze e base, non necessariamente il prezzo del primo contratto."
+    ],
+    "conflicting_behaviors": [
+      "Hamilton e Wu: effetti della finestra di roll troppo piccoli per emergere nelle regressioni; per il petrolio coefficiente non significativo.",
+      "Hamilton e Wu riportano risultati discordanti in letteratura: Mou (2010) trova effetti con una finestra che inizia prima del roll, Stoll e Whaley (2010) poco impatto, Aulerich, Irwin e Garcia (2013) un effetto opposto a quello di Brunetti e Reiffen.",
+      "Brunetti e Reiffen interpretano la presenza degli index trader come una riduzione dei costi di copertura, non come una distorsione."
+    ],
+    "notes": "Le metodologie ufficiali S&P GSCI e BCOM non sono state lette direttamente (download automatico bloccato): le regole vengono dal prospetto GSG del 22 maggio 2026 e dal deposito CBOT del 3 giugno 2024. La versione BCOM in vigore a dicembre 2026 va verificata. Il calendario dei contratti per materia prima non era leggibile nel testo estratto."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.ishares.com/us/literature/prospectus/p-ishares-s-and-p-gsci-commodity-indexed-trust-prospectus-12-31.pdf",
+      "publisher": "iShares S&P GSCI Commodity-Indexed Trust (BlackRock; sponsor iShares Delaware Trust Sponsor LLC)",
+      "title": "iShares S&P GSCI Commodity-Indexed Trust – Prospectus",
+      "published": "May 22, 2026",
+      "version": "Rule 424(b)(3), Registration No. 333-264092",
+      "section": "",
+      "excerpt": "the rolling of the contracts included in the S&P GSCI™ occurs on the fifth through the ninth business days of each month. During this roll period, each contract is shifted from the contract with the nearest expiration to the contract with the next nearest expiration at a rate of 20% per day",
+      "relevance": "Fonte primaria aggiornata: regola di roll dell'S&P GSCI, pesi al 27 febbraio 2026, rischio di anticipo da parte di altri operatori, NAV del trust.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://cftc.gov/filings/orgrules/rules0603242038.pdf",
+      "publisher": "The Board of Trade of the City of Chicago, Inc. (CBOT, CME Group) – deposito alla CFTC",
+      "title": "CBOT Submission No. 24-233: Increase of Single Month and All Month Position Limits for the Bloomberg Commodity Index Futures Contract",
+      "published": "June 3, 2024",
+      "version": "Descrizione basata sulla BCOM Methodology di febbraio 2024",
+      "section": "",
+      "excerpt": "The “Roll Period” is used in this Methodology to refer to the sixth through tenth business days of every month.",
+      "relevance": "Documento ufficiale di borsa che riporta la regola di roll del BCOM (6°–10° giorno lavorativo, 20% al giorno) con un esempio sul gas naturale.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.bis.org/publications/working-paper-952-passive-funds-affect-prices-evidence-most-etf-dominated-asset-classes.pdf",
+      "publisher": "Bank for International Settlements – Karamfil Todorov",
+      "title": "Passive funds affect prices: Evidence from the most ETF-dominated asset classes (BIS Working Papers No 952)",
+      "published": "July 2021",
+      "version": "BIS Working Papers No 952",
+      "section": "V.C Commodity ETFs",
+      "excerpt": "Calendar rebalancing has significant impact on basis for natural gas, oil and silver, with the largest coefficient for natural gas.",
+      "relevance": "Evidenza empirica di banca centrale sull'effetto del roll degli ETF su gas, petrolio e argento.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.cftc.gov/idc/groups/public/@economicanalysis/documents/file/oce_commodityindextrading.pdf",
+      "publisher": "CFTC Office of the Chief Economist – Celso Brunetti, David Reiffen",
+      "title": "Commodity index trading and hedging costs",
+      "published": "",
+      "version": "",
+      "section": "",
+      "excerpt": "This is consistent with the finding elsewhere (e.g., Mou, 2010) that the CIT roll is associated with predictable changes in futures prices.",
+      "relevance": "Studio CFTC con dati non pubblici sulle posizioni: il roll degli index trader si associa a variazioni prevedibili degli spread tra scadenze.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://econweb.ucsd.edu/~jhamilto/commodity_index.pdf",
+      "publisher": "James D. Hamilton (UC San Diego), Jing Cynthia Wu (Chicago Booth)",
+      "title": "Effects of index-fund investing on commodity futures prices",
+      "published": "May 15, 2012 (revised December 26, 2013)",
+      "version": "Working paper rivisto il 26 dicembre 2013",
+      "section": "4 (regressioni sulla finestra di roll, Table 2)",
+      "excerpt": "We conclude that for our sample period and data set, any effects associated with the roll window are too small to show up in simple summary regressions.",
+      "relevance": "Evidenza contraria: nessun effetto significativo dei giorni di roll per il petrolio e risultati sporadici per le materie agricole.",
+      "role": "contrary"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Rendimento del primo future (CFD USOIL, UKOIL, NATGAS) nei giorni di roll",
+      "description": "Nei mesi in cui gli indici rollano una materia prima, il contratto vicino, venduto dagli indicizzati, dovrebbe avere un rendimento medio più basso nei giorni lavorativi 5–10 che negli altri giorni. Il test usa CFD che durante la finestra fanno ancora riferimento al contratto vicino. È di fatto una replica dell'analisi di Hamilton e Wu su dati CFD recenti.",
+      "rationale": "Vendite concentrate e note in anticipo sul contratto vicino (S1, S2) possono richiedere un premio di liquidità. Hamilton e Wu non trovano effetti significativi sul petrolio nel 2006–2011: il test serve a verificare se l'effetto esiste nel periodo recente e sui CFD.",
+      "activation_conditions": "Mesi in cui, secondo il calendario dell'indice, il contratto di riferimento della materia prima cambia, e in cui il CFD fa riferimento al contratto venduto per tutta la finestra.",
+      "independent_variables": [
+        "Roll_t = 1 nei giorni lavorativi 5–10 del mese, se nel mese l'indice vende il contratto seguito dal CFD",
+        "Varianti: dummy separate GSCI (5–9) e BCOM (6–10)"
+      ],
+      "dependent_variable": "Rendimento giornaliero del CFD calcolato all'orario del settlement del future di riferimento",
+      "market": "USOIL (WTI), UKOIL (Brent), NATGAS; XAUUSD come controllo negativo",
+      "time_window": "Giorni lavorativi 5–10 del mese",
+      "expected_effect": "Coefficiente di Roll_t negativo per il contratto vicino e nullo per XAUUSD, che è un prezzo a pronti. Ampiezza attesa piccola, viste le evidenze contrarie.",
+      "null_hypothesis": "Il rendimento medio nei giorni di roll è uguale a quello degli altri giorni: coefficiente di Roll_t pari a zero.",
+      "control_group": "Giorni non di roll dello stesso mese; per il gas, mesi in cui la materia prima non viene rollata; XAUUSD a pronti come controllo negativo; finestra placebo nei giorni lavorativi 15–20.",
+      "confounders": [
+        "Dati settimanali sulle scorte di petrolio e gas",
+        "Riunioni e decisioni OPEC+",
+        "Scadenza del contratto vicino e roll del CFD da parte del broker",
+        "Roll di ETF su singola materia prima con calendari propri",
+        "Stagionalità del gas naturale"
+      ],
+      "invalidation": [
+        "Coefficiente di Roll_t non diverso da zero o positivo",
+        "Effetto di pari forza su XAUUSD o nella finestra placebo",
+        "Effetto presente anche nei mesi senza roll della materia prima"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USOIL",
+          "UKOIL",
+          "NATGAS",
+          "XAUUSD (controllo)"
+        ],
+        "timeframe": "D1, con H1 per allineare l'orario di settlement",
+        "datasets": [
+          "Storico D1/H1 del broker MT5",
+          "Specifiche dei CFD del broker (contratto di riferimento e date di roll)",
+          "Calendario delle festività di borsa USA e del Regno Unito"
+        ],
+        "conditions": [
+          "Giorni lavorativi ricostruiti dal calendario di borsa USA e confrontati con il calendario ufficiale dell'indice",
+          "Esclusione dei giorni in cui il broker cambia contratto (salto di prezzo)",
+          "Calendario di roll per materia prima preso dalle metodologie degli indici e fissato prima del test"
+        ],
+        "horizon": "Massimo storico disponibile, idealmente almeno 10 anni con serie futures continue",
+        "metrics": [
+          "Differenza di rendimento medio tra giorni di roll e altri giorni, con t-stat robusti",
+          "Rendimento cumulato medio dal giorno 4 al giorno 10",
+          "Quota di mesi con il segno atteso",
+          "Risultati per sottoperiodo"
+        ],
+        "sample_size": "WTI: circa 12 finestre l'anno da 6 giorni, cioè circa 72 giorni di roll l'anno; con 10 anni circa 720 giorni e 120 finestre. Per il gas BCOM meno mesi.",
+        "baseline_comparison": "Giorni non di roll e distribuzione placebo ottenuta spostando la finestra su tutti gli altri blocchi di 6 giorni lavorativi del mese.",
+        "robustness": [
+          "Finestre separate GSCI e BCOM",
+          "Esclusione dei giorni con dati sulle scorte",
+          "Sottoperiodi (prima e dopo il 2020)",
+          "Serie futures continue invece del CFD"
+        ],
+        "bias_controls": [
+          "Calendario dei giorni di roll fissato prima di guardare i rendimenti",
+          "Nessun uso di dati successivi al giorno analizzato",
+          "Correzione per test multipli su materie prime e varianti",
+          "Periodo out-of-sample separato"
+        ],
+        "costs_impact": "Gli effetti attesi sono piccoli: per il petrolio Hamilton e Wu non trovano effetti significativi nel 2006–2011. Spread e commissioni dei CFD su USOIL e NATGAS, swap e aggiustamenti per il roll del broker possono superare l'effetto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USOIL",
+          "UKOIL",
+          "NATGAS",
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "Roll_t",
+            "role": "independent",
+            "definition": "1 nei giorni lavorativi 5–10 dei mesi in cui l'indice vende il contratto seguito dal CFD"
+          },
+          {
+            "name": "r_d",
+            "role": "dependent",
+            "definition": "Rendimento giornaliero del CFD all'orario di settlement del future"
+          },
+          {
+            "name": "broker_roll",
+            "role": "filter",
+            "definition": "1 nei giorni in cui il broker cambia contratto di riferimento (esclusi)"
+          },
+          {
+            "name": "inv_day",
+            "role": "control",
+            "definition": "1 nei giorni di pubblicazione dei dati settimanali sulle scorte"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "CFD riferito al contratto venduto dagli indici",
+          "Esclusione dei giorni di roll del broker"
+        ],
+        "events": [
+          {
+            "name": "Finestra di roll GSCI/BCOM",
+            "rule": "Giorno lavorativo n del mese = n-esimo giorno di apertura delle borse futures USA (calendario CME, escluse festività), da confrontare con il calendario dell'indice. Finestra GSCI: n = 5–9; finestra BCOM: n = 6–10. L'evento vale solo nei mesi in cui il contratto di riferimento della materia prima cambia secondo la tabella della metodologia."
+          }
+        ],
+        "horizon": "Massimo storico disponibile (almeno 5 anni)",
+        "control_groups": [
+          "Giorni non di roll dello stesso mese",
+          "XAUUSD (prezzo a pronti)",
+          "Finestra placebo nei giorni lavorativi 15–20"
+        ],
+        "datasets": [
+          "Storico D1/H1 del broker MT5",
+          "Tabelle dei contratti per materia prima dalle metodologie GSCI/BCOM"
+        ],
+        "expected_behavior": "Se la pressione esiste, il rendimento medio del CFD nei giorni di roll è inferiore a quello degli altri giorni e non si osserva su XAUUSD. Se vale l'evidenza di Hamilton e Wu, nessuna differenza.",
+        "metrics": [
+          "Differenza media giorni di roll meno altri giorni",
+          "Cumulato giorni 4–10",
+          "Quota di mesi con segno atteso"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Spread tra scadenze durante la finestra di roll",
+      "description": "Lo spread relativo tra secondo e primo future di WTI e gas naturale, F2/F1 − 1, dovrebbe aumentare nei giorni di roll più che negli altri giorni (contango più ripido o backwardation meno marcata).",
+      "rationale": "Il roll vende il contratto vicino e compra il successivo nello stesso giorno: l'effetto più diretto riguarda lo spread, non il livello del prezzo. Brunetti e Reiffen (S4) e Todorov (S3) trovano effetti su spread e base; Hamilton e Wu (S5) trovano coefficienti dello spread significativi solo in pochi mercati agricoli, con segni misti, e non per il petrolio.",
+      "activation_conditions": "Giorni lavorativi 5–10 dei mesi in cui l'indice rolla la materia prima e in cui i contratti 1 e 2 della serie coincidono con quello venduto e quello comprato.",
+      "independent_variables": [
+        "Roll_t (giorni lavorativi 5–10 dei mesi di roll)",
+        "Dummy separate per GSCI e BCOM"
+      ],
+      "dependent_variable": "Variazione giornaliera di S_t = F2/F1 − 1 sui prezzi di settlement",
+      "market": "Futures WTI e gas naturale NYMEX; Brent ICE se disponibile",
+      "time_window": "Giorni lavorativi 5–10, confrontati con il resto del mese",
+      "expected_effect": "Variazione media di S positiva nei giorni di roll, con possibile rientro dopo la finestra.",
+      "null_hypothesis": "La variazione media di S nei giorni di roll è uguale a quella degli altri giorni.",
+      "control_group": "Stessi giorni del mese nei mesi senza roll della materia prima; spread tra i contratti 3 e 4, non coinvolti nel roll, negli stessi giorni.",
+      "confounders": [
+        "Scadenza imminente del contratto vicino (effetti di consegna)",
+        "Shock di offerta che cambiano la curva",
+        "Roll di altri prodotti (ETF su singola materia prima) in date vicine"
+      ],
+      "invalidation": [
+        "Nessuna differenza nella variazione di S",
+        "Effetto uguale sullo spread tra i contratti 3 e 4",
+        "Segno opposto stabile nei sottoperiodi"
+      ],
+      "test_plan": {
+        "instruments": [
+          "Futures WTI 1-2-3-4",
+          "Futures gas naturale 1-2-3-4",
+          "Brent ICE (se disponibile)"
+        ],
+        "timeframe": "D1",
+        "datasets": [
+          "EIA: prezzi giornalieri dei futures NYMEX contratti 1–4 per petrolio WTI e gas naturale (gratuiti, non più pubblicati dopo il 5 aprile 2024)",
+          "Fornitori a pagamento per il periodo successivo e per il Brent"
+        ],
+        "conditions": [
+          "Verificare che i contratti 1 e 2 dell'EIA coincidano con quello venduto e quello comprato dall'indice nel mese",
+          "Esclusione degli ultimi giorni prima della scadenza del contratto 1"
+        ],
+        "horizon": "WTI e gas: storico EIA fino ad aprile 2024, più dati a pagamento dopo",
+        "metrics": [
+          "Differenza media della variazione di S tra giorni di roll e altri giorni",
+          "Effetto cumulato sulla finestra",
+          "Confronto con lo spread tra i contratti 3 e 4"
+        ],
+        "sample_size": "Circa 72 giorni di roll l'anno per il WTI (se rollato ogni mese); decenni di storico EIA danno migliaia di osservazioni.",
+        "baseline_comparison": "Giorni non di roll e spread tra i contratti 3 e 4.",
+        "robustness": [
+          "Spread assoluto invece di quello relativo",
+          "Sottoperiodi (prima del 2008, 2008–2014, dopo il 2014)",
+          "Esclusione del 2020 (prezzi WTI negativi)"
+        ],
+        "bias_controls": [
+          "Calendario fissato prima del test",
+          "Nessun dato futuro nella definizione dei contratti",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "Test descrittivo sugli spread. Su MT5 lo spread tra scadenze non è negoziabile direttamente con un solo CFD: serve uno strumento su più scadenze o futures."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "WTI F1/F2",
+          "NATGAS F1/F2",
+          "Brent F1/F2"
+        ],
+        "variables": [
+          {
+            "name": "Roll_t",
+            "role": "independent",
+            "definition": "1 nei giorni lavorativi 5–10 dei mesi di roll della materia prima"
+          },
+          {
+            "name": "dS_t",
+            "role": "dependent",
+            "definition": "Variazione giornaliera di F2/F1 − 1"
+          },
+          {
+            "name": "dS34_t",
+            "role": "control",
+            "definition": "Variazione giornaliera di F4/F3 − 1"
+          },
+          {
+            "name": "near_expiry",
+            "role": "filter",
+            "definition": "1 negli ultimi 3 giorni di negoziazione del contratto 1 (esclusi)"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Contratti 1 e 2 coerenti con quelli dell'indice",
+          "Esclusione dei giorni vicini alla scadenza"
+        ],
+        "events": [
+          {
+            "name": "Finestra di roll GSCI/BCOM",
+            "rule": "n-esimo giorno di apertura delle borse futures USA nel mese, con n tra 5 e 10 (GSCI 5–9, BCOM 6–10), nei mesi in cui la materia prima viene rollata secondo la tabella della metodologia."
+          }
+        ],
+        "horizon": "Storico EIA fino ad aprile 2024 più dati a pagamento",
+        "control_groups": [
+          "Giorni non di roll",
+          "Spread tra i contratti 3 e 4"
+        ],
+        "datasets": [
+          "EIA NYMEX futures contratti 1–4 (WTI, gas)",
+          "Dati futures a pagamento"
+        ],
+        "expected_behavior": "Variazione media dello spread positiva nei giorni di roll e assente nello spread 3–4, se il meccanismo prevale.",
+        "metrics": [
+          "Differenza media della variazione di S",
+          "Cumulato sulla finestra"
+        ]
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Anticipo del roll e rientro dopo la finestra",
+      "description": "Se alcuni operatori anticipano il roll noto, il contratto vicino dovrebbe indebolirsi già nei giorni lavorativi 1–4 e recuperare nei giorni 11–15, dopo la fine delle vendite.",
+      "rationale": "Il prospetto GSG avverte del rischio che altri operatori anticipino le operazioni del trust (S1). Secondo Hamilton e Wu, Mou (2010) trova risultati significativi usando una finestra che inizia 5–10 giorni prima del roll (S5). Il test separa l'anticipo dall'effetto nei giorni del roll.",
+      "activation_conditions": "Mesi di roll della materia prima, con CFD riferito al contratto venduto.",
+      "independent_variables": [
+        "Pre_t = 1 nei giorni lavorativi 1–4",
+        "Post_t = 1 nei giorni lavorativi 11–15"
+      ],
+      "dependent_variable": "Rendimento giornaliero del CFD (o del future vicino)",
+      "market": "USOIL, UKOIL, NATGAS",
+      "time_window": "Giorni lavorativi 1–4 (prima del roll) e 11–15 (dopo il roll)",
+      "expected_effect": "Rendimento medio negativo in Pre_t e positivo in Post_t rispetto al resto del mese.",
+      "null_hypothesis": "I rendimenti medi in Pre_t e Post_t non differiscono da quelli degli altri giorni del mese.",
+      "control_group": "Stessi giorni del mese nei mesi senza roll; XAUUSD come controllo negativo.",
+      "confounders": [
+        "Effetti di inizio mese, come flussi di fondi e dati macro del primo venerdì",
+        "Riunioni OPEC+ a inizio mese",
+        "Roll del CFD del broker"
+      ],
+      "invalidation": [
+        "Nessuna differenza in Pre_t e Post_t",
+        "Effetti di inizio mese uguali nei mesi senza roll e su XAUUSD"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USOIL",
+          "UKOIL",
+          "NATGAS",
+          "XAUUSD (controllo)"
+        ],
+        "timeframe": "D1",
+        "datasets": [
+          "Storico D1 del broker MT5",
+          "Serie futures continue (gratuite fino ad aprile 2024 dall'EIA per WTI e gas; a pagamento dopo)"
+        ],
+        "conditions": [
+          "Calendario dei giorni lavorativi fissato prima del test",
+          "Esclusione dei giorni di roll del CFD"
+        ],
+        "horizon": "Almeno 10 anni se disponibili",
+        "metrics": [
+          "Rendimento medio in Pre_t, Roll_t e Post_t",
+          "Cumulato dal giorno 1 al giorno 15",
+          "Quota di mesi con il profilo atteso"
+        ],
+        "sample_size": "Circa 12 mesi l'anno per il WTI: 4 giorni pre e 5 giorni post per mese; con 10 anni circa 120 profili mensili.",
+        "baseline_comparison": "Profilo medio del mese nei mesi senza roll e su XAUUSD.",
+        "robustness": [
+          "Finestra pre di 3 o 5 giorni",
+          "Sottoperiodi",
+          "Esclusione dei mesi con eventi OPEC+"
+        ],
+        "bias_controls": [
+          "Finestre fissate prima",
+          "Nessun dato futuro",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "Effetti attesi piccoli e mantenimento di più giorni: spread, swap giornalieri e aggiustamenti di roll del CFD possono annullare qualsiasi differenza."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USOIL",
+          "UKOIL",
+          "NATGAS",
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "Pre_t",
+            "role": "independent",
+            "definition": "1 nei giorni lavorativi 1–4 dei mesi di roll"
+          },
+          {
+            "name": "Post_t",
+            "role": "independent",
+            "definition": "1 nei giorni lavorativi 11–15 dei mesi di roll"
+          },
+          {
+            "name": "r_d",
+            "role": "dependent",
+            "definition": "Rendimento giornaliero del CFD"
+          },
+          {
+            "name": "broker_roll",
+            "role": "filter",
+            "definition": "1 nei giorni di roll del broker (esclusi)"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Mesi di roll della materia prima",
+          "CFD riferito al contratto venduto"
+        ],
+        "events": [
+          {
+            "name": "Pre-roll e post-roll",
+            "rule": "n-esimo giorno di apertura delle borse futures USA nel mese: Pre = n 1–4, Post = n 11–15, nei mesi in cui la materia prima viene rollata secondo la tabella della metodologia."
+          }
+        ],
+        "horizon": "Massimo storico disponibile",
+        "control_groups": [
+          "Mesi senza roll",
+          "XAUUSD"
+        ],
+        "datasets": [
+          "Storico D1 del broker MT5",
+          "Serie futures EIA o a pagamento"
+        ],
+        "expected_behavior": "Con anticipo del roll: rendimento negativo nei giorni 1–4 e rientro nei giorni 11–15, assenti nei controlli.",
+        "metrics": [
+          "Rendimento medio per fase",
+          "Cumulato giorni 1–15"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi D1/H1 dei CFD USOIL, UKOIL, NATGAS, XAUUSD",
+        "sources": "Storico del broker MT5",
+        "cost": "free",
+        "granularity": "D1/H1",
+        "history_depth": "Variabile, spesso diversi anni in D1",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Contratto di riferimento e date di roll dipendono dal broker; alcuni CFD sono prezzi a pronti sintetici."
+      },
+      {
+        "data": "Prezzi giornalieri dei futures NYMEX contratti 1–4 (WTI, gas naturale)",
+        "sources": "EIA (U.S. Energy Information Administration), tabelle NYMEX Futures Prices",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "WTI dal 1983-1985, gas dal 1993-1994, fino al 5 aprile 2024 (dopo non più pubblicati)",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Contratti 1–4 secondo la convenzione EIA, da allineare ai contratti dell'indice; dopo aprile 2024 serve un'altra fonte."
+      },
+      {
+        "data": "Curva dei futures Brent ICE e futures dopo aprile 2024",
+        "sources": "Fornitori di dati futures",
+        "cost": "paid",
+        "granularity": "Giornaliera",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Costo e licenze."
+      },
+      {
+        "data": "Calendario dei contratti per materia prima di S&P GSCI e BCOM",
+        "sources": "Metodologie pubblicate da S&P Dow Jones Indices e Bloomberg (download manuale)",
+        "cost": "free",
+        "granularity": "Mensile",
+        "history_depth": "Versione annuale in vigore",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Non letto per questa ricerca (download automatico bloccato): va scaricato e verificato a mano per ogni anno."
+      },
+      {
+        "data": "Posizioni settimanali degli index trader (Supplemental Commitments of Traders)",
+        "sources": "CFTC",
+        "cost": "free",
+        "granularity": "Settimanale",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Riguarda i mercati agricoli; non copre il petrolio."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Hamilton e Wu: per il petrolio il coefficiente dei giorni di roll non è significativo (aprile 2006–dicembre 2011); per le materie agricole i risultati sono sporadici e talvolta di segno opposto; la conclusione è che gli effetti della finestra di roll sono troppo piccoli per emergere.",
+      "Secondo Hamilton e Wu, Stoll e Whaley (2010) trovano poco impatto del roll, e Aulerich, Irwin e Garcia (2013) un effetto opposto a quello di Brunetti e Reiffen.",
+      "Brunetti e Reiffen sostengono che gli index trader riducono i costi di copertura: l'eventuale effetto sarebbe un compenso per la liquidità, non una distorsione."
+    ],
+    "data_limits": [
+      "Metodologie S&P e Bloomberg non lette direttamente: calendario dei contratti e versione 2026 da verificare.",
+      "Dati EIA sui futures interrotti dopo il 5 aprile 2024.",
+      "I CFD dei broker possono seguire contratti diversi o rollare prima della finestra."
+    ],
+    "assumptions": [
+      "Una parte rilevante del capitale indicizzato esegue il roll nelle finestre ufficiali e non le anticipa.",
+      "I giorni lavorativi dell'indice coincidono con quelli delle borse futures USA (da verificare).",
+      "Il CFD segue il contratto venduto dagli indici durante la finestra."
+    ],
+    "competing_mechanisms": [
+      "Roll dei CFD da parte dei broker",
+      "Roll di ETF su singola materia prima con calendari propri",
+      "Scadenza del contratto vicino e chiusura delle posizioni prima della consegna",
+      "Dati settimanali sulle scorte e decisioni OPEC+"
+    ],
+    "decay_risk": "Le date sono pubbliche da anni e gli arbitraggisti possono anticiparle. Brunetti e Reiffen notano che alcuni index trader detengono contratti più lontani e rollano meno; prodotti con roll diverso (ottimizzato o su scadenze lontane) riducono il capitale che rolla nelle finestre standard.",
+    "backtest_useless_if": [
+      "Il CFD del broker fa già riferimento al contratto successivo durante la finestra.",
+      "Il calendario dei giorni lavorativi e dei mesi di roll dell'indice non è ricostruito correttamente.",
+      "Spread e aggiustamenti di roll del CFD superano l'effetto atteso."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 7,
+      "rationale": "La regola di roll è scritta nelle metodologie riportate dal prospetto GSG (2026) e dal deposito CBOT (2024); replicatori e dealer possono però anticipare o compensare il roll."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Ogni mese per le materie prime con contratti mensili (es. petrolio nel GSCI); meno spesso per altre (es. gas BCOM)."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "NAV del solo GSG vicino al miliardo di dollari; il capitale indicizzato complessivo non è documentato; evidenze di impatto discordanti."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Giorni lavorativi 5–9 e 6–10 fissati dalle regole e noti con anni di anticipo."
+    },
+    "direction_predictability": {
+      "score": 5,
+      "rationale": "Il verso degli scambi è noto (vendita del vicino, acquisto del successivo), ma l'effetto sul prezzo di un singolo contratto è incerto; più chiaro sullo spread."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Due documenti ufficiali (prospetto 2026, deposito di borsa 2024) e tre studi (BIS, CFTC, accademico) con risultati discordanti."
+    },
+    "data_availability": {
+      "score": 6,
+      "rationale": "CFD D1 facilmente disponibili; spread tra scadenze gratuiti EIA fino al 2024, poi a pagamento; calendari degli indici da scaricare a mano."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi definiti dal calendario; serve la tabella dei mesi di roll per materia prima e la gestione del roll del CFD."
+    }
+  },
+  "scientific_status": "documented"
+}

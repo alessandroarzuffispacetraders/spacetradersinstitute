@@ -1,0 +1,593 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Settlement mensile di futures e opzioni sul VIX tramite la Special Opening Quotation (SOQ), calcolata sui prezzi d'apertura delle opzioni SPX: diverso dal roll giornaliero degli ETP sul VIX, che riguarda i futures prima della scadenza."
+  },
+  "title": "Settlement dei derivati sul VIX: la quotazione speciale d'apertura (SOQ) del mercoledì di scadenza e le coperture sulle opzioni SPX",
+  "subtitle": "Il valore finale di futures e opzioni VIX si fissa con i prezzi d'apertura di un'asta sulle opzioni S&P 500: Cboe stessa avverte che le coperture possono sbilanciare quell'apertura, mentre la letteratura è divisa sulle distorsioni",
+  "summary": "Futures e opzioni sul VIX scadono il mercoledì 30 giorni prima del terzo venerdì del mese successivo e liquidano al valore SOQ, calcolato sui prezzi d'apertura delle opzioni SPX in un'asta speciale. Cboe avverte che chi replica l'esposizione in scadenza comprando o vendendo quelle opzioni può creare squilibri e scarti rispetto al VIX indicativo. Griffin e Shams vedono picchi di volume compatibili con manipolazione; Saha, Malkiel e Rinaudo non trovano anomalie nelle chiusure giornaliere.",
+  "executive_summary": "I futures VX mensili scadono il mercoledì 30 giorni prima del terzo venerdì del mese successivo (scheda prodotto Cboe). Il valore finale di futures e opzioni sul VIX non è il VIX normale ma la Special Opening Quotation (SOQ). La metodologia Cboe (versione 6.0, 26 febbraio 2026) la calcola sulle opzioni SPX di un'unica scadenza a 30 giorni, ai prezzi d'apertura dell'asta speciale che Cboe tiene nei giorni di settlement, senza interpolazione e con un intervallo di strike fissato da Cboe. Il VIX ordinario usa invece i prezzi medi tra denaro e lettera.\n\nNella circolare RG18-015 (2018) Cboe spiega che chi vuole replicare un'esposizione VIX in scadenza può negoziare all'apertura le opzioni SPX usate nel settlement. Se questi ordini sono dallo stesso lato e prevalgono, creano squilibri e uno scarto tra la SOQ e i valori indicativi del VIX: la circolare afferma che è già successo. Nel 2019 la SEC ha approvato una modifica: l'intervallo di strike è fissato da Cboe con un algoritmo, il che riduce la possibilità di manipolare quali serie entrano nel calcolo.\n\nLe evidenze sono discordanti. Griffin e Shams (abstract riprodotto da Quantpedia) osservano picchi di volume al momento del settlement solo nelle opzioni SPX fuori dal denaro usate nel calcolo, e concludono che i test sono compatibili con manipolazione. Saha, Malkiel e Rinaudo, con le chiusure giornaliere 2008–aprile 2018, non trovano anomalie nei 234 giorni di scadenza. Wei (2019), citato da Hirsa et al., ritiene la manipolazione difficile da attuare.\n\nSi propongono due test: scarto tra SOQ e VIX indicativo, e volatilità d'apertura di US500 nei mercoledì di settlement mensile. Sono ipotesi da verificare, non segnali operativi.",
+  "canonical_en": "VIX futures and options settle to a Special Opening Quotation computed from SPX option opening auction prices on the Wednesday 30 days before the next month's standard SPX expiration, so traders replicating expiring VIX exposure have an incentive to trade those SPX options at the open, which Cboe warns can create order imbalances and settlement disparities.",
+  "keywords": [
+    "VIX",
+    "Special Opening Quotation",
+    "SOQ",
+    "settlement dei futures VIX",
+    "opzioni SPX",
+    "asta d'apertura",
+    "mercoledì di scadenza",
+    "manipolazione del VIX"
+  ],
+  "classification": {
+    "primary_mechanism": "derivatives_expiration",
+    "mechanisms": [
+      "derivatives_expiration",
+      "derivatives_hedging",
+      "market_microstructure"
+    ],
+    "participants": [
+      "options_dealers",
+      "market_makers",
+      "hedge_funds"
+    ],
+    "markets": [
+      "volatility",
+      "equity_indices",
+      "derivatives"
+    ],
+    "constraints": [
+      "contractual",
+      "regulatory"
+    ],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Chi detiene futures e opzioni VIX fino alla scadenza e vuole replicarne o coprirne il valore finale; market maker in opzioni SPX che partecipano all'asta d'apertura e assorbono gli squilibri; Cboe, che gestisce l'asta e fissa l'intervallo di strike.",
+    "obligation_or_incentive": "Obbligo contrattuale: futures e opzioni VIX in scadenza liquidano al valore SOQ, calcolato sui prezzi d'apertura delle opzioni SPX selezionate nel giorno di settlement (metodologia Cboe 2026). Incentivo: chi vuole far convergere la propria copertura al valore di settlement può negoziare all'apertura le stesse opzioni SPX usate nel calcolo (circolare Cboe RG18-015). Non è un obbligo: Cboe suggerisce a chi ha posizioni speculative o non coperte di chiuderle prima del settlement.",
+    "why_it_exists": "Un valore di settlement basato su prezzi eseguiti in un'asta è negoziabile, a differenza del VIX indicativo calcolato sui prezzi medi tra denaro e lettera: chi detiene la scadenza può così replicarlo comprando o vendendo le opzioni sottostanti.",
+    "activation_conditions": "Ogni giorno di settlement dei derivati VIX. Per i futures mensili è il mercoledì 30 giorni prima del terzo venerdì del mese successivo; i futures settimanali liquidano il mercoledì della settimana indicata nel ticker. La rilevanza cresce con l'interesse aperto nella scadenza, che non è documentato nelle fonti lette.",
+    "timing": "Asta d'apertura delle opzioni SPX nel giorno di settlement. I futures VX in scadenza smettono di negoziare alle 8:00 di Chicago (9:00 di New York). Secondo l'ordine SEC del 2019, l'intervallo di strike viene diffuso entro le 8:45, può essere aggiornato fino alle 9:15, e dopo le 9:20 si applicano restrizioni agli ordini fino all'apertura (orari senza fuso orario nel testo letto). Il VIX ordinario viene diffuso dalle 9:31 di New York.",
+    "exposure_to_adjust": "Esposizione alla volatilità implicita a 30 giorni (vega) delle posizioni VIX in scadenza, replicata con una serie di opzioni SPX fuori dal denaro, put e call.",
+    "market_pressure": "Ordini concentrati da un lato su molte opzioni SPX della serie di settlement, che spostano i prezzi d'apertura verso il denaro o la lettera e quindi la SOQ rispetto al VIX indicativo. Un effetto sull'indice S&P 500 sottostante, ad esempio tramite le coperture in delta dei market maker, è un'inferenza non documentata nelle fonti lette.",
+    "capital_involved": "Non documentato nelle fonti primarie lette (interesse aperto alla scadenza non riportato). Saha, Malkiel e Rinaudo citano la stima di un analista secondo cui l'esposizione complessiva al VIX potrebbe arrivare a 60 miliardi di dollari: è una stima di terzi, non verificata.",
+    "opposing_flows": "Market maker che partecipano all'asta e altri operatori che vedono gli squilibri annunciati e inseriscono ordini di segno opposto. Chi chiude le posizioni prima del settlement non partecipa all'asta. Dal 2019 Cboe fissa l'intervallo di strike, eliminando la possibilità di influenzarlo tramite opzioni con denaro a zero.",
+    "statements": [
+      {
+        "text": "La SOQ usa il prezzo della prima operazione d'apertura di ciascuna opzione selezionata, determinato nell'asta speciale che Cboe tiene nei giorni di settlement dei derivati VIX; il prezzo medio tra denaro e lettera è usato solo se un'opzione non ha prezzo d'apertura.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "La SOQ usa opzioni SPX o SPXW di un'unica scadenza a 30 giorni di calendario dal giorno di settlement, senza interpolazione tra due scadenze.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Cboe determina con un algoritmo lo strike call più alto e lo strike put più basso dell'intervallo usato nella SOQ; nell'intervallo entrano anche opzioni con denaro a zero.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il futures VX mensile scade il mercoledì 30 giorni prima del terzo venerdì del mese successivo a quello di scadenza; per il contratto in scadenza la negoziazione termina alle 8:00 di Chicago del giorno di settlement.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Chi vuole replicare l'esposizione di una posizione VIX in scadenza può negoziare le opzioni SPX attese nel calcolo del settlement, per avvicinarsi al valore finale.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Cboe afferma che ordini sbilanciati da un lato su queste opzioni hanno già causato squilibri e scarti tra il valore di settlement e i valori indicativi del VIX in passate aperture.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Cboe suggerisce a chi detiene posizioni speculative o non coperte sui derivati di volatilità di chiuderle prima del settlement per evitare questi scarti.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Secondo la SEC, la nuova metodologia approvata nel 2019 riduce la possibilità di manipolare il settlement influenzando quali serie SPX hanno denaro a zero all'apertura.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Al momento del settlement il volume delle opzioni SPX aumenta solo nelle opzioni fuori dal denaro usate nel calcolo; secondo gli autori i test non sono coerenti con coperture o liquidità ma sono coerenti con manipolazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nei 234 giorni di scadenza dal 2008 ad aprile 2018 il numero di residui significativi nelle chiusure del VIX è in linea con il caso; lo studio non analizza dati intraday.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Wei (2019), citato da Hirsa et al., conclude che le tecniche di manipolazione non sono facilmente applicabili nella realtà perché richiedono volumi molto elevati.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Se i market maker coprono in delta gli squilibri sulle opzioni SPX, la volatilità di US500 nei primi minuti dei mercoledì di settlement potrebbe essere più alta del normale.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti Cboe (metodologia 2026, circolare 2018) e la SEC concordano: il settlement usa prezzi eseguiti all'apertura e non prezzi medi, quindi la SOQ può differire dal VIX indicativo.",
+      "Cboe riconosce che le coperture sulle opzioni SPX della serie di settlement possono creare squilibri d'apertura e afferma che è già accaduto.",
+      "Griffin e Shams osservano picchi di volume all'orario del settlement solo nelle opzioni che entrano nel calcolo e non nelle opzioni OEX o SPY."
+    ],
+    "conflicting_behaviors": [
+      "Saha, Malkiel e Rinaudo: nessuna anomalia nelle chiusure giornaliere del VIX nei giorni di scadenza (2008–aprile 2018), ma senza analisi intraday.",
+      "Wei (2019), citato da Hirsa et al.: manipolare il VIX richiederebbe volumi estremamente elevati.",
+      "Picchi di volume e scarti possono derivare da coperture legittime, come spiega Cboe stessa, e non provano di per sé una manipolazione."
+    ],
+    "notes": "Lo studio di Griffin e Shams è letto solo nell'abstract e nelle citazioni riprodotte da Quantpedia (aprile 2017, versione working paper); lo studio di Saha, Malkiel e Rinaudo nella riproduzione di Hedge Fund Alpha (luglio 2018). La circolare RG18-015 è del 2018 e in parte superata dalle regole approvate nel 2019; le regole d'asta in vigore a dicembre 2026 vanno verificate nel regolamento Cboe."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf",
+      "publisher": "Cboe Global Indices",
+      "title": "Cboe Volatility Index (VIX) Methodology",
+      "published": "February 26, 2026",
+      "version": "Version 6.0 (Last Revised February 26, 2026)",
+      "section": "3.4 Calculation of Final Settlement Value for VIX Derivatives",
+      "excerpt": "The SOQ calculation uses the “opening trade price” of each of the selected options, as determined pursuant to Cboe’s rules during the special opening auction that Cboe conducts on days when VIX derivatives settle.",
+      "relevance": "Fonte primaria aggiornata sul calcolo del valore di settlement: unica scadenza a 30 giorni, prezzi d'apertura, intervallo di strike fissato da Cboe.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://cdn.cboe.com/resources/vix_options/VIX_fact_sheet.pdf",
+      "publisher": "Cboe Exchange, Inc.",
+      "title": "Cboe Volatility Index (VX) Futures and (VIX) Options – Summary Product Specifications (fact sheet)",
+      "published": "2025",
+      "version": "WF-62942",
+      "section": "Final Settlement Date",
+      "excerpt": "The final settlement date for a contract with the “VX” ticker symbol is on the Wednesday that is 30 days prior to the third Friday of the calendar month immediately following the month in which the contract expires.",
+      "relevance": "Regola del calendario di scadenza dei futures VX mensili e settimanali e orario di fine negoziazione del contratto in scadenza.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG18-015.pdf",
+      "publisher": "Cboe Options e Cboe Futures Exchange (CFE)",
+      "title": "Cboe Options RG18-015 / CFE RG18-007: Modified HOSS Opening Procedures and Special Opening Quotation and Settlement Methodology for Volatility Index Derivatives and Risk Inherent in Settlement Procedure",
+      "published": "May 14, 2018",
+      "version": "RG18-015 / RG18-007",
+      "section": "Risk Inherent in Settlement Procedure",
+      "excerpt": "traders who want to replicate the volatility exposure represented by an expiring VIX position might trade the SPX options expected to be used to calculate the final settlement value for the expiring VIX derivatives",
+      "relevance": "La borsa descrive l'incentivo di copertura sulle opzioni SPX e afferma che squilibri e scarti si sono già verificati. Le parti sulle procedure d'asta sono in parte superate dal 2019.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2019-09-11/html/2019-19611.htm",
+      "publisher": "U.S. Securities and Exchange Commission (Federal Register)",
+      "title": "Release No. 34-86879; File No. SR-CBOE-2019-034: Order Granting Accelerated Approval of a Proposed Rule Change, as Modified by Amendment Nos. 1, 2, and 3, To Amend the Exchange's Opening Process",
+      "published": "September 11, 2019",
+      "version": "FR Doc. 2019-19611 (ordine del 5 settembre 2019)",
+      "section": "",
+      "excerpt": "the new methodology reduces the potential that a market participant would be able to manipulate the VIX settlement process by attempting to affect which SPX series will (and will not) have zero bids at the opening",
+      "relevance": "Modifica regolamentare approvata dalla SEC: intervallo di strike fissato da Cboe con un algoritmo ed eliminazione degli ordini 'strategy'.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://quantpedia.com/is-vix-index-manipulated/",
+      "publisher": "Quantpedia (riproduzione dell'abstract di John M. Griffin e Amin Shams)",
+      "title": "Is VIX Index Manipulated? – Griffin, Shams, \"Manipulation in the VIX?\"",
+      "published": "28 April 2017",
+      "version": "Abstract e citazioni del working paper",
+      "section": "",
+      "excerpt": "At the settlement time of the VIX Volatility Index, volume spikes on S&P 500 Index (SPX) options, but only in the out-of-the-money options that are used to calculate the VIX",
+      "relevance": "Evidenza accademica di anomalie di volume all'orario del settlement; fonte secondaria, il paper originale non è stato letto.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://hedgefundalpha.com/news/has-the-vix-been-manipulated",
+      "publisher": "Hedge Fund Alpha (riproduzione del paper di Atanu Saha, Burton G. Malkiel, Alexander Rinaudo)",
+      "title": "Has The VIX Been Manipulated?",
+      "published": "July 4, 2018",
+      "version": "",
+      "section": "1. Introduction",
+      "excerpt": "We find that the number of significant days is no different than what one would expect based on random chance",
+      "relevance": "Evidenza contraria: nessuna anomalia nelle chiusure del VIX nei giorni di scadenza 2008–aprile 2018 (solo dati giornalieri).",
+      "role": "contrary"
+    },
+    {
+      "ref": "S7",
+      "url": "https://arxiv.org/pdf/2102.02119",
+      "publisher": "arXiv – Ali Hirsa, Joerg Osterrieder, Branka Hadji Misheva et al.",
+      "title": "The VIX Index under Scrutiny of Machine Learning Techniques and Neural Networks",
+      "published": "February 4, 2021",
+      "version": "arXiv:2102.02119",
+      "section": "",
+      "excerpt": "the analysis conducted by Wei (2019) [5] suggests that manipulation techniques are not easily applied in a real-world setting",
+      "relevance": "Contesto: rassegna delle evidenze contrarie alla tesi della manipolazione e replica del VIX con poche opzioni.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Scarto tra il valore di settlement (SOQ) e il VIX indicativo",
+      "description": "Nei giorni di settlement mensile la differenza tra la SOQ e il VIX indicativo (prima rilevazione delle 9:31 di New York e chiusura del giorno prima) è più ampia, in valore assoluto, della normale variazione d'apertura del VIX negli altri giorni. Il segno medio dello scarto non è previsto: si testa se è diverso da zero.",
+      "rationale": "La SOQ usa prezzi eseguiti all'apertura, tipicamente vicini al denaro o alla lettera, e non prezzi medi (S1, S3). Cboe afferma che squilibri da coperture hanno già causato scarti (S3). Per chi detiene un CFD sul VIX legato al future in scadenza, questo scarto è un rischio di settlement.",
+      "activation_conditions": "Giorni di settlement mensile dei derivati VIX; analisi separata per i mercoledì con soli settlement settimanali.",
+      "independent_variables": [
+        "Settle_t = 1 nei giorni di settlement mensile",
+        "SettleW_t = 1 nei mercoledì con soli settlement settimanali",
+        "Periodo dopo le regole approvate nel 2019"
+      ],
+      "dependent_variable": "D_open = SOQ − VIX delle 9:31 ET del giorno di settlement; D_close = SOQ − VIX di chiusura del giorno precedente (in punti e in percentuale)",
+      "market": "Indice VIX e valore SOQ; CFD sul VIX solo per la verifica del contratto di riferimento",
+      "time_window": "Apertura delle opzioni SPX nel giorno di settlement (circa 9:30–9:31 di New York)",
+      "expected_effect": "|SOQ − VIX chiusura precedente| mediamente maggiore di |VIX 9:31 − VIX chiusura precedente| nei giorni di controllo; media di D_open diversa da zero solo se gli squilibri sono sistematicamente dallo stesso lato.",
+      "null_hypothesis": "La distribuzione di |SOQ − VIX chiusura precedente| nei giorni di settlement è uguale a quella di |VIX 9:31 − VIX chiusura precedente| nei giorni di controllo, e la media di D_open è zero.",
+      "control_group": "Martedì e giovedì delle stesse settimane (variazione d'apertura del VIX senza settlement); mercoledì con soli settlement settimanali come gruppo intermedio; confronto tra il periodo prima e quello dopo l'entrata in vigore delle regole approvate nel 2019 (data da verificare).",
+      "confounders": [
+        "Notizie macro prima dell'apertura (ad esempio inflazione e occupazione)",
+        "Movimento overnight dei futures S&P 500",
+        "Livello del VIX (scarti in punti maggiori con VIX alto)",
+        "Cambi di regole d'asta e dell'intervallo di strike (2018, 2019)"
+      ],
+      "invalidation": [
+        "|D| non diverso dalla variazione d'apertura del VIX nei giorni di controllo",
+        "Scarti uguali nei mercoledì con soli settimanali e nei giorni mensili, se l'interesse aperto mensile è maggiore",
+        "Effetto spiegato interamente dal livello del VIX e dalle notizie macro"
+      ],
+      "test_plan": {
+        "instruments": [
+          "VIX (indice)",
+          "SOQ del VIX",
+          "Futures VX in scadenza (per confronto)"
+        ],
+        "timeframe": "Valore puntuale alle 9:31 ET e chiusure D1",
+        "datasets": [
+          "Storico dei valori SOQ pubblicato da Cboe (profondità da verificare)",
+          "VIX giornaliero (Cboe, gratuito) e prima rilevazione delle 9:31 (dati intraday, spesso a pagamento)",
+          "Calendario delle scadenze CFE"
+        ],
+        "conditions": [
+          "Calendario dei settlement ricostruito dalla regola e verificato sul calendario CFE",
+          "Analisi separata prima e dopo le regole del 2019",
+          "Normalizzazione per il livello del VIX"
+        ],
+        "horizon": "Tutti i settlement mensili disponibili; almeno dal 2019 per il regime attuale",
+        "metrics": [
+          "Media e mediana di D_open e D_close",
+          "Rapporto tra |D| nei giorni di settlement e variazione d'apertura nei controlli",
+          "Quota di settlement con |D| oltre una soglia fissata prima"
+        ],
+        "sample_size": "12 settlement mensili l'anno: circa 85 tra fine 2019 e fine 2026. Campione piccolo: test non parametrici.",
+        "baseline_comparison": "Variazione tra chiusura precedente e 9:31 del VIX nei martedì e giovedì delle stesse settimane.",
+        "robustness": [
+          "Scarti in punti e in percentuale",
+          "Esclusione dei giorni con dati macro alle 8:30 ET",
+          "Sottoperiodi 2008–2018 e dopo il 2019",
+          "Test di Wilcoxon e bootstrap"
+        ],
+        "bias_controls": [
+          "Calendario e soglie fissati prima",
+          "Nessun uso di dati successivi all'apertura per definire gli eventi",
+          "Nessuna selezione dei settlement più vistosi"
+        ],
+        "costs_impact": "Test descrittivo. Su MT5 lo scarto non è negoziabile direttamente: i CFD sul VIX seguono di solito un future e il broker li rinnova prima della scadenza (da verificare). Serve soprattutto a misurare il rischio di chi tiene posizioni fino al settlement."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "VIX (indice)",
+          "VIX SOQ"
+        ],
+        "variables": [
+          {
+            "name": "Settle_t",
+            "role": "independent",
+            "definition": "1 nei giorni di settlement mensile dei derivati VIX"
+          },
+          {
+            "name": "absD_close",
+            "role": "dependent",
+            "definition": "|SOQ − VIX di chiusura del giorno precedente|, per i controlli |VIX 9:31 − chiusura precedente|"
+          },
+          {
+            "name": "vix_level",
+            "role": "control",
+            "definition": "VIX di chiusura del giorno precedente"
+          },
+          {
+            "name": "macro_830",
+            "role": "filter",
+            "definition": "1 nei giorni con dati macro USA alle 8:30 ET (analisi separata)"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Settlement mensili verificati sul calendario CFE",
+          "Separazione prima/dopo l'entrata in vigore delle regole del 2019"
+        ],
+        "events": [
+          {
+            "name": "Settlement mensile VIX",
+            "rule": "Per ogni mese di contratto M: data = terzo venerdì del mese M+1 meno 30 giorni di calendario (sempre un mercoledì). Esempio: terzo venerdì di gennaio 2027 = 15 gennaio, settlement = mercoledì 16 dicembre 2026. Se la data cade in una festività di borsa, applicare la regola CFE (non letta) e verificare sul calendario ufficiale delle scadenze."
+          }
+        ],
+        "horizon": "Tutti i settlement mensili disponibili",
+        "control_groups": [
+          "Martedì e giovedì delle stesse settimane",
+          "Mercoledì con soli settlement settimanali"
+        ],
+        "datasets": [
+          "Valori SOQ storici Cboe",
+          "VIX giornaliero e intraday"
+        ],
+        "expected_behavior": "Se il meccanismo è rilevante, |SOQ − VIX chiusura precedente| è mediamente più ampio della normale variazione d'apertura del VIX.",
+        "metrics": [
+          "Rapporto tra |D| e variazione d'apertura nei controlli",
+          "Media di D_open"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Volatilità d'apertura di US500 nei mercoledì di settlement mensile",
+      "description": "Nei mercoledì di settlement mensile del VIX il rendimento assoluto e il range di US500 nei primi 15 minuti di contrattazione regolare (9:30–9:45 di New York) sono maggiori che nei martedì e giovedì della stessa settimana e nei mercoledì con soli settlement settimanali.",
+      "rationale": "Gli squilibri d'apertura sulle opzioni SPX (S3) e i picchi di volume all'orario del settlement (S5) sono documentati. Che i market maker coprano in delta questi scambi sui futures S&P 500 è un'inferenza non documentata: le serie di settlement comprendono put e call fuori dal denaro e il delta netto può essere piccolo. L'effetto atteso è quindi incerto e il test è a due code.",
+      "activation_conditions": "Mercoledì di settlement mensile dei derivati VIX.",
+      "independent_variables": [
+        "Settle_t = 1 nei mercoledì di settlement mensile",
+        "SettleW_t = 1 nei mercoledì con soli settlement settimanali"
+      ],
+      "dependent_variable": "|rendimento| e range (massimo − minimo, in % del prezzo) di US500 tra le 9:30 e le 9:45 ET su barre M1",
+      "market": "US500 (CFD sull'indice S&P 500); USTEC come controllo",
+      "time_window": "9:30–9:45 di New York (15:30–15:45 ora italiana in periodi senza sfasamento dell'ora legale)",
+      "expected_effect": "Range e |rendimento| più alti nei mercoledì di settlement mensile; nessun segno direzionale previsto.",
+      "null_hypothesis": "Range e |rendimento| di US500 nella finestra 9:30–9:45 ET non differiscono tra i mercoledì di settlement mensile e i giorni di controllo.",
+      "control_group": "Martedì e giovedì della stessa settimana; mercoledì con soli settlement settimanali; USTEC negli stessi minuti come confronto (stesso effetto atteso solo se il canale è generale e non legato alle opzioni SPX).",
+      "confounders": [
+        "Dati macro USA alle 8:30 ET e alle 10:00 ET",
+        "Riunioni FOMC (annuncio di mercoledì pomeriggio)",
+        "Scadenze mensili e trimestrali di opzioni e futures S&P 500 (terzo venerdì)",
+        "Regime di volatilità (livello del VIX)",
+        "Utili di grandi società prima dell'apertura"
+      ],
+      "invalidation": [
+        "Nessuna differenza rispetto ai controlli",
+        "Effetto uguale nei mercoledì senza settlement mensile e su USTEC",
+        "Effetto che scompare controllando il livello del VIX e i dati macro"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC (controllo)"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Calendario delle scadenze CFE",
+          "Calendario dei dati macro USA e delle riunioni FOMC"
+        ],
+        "conditions": [
+          "Orari convertiti in ora di New York tenendo conto dell'ora legale USA ed europea",
+          "Esclusione o analisi separata dei giorni con dati macro rilevanti",
+          "Calendario fissato prima del test"
+        ],
+        "horizon": "Almeno 5 anni di M1 (circa 60 settlement mensili)",
+        "metrics": [
+          "Rapporto tra range medio nei settlement e nei controlli",
+          "Differenza di |rendimento| con errori robusti",
+          "Quota di settlement con range sopra la mediana dei controlli"
+        ],
+        "sample_size": "12 eventi l'anno: circa 60 in 5 anni e 120 in 10 anni; potenza statistica limitata per effetti piccoli.",
+        "baseline_comparison": "Martedì e giovedì della stessa settimana, mercoledì con soli settimanali, USTEC negli stessi minuti.",
+        "robustness": [
+          "Finestre di 5, 15 e 30 minuti",
+          "Prima e dopo l'entrata in vigore delle regole del 2019",
+          "Regressione con livello del VIX e dati macro",
+          "Test non parametrici"
+        ],
+        "bias_controls": [
+          "Finestre e calendario fissati prima",
+          "Nessuna informazione successiva alle 9:30 per definire gli eventi",
+          "Correzione per test multipli sulle finestre"
+        ],
+        "costs_impact": "Più volatilità non indica una direzione: senza un segno prevedibile l'effetto non è sfruttabile, e nei primi minuti dell'apertura USA spread e slippage dei CFD sono più alti. Utile soprattutto per la gestione del rischio."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "Settle_t",
+            "role": "independent",
+            "definition": "1 nei mercoledì di settlement mensile dei derivati VIX"
+          },
+          {
+            "name": "range_0930_0945",
+            "role": "dependent",
+            "definition": "(massimo − minimo) / prezzo d'apertura di US500 tra le 9:30 e le 9:45 ET"
+          },
+          {
+            "name": "vix_prev",
+            "role": "control",
+            "definition": "VIX di chiusura del giorno precedente"
+          },
+          {
+            "name": "macro_day",
+            "role": "filter",
+            "definition": "1 nei giorni con dati macro USA alle 8:30 o 10:00 ET o con FOMC (analisi separata)"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Orari in ET con gestione dell'ora legale",
+          "Settlement verificati sul calendario CFE"
+        ],
+        "events": [
+          {
+            "name": "Settlement mensile VIX",
+            "rule": "Per ogni mese di contratto M: terzo venerdì del mese M+1 meno 30 giorni di calendario (mercoledì). Finestra 9:30–9:45 ET di quel giorno. Festività: applicare la regola CFE e verificare sul calendario ufficiale."
+          }
+        ],
+        "horizon": "Almeno 5 anni",
+        "control_groups": [
+          "Martedì e giovedì della stessa settimana",
+          "Mercoledì con soli settlement settimanali",
+          "USTEC"
+        ],
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Calendario CFE",
+          "Calendario macro e FOMC"
+        ],
+        "expected_behavior": "Se le coperture si trasmettono all'indice, range più ampio nei primi 15 minuti dei mercoledì di settlement mensile; altrimenti nessuna differenza.",
+        "metrics": [
+          "Rapporto tra i range medi",
+          "Differenza di |rendimento|"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Valori SOQ storici dei derivati VIX",
+        "sources": "Cboe (pagine sui valori di settlement dei derivati di volatilità)",
+        "cost": "free",
+        "granularity": "Un valore per giorno di settlement",
+        "history_depth": "Da verificare",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Pagina non letta per questa ricerca: disponibilità e formato vanno verificati."
+      },
+      {
+        "data": "VIX giornaliero (apertura, massimo, minimo, chiusura)",
+        "sources": "Cboe, dati storici gratuiti",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "yes",
+        "mt5_live": "no",
+        "limitations": "Non è documentato che l'apertura giornaliera coincida con la rilevazione delle 9:31."
+      },
+      {
+        "data": "VIX intraday (prima rilevazione delle 9:31 ET)",
+        "sources": "Fornitori di dati intraday",
+        "cost": "paid",
+        "granularity": "1 minuto",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Costo e licenze."
+      },
+      {
+        "data": "Prezzi M1 di US500 e USTEC",
+        "sources": "Storico del broker MT5",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "Variabile per broker, spesso alcuni anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Orario del server da convertire in ora di New York; il CFD può avere spread più alti all'apertura."
+      },
+      {
+        "data": "Calendario delle scadenze CFE (mensili e settimanali)",
+        "sources": "Cboe Futures Exchange",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "yes",
+        "mt5_live": "no",
+        "limitations": "La regola per le festività non è stata letta: verificare le date."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Saha, Malkiel e Rinaudo: nei 234 giorni di scadenza 2008–aprile 2018 i residui significativi delle chiusure del VIX sono in linea con il caso.",
+      "Wei (2019), citato da Hirsa et al.: la manipolazione richiederebbe volumi molto elevati.",
+      "Cboe stessa attribuisce gli scarti anche a coperture legittime e al fatto che i prezzi d'apertura sono vicini al denaro o alla lettera."
+    ],
+    "data_limits": [
+      "Storico della SOQ e VIX intraday da verificare o a pagamento.",
+      "Interesse aperto alla scadenza non documentato nelle fonti lette.",
+      "Griffin e Shams e Saha et al. letti solo tramite riproduzioni di terzi."
+    ],
+    "assumptions": [
+      "Una parte dell'interesse aperto viene tenuta fino al settlement e coperta con le opzioni SPX.",
+      "Le regole d'asta e il calcolo della SOQ sono rimasti come nella metodologia del febbraio 2026.",
+      "Il canale verso US500 passa dalle coperture in delta dei market maker (non documentato)."
+    ],
+    "competing_mechanisms": [
+      "Dati macro prima dell'apertura",
+      "Flussi d'apertura non legati al VIX",
+      "Roll degli ETP sul VIX (avviene nei giorni precedenti e alla chiusura, non all'apertura)",
+      "Scadenze delle opzioni SPX del venerdì"
+    ],
+    "decay_risk": "Le regole approvate nel 2019 hanno ridotto un possibile canale di manipolazione. La diffusione degli squilibri d'apertura e la concorrenza tra market maker possono ridurre gli scarti; i settlement settimanali distribuiscono l'interesse su più date.",
+    "backtest_useless_if": [
+      "Il calendario dei settlement non è ricostruito correttamente (festività).",
+      "Gli orari del server MT5 non sono convertiti correttamente in ora di New York.",
+      "Il CFD sul VIX del broker non segue il future in scadenza o lo rinnova prima del settlement."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 6,
+      "rationale": "Il settlement alla SOQ è contrattuale (metodologia e scheda prodotto Cboe); negoziare le opzioni SPX è un incentivo, non un obbligo."
+    },
+    "recurrence": {
+      "score": 7,
+      "rationale": "Settlement mensile con data fissa; in altri mercoledì ci sono settlement dei contratti settimanali."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Interesse aperto alla scadenza non documentato; l'impatto riguarda soprattutto le opzioni SPX e la SOQ, non necessariamente l'indice."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Data e ora (asta d'apertura) note in anticipo dalla regola contrattuale."
+    },
+    "direction_predictability": {
+      "score": 3,
+      "rationale": "Il lato degli squilibri dipende dalle posizioni in scadenza e non è noto; nessun segno direzionale documentato su US500."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Fonti primarie Cboe e SEC sul meccanismo; studi accademici in conflitto, due letti solo tramite riproduzioni."
+    },
+    "data_availability": {
+      "score": 4,
+      "rationale": "US500 M1 disponibile; storico SOQ da verificare; VIX intraday a pagamento."
+    },
+    "automatability": {
+      "score": 6,
+      "rationale": "Calendario deterministico, ma servono la verifica delle festività e la conversione degli orari."
+    }
+  },
+  "scientific_status": "documented"
+}

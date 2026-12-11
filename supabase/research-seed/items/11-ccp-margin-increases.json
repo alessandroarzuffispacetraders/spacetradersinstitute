@@ -1,0 +1,202 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Riguarda l'aumento dei margini iniziali chiesti dalle controparti centrali (CCP) dopo shock di volatilità e l'obbligo dei partecipanti di versare collaterale: vincolo di finanziamento distinto dalla copertura delle opzioni (09, 10) e dalle regole di volatilità target dei fondi (12)."
+  },
+  "title": "Margini delle controparti centrali dopo gli shock di volatilità: obbligo di collaterale e possibili vendite forzate",
+  "subtitle": "Cosa documentano BCBS-CPMI-IOSCO, FSB e BCE su marzo 2020 e sulle materie prime nel 2022, e cosa resta da dimostrare sui prezzi",
+  "summary": "Quando la volatilità sale, i modelli delle controparti centrali alzano i margini iniziali e i partecipanti devono versare più collaterale, a volte vendendo attività o riducendo le posizioni. L'obbligo e la sua prociclicità sono documentati dai rapporti ufficiali; l'effetto sui prezzi è teorizzato (spirali dei margini) ma le evidenze empiriche sono miste.",
+  "executive_summary": "Chi negozia derivati compensati da una controparte centrale (CCP) deve versare un margine iniziale, calibrato sulla volatilità storica, e un margine di variazione che regola giorno per giorno profitti e perdite. Il margine iniziale tende a salire quando la volatilità recente supera quella osservata in passato (S5): è un obbligo contrattuale, non una scelta. Gli standard internazionali (PFMI) chiedono alle CCP di limitare, per quanto praticabile e prudente, cambiamenti destabilizzanti e prociclici dei margini (S2). Nel marzo 2020 il margine iniziale totale richiesto dalle CCP è aumentato di circa 300 miliardi di dollari e le chiamate giornaliere di margine di variazione sono passate da circa 25 a un picco di 140 miliardi (S1); nel 2022, dopo l'invasione dell'Ucraina, i margini sulle materie prime sono saliti rapidamente e alcuni partecipanti hanno ridotto le posizioni per mancanza di liquidità (S3).\n\nIl passaggio dal margine al prezzo è meno lineare. Il modello di Brunnermeier e Pedersen mostra come margini crescenti con l'illiquidità possano innescare «spirali dei margini» e ricorda che i margini sui futures S&P 500 sono saliti nelle crisi del 1987, 1990 e 1998 (S6). La BCE osserva che margini troppo prociclici possono amplificare lo stress di liquidità e generare pressioni di vendita (S5). Ma le risposte dei clienti nel 2020 sono state eterogenee: circa il 40% ha ridotto il rischio, quasi un quarto l'ha aumentato (S1); e uno studio su 20 futures su materie prime trova che gli aumenti dei margini riducono la velocità di variazione dei prezzi, pur peggiorando la liquidità in alcuni mercati (S7).\n\nL'obbligo e la sua dipendenza dalla volatilità sono documentati da fonti primarie (stato «documented»); l'impatto sui prezzi dei CFD resta da testare. Le ipotesi proposte usano una soglia di volatilità calcolabile dai prezzi come proxy degli aumenti di margine e, dove possibile, le date effettive delle variazioni di margine pubblicate dalle borse.",
+  "canonical_en": "Central counterparties raise risk-based initial margin requirements when realised volatility spikes, obliging clearing members and their clients to post additional collateral at short notice, which can force asset sales or position reductions and amplify stress (procyclicality of margins).",
+  "keywords": ["CCP", "initial margin", "variation margin", "prociclicità", "margin spiral", "collaterale", "marzo 2020", "materie prime"],
+  "classification": {
+    "primary_mechanism": "margin_requirements",
+    "mechanisms": ["margin_requirements", "capital_constraints", "liquidity_inventory"],
+    "participants": ["clearing_houses", "commercial_banks", "asset_managers", "hedge_funds", "pension_funds"],
+    "markets": ["equity_indices", "commodities", "precious_metals", "interest_rates", "derivatives"],
+    "constraints": ["regulatory", "contractual"],
+    "frequency": "event_driven"
+  },
+  "mechanism": {
+    "operator": "Controparti centrali (CCP) che fissano i margini; membri compensatori (in genere banche) che li versano e li trasferiscono ai clienti; clienti finali come fondi di investimento, fondi pensione, hedge fund e società commerciali di materie prime (S1, S3, S5).",
+    "obligation_or_incentive": "Obbligo contrattuale di versare margine iniziale e di variazione alle scadenze richieste (anche infragiornaliere) (S1, S5). Gli standard PFMI chiedono alle CCP di gestire la prociclicità dei modelli di margine e di limitare i cambiamenti destabilizzanti per quanto praticabile e prudente (S2). Per i partecipanti, la riduzione delle posizioni o la vendita di attività è una risposta incentivata dalla mancanza di liquidità, non un obbligo (S1, S3).",
+    "why_it_exists": "Il margine iniziale copre la possibile perdita futura in caso di insolvenza di una controparte durante il periodo di chiusura delle posizioni; è calibrato sulla volatilità storica di un periodo di riferimento e aumenta quando la volatilità recente supera quella passata (S5). Il margine di variazione azzera ogni giorno l'esposizione corrente ed è determinato direttamente dalle variazioni di prezzo (S1).",
+    "activation_conditions": "Aumento brusco della volatilità realizzata o movimenti di prezzo estremi (S1, S3); modelli di margine molto reattivi o con pochi strumenti anti-prociclici (S2, S5); partecipanti con poca liquidità disponibile o con linee di credito ridotte (S3).",
+    "timing": "Le chiamate di margine di variazione sono giornaliere e possono essere infragiornaliere, programmate o straordinarie (S1). Gli aumenti del margine iniziale seguono la volatilità: nel 2020 il margine iniziale è rimasto elevato per il resto dell'anno perché la volatilità continuava a entrare nei modelli (S5). La data esatta di ciascun aumento dipende dalla CCP.",
+    "exposure_to_adjust": "Collaterale da versare (contanti o titoli ammessi) e, in mancanza di liquidità, la dimensione delle posizioni in derivati o le attività da vendere per raccogliere contanti (S1, S3, S5).",
+    "market_pressure": "Vendite di attività liquide, ricorso a pronti contro termine o rimborsi di fondi monetari per raccogliere contanti (S1, S5); riduzione delle posizioni in derivati con minore liquidità di mercato (S3). In teoria, se i margini crescono con l'illiquidità, si forma una spirale fra perdite, margini più alti e vendite (S6).",
+    "capital_involved": "Marzo 2020: aumento del margine iniziale totale presso le CCP di circa 300 miliardi di dollari, più 115 miliardi di collaterale in eccesso, cioè 415 miliardi (circa +40% rispetto alla media di febbraio); chiamate giornaliere di margine di variazione da circa 25 a 140 miliardi di dollari il 9 marzo 2020 (S1). Area euro: circa 30 miliardi di euro di margine iniziale aggiuntivo raccolto dalle CCP presso i membri compensatori fra il 31 gennaio e il 20 marzo 2020 (+32%) (S5). Commodities 2022: cifre aggregate non documentate nelle fonti lette.",
+    "opposing_flows": "Interventi straordinari delle autorità pubbliche (S5); clienti che hanno aumentato il rischio invece di ridurlo (quasi un quarto dei rispondenti nel 2020, S1); strumenti anti-prociclici e margini tenuti sopra il modello base nei periodi calmi (S3); ampliamento del collaterale ammesso (S3); acquirenti con capitale disponibile attirati dai prezzi più bassi.",
+    "statements": [
+      {"text": "Le CCP raccolgono margine iniziale calibrato sulla volatilità storica, che tende ad aumentare quando la volatilità recente supera significativamente quella osservata in passato.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S5"},
+      {"text": "Secondo gli standard PFMI, per quanto praticabile e prudente, i modelli di margine iniziale delle CCP devono limitare la necessità di cambiamenti destabilizzanti e prociclici.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
+      {"text": "Il rapporto finale di gennaio 2025 propone che le CCP rendano pubblici gli strumenti anti-prociclicità usati nei loro modelli; l'attuazione spetta ai comitati di standard.", "nature": "incentivato", "basis": "fatto_documentato", "source_ref": "S2"},
+      {"text": "Nel marzo 2020 il margine iniziale totale richiesto dalle CCP è aumentato di circa 300 miliardi di dollari; la volatilità e la reazione dei modelli spiegano la maggior parte del picco.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Nel marzo-aprile 2020 i clienti hanno fatto più ricorso alla vendita di attività; circa il 30% dei rispondenti ha liquidato attività per ottenere contanti, circa il 40% ha ridotto il rischio e quasi un quarto lo ha aumentato.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Nel 2022 i margini delle CCP sulle materie prime sono aumentati rapidamente dopo movimenti di prezzo estremi; secondo i partecipanti, la mancanza di contanti per le chiamate di margine può portare a ridurre le posizioni con minore liquidità di mercato.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
+      {"text": "Molte CCP tengono i margini sopra le stime del modello base nei periodi calmi per ridurre la necessità di alzarli durante lo stress.", "nature": "incentivato", "basis": "fatto_documentato", "source_ref": "S3"},
+      {"text": "L'obiettivo del lavoro FSB sulla preparazione alle chiamate di margine è ridurre i comportamenti prociclici eccessivi dei partecipanti in periodi di stress.", "nature": "incentivato", "basis": "fatto_documentato", "source_ref": "S4"},
+      {"text": "Margini troppo prociclici possono amplificare lo stress di liquidità e generare pressioni di vendita; nel 2020 alcuni intermediari non bancari hanno risposto rimborsando quote di fondi monetari, vendendo obbligazioni o ricorrendo ai pronti contro termine.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
+      {"text": "In un modello teorico, quando i finanziatori non distinguono shock fondamentali e di liquidità i margini diventano destabilizzanti e si generano spirali dei margini; i margini sui futures S&P 500 sono aumentati nelle crisi del 1987, 1990 e 1998.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S6"},
+      {"text": "Su 20 futures su materie prime gli aumenti dei margini riducono la velocità di variazione dei prezzi ma peggiorano la condivisione del rischio e, in alcuni mercati, la liquidità.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S7"},
+      {"text": "Sui CFD che replicano indici, metalli ed energia, eventuali vendite forzate legate ai margini dei futures sottostanti dovrebbero tradursi in prosecuzione del movimento nei giorni successivi a uno shock di volatilità.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "I margini iniziali delle CCP salgono quando sale la volatilità: è una caratteristica attesa dei modelli basati sul rischio, riconosciuta da tutte le fonti ufficiali (S1, S2, S3, S5).",
+      "Le autorità considerano la prociclicità dei margini un tema di stabilità finanziaria e lavorano su trasparenza, strumenti anti-prociclici e preparazione alla liquidità (S2, S4, S5).",
+      "Nei due episodi studiati (2020, 2022) parte dei partecipanti ha venduto attività o ridotto le posizioni per far fronte ai margini (S1, S3, S5)."
+    ],
+    "conflicting_behaviors": [
+      "Le risposte dei clienti sono state eterogenee: accanto a chi ha ridotto il rischio, quasi un quarto lo ha aumentato e solo il 25% dei rispondenti ha dichiarato difficoltà inattese a reperire liquidità (S1).",
+      "Daskalaki e Skiadopoulos trovano che gli aumenti dei margini riducono la velocità di variazione dei prezzi delle materie prime, risultato opposto all'idea di spirale; ricordano che le evidenze empiriche precedenti sono miste (S7).",
+      "Nel 2020 il picco delle chiamate di margine iniziale è stato circa la metà del picco delle chiamate di margine di variazione, che dipendono direttamente dai prezzi e non dalle scelte di modello delle CCP; d'altra parte i picchi delle chiamate di margine iniziale hanno superato di oltre 20 volte la media pre-stress (S1).",
+      "Molte CCP alzano i margini in anticipo nei periodi calmi o usano limiti agli aumenti, attenuando la prociclicità (S2, S3)."
+    ],
+    "notes": "Situazione al dicembre 2026: il rapporto finale BCBS-CPMI-IOSCO sulla trasparenza e reattività del margine iniziale è di gennaio 2025 e indica che i comitati di standard valuteranno come attuare le dieci proposte (S2); lo stato di attuazione, eventuali modifiche ai PFMI e le regole nazionali (es. strumenti anti-prociclici previsti in alcune giurisdizioni) non sono stati verificati nelle fonti lette. Il rapporto FSB finale è del 10 dicembre 2024 (S4). Le cifre di marzo 2020 provengono da indagini presso CCP e partecipanti (S1, S5). Il paper teorico S6 è la versione NBER del febbraio 2007 e S7 la versione working paper dell'ottobre 2014 (pubblicata poi sul Journal of Financial Stability nel 2016, versione non letta)."
+  },
+  "sources": [
+    {"ref": "S1", "url": "https://www.bis.org/publications/review-margining-practices.pdf", "publisher": "BCBS, CPMI e IOSCO (BIS)", "title": "Review of margining practices", "published": "September 2022", "version": "Rapporto finale", "section": "Sezione 2 (margine di variazione e iniziale) e risposte dei clienti (p. 33)", "excerpt": "The total IM requirement across CCPs increased by roughly $300 billion over March 2020", "relevance": "Fonte primaria sui margini in marzo 2020: dimensione degli aumenti, ruolo della volatilità e dei modelli, risposte dei partecipanti.", "role": "supporting"},
+    {"ref": "S2", "url": "https://www.bis.org/publications/transparency-and-responsiveness-initial-margin-centrally-cleared-markets-review-and-policy-proposals.pdf", "publisher": "BCBS, CPMI e IOSCO (BIS)", "title": "Transparency and responsiveness of initial margin in centrally cleared markets – review and policy proposals", "published": "January 2025", "version": "Final report", "section": "Contesto e proposte di policy", "excerpt": "the PFMI state that to the extent practicable and prudent, CCPs’ IM models should limit the need for destabilising, procyclical changes.", "relevance": "Documento più recente letto sugli standard di margine: richiama l'obbligo PFMI di gestire la prociclicità e propone la pubblicazione degli strumenti anti-prociclici.", "role": "supporting"},
+    {"ref": "S3", "url": "https://www.bis.org/publications/margin-dynamics-centrally-cleared-commodities-markets-2022.pdf", "publisher": "BCBS, CPMI e IOSCO (BIS)", "title": "Margin dynamics in centrally cleared commodities markets in 2022", "published": "May 2023", "version": "", "section": "Executive summary e workshop con gli utenti finali", "excerpt": "The lack of cash availability to meet margin calls may drive some participants to reduce positions, negatively affecting trading liquidity.", "relevance": "Caso delle materie prime nel 2022: aumenti rapidi dei margini, riduzione delle posizioni, pratiche anti-prociclicità delle CCP.", "role": "supporting"},
+    {"ref": "S4", "url": "https://fsb.org/uploads/P101224-1.pdf", "publisher": "Financial Stability Board", "title": "Liquidity Preparedness for Margin and Collateral Calls: Final report", "published": "10 December 2024", "version": "Final report", "section": "2.1 Objective and scope", "excerpt": "The overarching objective of the FSB’s work on liquidity preparedness for margin and collateral calls is to reduce excessive procyclical behaviour of market participants", "relevance": "Raccomandazioni internazionali sulla preparazione dei partecipanti non bancari alle chiamate di margine.", "role": "context"},
+    {"ref": "S5", "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2021/html/ecb.fsrbox202111_09~4f2668eed6.en.html", "publisher": "Banca centrale europea (Carraro e altri)", "title": "Lessons learned from initial margin calls during the March 2020 market turmoil", "published": "November 2021", "version": "Financial Stability Review, November 2021 (box)", "section": "Box", "excerpt": "However, if IMs are overly procyclical (too low in good times and/or too high in bad times), their movements can amplify liquidity stress and lead to selling pressures in financial markets.", "relevance": "Dati EMIR sull'area euro: aumento del margine iniziale, ruolo della sensibilità dei modelli alla volatilità, canali di vendita.", "role": "supporting"},
+    {"ref": "S6", "url": "https://www.nber.org/system/files/working_papers/w12939/w12939.pdf", "publisher": "Markus K. Brunnermeier e Lasse Heje Pedersen (NBER)", "title": "Market Liquidity and Funding Liquidity", "published": "February 2007", "version": "NBER Working Paper No. 12939", "section": "Introduzione e sezione 4 (Liquidity Spirals)", "excerpt": "Figure 1 shows that margins did increase empirically for S&P 500 futures during the liquidity crises of 1987, 1990, and 1998.", "relevance": "Base teorica delle spirali dei margini e delle condizioni in cui i margini diventano destabilizzanti.", "role": "supporting"},
+    {"ref": "S7", "url": "https://www.qmul.ac.uk/sef/media/econ/research/workingpapers/2014/items/wp736.pdf", "publisher": "Charoula Daskalaki e George Skiadopoulos (Queen Mary University of London)", "title": "The effects of margin changes on commodity futures markets", "published": "This Draft: 24 October 2014", "version": "Working Paper No. 736, December 2014", "section": "Abstract e introduzione", "excerpt": "We find that margin increases decrease the rate at which prices change, yet they impair the risk sharing function and they decrease market liquidity in certain markets.", "relevance": "Evidenza empirica su 20 futures su materie prime che non conferma un effetto destabilizzante sui prezzi degli aumenti dei margini.", "role": "contrary"}
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Prosecuzione del movimento dopo uno shock di volatilità (proxy di aumento dei margini)",
+      "description": "Nei 5-10 giorni successivi al primo superamento di una soglia di volatilità realizzata, i CFD su oro, argento, petrolio e indici proseguono nella direzione dello shock più che in giorni di controllo con movimenti simili ma senza salto di volatilità.",
+      "rationale": "I margini iniziali delle CCP salgono quando la volatilità recente supera quella passata (S5); chi non ha liquidità riduce le posizioni (S1, S3) e la teoria prevede spirali (S6). Se il canale opera sui futures sottostanti, si dovrebbe vedere prosecuzione del movimento dopo lo shock. S7 prevede invece un rallentamento della variazione dei prezzi.",
+      "activation_conditions": "Primo giorno in cui la volatilità realizzata a 20 giorni supera di 1,5 volte la sua mediana dell'ultimo anno, dopo almeno 40 sedute senza eventi.",
+      "independent_variables": ["Dummy evento di volatilità", "Segno e ampiezza del rendimento dei 5 giorni fino all'evento", "Posizione netta dei non commerciali (CFTC COT) come condizionamento", "Livello di volatilità prima dell'evento"],
+      "dependent_variable": "Rendimento cumulato firmato (moltiplicato per il segno del rendimento dei 5 giorni pre-evento) da t+1 a t+5 e da t+1 a t+10; volatilità realizzata da t+1 a t+10.",
+      "market": "XAUUSD, XAGUSD, USOIL, US500, GER40",
+      "time_window": "Da 1 a 10 sedute dopo l'evento.",
+      "expected_effect": "Con spirale dei margini: rendimento firmato positivo (prosecuzione) e volatilità persistente. Con l'effetto descritto da S7: rallentamento della variazione dei prezzi e volatilità successiva più bassa dei controlli.",
+      "null_hypothesis": "Il rendimento firmato e la volatilità dopo gli eventi hanno la stessa distribuzione dei giorni di controllo.",
+      "control_group": "Giorni con rendimento a 5 giorni nello stesso decile (in valore assoluto) ma senza superamento della soglia di volatilità; in aggiunta, date casuali dello stesso strumento.",
+      "confounders": ["Notizie fondamentali che causano sia lo shock sia la prosecuzione", "Interventi di banche centrali e autorità (S5)", "Momentum e mean reversion generici a 1-2 settimane", "Effetti di rollover dei futures sottostanti ai CFD", "Altri vincoli di rischio (volatilità target, VaR delle banche) attivati dalla stessa volatilità"],
+      "invalidation": ["Rendimento firmato medio non diverso da zero e dai controlli in tutti gli strumenti", "Risultati che dipendono da un solo episodio (es. marzo 2020)", "Effetto che scompare con soglie vicine (1,3 o 1,7 volte la mediana)"],
+      "test_plan": {
+        "instruments": ["XAUUSD", "XAGUSD", "USOIL", "US500", "GER40"],
+        "timeframe": "D1",
+        "datasets": ["Storico D1 dei CFD (MT5) o dei futures equivalenti da fonti gratuite", "Rapporti CFTC Commitments of Traders (gratuiti, settimanali)"],
+        "conditions": ["Volatilità calcolata solo con dati fino a t", "Pausa di 40 sedute fra eventi dello stesso strumento", "Esclusione dei giorni di rollover del CFD se il broker li segnala"],
+        "horizon": "Massimo storico D1 disponibile (idealmente dal 2000)",
+        "metrics": ["Rendimento firmato medio e mediano t+1..t+5 e t+1..t+10", "Rapporto di volatilità post/pre", "Differenza con i controlli e intervallo bootstrap", "Quota di eventi con prosecuzione"],
+        "sample_size": "Con la regola proposta pochi eventi all'anno per strumento (stima 1-4): con 20 anni e 5 strumenti circa 100-400 eventi; il numero esatto va contato sui dati prima di guardare i risultati.",
+        "baseline_comparison": "Distribuzione dei rendimenti firmati negli stessi orizzonti per i giorni di controllo con rendimenti pre-evento simili.",
+        "robustness": ["Soglie 1,3, 1,5, 1,7 volte la mediana", "Finestra di volatilità a 10 e 60 giorni", "Esclusione del 2008 e del 2020", "Condizionamento al segno della posizione netta speculativa CFTC", "Analisi separata per metalli, energia e indici"],
+        "bias_controls": ["Regola dell'evento definita prima del test e calcolata solo con dati passati", "Nessuna scelta della soglia in base ai risultati: si riportano tutte le soglie", "Controlli abbinati scelti con regole fisse", "Correzione per test multipli fra strumenti e orizzonti"],
+        "costs_impact": "Orizzonte di più giorni: oltre allo spread, che si allarga proprio nei periodi di alta volatilità, contano gli swap overnight dei CFD su metalli, petrolio e indici e gli aggiustamenti di rollover sui CFD su futures."
+      },
+      "spacequant_spec": {
+        "markets": ["XAUUSD", "XAGUSD", "USOIL", "US500", "GER40"],
+        "variables": [
+          {"name": "rv20", "role": "independent", "definition": "Deviazione standard dei 20 rendimenti logaritmici giornalieri fino a t, annualizzata con radice di 252"},
+          {"name": "vol_event", "role": "independent", "definition": "1 se rv20(t) >= 1,5 x mediana(rv20 da t-252 a t-1) e rv20(t-1) sotto la stessa soglia, senza altri eventi nelle 40 sedute precedenti"},
+          {"name": "r_pre5", "role": "control", "definition": "ln(close t / close t-5)"},
+          {"name": "signed_car", "role": "dependent", "definition": "sign(r_pre5) x ln(close t+k / close t), k = 5 e 10"},
+          {"name": "rv_post10", "role": "dependent", "definition": "Volatilità realizzata dei rendimenti giornalieri da t+1 a t+10"},
+          {"name": "cot_net_spec", "role": "filter", "definition": "Posizione netta dei non commerciali nell'ultimo rapporto CFTC disponibile prima di t (solo metalli ed energia)"}
+        ],
+        "timeframe": "D1",
+        "conditions": ["Dati fino a t per definire l'evento", "Pausa di 40 sedute fra eventi"],
+        "events": [
+          {"name": "Shock di volatilità", "rule": "Primo giorno t in cui rv20(t) supera 1,5 volte la mediana di rv20 delle 252 sedute precedenti, con rv20(t-1) sotto soglia e nessun evento nelle 40 sedute precedenti"},
+          {"name": "Giorno di controllo", "rule": "Giorno senza evento nelle 40 sedute precedenti e successive con |r_pre5| nello stesso decile dell'evento abbinato"}
+        ],
+        "horizon": "t+1..t+10 sedute",
+        "control_groups": ["Giorni abbinati per ampiezza del movimento", "Date casuali"],
+        "datasets": ["Storico D1 CFD", "CFTC COT"],
+        "expected_behavior": "Spirale dei margini: signed_car positivo e rv_post10 alta rispetto ai controlli; effetto S7: signed_car vicino a zero o negativo e rv_post10 più bassa.",
+        "metrics": ["Media e mediana di signed_car", "Rapporto rv_post10 evento/controllo", "Intervalli bootstrap", "p-value corretti"]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Volatilità e rendimenti dopo le date effettive degli aumenti di margine sui futures",
+      "description": "Dopo le date di entrata in vigore degli aumenti di margine iniziale sui futures di oro, argento, petrolio WTI ed E-mini S&P 500, la volatilità realizzata dei CFD corrispondenti cambia rispetto a giorni di controllo con volatilità pre-evento simile.",
+      "rationale": "Usare le date reali delle variazioni di margine evita di dover dedurre gli aumenti dalla volatilità. S7 trova, sui futures su materie prime, che gli aumenti riducono la velocità di variazione dei prezzi; la teoria delle spirali (S6) prevede invece instabilità quando i margini crescono con l'illiquidità.",
+      "activation_conditions": "Annuncio e data di efficacia di un aumento del margine iniziale o di mantenimento sul contratto principale, raccolti dagli avvisi pubblicati dalla CCP.",
+      "independent_variables": ["Dummy data di efficacia dell'aumento", "Variazione percentuale del margine", "Volatilità realizzata pre-evento", "Distanza fra annuncio ed efficacia"],
+      "dependent_variable": "Volatilità realizzata (range alto-basso giornaliero e deviazione standard dei rendimenti) da t a t+5; rendimento cumulato da t a t+5.",
+      "market": "XAUUSD, XAGUSD, USOIL, US500",
+      "time_window": "Dalla data di annuncio a 5 sedute dopo la data di efficacia.",
+      "expected_effect": "Bidirezionale: riduzione della volatilità successiva rispetto ai controlli (S7) oppure aumento e prosecuzione del movimento (S6).",
+      "null_hypothesis": "Volatilità e rendimenti dopo gli aumenti di margine non differiscono da quelli dei giorni di controllo con volatilità pre-evento simile.",
+      "control_group": "Giorni dello stesso strumento con rv20 nello stesso decile e nessuna variazione di margine nelle 10 sedute circostanti.",
+      "confounders": ["Gli aumenti di margine seguono la volatilità (endogeneità): il confronto deve essere abbinato sulla volatilità pre-evento", "Notizie che causano sia l'aumento di margine sia i movimenti successivi", "Differenze fra contratto future e CFD (orari, rollover)", "Aumenti simultanei su contratti collegati (S7 segnala effetti che si diffondono fra mercati collegati)"],
+      "invalidation": ["Nessuna differenza rispetto ai controlli abbinati", "Risultati diversi a seconda che si usi la data di annuncio o di efficacia senza una spiegazione coerente", "Effetto dovuto solo a pochi episodi estremi"],
+      "test_plan": {
+        "instruments": ["XAUUSD", "XAGUSD", "USOIL", "US500"],
+        "timeframe": "D1 (H1 per la reazione all'annuncio)",
+        "datasets": ["Archivio degli avvisi di variazione dei margini della CCP del contratto (raccolta manuale: il sito CME blocca il download automatico e la disponibilità dell'archivio storico va verificata)", "Storico D1/H1 dei CFD"],
+        "conditions": ["Usare solo aumenti sul contratto principale", "Separare annuncio ed efficacia", "Eventi distanti almeno 10 sedute fra loro per lo stesso strumento"],
+        "horizon": "Periodo coperto dall'archivio degli avvisi raccolto",
+        "metrics": ["Rapporto di volatilità post/pre evento contro controlli abbinati", "Rendimento cumulato t..t+5", "Regressione con variazione percentuale del margine come variabile continua"],
+        "sample_size": "Dipende dall'archivio raccolto: da contare prima di analizzare i risultati; con poche decine di eventi per strumento servono test non parametrici.",
+        "baseline_comparison": "Giorni di controllo abbinati per volatilità pre-evento e periodo.",
+        "robustness": ["Solo aumenti superiori al 10%", "Esclusione degli eventi del 2008, 2011, 2020 e 2022 uno alla volta", "Uso della data di annuncio"],
+        "bias_controls": ["Archivio degli eventi costruito prima di guardare i prezzi successivi", "Controlli abbinati con regola fissa", "Nessuna esclusione a posteriori di eventi scomodi", "Riportare tutti gli orizzonti analizzati"],
+        "costs_impact": "Spread più ampi nei periodi in cui le CCP alzano i margini; anche i broker CFD possono aumentare i margini richiesti ai clienti in questi periodi (da verificare presso il broker); swap overnight per orizzonti di più giorni."
+      },
+      "spacequant_spec": {
+        "markets": ["XAUUSD", "XAGUSD", "USOIL", "US500"],
+        "variables": [
+          {"name": "margin_hike_effective", "role": "independent", "definition": "1 nella data di efficacia di un aumento del margine iniziale o di mantenimento sul future corrispondente"},
+          {"name": "margin_change_pct", "role": "independent", "definition": "Variazione percentuale del margine riportata nell'avviso"},
+          {"name": "rv20_pre", "role": "control", "definition": "Volatilità realizzata dei 20 rendimenti giornalieri prima dell'annuncio"},
+          {"name": "range_post5", "role": "dependent", "definition": "Media del range (alto-basso)/chiusura da t a t+5"},
+          {"name": "car_post5", "role": "dependent", "definition": "ln(close t+5 / close t-1)"}
+        ],
+        "timeframe": "D1",
+        "conditions": ["Eventi separati da almeno 10 sedute", "Contratto principale"],
+        "events": [
+          {"name": "Aumento di margine (efficacia)", "rule": "Data di efficacia indicata in ciascun avviso della CCP che aumenta il margine sul contratto principale del future corrispondente"},
+          {"name": "Aumento di margine (annuncio)", "rule": "Data di pubblicazione dello stesso avviso"}
+        ],
+        "horizon": "t..t+5 sedute",
+        "control_groups": ["Giorni abbinati per rv20_pre senza variazioni di margine nelle 10 sedute circostanti"],
+        "datasets": ["Archivio avvisi CCP raccolto manualmente", "Storico D1 CFD"],
+        "expected_behavior": "Secondo S7: range_post5 inferiore ai controlli; secondo la teoria delle spirali: range_post5 superiore e car_post5 nella direzione del movimento precedente.",
+        "metrics": ["Differenza range_post5 evento-controllo", "car_post5 medio", "Test di Wilcoxon"]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {"data": "Prezzi D1 e H1 di XAUUSD, XAGUSD, USOIL, US500, GER40", "sources": "Server MT5 del broker; storici gratuiti di futures e indici", "cost": "free", "granularity": "D1/H1", "history_depth": "D1 in genere molti anni; H1 più limitato", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "I CFD su futures (petrolio) hanno rollover che possono creare salti; prezzi e orari possono differire dal future."},
+      {"data": "Storico delle variazioni dei margini delle CCP (date di annuncio ed efficacia, importi)", "sources": "Avvisi pubblicati dalle CCP/borse (es. CME Clearing, Eurex Clearing, LME Clear)", "cost": "free", "granularity": "Per evento", "history_depth": "Da verificare per ciascuna CCP", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Raccolta manuale; alcuni siti bloccano il download automatico; formati diversi fra CCP."},
+      {"data": "Posizioni nette degli speculatori nei futures", "sources": "CFTC Commitments of Traders", "cost": "free", "granularity": "Settimanale (dati del martedì)", "history_depth": "Pluridecennale", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Pubblicazione con ritardo: usare solo il rapporto disponibile prima di t per evitare look-ahead."},
+      {"data": "Margine iniziale aggregato e chiamate di margine", "sources": "Rapporti ufficiali (S1, S5), pubblicazioni quantitative periodiche delle CCP", "cost": "mixed", "granularity": "Trimestrale o per episodio", "history_depth": "Limitata", "spacequant_usable": "no", "mt5_live": "no", "limitations": "Utile per il contesto, non per un test giornaliero."}
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": ["Gli aumenti dei margini riducono la velocità di variazione dei prezzi delle materie prime (S7)", "Risposte eterogenee dei clienti nel 2020: quasi un quarto ha aumentato il rischio (S1)", "Strumenti anti-prociclici e margini tenuti alti nei periodi calmi (S2, S3)"],
+    "data_limits": ["Le date reali degli aumenti di margine richiedono raccolta manuale", "La soglia di volatilità è solo un proxy: non tutte le CCP reagiscono allo stesso modo e con gli stessi tempi", "Nessun dato su quanto i broker CFD trasferiscano gli aumenti di margine ai propri clienti"],
+    "assumptions": ["Le vendite forzate sui futures si trasmettono ai prezzi dei CFD", "La soglia proposta coglie la maggior parte degli aumenti significativi dei margini", "Il segno della posizione netta speculativa indica chi deve ridurre"],
+    "competing_mechanisms": ["Strategie a volatilità target e risk parity che riducono l'esposizione con la stessa volatilità (ricerca 12)", "Limiti di VaR e di capitale delle banche", "Notizie fondamentali", "Interventi delle banche centrali"],
+    "decay_risk": "Le autorità stanno spingendo verso modelli meno prociclici, più trasparenza e migliore preparazione alla liquidità (S2, S4): se le proposte verranno attuate, gli aumenti di margine potrebbero diventare più graduali e prevedibili e l'effetto sui prezzi ridursi. Lo stato di attuazione al dicembre 2026 non è documentato nelle fonti lette.",
+    "backtest_useless_if": ["Gli eventi sono troppo pochi o concentrati in uno o due episodi", "Non si riesce a separare l'effetto dei margini da quello della notizia che ha causato lo shock", "Lo storico del CFD ha buchi o rollover non corretti nei periodi di stress"]
+  },
+  "scores": {
+    "obligation": {"score": 8, "rationale": "Il versamento dei margini è un obbligo contrattuale e la gestione della prociclicità è richiesta dagli standard PFMI (S2, S5); la riduzione delle posizioni invece non è obbligatoria."},
+    "recurrence": {"score": 4, "rationale": "Dipende dagli shock di volatilità: pochi episodi rilevanti per anno e grandi episodi solo in alcune crisi (2020, 2022)."},
+    "economic_relevance": {"score": 8, "rationale": "Ordini di grandezza documentati di centinaia di miliardi di dollari di margine aggiuntivo in marzo 2020 (S1)."},
+    "timing_predictability": {"score": 4, "rationale": "Gli aumenti seguono la volatilità, ma la data esatta dipende dalla CCP; il proxy di volatilità è calcolabile in tempo reale."},
+    "direction_predictability": {"score": 3, "rationale": "La direzione delle vendite dipende da chi è a leva e in quale verso; le evidenze sull'effetto di prezzo sono miste (S6, S7)."},
+    "evidence_quality": {"score": 8, "rationale": "Più rapporti ufficiali BCBS-CPMI-IOSCO, FSB e BCE documentano obbligo e dinamica; l'effetto sui prezzi si basa su teoria e su uno studio empirico con risultati contrari."},
+    "data_availability": {"score": 5, "rationale": "Prezzi e dati CFTC gratuiti; storico dei margini da raccogliere a mano; nessun dato sul comportamento dei singoli partecipanti."},
+    "automatability": {"score": 6, "rationale": "H1 è interamente calcolabile dai prezzi; H2 richiede un archivio di eventi costruito manualmente."}
+  },
+  "scientific_status": "documented"
+}

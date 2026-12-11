@@ -23,6 +23,9 @@ export interface BillboardProps {
   // 'overlay': anche su telefono l'immagine riempie tutto e il testo sta in basso
   // sopra di essa (banner rotante della Home: slide tutte alte uguali).
   layout?: 'stack' | 'overlay'
+  // Titolo un po' più piccolo e colonna di testo più larga (titoli lunghi,
+  // es. le ricerche di Institutional Research). Default: invariato.
+  compact?: boolean
 }
 
 // Spaziature del blocco testo nel layout 'overlay': danno l'altezza al banner.
@@ -34,7 +37,7 @@ export const OVERLAY_COPY_CLASS = 'relative cinema-px mt-auto pt-[44vw] sm:pt-[3
 // tema chiaro), come una sala cinema; i testi stanno sopra la parte velata.
 export default function Billboard({
   imageUrl, imagePosition, vimeoId, fallbackUrl, accent, accentEnd, icon,
-  topLeft, topRight, eyebrow, title, meta, description, extra, progress = 0, progressLabel, actions, layout = 'stack',
+  topLeft, topRight, eyebrow, title, meta, description, extra, progress = 0, progressLabel, actions, layout = 'stack', compact = false,
 }: BillboardProps) {
   const overlay = layout === 'overlay'
   return (
@@ -84,11 +87,11 @@ export default function Billboard({
       <div className={overlay
         ? OVERLAY_COPY_CLASS
         :'relative cinema-px -mt-14 sm:-mt-24 pb-14 lg:mt-0 lg:pb-[4.5rem] lg:pt-28 lg:min-h-[min(66vh,600px)] lg:flex lg:flex-col lg:justify-end'}>
-        <div className="hero-copy max-w-xl">
+        <div className={`hero-copy ${compact ? 'max-w-2xl' : 'max-w-xl'}`}>
           {eyebrow && <div className="mb-2.5 flex items-center gap-2 flex-wrap">{eyebrow}</div>}
 
           <h1
-            className="text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.06] text-white"
+            className={`${compact ? 'text-[26px] sm:text-[34px] lg:text-[42px]' : 'text-[28px] sm:text-4xl lg:text-5xl'} font-extrabold tracking-tight leading-[1.06] text-white`}
             style={{ textShadow: '0 2px 24px rgba(0,0,0,0.45)', textWrap: 'balance' }}
           >
             {title}

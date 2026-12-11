@@ -1,0 +1,601 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Ribilanciamento giornaliero degli ETF a leva e inversi su indici azionari USA: meccanismo distinto dal roll dei futures (VIX o materie prime) e dalle scadenze dei derivati; riguarda la gestione della leva costante, non il passaggio fra scadenze."
+  },
+  "title": "ETF a leva e inversi: ribilanciamento giornaliero nel verso del mercato, verso la chiusura",
+  "subtitle": "L'obiettivo di un multiplo del rendimento GIORNALIERO obbliga i fondi a comprare dopo i rialzi e a vendere dopo i ribassi; la ricerca Federal Reserve discute quanto conti davvero",
+  "summary": "Gli ETF a leva e inversi su S&P 500 e Nasdaq-100 (es. UPRO, TQQQ, SQQQ) devono riallineare ogni giorno l'esposizione al multiplo dichiarato, aumentandola dopo un rialzo e riducendola dopo un ribasso, sia nei fondi lunghi sia in quelli inversi. Gli studi della Federal Reserve divergono: per Tuzun questi flussi, concentrati nell'ultima ora, aggiungono reazione di prezzo e volatilità; per Ivanov e Lenkey sono in gran parte compensati dalle sottoscrizioni e dai rimborsi.",
+  "executive_summary": "I prospetti ProShares del 28 settembre 2026 per UPRO (3x S&P 500), TQQQ (3x Nasdaq-100) e SQQQ (−3x Nasdaq-100) dichiarano un obiettivo giornaliero: il «giorno» va da un calcolo del NAV al successivo e il fondo cerca di ribilanciare ogni giorno il portafoglio perché l'esposizione resti coerente con il multiplo dichiarato (Daily Target). Se l'indice sale, il fondo lungo deve aumentare l'esposizione e quello inverso deve ridurre la posizione corta; se scende, il contrario. In entrambi i casi l'operazione va nello stesso verso del movimento del giorno. Senza flussi di sottoscrizione, il fabbisogno teorico è patrimonio × L × (L−1) × rendimento: con un movimento dell'1% vale il 6% del patrimonio per un 3x e il 12% per un −3x. Questa formula è una nostra derivazione aritmetica, non è tratta dai prospetti.\n\nI prospetti non indicano a che ora si ribilancia. Tuzun (Federal Reserve, FEDS 2013-48) riporta che studi e notizie collocano il ribilanciamento nell'ultima ora di negoziazione. Con i dati del 2011 stima flussi pari a 1,04 miliardi di dollari per ogni 1% di movimento degli indici e trova reazione di prezzo e volatilità aggiuntiva. Dobi e Avellaneda (NYU, 2012) descrivono swap negoziati vicino alla chiusura. Ivanov e Lenkey (FEDS 2014-106) ridimensionano l'effetto: creazioni e riscatti riducono in modo sostanziale il bisogno di ribilanciare nei giorni di grandi movimenti. Jain et al. (paper EFMA 2024) mostrano che l'effetto può essere moderato o amplificato a seconda dei flussi e dell'autocorrelazione dei rendimenti.\n\nPer SpaceQuant si propongono due test su US500 e USTEC (M1 di MT5): continuazione nell'ultima ora rispetto a finestre di controllo e parziale inversione nella sessione successiva. Le stime pubblicate coprono il 2006–2020; dimensione attuale dei prodotti e peso sui volumi di chiusura non sono documentati nelle fonti lette. Sono ipotesi da verificare, non segnali operativi.",
+  "canonical_en": "Leveraged and inverse equity index ETFs (e.g., ProShares UPRO, TQQQ, SQQQ) must rebalance their index exposure every trading day toward the next NAV calculation, buying after index gains and selling after index losses by roughly NAV × L(L−1) × daily return, typically in the last hour before the close, unless offset by creations and redemptions.",
+  "keywords": [
+    "ETF a leva",
+    "ETF inversi",
+    "ribilanciamento giornaliero",
+    "Daily Target",
+    "flussi di fine giornata",
+    "volatilità in chiusura",
+    "US500",
+    "USTEC"
+  ],
+  "classification": {
+    "primary_mechanism": "institutional_rebalancing",
+    "mechanisms": [
+      "institutional_rebalancing",
+      "market_microstructure",
+      "derivatives_hedging"
+    ],
+    "participants": [
+      "leveraged_etfs",
+      "investment_banks",
+      "market_makers"
+    ],
+    "markets": [
+      "equity_indices",
+      "derivatives"
+    ],
+    "constraints": [
+      "contractual",
+      "mathematical"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Gestori di ETF a leva e inversi su indici azionari USA (es. ProShare Advisors per UPRO, TQQQ e SQQQ) e le controparti degli swap e dei futures con cui i fondi ottengono l'esposizione, che a loro volta coprono il rischio sul mercato sottostante.",
+    "obligation_or_incentive": "Obiettivo d'investimento dichiarato nel prospetto: un multiplo (3x, −3x…) del rendimento giornaliero dell'indice, dove il giorno va da un calcolo del NAV al successivo. Il prospetto dice che il fondo «cerca di ribilanciare» ogni giorno il portafoglio per tenere l'esposizione coerente con il Daily Target. Non esiste un obbligo sull'orario di esecuzione. Il vincolo è funzionale: senza ribilanciamento il fondo si allontana dal multiplo che promette agli investitori.",
+    "why_it_exists": "Dopo un movimento dell'indice il patrimonio del fondo cambia in proporzione diversa dall'esposizione. Esempio con un 3x: patrimonio 100, esposizione 300. Se l'indice sale dell'1%, l'esposizione diventa 303 e il patrimonio 103; per tornare a 3x servono 309, quindi acquisti per 6. Per un −3x con patrimonio 100 l'esposizione corta passa a −303 e il patrimonio a 97; il bersaglio è −291, quindi servono 12 di acquisti, cioè la riduzione della posizione corta. Il calcolo è nostro, derivato dalla definizione di leva costante.",
+    "activation_conditions": "Ogni giorno di negoziazione con rendimento dell'indice diverso da zero. Il fabbisogno cresce con il rendimento in valore assoluto, con la leva (fattore L(L−1)) e con il patrimonio. Le creazioni e i riscatti dello stesso giorno possono ridurlo o aumentarlo (Ivanov e Lenkey).",
+    "timing": "Il giorno del fondo va da un NAV al successivo (prospetti ProShares). I prospetti letti non indicano l'ora del ribilanciamento. Tuzun riporta che studi e notizie lo collocano nell'ultima ora di negoziazione; Dobi e Avellaneda descrivono swap negoziati vicino alla chiusura. La chiusura del mercato cash USA è alle 16:00 ET, da convertire nell'ora del server MT5 tenendo conto dell'ora legale.",
+    "exposure_to_adjust": "Esposizione nozionale all'indice (S&P 500, Nasdaq-100) tenuta tramite swap, futures e titoli; nei fondi inversi è la posizione corta.",
+    "market_pressure": "La domanda va nello stesso verso del movimento del giorno: acquisti nei giorni di rialzo, vendite nei giorni di ribasso, concentrati verso la chiusura. In teoria ne derivano una pressione di continuazione a fine giornata e una possibile parziale inversione nella sessione successiva. Tuzun stima effetti su prezzi e volatilità con dati fino al 2011; Ivanov e Lenkey ritengono che i flussi di capitale ne riducano molto il potenziale.",
+    "capital_involved": "Il dato aggregato attuale non è documentato nelle fonti lette. Riferimento storico (Tuzun, FEDS 2013-48): patrimonio netto degli ETF a leva azionari USA pari a 20,14 miliardi di dollari al 15 dicembre 2011. In quel momento un movimento dell'1% degli indici generava flussi di ribilanciamento per circa 1,04 miliardi, pari a circa lo 0,84% del volume azionario giornaliero di allora.",
+    "opposing_flows": "Le creazioni e i riscatti degli investitori, spesso di segno opposto al movimento (Ivanov e Lenkey). I market maker e le controparti degli swap, che assorbono la domanda o la compensano internamente fra clienti con esposizioni opposte (inferenza). Gli operatori che anticipano il flusso prima della chiusura. I fondi lunghi e inversi invece non si compensano: entrambi ribilanciano nello stesso verso.",
+    "statements": [
+      {
+        "text": "Il fondo cerca di ribilanciare il portafoglio ogni giorno perché l'esposizione all'indice resti coerente con il multiplo giornaliero dichiarato (Daily Target).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Ai fini dell'obiettivo, il giorno va da un calcolo del NAV al successivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nel fondo a leva lungo (TQQQ), se l'indice sale il patrimonio aumenta e l'esposizione va aumentata; se scende va ridotta.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Nel fondo inverso (SQQQ), se l'indice sale l'esposizione va ridotta e se scende va aumentata.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Ridurre una posizione corta equivale ad acquistare, quindi fondi lunghi e inversi ribilanciano nello stesso verso del movimento del giorno. Senza flussi, il fabbisogno teorico è patrimonio × L × (L−1) × rendimento dell'indice.",
+        "nature": "obbligatorio",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Secondo Tuzun, studi accademici e notizie di stampa indicano che gli ETF a leva ribilanciano nell'ultima ora di negoziazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Nelle stime di Tuzun, i flussi ipotetici di ribilanciamento valgono il 2-3% del volume dell'ultima ora per i titoli medi delle categorie large cap, mid cap e tecnologia.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Per mantenere la leva, i gestori usano total return swap negoziati vicino alla chiusura di ogni giorno.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Nel campione 2006–2014 di 31 grandi ETF azionari USA, i flussi di capitale riducono in modo sostanziale il bisogno di ribilanciare nei giorni di grandi rendimenti; in alcune stime il ribilanciamento indotto dai rendimenti cala fino al 74% per la leva +3.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Secondo un modello teorico, flussi degli investitori e autocorrelazione dei rendimenti possono moderare o amplificare il ribilanciamento. All'inizio della pandemia di COVID-19 si osserva una moderazione della volatilità, dopo l'annuncio un'amplificazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Se il ribilanciamento crea una pressione temporanea, parte del movimento dell'ultima ora dovrebbe invertirsi nella sessione successiva.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "I prospetti ProShares (28 settembre 2026) descrivono lo stesso schema per fondi lunghi e inversi: l'esposizione va adeguata ogni giorno in funzione del movimento dell'indice.",
+      "Tuzun e Dobi-Avellaneda collocano il ribilanciamento verso la chiusura (ultima ora, swap vicino alla chiusura).",
+      "Tutte le fonti concordano che il fabbisogno teorico cresce con la leva e con il rendimento del giorno."
+    ],
+    "conflicting_behaviors": [
+      "Tuzun (2013) trova reazione di prezzo e volatilità aggiuntiva; Ivanov e Lenkey (2014) ritengono le preoccupazioni esagerate perché i flussi di capitale compensano gran parte del ribilanciamento.",
+      "Jain et al. mostrano che, a seconda di flussi e autocorrelazione, l'effetto può essere moderato o amplificato.",
+      "I prospetti non fissano l'orario: il gestore può distribuire le operazioni nella giornata."
+    ],
+    "notes": "Le stime disponibili coprono periodi passati: Tuzun usa dati fino al 2011, Ivanov-Lenkey il 2006–2014, Jain et al. il 2006–2020. Le fonti lette non documentano la dimensione attuale dei prodotti né il loro peso sui volumi di chiusura nel 2026. La formula L(L−1) è un'inferenza aritmetica, coerente con gli esempi dei prospetti ma non citata da essi."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.proshares.com/globalassets/proshares/prospectuses/upro_summary_prospectus.pdf",
+      "publisher": "ProShares Trust (ProShare Advisors LLC)",
+      "title": "ProShares UltraPro S&P500 (UPRO) – Summary Prospectus",
+      "published": "September 28, 2026",
+      "version": "Summary Prospectus",
+      "section": "Principal Investment Strategies",
+      "excerpt": "The Fund seeks to rebalance its portfolio each day so that its exposure to the Index is consistent with the Daily Target.",
+      "relevance": "Fonte primaria aggiornata: obiettivo 3x giornaliero sull'S&P 500, ribilanciamento quotidiano, giorno misurato da NAV a NAV.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
+      "publisher": "ProShares Trust (ProShare Advisors LLC)",
+      "title": "ProShares UltraPro QQQ (TQQQ) – Summary Prospectus",
+      "published": "September 28, 2026",
+      "version": "Summary Prospectus",
+      "section": "Principal Investment Strategies",
+      "excerpt": "if the Index has risen on a given day, net assets of the Fund should rise (assuming there were no Creation Unit redemptions). As a result, the Fund’s exposure will need to be increased.",
+      "relevance": "Fonte primaria sul Nasdaq-100 (USTEC): verso del ribilanciamento di un fondo 3x lungo.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.proshares.com/globalassets/proshares/prospectuses/sqqq_summary_prospectus.pdf",
+      "publisher": "ProShares Trust (ProShare Advisors LLC)",
+      "title": "ProShares UltraPro Short QQQ (SQQQ) – Summary Prospectus",
+      "published": "September 28, 2026",
+      "version": "Summary Prospectus",
+      "section": "Principal Investment Strategies",
+      "excerpt": "if the Index has risen on a given day, net assets of the Fund should fall (assuming there were no Creation Units issued). As a result, the Fund’s exposure will need to be decreased.",
+      "relevance": "Fonte primaria su un fondo −3x: riduzione dell'esposizione corta (cioè acquisti) nei giorni di rialzo.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.federalreserve.gov/pubs/feds/2013/201348/201348pap.pdf",
+      "publisher": "Federal Reserve Board – Tugkan Tuzun (FEDS 2013-48)",
+      "title": "Are Leveraged and Inverse ETFs the New Portfolio Insurers?",
+      "published": "July 16, 2013",
+      "version": "Finance and Economics Discussion Series 2013-48 (draft del 16 luglio 2013)",
+      "section": "",
+      "excerpt": "Many studies, such as Cheng and Madhavan (2009); Bai et al. (2012), and news articles mention that LETFs carry out their rebalancing in the last hour of trading.",
+      "relevance": "Ricerca della Federal Reserve: orario del ribilanciamento, dimensione dei flussi (dati 2011) ed effetti su prezzo e volatilità.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.federalreserve.gov/econresdata/feds/2014/files/2014106pap.pdf",
+      "publisher": "Federal Reserve Board – Ivan T. Ivanov, Stephen L. Lenkey (FEDS 2014-106)",
+      "title": "Are Concerns About Leveraged ETFs Overblown?",
+      "published": "November 19, 2014",
+      "version": "Finance and Economics Discussion Series 2014-106",
+      "section": "",
+      "excerpt": "Empirically, we find that capital flows substantially reduce the need for ETFs to rebalance when returns are large in magnitude",
+      "relevance": "Ridimensiona l'effetto: creazioni e riscatti compensano il ribilanciamento proprio nei giorni di grandi movimenti.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S6",
+      "url": "https://math.nyu.edu/inmemoriam/avellaneda/LETF_Dobi_Avellaneda_Sept2012.pdf",
+      "publisher": "Doris Dobi, Marco Avellaneda (Courant Institute, NYU)",
+      "title": "Structural Slippage of Leveraged ETFs",
+      "published": "September 13, 2012",
+      "version": "",
+      "section": "6 Conclusion",
+      "excerpt": "These funds use total return swaps at near market close each day in order to maintain the proper leverage.",
+      "relevance": "Paper accademico: strumenti (swap) e orario (vicino alla chiusura) del ribilanciamento; costi di slippage per i fondi.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2024-Lisbon/papers/LETF20231228EFMA.pdf",
+      "publisher": "Pankaj K. Jain, Suchismita Mishra, Michael S. Pagano, Ivan M. Rodriguez Jr. (paper fra i lavori dell'EFMA Annual Meeting 2024)",
+      "title": "Of Seesaws and Swings: The Market-wide Impact of Levered ETF Rebalancing during Stressful Times",
+      "published": "",
+      "version": "",
+      "section": "Abstract",
+      "excerpt": "Disagreement between LETF investors and other market participants surprisingly leads to moderation of volatility at the onset of COVID-19 pandemic.",
+      "relevance": "Studio più recente (campione 2006–2020): l'effetto dipende da flussi e autocorrelazione e può essere moderato o amplificato.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Continuazione nell'ultima ora in funzione del movimento del giorno",
+      "description": "Se gli ETF a leva e inversi ribilanciano verso la chiusura nel verso del movimento del giorno, il rendimento di US500 e USTEC nell'ultima ora (15:00–16:00 ET) dovrebbe avere lo stesso segno del rendimento accumulato fino alle 15:00 ET. L'effetto dovrebbe crescere con l'ampiezza del movimento e con il fabbisogno stimato di ribilanciamento, più che nelle finestre orarie di controllo.",
+      "rationale": "Il fabbisogno teorico è la somma su tutti i fondi di NAV × L × (L−1) × rendimento: è un'inferenza aritmetica coerente con i prospetti S1-S3. Se la domanda è insensibile al prezzo e concentrata, chi fornisce liquidità chiede un premio e il prezzo si muove nel verso del giorno (Tuzun). I flussi di capitale possono neutralizzare l'effetto (Ivanov e Lenkey): per questo il test confronta le finestre e i livelli di fabbisogno, non solo il segno.",
+      "activation_conditions": "Giorni di sessione USA completa (09:30–16:00 ET). La condizione principale è un rendimento dalla chiusura precedente alle 15:00 ET nei quintili estremi, con quintili calcolati solo su dati passati.",
+      "independent_variables": [
+        "r_pre: rendimento di US500/USTEC dalla chiusura cash precedente (16:00 ET) alle 15:00 ET",
+        "D_est: fabbisogno stimato = somma su fondi selezionati di NAV(t−1) × L × (L−1) × r_pre (se mancano i dati di patrimonio si usa solo r_pre)",
+        "Quintile di |r_pre| calcolato su una finestra mobile dei 250 giorni precedenti"
+      ],
+      "dependent_variable": "r_last: rendimento dal prezzo delle 15:00 ET a quello delle 15:59 ET (barre M1), al netto dello spread medio della finestra",
+      "market": "US500 e USTEC (CFD su S&P 500 e Nasdaq-100); US30 come confronto",
+      "time_window": "15:00–16:00 ET dei giorni con sessione regolare; variante stretta 15:30–16:00 ET",
+      "expected_effect": "Coefficiente positivo di r_last su r_pre (o su D_est), più forte nei quintili estremi di |r_pre| e più forte che nelle finestre di controllo. L'ampiezza non è nota: le stime pubblicate si riferiscono al 2008–2011.",
+      "null_hypothesis": "Il coefficiente di r_last su r_pre (e su D_est) nell'ultima ora non è diverso da zero né da quello stimato in finestre di controllo della stessa durata, in nessun quintile di |r_pre|.",
+      "control_group": "Stessa regressione in finestre di un'ora precedenti (11:00–12:00 e 13:00–14:00 ET), usando il rendimento accumulato fino all'inizio di ciascuna finestra. Come placebo esterno, GER40 nell'ultima ora del mercato cash tedesco (16:30–17:30 CET), quando gli ETF a leva USA non ribilanciano. I giorni con chiusura anticipata vanno analizzati a parte.",
+      "confounders": [
+        "Copertura gamma dei dealer di opzioni, comprese quelle a scadenza giornaliera, che può spingere nello stesso verso",
+        "Ordini all'asta di chiusura (MOC) e ribilanciamenti dei fondi indicizzati",
+        "Notizie e comunicati pomeridiani (es. FOMC alle 14:00 ET)",
+        "Momentum intraday generale, presente anche senza ETF a leva",
+        "Scadenze di opzioni e futures (terzo venerdì) e fine trimestre",
+        "Variazione nel tempo del patrimonio degli ETF a leva"
+      ],
+      "invalidation": [
+        "Coefficiente nell'ultima ora non superiore a quello delle finestre di controllo",
+        "Effetto assente nei quintili estremi di |r_pre|",
+        "Effetto che non aumenta con D_est",
+        "Effetto di forza simile nel placebo GER40",
+        "Nei giorni di chiusura anticipata l'effetto non si sposta sull'ultima ora effettiva"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30",
+          "GER40 (placebo)"
+        ],
+        "timeframe": "M1 aggregato in finestre orarie; selezione dei giorni su base giornaliera",
+        "datasets": [
+          "Storico M1 del broker MT5 (spesso limitato a pochi anni)",
+          "Dati intraday a pagamento su futures o indici S&P 500 e Nasdaq-100 per allungare lo storico",
+          "NAV, leva e azioni in circolazione dei principali ETF a leva e inversi (siti degli emittenti; lo storico completo va verificato)"
+        ],
+        "conditions": [
+          "Solo giorni con sessione cash completa",
+          "Conversione degli orari ET nell'ora del server MT5 con i calendari dell'ora legale USA ed europeo",
+          "Esclusione dei giorni con barre mancanti nell'ultima ora",
+          "Soglie e quintili calcolati solo con dati precedenti al giorno analizzato"
+        ],
+        "horizon": "Massimo storico disponibile, idealmente almeno 5 anni; se i dati lo permettono separare 2008–2014 e dal 2020 in poi",
+        "metrics": [
+          "Coefficiente di r_last su r_pre e su D_est con errori robusti (Newey-West)",
+          "Differenza tra il coefficiente dell'ultima ora e quello delle finestre di controllo",
+          "Rendimento medio di r_last per quintile di r_pre",
+          "Volatilità realizzata dell'ultima ora per quintile",
+          "Quota di giorni in cui r_last ha lo stesso segno di r_pre"
+        ],
+        "sample_size": "Circa 250 giorni di negoziazione l'anno: con 5 anni circa 1.250 osservazioni e circa 250 per quintile. Ogni quintile estremo contiene circa 125 giorni per segno.",
+        "baseline_comparison": "Le stesse statistiche calcolate nelle finestre orarie di controllo degli stessi giorni, più una distribuzione di riferimento ottenuta rimescolando le date (bootstrap a blocchi).",
+        "robustness": [
+          "Finestra 15:30–16:00 ET",
+          "D_est al posto di r_pre",
+          "Esclusione dei giorni FOMC e dei terzi venerdì",
+          "Sottoperiodi e regimi di volatilità alta e bassa (VIX sopra o sotto la mediana passata)",
+          "Confronto US500 contro USTEC"
+        ],
+        "bias_controls": [
+          "Quintili e soglie calcolati solo con dati passati (nessun look-ahead)",
+          "D_est costruito con il NAV del giorno precedente, non con dati di fine giornata",
+          "Finestre, variabili e metriche fissate prima del test; correzione per test multipli (Holm) sulle varianti",
+          "Ultimo 30% del campione tenuto fuori come verifica out-of-sample"
+        ],
+        "costs_impact": "Su finestre di un'ora lo spread del CFD pesa molto: su US500 e USTEC può allargarsi vicino alla chiusura cash e subito dopo. Serve lo spread reale per barra o un costo prudenziale per operazione completa. Lo swap overnight non incide se la posizione si chiude entro le 16:00 ET."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30",
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "r_pre",
+            "role": "independent",
+            "definition": "Rendimento dalla chiusura cash precedente (16:00 ET) alle 15:00 ET"
+          },
+          {
+            "name": "D_est",
+            "role": "independent",
+            "definition": "Somma su fondi selezionati di NAV(t−1) × L × (L−1) × r_pre; se mancano i dati di patrimonio si usa solo r_pre"
+          },
+          {
+            "name": "r_last",
+            "role": "dependent",
+            "definition": "Rendimento 15:00–15:59 ET (variante 15:30–15:59 ET)"
+          },
+          {
+            "name": "abs_q",
+            "role": "filter",
+            "definition": "Quintile di |r_pre| calcolato sui 250 giorni precedenti"
+          },
+          {
+            "name": "r_ctrl",
+            "role": "control",
+            "definition": "Rendimento 13:00–13:59 ET, da mettere in relazione con il rendimento accumulato fino alle 13:00 ET"
+          },
+          {
+            "name": "fomc_day",
+            "role": "filter",
+            "definition": "1 nei giorni di comunicato FOMC (calendario pubblicato in anticipo dalla Federal Reserve)"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Sessione cash completa",
+          "Orari convertiti da ET all'ora del server tenendo conto dell'ora legale",
+          "Esclusione dei giorni con barre mancanti"
+        ],
+        "events": [
+          {
+            "name": "Finestra di ribilanciamento degli ETF a leva",
+            "rule": "Ogni giorno di negoziazione NYSE con chiusura alle 16:00 ET: evento = intervallo 15:00:00–15:59:59 ET. Nei giorni di chiusura anticipata (13:00 ET, da calendario NYSE) l'evento è 12:00:00–12:59:59 ET e va analizzato a parte."
+          },
+          {
+            "name": "Giorno di grande movimento",
+            "rule": "Giorno in cui |r_pre| alle 15:00 ET supera l'80° percentile dei 250 giorni di negoziazione precedenti (calcolato senza dati futuri)."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile (minimo 3 anni)",
+        "control_groups": [
+          "Finestre 11:00–12:00 e 13:00–14:00 ET degli stessi giorni",
+          "Giorni con |r_pre| nei quintili centrali",
+          "GER40 nell'ultima ora del cash tedesco (16:30–17:30 CET) come placebo"
+        ],
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Dati intraday a pagamento su futures S&P 500/Nasdaq-100",
+          "NAV e azioni in circolazione dei principali ETF a leva (siti degli emittenti)"
+        ],
+        "expected_behavior": "Se il meccanismo conta, il coefficiente di r_last su r_pre è positivo e maggiore che nelle finestre di controllo, ed è concentrato nei quintili estremi. Se prevalgono i flussi compensativi o altri operatori, il coefficiente non si distingue dal controllo.",
+        "metrics": [
+          "Coefficiente e t-stat robusti",
+          "Differenza ultima ora meno controllo",
+          "Rendimento medio per quintile",
+          "Quota di segni concordi"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Inversione parziale dopo i giorni di grande ribilanciamento",
+      "description": "Se la pressione di fine giornata è temporanea, nei giorni di grande fabbisogno stimato una parte del movimento dell'ultima ora dovrebbe essere restituita tra la chiusura delle 16:00 ET e le 10:30 ET della sessione successiva.",
+      "rationale": "Chi assorbe ordini insensibili al prezzo chiede un premio che si riassorbe quando la pressione finisce. Tuzun descrive reazioni di prezzo legate al ribilanciamento; Dobi e Avellaneda documentano costi di slippage per i fondi, coerenti con esecuzioni a prezzi sfavorevoli. Se invece l'ultima ora incorpora informazione (come suggeriscono Jain et al. per una parte dell'amplificazione), l'inversione non dovrebbe comparire.",
+      "activation_conditions": "Giorni nei quintili estremi di |r_pre| o di D_est, con sessione successiva completa.",
+      "independent_variables": [
+        "r_last: rendimento 15:00–16:00 ET del giorno t",
+        "D_est del giorno t",
+        "Quintile di |r_pre| del giorno t"
+      ],
+      "dependent_variable": "r_next: rendimento dalle 16:00 ET del giorno t alle 10:30 ET del giorno di negoziazione successivo (comprende la notte del CFD)",
+      "market": "US500 e USTEC",
+      "time_window": "Dalle 16:00 ET del giorno t alle 10:30 ET del giorno t+1",
+      "expected_effect": "Relazione negativa tra r_last e r_next più marcata nei giorni di grande fabbisogno stimato che nei giorni normali.",
+      "null_hypothesis": "La relazione tra r_last e r_next nei giorni di grande fabbisogno non è diversa da quella dei giorni con |r_pre| nei quintili centrali.",
+      "control_group": "Giorni con |r_pre| nei quintili centrali. Finestra placebo: rendimento 14:00–15:00 ET del giorno t messo in relazione con r_next.",
+      "confounders": [
+        "Dati macro USA delle 8:30 ET e alle 10:00 ET",
+        "Risultati societari dopo la chiusura (rilevanti soprattutto per USTEC)",
+        "Tendenza generale all'inversione overnight, indipendente dagli ETF a leva",
+        "Movimenti dei mercati asiatici ed europei durante la notte"
+      ],
+      "invalidation": [
+        "Nessuna differenza nella relazione fra giorni estremi e giorni normali",
+        "Inversione della stessa forza nella finestra placebo",
+        "Continuazione stabile, invece di inversione, in più sottoperiodi"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "M5 per gli intervalli; dati giornalieri per selezionare i giorni",
+        "datasets": [
+          "Storico M1/M5 del broker MT5",
+          "Calendario macro (fonti ufficiali gratuite)",
+          "Calendario delle trimestrali Nasdaq-100 (fonti gratuite o a pagamento)"
+        ],
+        "conditions": [
+          "Orari in ET con conversione dell'ora legale",
+          "Esclusione dei giorni prima di festività USA o di sessioni ridotte",
+          "Soglie dei quintili solo con dati passati"
+        ],
+        "horizon": "Massimo storico disponibile, idealmente almeno 5 anni",
+        "metrics": [
+          "Coefficiente di r_next su r_last per gruppo",
+          "Differenza fra gruppi con intervalli bootstrap",
+          "Rendimento medio di r_next condizionato al segno di r_last nei giorni estremi"
+        ],
+        "sample_size": "I due quintili estremi contano circa 100 giorni l'anno (circa 50 per quintile): con 5 anni circa 500 eventi.",
+        "baseline_comparison": "La stessa relazione nei giorni con quintili centrali e nella finestra placebo.",
+        "robustness": [
+          "Fine finestra alle 9:45 o alle 12:00 ET invece che alle 10:30",
+          "Esclusione dei giorni con dati macro alle 8:30 ET",
+          "Analisi separata dei giorni di rialzo e di ribasso",
+          "Sottoperiodi"
+        ],
+        "bias_controls": [
+          "Nessuna informazione del giorno t+1 usata per classificare il giorno t",
+          "Varianti dichiarate in anticipo e corrette per test multipli",
+          "Periodo out-of-sample separato"
+        ],
+        "costs_impact": "Il test attraversa la notte: vanno inclusi lo swap overnight del CFD e l'allargamento dello spread dopo la chiusura cash e all'apertura. I gap di apertura possono rendere irrealistiche le uscite a prezzo prefissato."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_last",
+            "role": "independent",
+            "definition": "Rendimento 15:00–15:59 ET del giorno t"
+          },
+          {
+            "name": "D_est",
+            "role": "independent",
+            "definition": "Fabbisogno stimato di ribilanciamento del giorno t (vedi H1)"
+          },
+          {
+            "name": "r_next",
+            "role": "dependent",
+            "definition": "Rendimento dalle 16:00 ET di t alle 10:30 ET del giorno di negoziazione successivo"
+          },
+          {
+            "name": "abs_q",
+            "role": "filter",
+            "definition": "Quintile di |r_pre| calcolato sui 250 giorni precedenti"
+          },
+          {
+            "name": "macro_830",
+            "role": "control",
+            "definition": "1 se alle 8:30 ET del giorno t+1 è prevista una pubblicazione macro principale"
+          }
+        ],
+        "timeframe": "M5",
+        "conditions": [
+          "Sessione successiva completa",
+          "Orari convertiti da ET all'ora del server"
+        ],
+        "events": [
+          {
+            "name": "Chiusura dopo un giorno di grande movimento",
+            "rule": "Giorno t di negoziazione NYSE con |r_pre| alle 15:00 ET oltre l'80° percentile dei 250 giorni precedenti. La misura va dalle 16:00 ET di t alle 10:30 ET del successivo giorno di negoziazione NYSE."
+          }
+        ],
+        "horizon": "Tutto lo storico disponibile (minimo 3 anni)",
+        "control_groups": [
+          "Giorni con |r_pre| nei quintili centrali",
+          "Finestra placebo 14:00–15:00 ET"
+        ],
+        "datasets": [
+          "Storico M1/M5 del broker MT5",
+          "Calendario macro"
+        ],
+        "expected_behavior": "Se la pressione è temporanea, nei giorni estremi il coefficiente di r_next su r_last è negativo e più basso che nei giorni di controllo.",
+        "metrics": [
+          "Coefficiente per gruppo",
+          "Differenza fra gruppi",
+          "Rendimento medio condizionato"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi intraday M1 di US500 e USTEC",
+        "sources": "Storico del broker MT5; fornitori di dati su futures e indici USA",
+        "cost": "mixed",
+        "granularity": "M1",
+        "history_depth": "Broker: spesso pochi anni di M1; fornitori a pagamento: molti anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Prezzi e orari dipendono dal broker; spread variabili vicino alla chiusura cash; serve una conversione oraria corretta con l'ora legale."
+      },
+      {
+        "data": "NAV, leva e azioni in circolazione dei principali ETF a leva e inversi su S&P 500 e Nasdaq-100",
+        "sources": "Siti degli emittenti (es. ProShares), prospetti; database a pagamento per lo storico completo",
+        "cost": "mixed",
+        "granularity": "Giornaliera",
+        "history_depth": "Da verificare: lo storico completo gratuito non è garantito",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Serve a stimare D_est e i flussi (creazioni e riscatti). È un dato esterno a MT5 e va importato."
+      },
+      {
+        "data": "Calendario NYSE (festività, chiusure anticipate) e calendario FOMC",
+        "sources": "NYSE e Federal Reserve (pubblicati in anticipo)",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "yes",
+        "mt5_live": "partial",
+        "limitations": "Va mantenuto aggiornato a mano o con un file importato."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Ivanov e Lenkey (Federal Reserve, 2014): i flussi di capitale riducono in modo sostanziale il bisogno di ribilanciare nei giorni di grandi rendimenti, fino al 74% in alcune stime per la leva +3; per la leva −1 i flussi potrebbero invece aggravarlo.",
+      "Jain et al.: l'effetto dipende da flussi e autocorrelazione; all'inizio della pandemia di COVID-19 si è osservata una moderazione della volatilità.",
+      "Lo stesso Tuzun ricorda che gli ETF a leva non hanno dimostrato di perturbare il mercato, pur potendo destabilizzarlo nelle fasi di alta volatilità."
+    ],
+    "data_limits": [
+      "Lo storico M1 dei broker è limitato e può differire tra broker.",
+      "Lo storico completo di NAV e azioni in circolazione degli ETF a leva può richiedere fonti a pagamento.",
+      "I prospetti non indicano l'ora del ribilanciamento: la finestra 15:00–16:00 ET è un'assunzione basata su studi."
+    ],
+    "assumptions": [
+      "Il ribilanciamento avviene soprattutto nell'ultima ora; i prospetti letti non lo documentano.",
+      "Le controparti degli swap riversano la copertura sul mercato nello stesso intervallo.",
+      "Il patrimonio degli ETF a leva è abbastanza grande rispetto ai volumi di chiusura; per il 2026 il dato non è documentato."
+    ],
+    "competing_mechanisms": [
+      "Copertura gamma dei dealer di opzioni (anche a scadenza giornaliera) nello stesso verso del movimento",
+      "Aste di chiusura e ordini MOC dei fondi indicizzati",
+      "Momentum intraday generale",
+      "Ribilanciamenti di strategie a volatilità target e di CTA"
+    ],
+    "decay_risk": "Se il mercato anticipa i flussi o se i gestori distribuiscono il ribilanciamento nella giornata, l'effetto in chiusura si riduce; la crescita del patrimonio dei prodotti a leva lo aumenterebbe. Le stime quantitative di Tuzun si riferiscono al 2008–2011 e non sono necessariamente valide oggi.",
+    "backtest_useless_if": [
+      "Lo storico M1 copre meno di 2-3 anni o ha buchi nell'ultima ora.",
+      "Gli spread del CFD nell'ultima ora sono dello stesso ordine dei movimenti attesi.",
+      "Non si separano i giorni FOMC e di scadenza, che dominano i quintili estremi."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 7,
+      "rationale": "Il ribilanciamento giornaliero discende dall'obiettivo dichiarato nei prospetti 2026, ma orario e modalità sono discrezionali e i flussi possono ridurlo."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Avviene ogni giorno di negoziazione; l'entità dipende dal movimento del giorno."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Le stime storiche (2011) indicano flussi rilevanti nell'ultima ora, ma la dimensione attuale non è documentata e uno studio Fed ne ridimensiona l'impatto."
+    },
+    "timing_predictability": {
+      "score": 6,
+      "rationale": "La finestra verso la chiusura è indicata da studi, non dai prospetti; la data è certa (ogni giorno), l'orario esatto no."
+    },
+    "direction_predictability": {
+      "score": 6,
+      "rationale": "Il verso segue il movimento del giorno (inferenza aritmetica), ma creazioni e riscatti possono compensarlo o invertirlo."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Tre prospetti primari aggiornati e quattro studi (due della Federal Reserve) con conclusioni discordanti."
+    },
+    "data_availability": {
+      "score": 6,
+      "rationale": "US500 e USTEC M1 sono su MT5, ma con storico breve; i dati sui fondi vanno importati."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi e finestre sono definiti dal calendario e dall'orario; serve solo la conversione corretta dei fusi orari."
+    }
+  },
+  "scientific_status": "documented"
+}

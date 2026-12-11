@@ -25,6 +25,8 @@ const USE_NAV: NavItem[] = [
   { label: 'Calendario', path: '/student/calendario', icon: 'CalendarDays' },
   { label: 'Progressi', path: '/student/progressi', icon: 'TrendingUp' },
   { label: 'Quant-Brain', shortLabel: 'Quant', path: '/student/spacequant', icon: 'QuantBrain' },
+  // Visibile solo a chi rientra nel pubblico scelto dall'admin (research_has_access).
+  { label: 'Institutional Research', shortLabel: 'Research', path: '/student/research', icon: 'Library' },
 ]
 const USE_MOBILE_PRIMARY = ['/student', '/student/corsi', '/student/chat', '/student/live']
 
@@ -52,6 +54,7 @@ const MANAGE_BY_ROLE: Record<UserRole, NavItem[]> = {
     { label: 'Segnalazioni', shortLabel: 'Segnal.', path: '/admin/segnalazioni', icon: 'AlertTriangle' },
     { label: 'Statistiche', shortLabel: 'Stats', path: '/admin/statistiche', icon: 'BarChart3' },
     { label: 'Canali', path: '/admin/chat', icon: 'MessageCircle' },
+    { label: 'Research', path: '/admin/research', icon: 'Library' },
   ],
 }
 

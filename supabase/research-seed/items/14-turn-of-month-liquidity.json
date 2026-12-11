@@ -1,0 +1,323 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Effetto di fine/inizio mese spiegato con i bisogni di liquidità per pagamenti periodici (pensioni, distribuzioni) e con il ciclo di regolamento; distinto dal ribilanciamento verso l'asset allocation strategica e dal ribilanciamento degli indici obbligazionari."
+  },
+  "title": "Turn-of-month e bisogni di liquidità istituzionali: pagamenti di fine mese e ciclo di regolamento",
+  "subtitle": "Pensioni pagate a cavallo del cambio mese, vendite che devono regolarsi in tempo (T+3, T+2, T+1) e il dibattito tra chi spiega l'effetto con i flussi e chi lo ridimensiona",
+  "summary": "Fondi pensione e altri istituzionali pagano prestazioni e distribuzioni a cavallo del cambio mese e, secondo parte della letteratura, vendono azioni nei giorni prima dell'ultima data utile di regolamento, con rendimenti deboli prima e forti dopo. Altri studi trovano l'effetto turn-of-month ma non lo collegano a volumi o flussi, per cui il meccanismo resta un'ipotesi da verificare.",
+  "executive_summary": "CalPERS, il fondo pensione dei dipendenti pubblici della California, paga le prestazioni all'inizio del mese per il mese precedente: nel calendario 2026 gli accrediti diretti cadono a cavallo del cambio mese (es. 30 gennaio, 27 febbraio, 1 aprile, 1 maggio, 1 giugno). Il working paper «Dash for Cash» (Rinne, Suominen, Vaittinen, marzo 2015; versione pubblicata con Etula sulla Review of Financial Studies nel 2020) sostiene che i pagamenti di fine mese obbligano gli istituzionali a raccogliere liquidità vendendo titoli entro l'ultimo giorno che consente il regolamento a fine mese (T-3 con il regolamento a tre giorni dell'epoca): i rendimenti dei cinque giorni prima di T-3 risultano negativi e quelli dei tre giorni successivi positivi, con inversioni in tutti i 24 mercati esaminati (significative in 18). Un job market paper del 2024 (Graziani) collega ai pagamenti pensionistici un'inversione mensile dell'S&P 500 e riporta, su dati ANcerno, che i fondi pensione sono venditori netti a fine mese.\n\nLa letteratura che ridimensiona: McConnell e Xu (working paper 2006) confermano che l'effetto turn-of-month (dall'ultimo giorno di borsa del mese ai tre giorni successivi) concentra tutto l'extra-rendimento azionario USA, ma non trovano che dipenda da pressione in acquisto misurata con volumi e flussi netti verso i fondi azionari. Nessuna fonte letta quantifica direttamente i flussi in vendita dei fondi pensione su dati recenti.\n\nIl punto più utile per un test è il ciclo di regolamento, che è documentato: negli USA T+2 da settembre 2017 e T+1 dal 28 maggio 2024; nell'UE oggi T+2 e T+1 dall'11 ottobre 2027. Se il meccanismo «dash for cash» è corretto, il giorno-perno delle vendite dovrebbe spostarsi da T-3 a T-2 e poi a T-1: un'ipotesi falsificabile su US500, e un test fuori campione già fissato nel calendario per GER40/EU50 dopo ottobre 2027.",
+  "canonical_en": "Pension funds and other institutions that pay benefits and distributions around the turn of the month must raise cash by selling securities before the last settlement date that delivers funds by month-end (T-3, T-2 or T-1 depending on the settlement cycle), followed by reinvestment at the start of the month.",
+  "keywords": ["turn-of-month", "dash for cash", "pagamenti pensionistici", "ciclo di regolamento", "T+1", "liquidità di fine mese", "inversione di rendimento", "US500"],
+  "classification": {
+    "primary_mechanism": "liquidity_inventory",
+    "mechanisms": ["liquidity_inventory", "settlement_rollover"],
+    "participants": ["pension_funds", "asset_managers"],
+    "markets": ["equity_indices"],
+    "constraints": ["contractual", "regulatory", "operational"],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Fondi pensione a prestazione definita che pagano pensioni mensili (es. CalPERS), fondi comuni che pagano distribuzioni, altri istituzionali con uscite di cassa a fine mese; dal lato opposto pensionati e risparmiatori che reinvestono a inizio mese.",
+    "obligation_or_incentive": "Obbligo contrattuale di pagare prestazioni in date fisse (CalPERS: pagamento all'inizio del mese per il mese precedente) e obbligo regolamentare sul ciclo di regolamento delle compravendite (USA T+1 dal 28/5/2024; UE T+2 fino all'11/10/2027, poi T+1). Non esiste un obbligo di vendere azioni: il fondo può usare liquidità, cedole o altre attività; la vendita di azioni prima di fine mese è un comportamento osservato da alcuni studi, non un obbligo.",
+    "why_it_exists": "Le uscite di cassa periodiche richiedono liquidità disponibile alla data di pagamento; con regolamento a k giorni, una vendita deve essere eseguita almeno k giorni di borsa prima della data in cui serve il contante. Secondo il WP «Dash for Cash», senza sufficiente capitale speculativo che assorba queste vendite i prezzi si comprimono temporaneamente e poi rientrano.",
+    "activation_conditions": "Ogni fine mese; intensità attesa maggiore quando i pagamenti sono elevati e gli intermediari hanno meno capacità di assorbire flussi (gli autori del WP osservano che gli istituzionali tendono a ridurre il rischio vicino al fine mese).",
+    "timing": "Vendite attese nei giorni precedenti l'ultima data utile di regolamento (T-3 con T+3, che diventa T-2 con T+2 e T-1 con T+1, dove T è l'ultimo giorno di borsa del mese); pagamenti a cavallo del cambio mese; reinvestimento nei primi giorni del mese.",
+    "exposure_to_adjust": "Riduzione temporanea delle posizioni in titoli liquidi (azioni large cap, secondo Graziani soprattutto componenti dell'S&P 500) per generare contante.",
+    "market_pressure": "Pressione in vendita sugli indici azionari nei giorni prima del giorno-perno di regolamento e pressione in acquisto (reinvestimenti, afflussi) a inizio mese.",
+    "capital_involved": "Non documentato nelle fonti lette per i flussi in vendita; il WP «Dash for Cash» parla di «potentially billions of dollars» al mese senza una stima puntuale nel passaggio letto.",
+    "opposing_flows": "Afflussi a inizio mese (contributi pensionistici, reinvestimento di pensioni e dividendi), ribilanciamenti di fine mese in direzione opposta, market maker e operatori che anticipano il pattern, acquisti di window dressing a fine trimestre.",
+    "statements": [
+      {"text": "CalPERS paga le prestazioni all'inizio del mese per il mese precedente; nel calendario 2026 gli accrediti diretti cadono a cavallo del cambio mese.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Il WP «Dash for Cash» documenta inversioni dei rendimenti dell'indice USA attorno a T-3, l'ultimo giorno di regolamento che garantisce liquidità per le distribuzioni di fine mese, e inversioni simili in 24 mercati (significative in 18).", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S2"},
+      {"text": "Secondo lo stesso WP le inversioni sono più forti dove la proprietà dei fondi comuni è maggiore e negli USA si sono rafforzate nel tempo.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S2"},
+      {"text": "Graziani (2024) riporta che i plan sponsor pensionistici risultano venditori netti a fine mese nei dati ANcerno e che il rendimento di fine mese dell'S&P 500 è correlato negativamente con quello del mese successivo (campione 1975-2019).", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
+      {"text": "McConnell e Xu trovano che l'effetto turn-of-month non è spiegato da pressione in acquisto misurata con volumi e flussi netti verso i fondi azionari.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
+      {"text": "Negli USA il ciclo di regolamento T+1 si applica alle operazioni dal 28 maggio 2024.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S5"},
+      {"text": "Negli USA il ciclo T+2 era operativo dal settembre 2017 (FINRA, 6 settembre 2017).", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S6"},
+      {"text": "Nell'UE le operazioni in ambito sono oggi regolate entro T+2 e dall'11 ottobre 2027 entro T+1.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S7"},
+      {"text": "Se il meccanismo dipende dal regolamento, il giorno-perno delle vendite dovrebbe spostarsi da T-3 a T-2 (USA da fine 2017) e a T-1 (USA da giugno 2024; UE da fine 2027).", "nature": "osservato", "basis": "inferenza_teorica", "source_ref": ""},
+      {"text": "Lo spostamento del giorno-perno può essere verificato su US500 con dati D1 e, fuori campione, su GER40/EU50 dopo l'11 ottobre 2027.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Pagamenti pensionistici concentrati a cavallo del cambio mese (CalPERS; WP «Dash for Cash», figura sulle date di pagamento dei grandi piani pubblici USA).",
+      "Rendimenti azionari più alti nei giorni attorno al cambio mese (McConnell-Xu, Dash for Cash).",
+      "Rendimenti deboli prima della data di regolamento utile e inversione successiva (Dash for Cash; inversione mensile in Graziani)."
+    ],
+    "conflicting_behaviors": [
+      "McConnell e Xu non trovano un legame tra effetto turn-of-month e volumi o flussi verso i fondi azionari.",
+      "Graziani colloca la finestra rilevante dal quarto venerdì all'ultimo giorno di borsa e un'inversione sul mese successivo, mentre il WP «Dash for Cash» lavora su finestre di pochi giorni attorno a T-3: orizzonti diversi per lo stesso meccanismo dichiarato."
+    ],
+    "notes": "Le fonti accademiche lette sono working paper (Dash for Cash 2015, Graziani 2024, McConnell-Xu 2006); per la versione pubblicata di Dash for Cash (RFS 2020) e di McConnell-Xu (FAJ 2008) non è stato letto il testo definitivo. Le date dei cicli di regolamento sono documentate da fonti ufficiali o istituzionali (investor.gov della SEC, FINRA, AMF). Il ciclo di regolamento del Regno Unito non è documentato nelle fonti lette."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://news.calpers.ca.gov/2026-retirement-check-paydays/",
+      "publisher": "CalPERS (California Public Employees' Retirement System)",
+      "title": "2026 Retirement Check Paydays",
+      "published": "",
+      "version": "Calendario 2026",
+      "section": "2026 Paydays",
+      "excerpt": "Benefits are paid at the beginning of the month for the previous month’s benefits.",
+      "relevance": "Fonte primaria sulle date di pagamento di un grande fondo pensione: accrediti diretti 2026 a cavallo del cambio mese (30/1, 27/2, 1/4, 1/5, 1/6, 1/7, 31/7, 1/9, 1/10, 30/10, 1/12, 4/1/2027).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf",
+      "publisher": "Kalle Rinne, Matti Suominen, Lauri Vaittinen (University of Luxembourg, ORBilu)",
+      "title": "Dash for Cash: Month-End Liquidity Needs and the Predictability of Stock Returns",
+      "published": "15 March 2015",
+      "version": "Working paper (versione pubblicata: Etula, Rinne, Suominen, Vaittinen, Review of Financial Studies 2020, non letta)",
+      "section": "Abstract; Introduction",
+      "excerpt": "This paper uncovers strong return reversals in the US value weighted stock market index around the last monthly settlement day, T-3, which guarantees liquidity for month-end cash distributions.",
+      "relevance": "Collega l'effetto di fine mese ai pagamenti periodici e al ciclo di regolamento; evidenze internazionali (24 mercati, inclusi DAX e FTSE100 nel campione) e dati di trading istituzionale ANcerno 1999-2013.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://csef.it/wp-content/uploads/JMP_GG_02Nov2024.pdf",
+      "publisher": "Giuliano Graziani (Università Bocconi), ospitato da CSEF",
+      "title": "Time Series Reversal: An End-of-the-Month Perspective",
+      "published": "November 2, 2024",
+      "version": "Job market paper, non sottoposto a peer review",
+      "section": "Introduction; Table 8",
+      "excerpt": "Leveraging daily institutional trading data from the ANcerno dataset, I find evidence that pension plan sponsors are net sellers at the end of the month",
+      "relevance": "Evidenza recente che attribuisce ai pagamenti pensionistici un'inversione mensile dell'S&P 500 (rendimento dal quarto venerdì all'ultimo giorno di borsa vs mese successivo, campione 1975-2019) e vendite nette dei plan sponsor a fine mese.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://docs.lib.purdue.edu/ciberwp/43/",
+      "publisher": "John J. McConnell, Wei Xu (Purdue CIBER Working Papers)",
+      "title": "Equity Returns at the Turn of the Month",
+      "published": "1-1-2006",
+      "version": "Tech Report Number 2006-003 (abstract)",
+      "section": "Abstract",
+      "excerpt": "Additionally, the effect is not due to month-end buying pressure as measured by trading volume and net funds flow to equity mutual funds.",
+      "relevance": "Conferma l'effetto turn-of-month (ultimo giorno di borsa + tre giorni) su dati USA 1987-2005 ma ridimensiona la spiegazione basata sui flussi: nessun legame con volumi e flussi netti verso i fondi azionari.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin",
+      "publisher": "U.S. Securities and Exchange Commission, Office of Investor Education and Advocacy (Investor.gov)",
+      "title": "New “T+1” Settlement Cycle – What Investors Need To Know: Investor Bulletin",
+      "published": "",
+      "version": "",
+      "section": "When Will “T+1” start?",
+      "excerpt": "The new “T+1” settlement cycle will apply to all applicable securities transactions occurring on or after May 28, 2024",
+      "relevance": "Data ufficiale del passaggio USA a T+1: definisce il cambio di regime usato nelle ipotesi.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://syndication.finra.org/content/t2-here",
+      "publisher": "FINRA",
+      "title": "T+2 Is Here",
+      "published": "6 September, 2017",
+      "version": "",
+      "section": "",
+      "excerpt": "T+2—the new, and shorter, standard settlement cycle for securities transactions in the U.S.—is now a reality.",
+      "relevance": "Documenta l'entrata in vigore del ciclo USA T+2 a inizio settembre 2017 (la data esatta di prima applicazione non è indicata nel testo letto).",
+      "role": "context"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.amf-france.org/en/news-publications/depth/settlement-cycle-t1",
+      "publisher": "Autorité des marchés financiers (AMF)",
+      "title": "Transition to T+1 settlement of transactions",
+      "published": "",
+      "version": "",
+      "section": "What is the move to T+1?; Timeline",
+      "excerpt": "From 11 October 2027, the settlement of the transactions in scope will happen no later than on the following business day after the trading (T+1).",
+      "relevance": "Documenta il ciclo UE attuale (T+2) e il passaggio a T+1 dall'11 ottobre 2027 (Regolamento (UE) 2025/2075): cambio di regime futuro utilizzabile come test fuori campione su GER40/EU50.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Spostamento del giorno-perno di fine mese su US500 con il ciclo di regolamento",
+      "description": "Si definisce il giorno-perno P come l'ultimo giorno di borsa la cui vendita si regola entro l'ultimo giorno di borsa del mese T: P = T-3 con T+3 (fino ad agosto 2017), P = T-2 con T+2 (ottobre 2017 - aprile 2024), P = T-1 con T+1 (da giugno 2024). L'ipotesi è che il rendimento dei 5 giorni prima di P sia inferiore alla media, quello dei 3 giorni da P in poi superiore, e che le due finestre siano correlate negativamente; soprattutto, che il pattern segua P quando cambia il regime invece di restare ancorato a T-3.",
+      "rationale": "Se le vendite servono a disporre di contante per i pagamenti a cavallo del cambio mese, devono essere eseguite entro l'ultima data che consente il regolamento: accorciando il ciclo, la pressione in vendita dovrebbe spostarsi più vicino alla fine del mese.",
+      "activation_conditions": "Ogni mese; regimi definiti dal ciclo di regolamento USA documentato; mesi di transizione (settembre 2017, maggio 2024) esclusi.",
+      "independent_variables": ["Regime di regolamento (T+3, T+2, T+1)", "Posizione del giorno rispetto a P (finestra pre: P-5..P-1; finestra post: P..P+2)", "Rendimento della finestra pre"],
+      "dependent_variable": "Rendimento cumulato di US500 nella finestra post (P..P+2) e differenza post meno pre.",
+      "market": "US500 (verifica secondaria su US30 e USTEC)",
+      "time_window": "Dal 5° giorno di borsa prima di P al 2° giorno dopo P, ogni mese",
+      "expected_effect": "Finestra pre con rendimento medio inferiore a quello di finestre di uguale lunghezza nella prima metà del mese; finestra post superiore; correlazione pre-post negativa; in ciascun regime l'effetto è più forte attorno al proprio P che attorno a T-3.",
+      "null_hypothesis": "I rendimenti delle finestre definite su P non differiscono da quelli di finestre di controllo e il pattern non si sposta con il regime di regolamento.",
+      "control_group": "Finestre di 5 e 3 giorni nei giorni di borsa 5-12 del mese; nello stesso regime, finestre costruite su un perno sbagliato (T-3 quando il regime è T+1 e viceversa).",
+      "confounders": ["Effetto turn-of-month generico (T..T+3)", "Ribilanciamenti di fine mese dei portafogli bilanciati", "Ribilanciamento mensile degli indici obbligazionari", "Payroll USA del primo venerdì del mese", "Riunioni FOMC e scadenze di opzioni", "Window dressing di fine trimestre"],
+      "invalidation": ["Pattern presente con la stessa intensità attorno a T-3 in tutti i regimi (nessuno spostamento)", "Finestra pre non inferiore alle finestre di controllo nel periodo 2017-2026", "Correlazione pre-post non negativa", "Effetto interamente spiegato dal turn-of-month T..T+3 senza ruolo di P"],
+      "test_plan": {
+        "instruments": ["US500", "US30", "USTEC"],
+        "timeframe": "D1",
+        "datasets": ["Storico D1 broker MT5", "Serie giornaliere S&P 500 da fonte esterna per gli anni precedenti al CFD", "Calendario festività NYSE"],
+        "conditions": ["P calcolato solo dal calendario di borsa e dal regime di regolamento", "Esclusione dei mesi di transizione (settembre 2017, maggio 2024)", "Esclusione dei giorni a orario ridotto"],
+        "horizon": "Almeno dal 2000 per avere il regime T+3; regime T+2 ottobre 2017 - aprile 2024 (79 mesi); regime T+1 da giugno 2024 (30 mesi a novembre 2026)",
+        "metrics": ["Rendimento medio pre e post per regime", "Correlazione pre-post con intervallo bootstrap", "Differenza tra effetto su P e su perno sbagliato", "Percentuale di mesi con pre negativo"],
+        "sample_size": "Un evento al mese: 79 mesi in T+2 e 30 in T+1 al novembre 2026; il regime T+1 è ancora piccolo e il test va ripetuto con l'aumento del campione.",
+        "baseline_comparison": "Distribuzione dei rendimenti di finestre di uguale lunghezza in giorni del mese scelti a caso (bootstrap a blocchi).",
+        "robustness": ["Lunghezza delle finestre 3/5/7 giorni dichiarata prima", "Esclusione di dicembre e dei mesi di fine trimestre", "Esclusione di periodi di crisi (2008, marzo 2020)", "Rendimenti in eccesso rispetto al tasso a breve"],
+        "bias_controls": ["Definizione di P fissata ex ante dalle date di regolamento, non dai dati", "Nessuna ottimizzazione delle finestre sul campione T+1", "Correzione per test multipli sulle varianti", "Rapportare anche i risultati negativi"],
+        "costs_impact": "Finestre di 3-5 giorni implicano swap overnight sui CFD su indici e spread a ogni entrata/uscita; l'ampiezza dell'effetto per finestra va stimata nel test e confrontata con i costi reali del broker (non è stata ripresa dagli studi in questa scheda)."
+      },
+      "spacequant_spec": {
+        "markets": ["US500", "US30", "USTEC"],
+        "variables": [
+          {"name": "settlement_regime", "role": "filter", "definition": "T+3 fino ad agosto 2017; T+2 da ottobre 2017 ad aprile 2024; T+1 da giugno 2024; settembre 2017 e maggio 2024 esclusi."},
+          {"name": "pivot_day", "role": "independent", "definition": "P = T-k, con T ultimo giorno di borsa NYSE del mese e k = 3, 2, 1 secondo il regime."},
+          {"name": "ret_pre", "role": "independent", "definition": "Rendimento cumulato di US500 nei giorni di borsa P-5..P-1."},
+          {"name": "ret_post", "role": "dependent", "definition": "Rendimento cumulato di US500 nei giorni di borsa P..P+2."},
+          {"name": "ret_wrong_pivot", "role": "control", "definition": "Stessa costruzione con perno fisso a T-3 in tutti i regimi."}
+        ],
+        "timeframe": "D1",
+        "conditions": ["Calendario NYSE", "Mesi di transizione esclusi", "Giorni a orario ridotto esclusi"],
+        "events": [
+          {"name": "Ultimo giorno di borsa del mese (T)", "rule": "Ultimo giorno di apertura NYSE del mese di calendario."},
+          {"name": "Giorno-perno di regolamento (P)", "rule": "T-3 giorni di borsa per i mesi fino ad agosto 2017; T-2 da ottobre 2017 ad aprile 2024; T-1 da giugno 2024."}
+        ],
+        "horizon": "Dal 2000 (o massima profondità) a oggi",
+        "control_groups": ["Finestre nei giorni 5-12 del mese", "Perno sbagliato (T-3 fisso)"],
+        "datasets": ["Storico D1 broker MT5", "Serie giornaliere S&P 500 esterne", "Calendario NYSE"],
+        "expected_behavior": "Rendimenti deboli nei 5 giorni prima di P e più forti da P in poi, con il pattern che si sposta insieme a P al cambiare del ciclo di regolamento.",
+        "metrics": ["Rendimento medio pre/post per regime", "Correlazione pre-post", "Differenza vs perno sbagliato"]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "GER40 ed EU50: perno T-2 oggi e test fuori campione dopo il passaggio UE a T+1 (11 ottobre 2027)",
+      "description": "Con il ciclo UE T+2 il perno atteso per GER40/EU50 è T-2; dall'11 ottobre 2027 diventa T-1. Si stima oggi il pattern pre/post attorno a T-2 su GER40 ed EU50 e si registra in anticipo la previsione per il periodo successivo all'11 ottobre 2027: il pattern dovrebbe spostarsi su T-1. UK100 viene analizzato come mercato aggiuntivo solo dopo aver verificato il suo ciclo di regolamento, non documentato nelle fonti lette.",
+      "rationale": "Il WP «Dash for Cash» riporta inversioni attorno alla data di regolamento in 24 mercati, inclusi DAX e FTSE100 nel campione; il cambio di regime UE è una data nota in anticipo, quindi permette un test realmente fuori campione.",
+      "activation_conditions": "Ogni mese; regime UE T+2 fino all'11 ottobre 2027 e T+1 dopo; ottobre 2027 trattato come mese di transizione.",
+      "independent_variables": ["Regime di regolamento UE", "Finestra pre (P-5..P-1) e post (P..P+2) con P = T-2 o T-1", "Rendimento US500 nella stessa finestra (controllo per il contagio dagli USA)"],
+      "dependent_variable": "Rendimento cumulato del GER40 (e dell'EU50) nella finestra post e differenza post meno pre.",
+      "market": "GER40, EU50 (UK100 dopo verifica del ciclo di regolamento)",
+      "time_window": "Dal 5° giorno di borsa prima di P al 2° giorno dopo P, ogni mese (calendario Xetra/Eurex)",
+      "expected_effect": "Finestra pre inferiore alla media e post superiore attorno a T-2 nel regime attuale; dopo l'11 ottobre 2027 spostamento del pattern su T-1.",
+      "null_hypothesis": "Nessuna differenza tra finestre pre/post definite su P e finestre di controllo; nessuno spostamento dopo il passaggio a T+1.",
+      "control_group": "Finestre nei giorni 5-12 del mese; perno sbagliato (T-3); stessa analisi su US500 per separare l'effetto locale da quello importato dagli USA.",
+      "confounders": ["Contagio dei movimenti USA (perno USA T-1 dal 2024)", "Scadenze mensili Eurex (terzo venerdì)", "Stagionalità degli stacchi dei dividendi e differenze tra indici di prezzo e total return", "Flussi di ribilanciamento di fine mese", "Pagamenti pensionistici europei non documentati nelle fonti lette"],
+      "invalidation": ["Nessun pattern attorno a T-2 nel regime T+2", "Dopo ottobre 2027 il pattern resta su T-2 o scompare senza spostarsi", "Effetto completamente spiegato dai rendimenti US500 nella stessa finestra"],
+      "test_plan": {
+        "instruments": ["GER40", "EU50", "UK100", "US500 (controllo)"],
+        "timeframe": "D1",
+        "datasets": ["Storico D1 broker MT5", "Serie giornaliere DAX ed Euro Stoxx 50 da fonti esterne", "Calendari di borsa Xetra/Eurex e LSE"],
+        "conditions": ["Previsione per il periodo post-ottobre 2027 registrata prima di osservare i dati", "Mesi di transizione esclusi", "UK100 incluso solo dopo verifica documentale del suo ciclo di regolamento"],
+        "horizon": "In campione: massima storia disponibile fino a settembre 2027; fuori campione: da novembre 2027, almeno 24 mesi",
+        "metrics": ["Rendimento medio pre/post", "Correlazione pre-post", "Differenza tra perno corretto e sbagliato", "Confronto prima/dopo l'11 ottobre 2027"],
+        "sample_size": "12 eventi l'anno per mercato; il test fuori campione richiede almeno 2 anni (24 eventi) per una prima lettura, con bassa potenza statistica.",
+        "baseline_comparison": "Finestre casuali di uguale lunghezza nello stesso mese (bootstrap).",
+        "robustness": ["Finestre 3/5/7 giorni fissate a priori", "Esclusione dei mesi con forti eventi macro", "Rendimenti in euro e in dollari"],
+        "bias_controls": ["Ipotesi fuori campione fissata prima del cambio di regime", "Nessun adattamento delle finestre dopo aver visto i dati post-2027", "Correzione per test multipli tra mercati"],
+        "costs_impact": "Spread GER40/EU50 contenuti in orario di borsa; swap overnight su finestre di più giorni; eventuali differenze di orario tra CFD e chiusura dell'indice cash da allineare."
+      },
+      "spacequant_spec": {
+        "markets": ["GER40", "EU50", "UK100", "US500"],
+        "variables": [
+          {"name": "eu_settlement_regime", "role": "filter", "definition": "T+2 fino all'11 ottobre 2027 escluso; T+1 dall'11 ottobre 2027; ottobre 2027 escluso come transizione."},
+          {"name": "pivot_day_eu", "role": "independent", "definition": "P = T-2 (regime T+2) o T-1 (regime T+1), con T ultimo giorno di apertura Xetra del mese."},
+          {"name": "ret_pre", "role": "independent", "definition": "Rendimento cumulato del GER40 nei giorni di borsa P-5..P-1."},
+          {"name": "ret_post", "role": "dependent", "definition": "Rendimento cumulato del GER40 nei giorni di borsa P..P+2."},
+          {"name": "us500_same_window", "role": "control", "definition": "Rendimento di US500 nelle stesse date di calendario."}
+        ],
+        "timeframe": "D1",
+        "conditions": ["Calendario Xetra", "UK100 solo dopo verifica del ciclo di regolamento"],
+        "events": [
+          {"name": "Ultimo giorno di borsa Xetra del mese (T)", "rule": "Ultimo giorno di apertura Xetra del mese di calendario."},
+          {"name": "Giorno-perno UE (P)", "rule": "T-2 giorni di borsa fino a settembre 2027; T-1 giorni di borsa da novembre 2027."}
+        ],
+        "horizon": "Storia disponibile fino a settembre 2027 + fuori campione da novembre 2027",
+        "control_groups": ["Finestre nei giorni 5-12 del mese", "Perno sbagliato T-3", "US500 nelle stesse date"],
+        "datasets": ["Storico D1 broker MT5", "Serie esterne DAX/Euro Stoxx 50", "Calendari Xetra e LSE"],
+        "expected_behavior": "Pattern pre negativo/post positivo attorno a T-2 oggi e attorno a T-1 dopo l'11 ottobre 2027.",
+        "metrics": ["Rendimento medio pre/post per regime", "Correlazione pre-post", "Differenza vs perno sbagliato"]
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Inversione mensile di fine mese su US500 fuori dal campione originale (2020-2026)",
+      "description": "Graziani (2024) riporta, su dati 1975-2019, che il rendimento dell'S&P 500 dalla chiusura del quarto venerdì del mese alla chiusura dell'ultimo giorno di borsa è correlato negativamente con il rendimento del mese successivo. Si verifica la stessa relazione su US500 nel periodo gennaio 2020 - novembre 2026, non coperto dal campione dello studio, e si confronta con GER40 (lo studio indica una concentrazione sugli indici americani).",
+      "rationale": "Se la pressione in vendita di fine mese dei fondi pensione è temporanea, un fine mese più debole del normale dovrebbe essere seguito da un recupero nel mese successivo.",
+      "activation_conditions": "Ogni mese; rendimento di fine mese osservabile alla chiusura dell'ultimo giorno di borsa.",
+      "independent_variables": ["Rendimento di fine mese r_eom (chiusura del 4° venerdì → chiusura dell'ultimo giorno di borsa)"],
+      "dependent_variable": "Rendimento di US500 dalla chiusura dell'ultimo giorno di borsa del mese alla chiusura dell'ultimo giorno di borsa del mese successivo.",
+      "market": "US500 (confronto con GER40)",
+      "time_window": "Predittore: ultima settimana del mese; variabile dipendente: mese successivo",
+      "expected_effect": "Coefficiente negativo di r_eom sul rendimento del mese successivo anche nel periodo 2020-2026; relazione più debole o assente sul GER40.",
+      "null_hypothesis": "Nel periodo 2020-2026 il coefficiente di r_eom sul rendimento del mese successivo non è negativo.",
+      "control_group": "Rendimento di una finestra di uguale lunghezza a metà mese (es. dalla chiusura del 2° venerdì alla chiusura del 3° venerdì) usato come predittore alternativo.",
+      "confounders": ["Reversal generico di breve periodo non legato al calendario", "Volatilità elevata (2020, 2022) che domina un campione corto", "Effetto turn-of-month incluso nel mese successivo", "Eventi macro e FOMC"],
+      "invalidation": ["Coefficiente non negativo nel periodo 2020-2026", "Predittore di metà mese con lo stesso potere predittivo (assenza di specificità di fine mese)", "Risultato che dipende da 1-2 mesi estremi"],
+      "test_plan": {
+        "instruments": ["US500", "GER40"],
+        "timeframe": "D1 (aggregato a mensile)",
+        "datasets": ["Storico D1 broker MT5", "Serie giornaliere S&P 500 e DAX esterne", "Calendario NYSE e Xetra"],
+        "conditions": ["Il 4° venerdì è il quarto venerdì di calendario del mese; se festivo si usa la chiusura del giorno di borsa precedente", "Se il 4° venerdì coincide con l'ultimo giorno di borsa il predittore vale zero e il mese va segnalato"],
+        "horizon": "Gennaio 2020 - ultimo mese disponibile (circa 83 mesi a novembre 2026)",
+        "metrics": ["Coefficiente di regressione e t-stat Newey-West", "R2 fuori campione rispetto alla media storica", "Rendimento medio del mese successivo per segno di r_eom"],
+        "sample_size": "Circa 83 osservazioni mensili: campione piccolo, adatto solo a una verifica di direzione e non a stime precise.",
+        "baseline_comparison": "Previsione con la media storica dei rendimenti mensili e con il predittore di metà mese.",
+        "robustness": ["Esclusione del 2020", "Rendimenti in eccesso", "Definizione alternativa della finestra di fine mese (ultimi 5 giorni di borsa)"],
+        "bias_controls": ["Periodo di test non usato dallo studio originale", "Definizione della finestra presa dallo studio, non ottimizzata", "Nessun dato successivo alla chiusura dell'ultimo giorno nel predittore"],
+        "costs_impact": "Orizzonte mensile: costi di spread contenuti rispetto alla variabilità mensile, ma swap overnight su un mese intero di detenzione di un CFD su indice possono essere rilevanti."
+      },
+      "spacequant_spec": {
+        "markets": ["US500", "GER40"],
+        "variables": [
+          {"name": "r_eom", "role": "independent", "definition": "Rendimento dalla chiusura del 4° venerdì di calendario del mese (o giorno di borsa precedente se festivo) alla chiusura dell'ultimo giorno di borsa del mese."},
+          {"name": "r_next_month", "role": "dependent", "definition": "Rendimento dalla chiusura dell'ultimo giorno di borsa del mese alla chiusura dell'ultimo giorno di borsa del mese successivo."},
+          {"name": "r_midmonth", "role": "control", "definition": "Rendimento dalla chiusura del 2° venerdì alla chiusura del 3° venerdì dello stesso mese."}
+        ],
+        "timeframe": "D1",
+        "conditions": ["Periodo 2020-2026 (fuori dal campione 1975-2019 dello studio)"],
+        "events": [
+          {"name": "Quarto venerdì del mese", "rule": "Quarto venerdì di calendario del mese; se la borsa è chiusa, ultimo giorno di borsa precedente."},
+          {"name": "Ultimo giorno di borsa del mese", "rule": "Ultimo giorno di apertura NYSE (o Xetra per GER40) del mese di calendario."}
+        ],
+        "horizon": "Gennaio 2020 - oggi",
+        "control_groups": ["Predittore di metà mese", "Media storica"],
+        "datasets": ["Storico D1 broker MT5", "Serie giornaliere esterne"],
+        "expected_behavior": "Relazione negativa tra rendimento dell'ultima settimana del mese e rendimento del mese successivo su US500, più debole su GER40.",
+        "metrics": ["Coefficiente con errori Newey-West", "R2 fuori campione", "Rendimento medio condizionato al segno"]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {"data": "Prezzi giornalieri US500, US30, USTEC, GER40, EU50, UK100", "sources": "Storico del broker MT5; serie degli indici cash da fornitori gratuiti", "cost": "free", "granularity": "D1", "history_depth": "CFD: dipende dal broker; indici cash: decenni", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Differenze tra CFD (spesso basati su futures) e indice cash in orari e dividendi."},
+      {"data": "Calendari di borsa NYSE, Xetra, LSE", "sources": "Siti delle borse", "cost": "free", "granularity": "giornaliera", "history_depth": "Ricostruibili per decenni", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Gestire festività e giornate a orario ridotto."},
+      {"data": "Date dei cambi di ciclo di regolamento", "sources": "Investor.gov (SEC), FINRA, AMF/ESMA; per il Regno Unito da verificare", "cost": "free", "granularity": "evento", "history_depth": "2017, 2024, 2027", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "La data di avvio del T+2 USA non è indicata in modo esatto nella fonte letta: si escludono i mesi di transizione."},
+      {"data": "Calendari di pagamento di grandi fondi pensione", "sources": "Siti dei fondi (es. CalPERS)", "cost": "free", "granularity": "mensile", "history_depth": "Pochi anni pubblicati", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Copertura parziale del settore; utile come conferma qualitativa."},
+      {"data": "Flussi di trading istituzionali giornalieri", "sources": "ANcerno (usato dagli studi, non più diffuso pubblicamente secondo Graziani dopo il 2017)", "cost": "unknown", "granularity": "giornaliera", "history_depth": "non disponibile per gli anni recenti", "spacequant_usable": "no", "mt5_live": "no", "limitations": "Il canale dei flussi non può essere verificato direttamente: si testano solo le implicazioni di prezzo."}
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": ["McConnell e Xu non trovano legame tra effetto turn-of-month e volumi o flussi verso i fondi azionari.", "Gli studi a sostegno sono working paper; la quantificazione dei flussi pensionistici in vendita non è documentata nelle fonti lette."],
+    "data_limits": ["Regime T+1 USA ancora breve (circa 30 mesi a novembre 2026)", "Storico CFD spesso limitato a pochi anni", "Nessun accesso pubblico ai flussi istituzionali giornalieri"],
+    "assumptions": ["Le vendite per liquidità si concentrano nell'ultimo giorno utile di regolamento", "I fondi non anticipano sistematicamente le vendite di più giorni dopo il passaggio a T+1"],
+    "competing_mechanisms": ["Ribilanciamento di fine mese dei portafogli bilanciati", "Ribilanciamento mensile degli indici obbligazionari", "Window dressing di fine trimestre", "Afflussi da contributi pensionistici a inizio mese", "Payroll e altri dati macro di inizio mese"],
+    "decay_risk": "Un pattern di calendario molto noto può essere anticipato dagli operatori e spostarsi prima o attenuarsi; l'accorciamento del ciclo di regolamento e la maggiore gestione della liquidità (cash buffer, linee di credito) possono ridurre la necessità di vendere azioni a fine mese.",
+    "backtest_useless_if": ["Il campione del regime T+1 resta troppo piccolo per distinguere l'effetto dal rumore", "I costi di spread e swap superano l'effetto lordo per finestra", "Il CFD del broker non è allineato al calendario di borsa dell'indice"]
+  },
+  "scores": {
+    "obligation": {"score": 5, "rationale": "Pagamenti e cicli di regolamento sono obblighi documentati; la vendita di azioni per finanziarli è solo un comportamento osservato da alcuni studi."},
+    "recurrence": {"score": 9, "rationale": "Evento mensile con date determinabili dal calendario."},
+    "economic_relevance": {"score": 6, "rationale": "Pagamenti pensionistici rilevanti, ma i flussi in vendita sulle azioni non sono quantificati nelle fonti lette."},
+    "timing_predictability": {"score": 8, "rationale": "Giorno-perno calcolabile dal calendario di borsa e dal ciclo di regolamento, con cambi di regime noti in anticipo."},
+    "direction_predictability": {"score": 5, "rationale": "Direzione attesa chiara (debolezza prima del perno, recupero dopo), ma la spiegazione dei flussi è contestata da McConnell-Xu."},
+    "evidence_quality": {"score": 6, "rationale": "Regole e calendari da fonti ufficiali; evidenza di prezzo da working paper e job market paper, con una fonte che ridimensiona."},
+    "data_availability": {"score": 8, "rationale": "Dati giornalieri di indici e calendari gratuiti e profondi; mancano i flussi istituzionali."},
+    "automatability": {"score": 8, "rationale": "Eventi e finestre interamente deterministici e implementabili su D1."}
+  },
+  "scientific_status": "hypothesis"
+}

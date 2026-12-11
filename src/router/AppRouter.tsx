@@ -26,6 +26,8 @@ import StudentCalendario from '../pages/student/StudentCalendario'
 import StudentProgressi from '../pages/student/StudentProgressi'
 import StudentJournal from '../pages/student/StudentJournal'
 import StudentSpaceQuant from '../pages/student/StudentSpaceQuant'
+import StudentResearch from '../pages/student/StudentResearch'
+import StudentResearchDetail from '../pages/student/StudentResearchDetail'
 
 // Shared
 import ChatPage from '../pages/shared/ChatPage'
@@ -53,6 +55,7 @@ import AdminStatistiche from '../pages/admin/AdminStatistiche'
 import AdminChat from '../pages/admin/AdminChat'
 import AdminSegnalazioni from '../pages/admin/AdminSegnalazioni'
 import AdminProgramma from '../pages/admin/AdminProgramma'
+import AdminResearch from '../pages/admin/AdminResearch'
 
 function PrivateRoutes() {
   const { user } = useAuth()
@@ -80,6 +83,11 @@ function PrivateRoutes() {
         {/* Beta ristretta: accesso verificato dentro il componente stesso
             (solo admin + chi è abilitato in spacequant_access), non dal tier. */}
         <Route path="/student/spacequant" element={<StudentSpaceQuant />} />
+        {/* Institutional Research: accesso deciso dall'admin (research_config.audience),
+            verificato server-side da research_has_access() e dalla RLS. */}
+        <Route path="/student/research" element={<StudentResearch />} />
+        <Route path="/student/research/r/:articleId" element={<StudentResearchDetail />} />
+        <Route path="/student/research/:tab" element={<StudentResearch />} />
 
         {/* Student — riservate ai paganti: l'utente gratuito vede l'upsell */}
         <Route element={<RequireFullAccess />}>
@@ -120,6 +128,7 @@ function PrivateRoutes() {
           <Route path="/admin/utenti" element={<AdminUtenti />} />
           <Route path="/admin/contenuti" element={<AdminContenuti />} />
           <Route path="/admin/programma" element={<AdminProgramma />} />
+          <Route path="/admin/research" element={<AdminResearch />} />
           <Route path="/admin/statistiche" element={<AdminStatistiche />} />
           <Route path="/admin/segnalazioni" element={<AdminSegnalazioni />} />
           <Route path="/admin/chat" element={<AdminChat />} />

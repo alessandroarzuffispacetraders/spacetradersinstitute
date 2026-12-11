@@ -663,3 +663,25 @@ html.cinema-mode .nav-scope {
 .cal-next { background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)), #0a0e17; border: 1px solid rgba(124,187,208,0.28); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
 .cal-dot { width: 8px; height: 8px; border-radius: 9999px; animation: journey-ping 1.8s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .cal-dot { animation: none; } }
+
+/* ===== Institutional Research (pagine cinema, stile "quant") ===== */
+/* Card arrotondate come il resto della piattaforma (telefono e desktop);
+   da desktop bordi sottili e griglia. Font: quello della piattaforma. */
+.rq-num { font-variant-numeric: tabular-nums; }
+.rq-panel { background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)), #0a0e17; border: 1px solid rgba(255,255,255,0.08); border-radius: 1.25rem; }
+.rq-cell { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.875rem; }
+.rq-hair { border-color: rgba(124,187,208,0.12) !important; }
+.rq-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ist-text-dim); }
+.rq-row { transition: background 150ms ease; }
+@media (hover: hover) { .rq-row:hover { background: rgba(124,187,208,0.05); } .rq-row:hover .rq-row-title { color: #fff; } }
+.rq-tab { position: relative; white-space: nowrap; transition: color 150ms ease, background 150ms ease; }
+.rq-folder .media-thumb { border: 1px solid rgba(255,255,255,0.06); }
+@media (min-width: 1024px) {
+  .rq-panel { background: #080c14; border-color: rgba(124,187,208,0.14); }
+  .rq-cell { background: rgba(124,187,208,0.035); border-color: rgba(124,187,208,0.1); }
+  .rq-grid {
+    background-image: linear-gradient(rgba(124,187,208,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(124,187,208,0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .rq-tab.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #7CBBD0; }
+}

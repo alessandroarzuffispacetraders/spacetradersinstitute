@@ -1,0 +1,205 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Riguarda la copertura gamma intraday delle opzioni S&P 500 a scadenza giornaliera (0DTE), introdotte su tutti i giorni della settimana nel 2022: meccanismo distinto dal pinning della scadenza mensile (ricerca 09) e dalle strategie a volatilità target."
+  },
+  "title": "Opzioni 0DTE sull'S&P 500: la copertura gamma dei dealer amplifica o smorza la volatilità intraday?",
+  "subtitle": "Banche centrali, borsa e letteratura accademica a confronto su un meccanismo ancora controverso",
+  "summary": "Dal maggio 2022 le opzioni sull'S&P 500 scadono ogni giorno di borsa e quelle a scadenza in giornata (0DTE) superano metà dei volumi: chi le vende e le copre in delta deve inseguire il prezzo se è corto gamma, o andargli contro se è lungo gamma. BCE e Bank Underground descrivono il rischio di amplificazione, mentre i dati di Cboe e parte della letteratura indicano un'esposizione netta piccola e nessun aumento della volatilità intraday.",
+  "executive_summary": "Le opzioni SPXW smettono di essere negoziate alle 16:00 ET del giorno di scadenza (S2) e Cboe offre oggi scadenze standard, settimanali e giornaliere (S1). Secondo la BCE, le scadenze del martedì e del giovedì sono state aggiunte il 18 aprile e l'11 maggio 2022 e da allora le 0DTE hanno superato il 50% dei volumi di opzioni sull'indice (S3). Un'opzione vicina alla scadenza ha una gamma molto alta: chi la vende e la copre deve comprare quando il mercato sale e vendere quando scende, cioè assecondare il movimento (S3). Baltussen e coautori collegano a questo tipo di copertura (posizioni corte in gamma di market maker e ETF a leva) il momentum dell'ultima mezz'ora di contrattazione osservato su oltre 60 futures fra il 1974 e il 2020 (S4).\n\nIl punto decisivo è il segno della posizione netta dei dealer, non il volume. Cboe, che osserva chi compra e chi vende, riporta che nel 2023 il flusso dei clienti era molto bilanciato e che l'esposizione gamma netta dei market maker sulle 0DTE era in media fra 170 e 670 milioni di dollari, pari allo 0,04-0,17% degli scambi giornalieri di futures S&P 500, senza cambiamenti nella volatilità intraday (S6). Un working paper del 2025 trova che i fornitori di liquidità in opzioni gestiscono il rischio soprattutto incrociando gli ordini e solo in secondo piano con la copertura delta (S8). La BRI ritiene improbabile che le 0DTE spieghino il calo del VIX nel 2023 e indica piuttosto la copertura dei prodotti strutturati, che rende i dealer stabilizzanti (S7). Bank Underground riassume posizioni discordanti e nota che durante la vendita del 5 agosto 2024 la quota di 0DTE è scesa al 26% (S9).\n\nNessuna fonte impone ai dealer di coprirsi in un certo modo: si tratta di un comportamento incentivato dalla gestione del rischio, con effetti di mercato contesi. Lo stato resta «hypothesis». Le ipotesi proposte usano l'introduzione delle scadenze del martedì e del giovedì come esperimento naturale su US500, con test che possono dare esito di amplificazione, di smorzamento o nullo.",
+  "canonical_en": "Options dealers who delta-hedge same-day-expiry (0DTE) S&P 500 options must rebalance intraday as gamma rises into the 4:00 pm ET expiry, trading with the market when net short gamma and against it when net long gamma, which may amplify or dampen intraday index volatility.",
+  "keywords": ["0DTE", "SPXW", "gamma hedging", "dealer", "market maker", "volatilità intraday", "intraday momentum", "US500"],
+  "classification": {
+    "primary_mechanism": "derivatives_hedging",
+    "mechanisms": ["derivatives_hedging", "derivatives_expiration", "market_microstructure"],
+    "participants": ["options_dealers", "market_makers"],
+    "markets": ["equity_indices", "derivatives", "volatility"],
+    "constraints": ["economic", "contractual"],
+    "frequency": "intraday"
+  },
+  "mechanism": {
+    "operator": "Market maker e dealer di opzioni SPX/SPXW (tipicamente grandi banche o società di investimento secondo S3) che coprono le posizioni nette in opzioni con futures S&P 500, altre opzioni o il paniere sottostante.",
+    "obligation_or_incentive": "Nessun obbligo normativo di copertura delta nelle fonti lette. La scadenza alle 16:00 ET è contrattuale (S2). La copertura è incentivata dalla gestione del rischio: per i market maker la BCE descrive una copertura rapida delle posizioni corte, comprando altre opzioni o negoziando il sottostante (S3); altri operatori coprono solo dopo una soglia di perdita (S3).",
+    "why_it_exists": "La sensibilità del delta al prezzo (gamma) cresce molto per le opzioni vicine alla scadenza e fuori dal denaro (S3): chi è corto gamma deve negoziare il sottostante nella direzione del trend di breve, chi è lungo gamma in direzione opposta (S3, S6). Le 0DTE costano poco in premio e offrono leva molto alta, per questo attirano molto volume (S3, S7).",
+    "activation_conditions": "Posizione netta dei dealer sbilanciata (corta gamma = amplificazione attesa, lunga gamma = smorzamento atteso) (S6); posizionamento dei clienti unidirezionale, per esempio molte put durante un brusco cambio di sentiment (S3); movimenti intraday ampi che costringono a grandi aggiustamenti (S9).",
+    "timing": "Durante la seduta del giorno di scadenza, con gamma crescente verso le 16:00 ET (S2, S6); Cboe osserva che l'intervallo della gamma netta si allarga con il passare della giornata (S6). Il momentum di fine seduta documentato da S4 riguarda gli ultimi 30 minuti.",
+    "exposure_to_adjust": "Delta del portafoglio di opzioni SPX/SPXW (e opzioni equivalenti su futures e SPY), coperto principalmente con futures S&P 500 secondo la descrizione di Cboe (S6).",
+    "market_pressure": "Con dealer netti corti gamma: acquisti in rialzo e vendite in ribasso, possibile amplificazione dei movimenti intraday e spirali di volatilità (S3). Con dealer netti lunghi gamma: vendite in rialzo e acquisti in ribasso, possibile smorzamento (S6, S7). Cboe stima per il 2023 flussi potenziali di copertura pari allo 0,04-0,17% della liquidità giornaliera dei futures S&P 500 (S6).",
+    "capital_involved": "Volume medio delle 0DTE SPX nel 2023 oltre 1,23 milioni di contratti al giorno (circa 500 miliardi di dollari di nozionale) ed esposizione gamma netta media dei market maker fra 170 e 670 milioni di dollari, secondo Cboe (S6). Il nozionale non misura il rischio da coprire.",
+    "opposing_flows": "Clienti che comprano e vendono in modo bilanciato (S6); dealer che coprono prodotti strutturati a rendimento maggiorato e risultano lunghi opzioni (S7); copertura con altre opzioni invece che con il sottostante (S6); fornitori di liquidità che incrociano gli ordini (S8).",
+    "statements": [
+      {"text": "Le opzioni SPXW smettono di essere negoziate alle 16:00 ET del giorno di scadenza (13:00 ET nelle giornate ridotte).", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
+      {"text": "Cboe offre oggi sulle SPX scadenze AM o PM, standard, settimanali e giornaliere.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Prima del 2022 le opzioni sull'S&P 500 scadevano lunedì, mercoledì e venerdì; le scadenze del martedì e del giovedì sono state aggiunte il 18 aprile e l'11 maggio 2022.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S3"},
+      {"text": "Secondo la BCE i venditori di 0DTE potrebbero dover negoziare il sottostante in modo molto dinamico e nella direzione del trend di breve, alimentando spirali di volatilità intraday.", "nature": "incentivato", "basis": "fatto_documentato", "source_ref": "S3"},
+      {"text": "Su oltre 60 futures (1974-2020) il rendimento dell'ultima mezz'ora è predetto positivamente da quello del resto della giornata; gli autori collegano l'effetto alla copertura di posizioni corte in gamma e notano che la loro misura della gamma netta dei market maker è in media positiva nella maggior parte dei giorni.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
+      {"text": "La ricopertura delle opzioni da parte dei market maker incide sulla volatilità e sulla probabilità di grandi movimenti delle azioni.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
+      {"text": "Secondo i dati Cboe del 2023 il flusso dei clienti sulle 0DTE è bilanciato, l'esposizione gamma netta dei market maker è piccola e la volatilità intraday dell'indice è in linea con le medie storiche.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S6"},
+      {"text": "La BRI ritiene improbabile che le 0DTE siano la principale spiegazione del calo del VIX nel 2023 e indica la copertura dinamica dei prodotti strutturati da parte dei dealer come fattore che smorza la volatilità.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S7"},
+      {"text": "Un working paper del 2025 trova che i fornitori di liquidità in opzioni gestiscono il rischio soprattutto incrociando gli ordini e che la copertura delta ha un ruolo secondario nei costi di negoziazione.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S8"},
+      {"text": "Durante la vendita del 5 agosto 2024 la quota delle 0DTE sui volumi di opzioni S&P 500 è scesa al 26% dalla media annua del 48%.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S9"},
+      {"text": "Se la copertura delle 0DTE amplificasse i movimenti, l'introduzione delle scadenze del martedì e del giovedì dovrebbe aver aumentato volatilità intraday e momentum di fine seduta su US500 in quei giorni rispetto a lunedì, mercoledì e venerdì.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Tutte le fonti concordano che conta il segno e la dimensione della posizione netta dei dealer, non il volume lordo delle 0DTE (S3, S6, S9).",
+      "La gamma delle opzioni cresce verso la scadenza e verso la fine della giornata: gli eventuali effetti sono concentrati nelle ultime ore (S3, S4, S6).",
+      "Il volume delle 0DTE è cresciuto fino a circa metà degli scambi di opzioni S&P 500 (S3, S6, S7, S9)."
+    ],
+    "conflicting_behaviors": [
+      "BCE (S3) e Bank Underground (S9) descrivono un rischio di amplificazione e spirali di volatilità; Cboe (S6) non trova alcun impatto sulla volatilità intraday e sugli scatti di prezzo.",
+      "S4 documenta un momentum di fine seduta collegato alla copertura di posizioni corte in gamma, ma la sua stessa misura indica gamma netta positiva nella maggior parte dei giorni.",
+      "S8 indica che i fornitori di liquidità coprono soprattutto incrociando ordini, non con il delta hedging assunto dai modelli di amplificazione.",
+      "S7 attribuisce ai dealer un ruolo stabilizzante legato ai prodotti strutturati, opposto al timore di amplificazione."
+    ],
+    "notes": "Situazione al dicembre 2026: la pagina Cboe sulle SPX (S1) elenca ancora scadenze giornaliere; le specifiche (S2) riportano «Product Snapshot as of March 19, 2024». La stessa pagina S1 indica che Cboe ha esteso l'orario globale delle SPX a quasi 24 ore cinque giorni su cinque: l'effetto sulle dinamiche di copertura non è documentato nelle fonti lette. I dati Cboe (S6) riguardano il 2023 e provengono dalla borsa che quota il prodotto: vanno letti tenendo conto del potenziale conflitto di interessi. Studi accademici molto citati sull'argomento (Dim, Eraker e Vilkov; Adams, Fontaine e Ornthanalai; Brogaard, Han e Won) sono ospitati su SSRN, sito non leggibile con gli strumenti usati: non sono stati letti e i loro risultati non sono riportati. S8 è un working paper anonimo ospitato sulla pagina di un docente della University of Houston (versione del 23 maggio 2025)."
+  },
+  "sources": [
+    {"ref": "S1", "url": "https://www.cboe.com/tradable_products/sp_500/spx_options/", "publisher": "Cboe Global Markets", "title": "S&P 500 Index Options", "published": "", "version": "Pagina consultata a dicembre 2026", "section": "Panoramica del prodotto", "excerpt": "Choose from A.M or P.M, standard, weekly, and daily expirations to align precisely with your market outlook.", "relevance": "Conferma che le scadenze giornaliere delle SPX sono ancora offerte.", "role": "context"},
+    {"ref": "S2", "url": "https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/", "publisher": "Cboe Exchange", "title": "S&P 500 Index Options Product Specifications", "published": "", "version": "Product Snapshot as of March 19, 2024", "section": "Expiration Trading Hours", "excerpt": "Trading in SPXW options will ordinarily cease on the day of expiration, 4:00 pm ET, and at 1:00 pm ET for any half day holiday.", "relevance": "Regola contrattuale dell'orario di scadenza delle SPXW, che fissa la finestra in cui la gamma è massima.", "role": "context"},
+    {"ref": "S3", "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2023/html/ecb.fsrbox202311_02~0cf2c71d00.en.html", "publisher": "Banca centrale europea (Andrzej Sowiński)", "title": "The risks from hidden leverage in short-term equity options", "published": "November 2023", "version": "Financial Stability Review, November 2023 (box)", "section": "Box", "excerpt": "This means that the sellers of such 0DTE options might need to trade the underlying securities in a way which is very dynamic and in line with the short-term trend.", "relevance": "Descrive il meccanismo di amplificazione, le date di introduzione delle scadenze del martedì e del giovedì e il ruolo del posizionamento.", "role": "supporting"},
+    {"ref": "S4", "url": "https://www3.nd.edu/~zda/intramom.pdf", "publisher": "Guido Baltussen, Zhi Da, Sten Lammers, Martin Martens", "title": "Hedging demand and market intraday momentum", "published": "Available online 4 May 2021", "version": "Journal of Financial Economics 142 (2021) 377-403", "section": "Abstract e sezione 4.1", "excerpt": "Hedging short gamma exposure requires trading in the direction of price movements, thereby creating price momentum.", "relevance": "Evidenza empirica di lungo periodo che collega la copertura di posizioni corte in gamma al momentum dell'ultima mezz'ora; fornisce lo schema di test replicabile su US500.", "role": "supporting"},
+    {"ref": "S5", "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i4p1952-1986..html", "publisher": "IDEAS/RePEc (abstract di The Review of Financial Studies)", "title": "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices? (Ni, Pearson, Poteshman, White)", "published": "2021", "version": "The Review of Financial Studies, vol. 34(4), pp. 1952-1986", "section": "Abstract", "excerpt": "This paper provides evidence of a noninformational channel through which option market maker hedge rebalancing affects stock return volatility and the probability of large stock price moves.", "relevance": "Evidenza accademica che la ricopertura dei market maker incide sulla volatilità del sottostante.", "role": "supporting"},
+    {"ref": "S6", "url": "https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options", "publisher": "Cboe (Mandy Xu)", "title": "Volatility Insights: Much Ado About 0DTEs - Evaluating the Market Impact of SPX 0DTE Options", "published": "September 8, 2023", "version": "", "section": "Analisi della gamma netta dei market maker", "excerpt": "On average, market maker positioning is fairly de minimis, with net gamma exposure ranging from $170mm to $670mm throughout the day.", "relevance": "Dati della borsa sul posizionamento effettivo dei market maker: esposizione netta piccola e nessun aumento della volatilità intraday nel 2023.", "role": "contrary"},
+    {"ref": "S7", "url": "https://www.bis.org/publications/what-could-explain-recent-drop-vix", "publisher": "Banca dei regolamenti internazionali (BRI)", "title": "What could explain the recent drop in VIX?", "published": "04 March 2024", "version": "BIS Quarterly Review, March 2024 (box)", "section": "Box", "excerpt": "In this box, we show that the increased trading in 0DTEs in the past few years did not, on net, lure activity away from one-month options and thus is unlikely to be the main explanation behind the drop in VIX.", "relevance": "Ridimensiona il ruolo delle 0DTE nella dinamica della volatilità e descrive un canale opposto (dealer stabilizzanti per la copertura dei prodotti strutturati).", "role": "context"},
+    {"ref": "S8", "url": "https://bauer.uh.edu/hdoshi/docs/DPS_May_2025.pdf", "publisher": "Working paper (autori non indicati nel documento; ospitato su bauer.uh.edu)", "title": "Risky Intraday Order Flow and Option Liquidity", "published": "May 23, 2025", "version": "Working paper", "section": "Conclusioni", "excerpt": "These findings suggest that liquidity providers rely primarily on active inventory rebalancing and trade matching throughout the day, with the main source of inventory risk arising from providing liquidity to unbalanced order flows.", "relevance": "Mette in dubbio che la copertura delta sia il principale strumento con cui i fornitori di liquidità gestiscono il rischio delle opzioni ultra-brevi.", "role": "contrary"},
+    {"ref": "S9", "url": "https://bankunderground.co.uk/2024/12/04/zero-day-options-and-financial-market-vulnerability/", "publisher": "Bank Underground, blog del personale della Bank of England (Bowen Xiao)", "title": "Zero-day options and financial market vulnerability", "published": "4 December 2024", "version": "", "section": "", "excerpt": "During the rapid market sell-off on 5 August 2024 , zero-day options’ trading volume declined significantly to 26% of S&P 500’s total options volume from a yearly average of 48%.", "relevance": "Rassegna equilibrata dei rischi e delle posizioni contrarie; dato sul comportamento delle 0DTE in una giornata di stress.", "role": "context"}
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Volatilità intraday di US500 nei martedì e giovedì prima e dopo l'introduzione delle scadenze giornaliere",
+      "description": "L'aggiunta delle scadenze SPX del martedì (18 aprile 2022) e del giovedì (11 maggio 2022) ha cambiato la volatilità intraday di US500 in quei giorni rispetto a lunedì, mercoledì e venerdì, che avevano già scadenze.",
+      "rationale": "Le date di introduzione sono note (S3) e creano un esperimento naturale: se la copertura delle 0DTE amplifica i movimenti (S3, S9) la volatilità intraday del martedì e giovedì dovrebbe crescere più degli altri giorni; se i dealer sono in media lunghi gamma o non coprono con il sottostante (S6, S8) dovrebbe restare uguale o diminuire.",
+      "activation_conditions": "Giorni di borsa USA a seduta completa; trattamento = martedì e giovedì dopo le date di introduzione.",
+      "independent_variables": ["Dummy martedì/giovedì", "Dummy periodo successivo all'introduzione", "Interazione (stima difference-in-differences)", "Volatilità realizzata del giorno precedente", "Dummy giorni di dati macro (CPI, occupazione, FOMC)"],
+      "dependent_variable": "Volatilità realizzata intraday di US500 dalle 09:30 alle 16:00 ET calcolata sui rendimenti a 5 minuti; in secondo piano volatilità della sola ultima ora.",
+      "market": "US500",
+      "time_window": "Seduta USA regolare 09:30-16:00 ET; finestra stretta di 12 mesi prima e dopo l'introduzione e finestra ampia 2019-oggi.",
+      "expected_effect": "Bidirezionale: aumento relativo con dealer prevalentemente corti gamma; diminuzione o nessuna variazione con dealer lunghi gamma o copertura tramite incrocio di ordini.",
+      "null_hypothesis": "Il coefficiente di interazione è zero: la variazione della volatilità intraday dopo l'introduzione è la stessa nei martedì/giovedì e negli altri giorni.",
+      "control_group": "Lunedì, mercoledì e venerdì degli stessi periodi, che avevano già scadenze giornaliere secondo S3.",
+      "confounders": ["Regime di mercato del 2022 (rialzi dei tassi, mercato ribassista) che colpisce tutti i giorni ma può interagire con il calendario dei dati macro", "Dati macro che cadono più spesso in certi giorni della settimana", "Scadenze mensili del venerdì e fine mese", "Altre innovazioni coeve (es. prodotti 0DTE su ETF e altri sottostanti)", "Cambi nella composizione dello storico M1 del broker"],
+      "invalidation": ["Coefficiente di interazione non diverso da zero in tutte le finestre e specificazioni", "Effetto che compare anche in un placebo con data di introduzione fittizia (es. un anno prima)", "Effetto che scompare escludendo i giorni di dati macro"],
+      "test_plan": {
+        "instruments": ["US500"],
+        "timeframe": "M5 (da M1)",
+        "datasets": ["Storico M1 di US500 del broker o di un fornitore gratuito di storico CFD (da verificare la copertura 2019-2022)", "Calendario dei dati macro USA e delle riunioni FOMC", "Calendario delle festività di borsa USA"],
+        "conditions": ["Solo sedute complete", "Orari convertiti da ET al server con ora legale", "Esclusione del periodo di transizione 18 aprile-11 maggio 2022 o trattamento separato del solo martedì"],
+        "horizon": "2019-01-01 fino all'ultimo dato disponibile",
+        "metrics": ["Coefficiente difference-in-differences sulla volatilità realizzata (in log)", "Errori standard robusti raggruppati per settimana", "Rapporto della volatilità dell'ultima ora sul totale della giornata"],
+        "sample_size": "Circa 250 sedute all'anno, di cui circa 100 martedì/giovedì: con 3 anni prima e 3 dopo circa 1.500 sedute, 600 trattate.",
+        "baseline_comparison": "Volatilità intraday degli altri giorni della settimana nello stesso periodo e tendenza pre-introduzione (verifica dei trend paralleli).",
+        "robustness": ["Finestre di 6, 12 e 24 mesi", "Esclusione del 2020", "Placebo con date fittizie", "Misure alternative (range alto-basso, rendimenti a 1 minuto)", "Separazione martedì e giovedì per le due date di introduzione"],
+        "bias_controls": ["Date di introduzione prese dalla fonte (S3) e fissate prima del test", "Nessun uso di informazioni successive al giorno per definire i gruppi", "Specificazione principale scritta prima di guardare i risultati; varianti riportate tutte", "Placebo temporali per controllare il data snooping"],
+        "costs_impact": "Test descrittivo sulla volatilità, senza operatività. Un eventuale uso pratico (dimensionare stop o posizioni intraday) dovrebbe considerare lo spread dei CFD su US500, che tende ad allargarsi nei momenti volatili e vicino alla chiusura."
+      },
+      "spacequant_spec": {
+        "markets": ["US500"],
+        "variables": [
+          {"name": "tue_thu", "role": "independent", "definition": "1 se il giorno è martedì o giovedì"},
+          {"name": "post", "role": "independent", "definition": "1 per i martedì dal 2022-04-18 e per i giovedì dal 2022-05-11; per gli altri giorni 1 dal 2022-05-11"},
+          {"name": "rv_intraday", "role": "dependent", "definition": "Radice della somma dei quadrati dei rendimenti logaritmici a 5 minuti tra 09:30 e 16:00 ET"},
+          {"name": "rv_prev_day", "role": "control", "definition": "rv_intraday del giorno di borsa precedente"},
+          {"name": "macro_day", "role": "control", "definition": "1 se nel giorno escono CPI, rapporto sull'occupazione o decisione FOMC"},
+          {"name": "full_session", "role": "filter", "definition": "1 se seduta USA completa"}
+        ],
+        "timeframe": "M5",
+        "conditions": ["Solo sedute complete", "Orari in ET"],
+        "events": [
+          {"name": "Introduzione scadenze martedì", "rule": "Tutti i martedì di borsa a seduta completa a partire dal 2022-04-18 (gruppo trattato, periodo post)"},
+          {"name": "Introduzione scadenze giovedì", "rule": "Tutti i giovedì di borsa a seduta completa a partire dal 2022-05-11 (gruppo trattato, periodo post)"},
+          {"name": "Giorni di controllo", "rule": "Tutti i lunedì, mercoledì e venerdì di borsa a seduta completa nello stesso intervallo di date"}
+        ],
+        "horizon": "Seduta USA regolare del giorno",
+        "control_groups": ["Lunedì, mercoledì, venerdì", "Placebo con data di introduzione spostata di 12 mesi"],
+        "datasets": ["Storico M1 US500", "Calendario macro USA"],
+        "expected_behavior": "Con amplificazione: interazione tue_thu x post positiva su rv_intraday; con smorzamento: negativa; con effetto nullo: non diversa da zero.",
+        "metrics": ["Coefficiente DiD", "Intervallo di confidenza 95%", "Test dei trend paralleli pre-introduzione"]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Momentum dell'ultima mezz'ora su US500 dopo la diffusione delle 0DTE",
+      "description": "La relazione fra il rendimento del resto della giornata e quello dell'ultima mezz'ora (momentum di fine seduta documentato da S4) è cambiata su US500 dopo maggio 2022, e il cambiamento è maggiore nei martedì e giovedì che hanno ricevuto le nuove scadenze.",
+      "rationale": "S4 collega il momentum dell'ultima mezz'ora alla copertura di posizioni corte in gamma. Se le 0DTE hanno reso i dealer più corti gamma a fine giornata, il coefficiente dovrebbe aumentare; se i dealer sono in prevalenza lunghi gamma (S4, S6) dovrebbe ridursi o non cambiare.",
+      "activation_conditions": "Giorni di borsa USA a seduta completa.",
+      "independent_variables": ["r_ROD: rendimento dalla chiusura delle 16:00 ET del giorno precedente alle 15:30 ET", "Dummy post maggio 2022", "Dummy martedì/giovedì", "Interazioni"],
+      "dependent_variable": "r_L30: rendimento logaritmico di US500 dalle 15:30 alle 16:00 ET.",
+      "market": "US500",
+      "time_window": "Ultimi 30 minuti della seduta USA regolare.",
+      "expected_effect": "Bidirezionale: pendenza di r_L30 su r_ROD più alta dopo il 2022 (amplificazione) oppure più bassa (smorzamento).",
+      "null_hypothesis": "La pendenza della regressione di r_L30 su r_ROD è uguale prima e dopo maggio 2022 e uguale fra martedì/giovedì e gli altri giorni.",
+      "control_group": "Stessi giorni prima di aprile 2022; lunedì, mercoledì e venerdì dopo maggio 2022.",
+      "confounders": ["Ribilanciamento degli ETF a leva verso la chiusura (S4)", "Ordini di chiusura legati a ribilanciamenti di indici e fondi", "Annunci FOMC alle 14:00 ET", "Fine mese e scadenze mensili", "Cambi di regime di volatilità"],
+      "invalidation": ["Nessuna differenza di pendenza fra periodi e fra gruppi di giorni", "Differenza presente anche nella mezz'ora 15:00-15:30 (indica un fenomeno generico, non legato alla scadenza delle 16:00)"],
+      "test_plan": {
+        "instruments": ["US500"],
+        "timeframe": "M1/M5",
+        "datasets": ["Storico M1 US500 dal 2019", "Calendario macro e FOMC"],
+        "conditions": ["Sedute complete", "Esclusione dei giorni con annuncio FOMC in robustezza"],
+        "horizon": "2019-01-01 fino all'ultimo dato disponibile",
+        "metrics": ["Pendenza beta di r_L30 su r_ROD per sottoperiodo e gruppo", "Differenza delle pendenze con errori robusti", "R quadro fuori campione con stima a finestra mobile"],
+        "sample_size": "Circa 750 sedute per ciascun periodo di 3 anni, circa 300 martedì/giovedì per periodo.",
+        "baseline_comparison": "Pendenza stimata nel periodo 2019-aprile 2022 e nella mezz'ora 15:00-15:30.",
+        "robustness": ["Finestra ultimi 15 o 60 minuti", "Esclusione dei giorni con |r_ROD| estremi", "Stima separata per giorni con rendimento negativo e positivo"],
+        "bias_controls": ["Finestre e date fissate prima del test", "Stima a finestra mobile senza usare dati futuri", "Riportare tutte le specificazioni provate", "Nessuna selezione di sottoperiodi a posteriori"],
+        "costs_impact": "Anche se la pendenza fosse significativa, il rendimento medio dell'ultima mezz'ora è piccolo: spread del CFD in chiusura, slippage e commissioni possono superarlo. Nessuna operatività overnight prevista, quindi swap non rilevante per il test."
+      },
+      "spacequant_spec": {
+        "markets": ["US500"],
+        "variables": [
+          {"name": "r_rod", "role": "independent", "definition": "ln(prezzo 15:30 ET / prezzo 16:00 ET del giorno di borsa precedente)"},
+          {"name": "r_l30", "role": "dependent", "definition": "ln(prezzo 16:00 ET / prezzo 15:30 ET)"},
+          {"name": "post_2022", "role": "independent", "definition": "1 dal 2022-05-11"},
+          {"name": "tue_thu", "role": "independent", "definition": "1 se martedì o giovedì"},
+          {"name": "fomc_day", "role": "control", "definition": "1 se nel giorno c'è un annuncio FOMC"},
+          {"name": "full_session", "role": "filter", "definition": "1 se seduta USA completa"}
+        ],
+        "timeframe": "M1",
+        "conditions": ["Sedute complete", "Orari in ET"],
+        "events": [
+          {"name": "Seduta del periodo pre", "rule": "Ogni giorno di borsa USA a seduta completa dal 2019-01-01 al 2022-04-17"},
+          {"name": "Seduta del periodo post", "rule": "Ogni giorno di borsa USA a seduta completa dal 2022-05-11 in poi"}
+        ],
+        "horizon": "15:30-16:00 ET",
+        "control_groups": ["Periodo pre", "Lunedì, mercoledì, venerdì", "Mezz'ora 15:00-15:30"],
+        "datasets": ["Storico M1 US500"],
+        "expected_behavior": "Con amplificazione: beta di r_l30 su r_rod più alta nel periodo post, soprattutto martedì/giovedì; con smorzamento: più bassa; altrimenti invariata.",
+        "metrics": ["Beta per gruppo", "Differenza di beta con intervallo di confidenza", "Hit rate del segno di r_l30 dato r_rod"]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {"data": "Prezzi M1 di US500", "sources": "Server MT5 del broker; fornitori gratuiti di storico CFD su indici (da verificare)", "cost": "free", "granularity": "M1", "history_depth": "Spesso 1-5 anni sul broker; servono dati dal 2019 per il confronto pre/post 2022", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Il CFD segue in genere il future e non l'indice cash; storici di broker diversi possono differire."},
+      {"data": "Calendario dei dati macro USA e delle riunioni FOMC", "sources": "Siti ufficiali delle agenzie statistiche e della Federal Reserve", "cost": "free", "granularity": "Giornaliera con orario", "history_depth": "Completa", "spacequant_usable": "yes", "mt5_live": "partial", "limitations": "Va costruito e mantenuto a mano o da calendario economico."},
+      {"data": "Volumi 0DTE e posizione netta dei market maker per strike", "sources": "Cboe DataShop / Open-Close, fornitori commerciali di stime GEX", "cost": "paid", "granularity": "Intraday", "history_depth": "Variabile", "spacequant_usable": "no", "mt5_live": "no", "limitations": "È il dato che distingue amplificazione e smorzamento; senza di esso i test H1 e H2 misurano solo effetti medi."},
+      {"data": "Open interest e greche delle opzioni SPX", "sources": "OptionMetrics e fornitori simili", "cost": "paid", "granularity": "Giornaliera", "history_depth": "Pluridecennale", "spacequant_usable": "no", "mt5_live": "no", "limitations": "Le 0DTE aperte e chiuse in giornata non compaiono nell'open interest di fine giornata."}
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": ["Esposizione gamma netta dei market maker piccola e volatilità intraday invariata secondo Cboe (S6)", "Gamma netta dei market maker in media positiva nella maggior parte dei giorni secondo la misura di S4", "Fornitori di liquidità che coprono soprattutto incrociando ordini (S8)", "Dealer stabilizzanti per la copertura dei prodotti strutturati (S7)", "Calo della quota 0DTE nella giornata di stress del 5 agosto 2024 (S9)"],
+    "data_limits": ["Posizionamento dei dealer disponibile solo a pagamento", "Storico M1 dei broker spesso troppo corto per coprire il periodo precedente il 2022", "Studi accademici chiave su SSRN non letti"],
+    "assumptions": ["Il CFD US500 riflette fedelmente i movimenti intraday del future e dell'indice", "Le date di introduzione delle scadenze sono quelle riportate da S3", "Il gruppo lunedì/mercoledì/venerdì non ha subito altri cambiamenti strutturali nello stesso periodo"],
+    "competing_mechanisms": ["Ribilanciamento degli ETF a leva in chiusura (S4)", "Copertura dei prodotti strutturati (S7)", "Strategie a volatilità target e CTA", "Flussi di chiusura legati a indici e fondi"],
+    "decay_risk": "Il posizionamento dei clienti e dei dealer sulle 0DTE può cambiare rapidamente (S9 riporta un calo della quota in una giornata di stress) e l'estensione degli orari di negoziazione delle SPX può spostare la copertura fuori dalla seduta regolare: un risultato stimato su un periodo può non valere nel successivo.",
+    "backtest_useless_if": ["Lo storico M1 disponibile non copre almeno un anno prima di aprile 2022", "Il CFD del broker ha interruzioni o quotazioni non affidabili intorno alle 16:00 ET", "Si interpretano i risultati medi come prova del segno della gamma dei dealer senza dati di posizionamento"]
+  },
+  "scores": {
+    "obligation": {"score": 2, "rationale": "Solo l'orario di scadenza è contrattuale (S2); la copertura è incentivata, non obbligatoria, e i fornitori di liquidità possono preferire l'incrocio degli ordini (S8)."},
+    "recurrence": {"score": 10, "rationale": "Scadenze ogni giorno di borsa dal maggio 2022 (S1, S3)."},
+    "economic_relevance": {"score": 5, "rationale": "Volumi molto grandi (circa metà delle opzioni S&P 500, S3, S6) ma esposizione netta stimata da Cboe pari allo 0,04-0,17% della liquidità dei futures (S6)."},
+    "timing_predictability": {"score": 6, "rationale": "La finestra critica (ultime ore prima delle 16:00 ET) è nota (S2, S6), ma l'intensità dipende dal posizionamento del giorno."},
+    "direction_predictability": {"score": 2, "rationale": "Il segno dell'effetto dipende dalla gamma netta dei dealer, non osservabile su MT5 e oggetto di stime contrastanti (S3, S6)."},
+    "evidence_quality": {"score": 6, "rationale": "Fonti di banche centrali, borsa e un articolo accademico pubblicato, ma conclusioni divergenti e studi accademici specifici sulle 0DTE non leggibili."},
+    "data_availability": {"score": 4, "rationale": "Prezzi intraday disponibili; posizionamento dei dealer e volumi per strike solo a pagamento; storico M1 dei broker spesso corto."},
+    "automatability": {"score": 7, "rationale": "Eventi definiti dal calendario e misure calcolabili dai prezzi M1: facili da codificare."}
+  },
+  "scientific_status": "hypothesis"
+}

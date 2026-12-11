@@ -1,0 +1,614 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo specifico del benchmark dell'oro: aste elettroniche IBA delle 10:30 e 15:00 di Londra usate come prezzo contrattuale; i collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "LBMA Gold Price: le aste delle 10:30 e delle 15:00 di Londra come prezzo di riferimento contrattuale",
+  "subtitle": "Come funziona l'asta di ICE Benchmark Administration, chi la usa e cosa resta delle anomalie di prezzo documentate ai tempi del vecchio fixing",
+  "summary": "Il LBMA Gold Price è il prezzo finale di aste elettroniche a round di 30 secondi gestite da ICE Benchmark Administration alle 10:30 e alle 15:00 di Londra, usato come riferimento da produttori, raffinatori, banche, banche centrali e contratti derivati. La letteratura documenta anomalie di prezzo attorno al vecchio fixing telefonico (fino a marzo 2015), mentre le evidenze sull'asta elettronica attuale sono scarse e in parte rassicuranti sulla sua rappresentatività.",
+  "executive_summary": "Dal 20 marzo 2015 il London Gold Fix è stato sostituito dal LBMA Gold Price, amministrato da ICE Benchmark Administration (IBA), autorizzata dalla FCA. Secondo la metodologia IBA (ottobre 2026) e la specifica dell'asta (gennaio 2026), le aste per l'oro loco Londra non allocato si tengono alle 10:30 e alle 15:00 ora di Londra: in ogni round di 30 secondi IBA pubblica un prezzo, i partecipanti inseriscono quantità in acquisto e vendita, e l'asta si chiude quando lo squilibrio rientra nella soglia (normalmente 10.000 once). I partecipanti diretti hanno l'obbligo di assorbire in parti uguali lo squilibrio residuo. Nei 30 minuti prima dell'inizio (Round Zero) si possono già accodare ordini, senza prezzo. Il prezzo finale non ha un orario di pubblicazione fisso perché dipende dal numero di round.\n\nIBA indica che produttori, raffinatori, investitori, banche, banche centrali, fabbricanti e gioiellieri negoziano nelle aste e usano il benchmark come prezzo di riferimento; le definizioni ISDA GOLD-LBMA PRICE-AM e PM lo rendono il prezzo di regolamento di molti contratti. Il meccanismo che può muovere il mercato è quindi la concentrazione, in due momenti noti, di ordini che vogliono quel prezzo esatto.\n\nLe evidenze di anomalie riguardano il vecchio fixing: per l'argento Caminschi (2000-2013) trova prezzi significativamente più bassi attorno al fixing e vantaggi informativi nei primi minuti; per l'oro, un articolo su Alchemist riporta uno studio non pubblicato con grandi movimenti al ribasso nel fixing pomeridiano e una spiegazione alternativa legata alle vendite di banche centrali e produttori. Dopo le riforme, la FCA non trova evidenza che il LBMA Silver Price sia sistematicamente non rappresentativo (2017). La ricerca propone test su XAUUSD (e XAGUSD per l'asta delle 12:00) per verificare se l'asta concentra ancora volatilità e se esiste una deriva direzionale, usando come controllo le festività senza asta e le settimane di disallineamento dell'ora legale.",
+  "canonical_en": "Bullion banks acting as direct participants in the IBA electronic gold auctions at 10:30 and 15:00 London time, which must share any residual imbalance equally, and producers, central banks and other users who transact at the auction to obtain the LBMA Gold Price used as the contractual reference price, concentrate gold order flow into these two daily auctions.",
+  "keywords": [
+    "LBMA Gold Price",
+    "asta IBA",
+    "ICE Benchmark Administration",
+    "fixing dell'oro",
+    "XAUUSD",
+    "XAGUSD",
+    "benchmark contrattuale"
+  ],
+  "classification": {
+    "primary_mechanism": "execution_benchmarking",
+    "mechanisms": [
+      "execution_benchmarking",
+      "market_microstructure",
+      "derivatives_hedging"
+    ],
+    "participants": [
+      "commercial_banks",
+      "investment_banks",
+      "central_banks",
+      "multinational_corporations",
+      "market_makers",
+      "other_institutional"
+    ],
+    "markets": [
+      "precious_metals",
+      "commodities"
+    ],
+    "constraints": [
+      "contractual",
+      "regulatory",
+      "operational"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Banche partecipanti dirette all'asta IBA (che devono poter compensare tramite i Gold Daily Futures di ICE Futures Europe), partecipanti indiretti loro clienti, e gli utenti finali che vogliono il prezzo ufficiale: produttori e raffinatori, banche centrali, fabbricanti e gioiellieri, investitori, emittenti di prodotti e controparti di derivati regolati sul LBMA Gold Price.",
+    "obligation_or_incentive": "Obblighi documentati: i partecipanti diretti devono assorbire in parti uguali lo squilibrio residuo di ogni asta anche se non hanno inserito ordini; chi usa il prezzo per valutazioni, prodotti o contratti deve avere una licenza IBA. Incentivo: molti contratti fisici e derivati (definizioni ISDA GOLD-LBMA PRICE-AM e PM) si regolano al prezzo dell'asta, quindi chi deve comprare o vendere a quel prezzo ha interesse a partecipare all'asta stessa per eliminare il rischio di differenza.",
+    "why_it_exists": "Il mercato loco Londra è un mercato OTC: serve un prezzo unico, verificabile e negoziabile per regolare contratti, valutare riserve e portafogli e calcolare royalty. Dopo le indagini sulla manipolazione dei vecchi fixing telefonici, il prezzo è stato affidato a un'asta elettronica amministrata in modo indipendente e regolata come benchmark.",
+    "activation_conditions": "Ogni giorno lavorativo di Londra non incluso nel calendario delle festività IBA per l'oro; l'effetto potenziale cresce quando lo squilibrio di ordini è ampio (più round, prezzo che si sposta di più tra il primo e l'ultimo round).",
+    "timing": "Asta AM alle 10:30 e asta PM alle 15:00 ora di Londra (GMT d'inverno, BST d'estate); Round Zero nei 30 minuti precedenti; round di 30 secondi fino al bilanciamento, quindi fine variabile. Le 15:00 di Londra corrispondono alle 10:00 di New York, tranne nei giorni in cui l'ora legale cambia in date diverse nei due paesi. L'asta dell'argento è alle 12:00 di Londra.",
+    "exposure_to_adjust": "Posizioni fisiche e contrattuali che devono essere comprate o vendute al prezzo ufficiale: vendite della produzione delle miniere, acquisti e vendite di riserve, coperture di contratti indicizzati, creazioni e rimborsi di prodotti che usano il benchmark per la valutazione.",
+    "market_pressure": "Concentrazione di ordini in due finestre note: lo squilibrio netto dell'asta deve essere assorbito dal mercato, con possibile aumento di volatilità e volumi sul mercato spot e sui futures durante l'asta e, se lo squilibrio ha un segno ricorrente, una deriva direzionale. Prima del 2015 gli studi hanno trovato prezzi più bassi e movimenti informativi all'inizio del fixing; per l'asta elettronica l'effetto non è documentato.",
+    "capital_involved": "Non documentato nelle fonti lette: i volumi per round sono pubblicati da IBA nei rapporti di trasparenza delle aste, che non sono stati consultati.",
+    "opposing_flows": "Acquirenti tipici (gioiellieri, ETF, investitori) che possono operare fuori asta; trader e fornitori di liquidità sul mercato spot e sui futures COMEX che arbitrano le differenze tra prezzo d'asta e mercato; partecipanti diretti che assorbono lo squilibrio residuo.",
+    "statements": [
+      {
+        "text": "Le aste elettroniche IBA per l'oro loco Londra non allocato si tengono alle 10:30 e alle 15:00 ora di Londra, quella dell'argento alle 12:00; i prezzi finali sono pubblicati come LBMA Gold Price AM e PM e LBMA Silver Price.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Secondo IBA produttori, raffinatori, investitori, banche e banche centrali, fabbricanti, gioiellieri e altri consumatori negoziano nelle aste e usano i benchmark come prezzi di riferimento.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "L'asta procede per round di 30 secondi e si chiude quando lo squilibrio tra acquisti e vendite rientra nella soglia standard di 10.000 once; servono almeno 3 partecipanti, di cui 2 diretti.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "I partecipanti diretti hanno l'obbligo di assorbire in parti uguali tutti gli squilibri residui, anche se non avevano ordini attivi nell'asta.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Le definizioni ISDA GOLD-LBMA PRICE-AM e GOLD-LBMA PRICE-PM fanno riferimento al prezzo dell'asta; dal 20 marzo 2015 la documentazione che citava il London Gold Fix deve riferirsi al LBMA Gold Price, e dal 1° aprile 2015 il benchmark è regolato nel Regno Unito.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il calendario IBA 2026 elenca i giorni senza asta dell'oro, tra cui festività del Regno Unito come Easter Monday (6 aprile), Early May Bank Holiday (4 maggio), Summer Bank Holiday (31 agosto) e Boxing Day osservato (28 dicembre); che in quei giorni il mercato USA sia aperto va verificato sul calendario NYSE.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Sul vecchio fixing dell'argento (2000-2013) Caminschi trova prezzi significativamente più bassi attorno al fixing su spot e futures, volumi e volatilità elevati subito dopo l'inizio e vantaggi di rendimento nei primi quattro minuti.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Su dati marzo-settembre 2017 la FCA non trova evidenza che il LBMA Silver Price sia sistematicamente non rappresentativo rispetto al prezzo spot.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Un analista di settore, su Alchemist, spiega i movimenti al ribasso del vecchio fixing pomeridiano con le vendite di banche centrali e miniere, che legano coperture e finanziamenti al prezzo del fixing, e ricorda che alle 15:00 di Londra escono dati macro USA delle 10:00 di New York.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Hauptfleisch, Putniņš e Lucey (17 anni di dati intraday, conclusi prima della nuova asta) trovano che il fixing incide sul prezzo dell'oro ma ha un effetto modesto sulla localizzazione della price discovery tra Londra e i futures di New York.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Se una parte degli utenti ricorrenti dell'asta ha ordini con segno prevalente (ad esempio vendite di produttori), lo squilibrio potrebbe tradursi in una deriva del prezzo durante l'asta; con l'asta elettronica trasparente l'effetto dovrebbe essere più piccolo che con il vecchio fixing.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti ufficiali (IBA, LBMA) concordano su orari, funzionamento a round e uso del prezzo come riferimento contrattuale.",
+      "Gli studi sul periodo precedente al 2015 concordano su un'attività anomala attorno al fixing (volumi, volatilità, vantaggi informativi).",
+      "Per l'argento e per l'oro le fonti descrivono l'arrivo del prezzo d'asta nei mercati spot e futures in tempo reale."
+    ],
+    "conflicting_behaviors": [
+      "L'analista di Alchemist contesta l'interpretazione dei movimenti al ribasso come manipolazione e li attribuisce ai flussi di vendita di banche centrali e produttori e alle notizie USA delle 10:00 di New York.",
+      "La FCA non trova evidenza di non rappresentatività sistematica del LBMA Silver Price dopo il passaggio all'asta elettronica, mentre gli studi sul vecchio fixing documentavano prezzi distorti.",
+      "Hauptfleisch, Putniņš e Lucey trovano che il fixing ha un effetto modesto sulla price discovery, che avviene in buona parte sui futures di New York."
+    ],
+    "notes": "Il meccanismo d'asta e gli obblighi dei partecipanti diretti sono documentati da fonti primarie aggiornate (metodologia IBA ottobre 2026, specifica gennaio 2026). Le evidenze empiriche sulle anomalie riguardano quasi solo il periodo precedente al marzo 2015 o l'argento: per l'asta elettronica dell'oro non è stato trovato uno studio leggibile gratuitamente, quindi l'effetto attuale è non documentato. L'articolo di Alchemist è un commento di settore, non uno studio sottoposto a revisione."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf",
+      "publisher": "ICE Benchmark Administration",
+      "title": "LBMA Gold Price and LBMA Silver Price Methodology",
+      "published": "October 2026",
+      "version": "",
+      "section": "Overview, punti 1-11; Publication Times and Holiday Schedules",
+      "excerpt": "Producers, refiners, the investment community, banks and central banks, fabricators, jewellers and other consumers as well as market participants from around the globe, transact during the IBA Gold and Silver Auctions and use the benchmarks as reference prices.",
+      "relevance": "Metodologia ufficiale in vigore: orari, round di 30 secondi, soglia di squilibrio, Round Zero, assenza di orario fisso di pubblicazione, utenti del benchmark.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.ice.com/publicdocs/futures/IBA_Gold_Auction_Specification.pdf",
+      "publisher": "ICE Benchmark Administration",
+      "title": "IBA Gold Auction Specification",
+      "published": "January 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Auction Start Times 10:30 & 15:00 (London time)",
+      "relevance": "Parametri ufficiali dell'asta: durata dei round, soglia di squilibrio, numero minimo di partecipanti, dimensione massima degli ordini, valuta e sottostante.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.ice.com/iba/lbma-gold-price",
+      "publisher": "ICE Benchmark Administration",
+      "title": "LBMA Gold and Silver Price | ICE Benchmark Administration",
+      "published": "",
+      "version": "",
+      "section": "Participation; Central clearing",
+      "excerpt": "Direct Participants have an obligation to take an equal share of all imbalances (regardless of whether they had active orders in an auction or not).",
+      "relevance": "Documenta l'obbligo dei partecipanti diretti, i requisiti di compensazione tramite i Gold Daily Futures di ICE Futures Europe e l'uso del benchmark per prodotti e derivati.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price/lbma-gold-price",
+      "publisher": "LBMA",
+      "title": "LBMA Gold Price FAQs",
+      "published": "",
+      "version": "",
+      "section": "How should the price be referenced in documentation?",
+      "excerpt": "means that the price for a Pricing Date will be that day’s afternoon London Gold price per troy ounce of Gold for delivery in London through a member of the LBMA authorized to effect such delivery",
+      "relevance": "Documenta il riferimento contrattuale nelle definizioni ISDA, la sostituzione del London Gold Fix dal 20 marzo 2015, la regolamentazione dal 1° aprile 2015 e il funzionamento dello squilibrio.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.stern.nyu.edu/sites/default/files/assets/documents/Any%20Silver%20Linings%20-%20WORKING%20PAPER%20-%2020140707%20-%20Merged.pdf",
+      "publisher": "Andrew Caminschi, The University of Western Australia",
+      "title": "Any Silver Linings? The London Silver Fixings' impact on public silver markets before and after the introduction of contemporaneous futures trading",
+      "published": "7 July 2014",
+      "version": "working paper",
+      "section": "Abstract",
+      "excerpt": "It finds statistically significantly lower prices around the time of the fixing in both spot and futures markets",
+      "relevance": "Evidenza empirica, sul vecchio fixing dell'argento 2000-2013, di prezzi distorti e di vantaggi informativi attorno al fixing: base storica per le ipotesi.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.fca.org.uk/publication/research/research-note-on-the-representativeness-of-the-lbma-silver-auction.pdf",
+      "publisher": "Financial Conduct Authority - Andrea Pirrone",
+      "title": "Research Note: On the representativeness of the LBMA Silver Price",
+      "published": "October 2018",
+      "version": "",
+      "section": "Abstract",
+      "excerpt": "We find no evidence that the benchmark is systematically unrepresentative in this period.",
+      "relevance": "Dopo il passaggio all'asta elettronica il regolatore non trova distorsioni sistematiche del prezzo d'asta dell'argento: ridimensiona l'ipotesi di anomalie persistenti.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.lbma.org.uk/alchemist/issue-73/has-there-been-a-decade-of-london-pm-gold-fixing-manipulation",
+      "publisher": "LBMA Alchemist, Issue 73 - Peter Fertig (QCR)",
+      "title": "Has There Been a Decade of London PM Gold Fixing Manipulation?",
+      "published": "",
+      "version": "Issue 73",
+      "section": "",
+      "excerpt": "But also mining companies sell their production in larger quantities at the fixing, as hedging and financing operations are often tied to the fixing price.",
+      "relevance": "Commento di settore sul vecchio fixing pomeridiano: riporta lo studio di Abrantes-Metz e Metz (movimenti prevalentemente al ribasso) e propone spiegazioni legate ai flussi di vendita e alle notizie USA delle 10:00 di New York.",
+      "role": "context"
+    },
+    {
+      "ref": "S8",
+      "url": "https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf",
+      "publisher": "Martin Hauptfleisch, Tālis J. Putniņš, Brian Lucey (versione accettata, UTS)",
+      "title": "Who sets the price of gold? London or New York",
+      "published": "November 30, 2015",
+      "version": "peer reviewed version (Journal of Futures Markets 36(6), 2016)",
+      "section": "",
+      "excerpt": "Although the UK gold fixing is known to affect the price of gold, its effect on the location of price discovery is relatively modest.",
+      "relevance": "Mostra che la price discovery dell'oro avviene in buona parte sui futures di New York e che il fixing ha un ruolo modesto: utile per scegliere i dati e interpretare i risultati.",
+      "role": "context"
+    },
+    {
+      "ref": "S9",
+      "url": "https://www.ice.com/publicdocs/Gold_Holiday_Calendar_2026.pdf",
+      "publisher": "ICE Benchmark Administration",
+      "title": "LBMA Gold Price Holiday Calendar 2026",
+      "published": "",
+      "version": "2026",
+      "section": "",
+      "excerpt": "06-Apr-2026 Monday Easter Monday",
+      "relevance": "Elenco ufficiale dei giorni 2026 senza asta (o con asta ridotta): serve a costruire il gruppo di controllo dei giorni senza asta con mercato USA aperto.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "L'asta delle 15:00 concentra volatilità e attività su XAUUSD indipendentemente dai dati USA delle 10:00 di New York",
+      "description": "Nei giorni con asta PM, la volatilità realizzata e il numero di tick di XAUUSD nella finestra 15:00-15:15 di Londra sono più alti che nella stessa finestra dei giorni lavorativi USA in cui IBA non tiene l'asta; nelle settimane di disallineamento dell'ora legale (quando le 15:00 di Londra sono le 11:00 di New York) il picco resta alle 15:00 di Londra invece di spostarsi alle 14:00.",
+      "rationale": "Se l'asta concentra ordini che vogliono il prezzo ufficiale, l'attività sul mercato continuo dovrebbe aumentare durante l'asta. Il confronto con i giorni senza asta e con le settimane in cui l'asta e i dati USA delle 10:00 ET non coincidono separa l'effetto dell'asta da quello delle notizie americane, che l'articolo di Alchemist indica come spiegazione alternativa (S7).",
+      "activation_conditions": "Giorni con asta PM regolare; per il test di disallineamento, i giorni tra il secondo e l'ultimo weekend di marzo e tra l'ultimo weekend di ottobre e il primo weekend di novembre.",
+      "independent_variables": [
+        "Dummy giorno con asta PM",
+        "Dummy settimana di disallineamento dell'ora legale",
+        "Dummy dato macro USA programmato alle 10:00 ET"
+      ],
+      "dependent_variable": "Volatilità realizzata (somma dei quadrati dei rendimenti M1) e numero di tick di XAUUSD nella finestra 15:00-15:15 Europe/London, in rapporto alla media della finestra 13:00-14:30 dello stesso giorno.",
+      "market": "XAUUSD; XAGUSD con finestra 12:00-12:15 come verifica secondaria",
+      "time_window": "15:00-15:15 Europe/London (e 14:00-14:15 per il test di disallineamento)",
+      "expected_effect": "Rapporto di volatilità più alto nei giorni con asta che nei giorni senza asta; nelle settimane di disallineamento il picco resta alle 15:00 di Londra.",
+      "null_hypothesis": "Il rapporto di volatilità nella finestra 15:00-15:15 non differisce tra giorni con asta e giorni senza asta, e nelle settimane di disallineamento il picco si sposta con l'orario di New York.",
+      "control_group": "Giorni del Gold Holiday Calendar IBA senza asta PM in cui il mercato USA è aperto (nel calendario 2026, ad esempio, Easter Monday 6 aprile, Early May Bank Holiday 4 maggio, Summer Bank Holiday 31 agosto, Boxing Day osservato 28 dicembre; l'apertura del NYSE va verificata sul suo calendario), stessa finestra; inoltre la finestra 14:00-14:15 negli stessi giorni.",
+      "confounders": [
+        "Dati macro USA delle 10:00 ET",
+        "Apertura della sessione azionaria USA alle 09:30 ET",
+        "Liquidità ridotta nei giorni festivi di Londra (il controllo è imperfetto)",
+        "Annunci di banche centrali",
+        "Asta AM e flussi asiatici per le finestre del mattino"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra giorni con e senza asta",
+        "Picco che si sposta alle 14:00 di Londra nelle settimane di disallineamento, segno che l'attività dipende dall'orario di New York e non dall'asta",
+        "Risultato guidato solo dai giorni con dati macro USA"
+      ],
+      "test_plan": {
+        "instruments": [
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "timeframe": "M1 (tick per il conteggio dell'attività)",
+        "datasets": [
+          "Storico M1 e tick del broker MT5",
+          "Calendari delle festività IBA per oro e argento",
+          "Calendario macro USA con orari"
+        ],
+        "conditions": [
+          "Solo dati dal 20 marzo 2015 (asta elettronica)",
+          "Eventi datati in ora Europe/London e convertiti nell'ora del server MT5 per ogni data"
+        ],
+        "horizon": "Marzo 2015 - oggi, limitato dalla profondità dello storico M1 disponibile",
+        "metrics": [
+          "Rapporto medio di volatilità e test di differenza tra gruppi",
+          "Rapporto medio del numero di tick",
+          "Posizione del picco intraday nelle settimane di disallineamento"
+        ],
+        "sample_size": "Circa 250 aste PM l'anno; i giorni senza asta con mercato USA aperto sono pochi (alcuni l'anno) e le settimane di disallineamento sono circa 3-4 l'anno: il confronto con i controlli avrà poca potenza statistica e va dichiarato.",
+        "baseline_comparison": "Profilo intraday medio di volatilità di XAUUSD su tutti i giorni; finestra 14:00-14:15 e 15:30-15:45 degli stessi giorni.",
+        "robustness": [
+          "Escludere i giorni con dati USA alle 10:00 ET",
+          "Ripetere sull'asta AM (10:30-10:45) dove non ci sono dati USA",
+          "Ripetere su XAGUSD per l'asta delle 12:00",
+          "Sotto-periodi 2015-2019 e 2020-2026"
+        ],
+        "bias_controls": [
+          "Finestre e misure fissate prima del test",
+          "Nessun uso della durata effettiva dell'asta (non nota in tempo reale senza dati IBA)",
+          "Correzione per test multipli su finestre e strumenti"
+        ],
+        "costs_impact": "L'ipotesi riguarda volatilità e attività, non un rendimento direzionale: serve a capire se attorno all'asta gli spread di XAUUSD si allargano. Misurare lo spread effettivo del broker nella finestra 15:00-15:15 rispetto al resto della giornata."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "variables": [
+          {
+            "name": "auction_day",
+            "role": "independent",
+            "definition": "1 se IBA tiene l'asta PM dell'oro nel giorno, 0 se il giorno è festivo nel calendario IBA ma lavorativo negli USA"
+          },
+          {
+            "name": "dst_mismatch",
+            "role": "independent",
+            "definition": "1 se le 15:00 Europe/London corrispondono alle 11:00 America/New_York"
+          },
+          {
+            "name": "vol_ratio",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 15:00-15:15 Europe/London divisa per la volatilità media per 15 minuti tra 13:00 e 14:30"
+          },
+          {
+            "name": "us_macro_10et",
+            "role": "control",
+            "definition": "1 se è programmato un dato macro USA alle 10:00 America/New_York"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Dati dal 20/03/2015",
+          "Giorni lavorativi USA"
+        ],
+        "events": [
+          {
+            "name": "Asta LBMA Gold Price PM",
+            "rule": "Ogni giorno da lunedì a venerdì non presente nel Gold Holiday Calendar IBA dell'anno; inizio 15:00:00 Europe/London (GMT d'inverno, BST d'estate); finestra convenzionale 15:00-15:15 perché l'orario di fine è variabile; conversione in ora server MT5 per ciascuna data."
+          },
+          {
+            "name": "Giorno di controllo senza asta",
+            "rule": "Giorno presente nel Gold Holiday Calendar IBA in cui il NYSE è aperto; stessa finestra 15:00-15:15 Europe/London."
+          },
+          {
+            "name": "Settimana di disallineamento dell'ora legale",
+            "rule": "Giorni tra la seconda domenica di marzo e l'ultima domenica di marzo, e tra l'ultima domenica di ottobre e la prima domenica di novembre (escluse le domeniche stesse)."
+          }
+        ],
+        "horizon": "Marzo 2015 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni senza asta con mercato USA aperto",
+          "Finestra 14:00-14:15 Europe/London"
+        ],
+        "datasets": [
+          "Storico M1/tick del broker",
+          "Calendari festività IBA",
+          "Calendario macro USA"
+        ],
+        "expected_behavior": "vol_ratio più alto nei giorni con asta; nelle settimane di disallineamento il picco resta alle 15:00 di Londra.",
+        "metrics": [
+          "Differenza media di vol_ratio tra gruppi",
+          "Test non parametrico sulle mediane",
+          "Posizione del picco intraday"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Deriva direzionale durante l'asta PM dopo la riforma del 2015",
+      "description": "Dopo il passaggio all'asta elettronica (20 marzo 2015) il rendimento medio di XAUUSD tra le 14:55 e le 15:15 di Londra nei giorni con asta PM non è diverso da quello delle finestre di controllo, a differenza delle derive al ribasso documentate per il vecchio fixing.",
+      "rationale": "Il vecchio fixing era associato a prezzi più bassi e a vantaggi informativi (S5) e, secondo lo studio riportato da Alchemist, a grandi movimenti al ribasso nel fixing pomeridiano (S7). L'asta elettronica, trasparente e regolata, dovrebbe aver ridotto queste anomalie, come suggerisce la nota FCA sull'argento (S6). Se invece persistono flussi di vendita ricorrenti di produttori e banche centrali, una deriva negativa potrebbe restare.",
+      "activation_conditions": "Giorni con asta PM regolare; analisi separata per i giorni con movimento ampio (valore assoluto del rendimento nella finestra sopra il 90° percentile della finestra di controllo, soglia fissata sul periodo di stima).",
+      "independent_variables": [
+        "Dummy giorno con asta PM",
+        "Periodo (prima o dopo il 20 marzo 2015, se lo storico lo consente)",
+        "Dummy dato macro USA alle 10:00 ET"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio di XAUUSD tra 14:55:00 e 15:15:00 Europe/London.",
+      "market": "XAUUSD (XAGUSD con finestra 11:55-12:15 come verifica)",
+      "time_window": "14:55-15:15 Europe/London",
+      "expected_effect": "Nessuna deriva significativa dopo il 2015 (risultato atteso sulla base della FCA); una deriva negativa persistente sarebbe compatibile con flussi di vendita ricorrenti all'asta.",
+      "null_hypothesis": "Il rendimento medio nella finestra dell'asta è uguale a quello delle finestre di controllo; la quota di movimenti ampi al ribasso è uguale a quella al rialzo.",
+      "control_group": "Finestre di 20 minuti alla stessa ora nei giorni senza asta con mercato USA aperto; finestre 13:55-14:15 e 15:55-16:15 negli stessi giorni con asta.",
+      "confounders": [
+        "Dati macro USA delle 10:00 ET",
+        "Andamento del dollaro e fix WMR delle 16:00 di Londra",
+        "Tendenza di lungo periodo del prezzo dell'oro (va sottratta usando rendimenti in eccesso rispetto alla media della giornata)",
+        "Eventi geopolitici"
+      ],
+      "invalidation": [
+        "Rendimento medio non diverso da zero e da quello di controllo, con quota simmetrica di movimenti ampi",
+        "Deriva presente anche nelle finestre di controllo alla stessa ora (effetto orario di New York, non dell'asta)",
+        "Deriva che scompare escludendo i giorni con dati USA"
+      ],
+      "test_plan": {
+        "instruments": [
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 bid/ask del broker MT5",
+          "Calendari delle festività IBA",
+          "Calendario macro USA"
+        ],
+        "conditions": [
+          "Test principale solo su dati successivi al 20 marzo 2015",
+          "Prezzi medi (bid+ask)/2"
+        ],
+        "horizon": "Marzo 2015 - oggi",
+        "metrics": [
+          "Rendimento medio in punti base e t-stat robusta",
+          "Quota di movimenti ampi al ribasso",
+          "Differenza rispetto alle finestre di controllo"
+        ],
+        "sample_size": "Circa 250 eventi l'anno; con lo storico M1 tipico di un broker (pochi anni) si avranno alcune centinaia di eventi.",
+        "baseline_comparison": "Distribuzione dei rendimenti di 20 minuti nelle altre ore della sessione di Londra e New York.",
+        "robustness": [
+          "Escludere i giorni con dati USA alle 10:00 ET",
+          "Settimane di disallineamento dell'ora legale separate",
+          "Sotto-periodi annuali",
+          "Asta AM (10:25-10:45) come confronto"
+        ],
+        "bias_controls": [
+          "Finestra fissata prima del test",
+          "Nessuna informazione sull'esito dell'asta usata per la selezione dei giorni",
+          "Correzione per test multipli tra AM, PM e argento"
+        ],
+        "costs_impact": "Se l'effetto esiste, è probabilmente di pochi punti base: lo spread di XAUUSD e lo slippage nei minuti dell'asta vanno misurati sui dati reali e possono superarlo. Lo swap non incide su posizioni chiuse in giornata."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "variables": [
+          {
+            "name": "auction_day",
+            "role": "independent",
+            "definition": "1 se IBA tiene l'asta PM dell'oro, altrimenti 0"
+          },
+          {
+            "name": "r_auction",
+            "role": "dependent",
+            "definition": "log(mid 15:15:00 / mid 14:55:00) Europe/London"
+          },
+          {
+            "name": "us_macro_10et",
+            "role": "control",
+            "definition": "1 se è programmato un dato macro USA alle 10:00 America/New_York"
+          },
+          {
+            "name": "post_2015",
+            "role": "filter",
+            "definition": "1 per le date dal 20/03/2015"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Dati dal 20/03/2015 per il test principale"
+        ],
+        "events": [
+          {
+            "name": "Asta LBMA Gold Price PM",
+            "rule": "Ogni giorno da lunedì a venerdì non presente nel Gold Holiday Calendar IBA; finestra 14:55:00-15:15:00 Europe/London convertita nell'ora server MT5 per ciascuna data."
+          },
+          {
+            "name": "Asta LBMA Silver Price",
+            "rule": "Ogni giorno da lunedì a venerdì non presente nel Silver Holiday Calendar IBA; finestra 11:55:00-12:15:00 Europe/London."
+          }
+        ],
+        "horizon": "Marzo 2015 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni senza asta con mercato USA aperto",
+          "Finestre 13:55-14:15 e 15:55-16:15 negli stessi giorni"
+        ],
+        "datasets": [
+          "Storico M1 del broker",
+          "Calendari festività IBA",
+          "Calendario macro USA"
+        ],
+        "expected_behavior": "Rendimento medio vicino a zero e non diverso dai controlli dopo il 2015; una deriva negativa persistente andrebbe verificata fuori campione.",
+        "metrics": [
+          "Rendimento medio e t-stat",
+          "Quota di movimenti ampi al ribasso",
+          "Rendimento netto dello spread"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi bid/ask M1 e tick di XAUUSD e XAGUSD",
+        "sources": "Storico del broker MT5; archivi tick di fornitori gratuiti (da verificare)",
+        "cost": "mixed",
+        "granularity": "M1 o tick",
+        "history_depth": "Lo storico M1 dei broker spesso copre pochi anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il prezzo CFD segue lo spot o i futures secondo il broker, non il prezzo d'asta; il numero di tick dipende dal feed del broker."
+      },
+      {
+        "data": "Prezzi storici LBMA Gold Price AM e PM",
+        "sources": "Sito LBMA (con ritardo fino alla mezzanotte del giorno dell'asta), distributori di dati",
+        "cost": "mixed",
+        "granularity": "Due valori al giorno",
+        "history_depth": "Dal 2015 per l'asta elettronica; serie storica del fixing precedente",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "L'uso del prezzo per valutazioni o prodotti richiede una licenza IBA; non contiene l'orario di fine asta."
+      },
+      {
+        "data": "Rapporti di trasparenza delle aste (prezzo, volumi aggregati e orari per round)",
+        "sources": "IBA e distributori di dati",
+        "cost": "unknown",
+        "granularity": "Per round",
+        "history_depth": "Non documentato",
+        "spacequant_usable": "unknown",
+        "mt5_live": "no",
+        "limitations": "Non consultati per questa ricerca; servirebbero per misurare squilibri e durata effettiva delle aste."
+      },
+      {
+        "data": "Calendari delle festività IBA per oro e argento",
+        "sources": "ICE Benchmark Administration (Gold e Silver Holiday Calendar annuali)",
+        "cost": "free",
+        "granularity": "Per data",
+        "history_depth": "Calendario dell'anno in corso; gli anni passati vanno ricostruiti",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Per gli anni passati può essere necessario ricostruire le date dalle serie storiche dei prezzi (giorni senza prezzo)."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "La FCA non trova distorsioni sistematiche del LBMA Silver Price dopo la riforma (S6).",
+      "La price discovery dell'oro avviene in buona parte sui futures di New York e il fixing ha un ruolo modesto (S8).",
+      "Le anomalie al ribasso del vecchio fixing pomeridiano hanno spiegazioni alternative legate a flussi e notizie USA (S7)."
+    ],
+    "data_limits": [
+      "Nessuno studio leggibile gratuitamente sull'asta elettronica dell'oro è stato trovato.",
+      "Senza i rapporti di trasparenza IBA non si conosce la durata effettiva delle aste né lo squilibrio.",
+      "I giorni di controllo senza asta sono pochi e hanno liquidità diversa."
+    ],
+    "assumptions": [
+      "Che XAUUSD del broker rifletta il mercato loco Londra e i futures durante l'asta.",
+      "Che la composizione degli utenti dell'asta non sia cambiata in modo radicale dopo il 2015.",
+      "Che le festività IBA siano ricostruibili per gli anni passati."
+    ],
+    "competing_mechanisms": [
+      "Dati macro USA delle 10:00 di New York alle 15:00 di Londra.",
+      "Fix WMR delle 16:00 di Londra e andamento del dollaro.",
+      "Apertura e chiusura delle sessioni dei futures COMEX."
+    ],
+    "decay_risk": "Alto: il vecchio fixing è stato sostituito proprio per eliminare le anomalie documentate; con un'asta elettronica trasparente, regolata e con compensazione centrale le derive sistematiche dovrebbero essere ridotte o assenti.",
+    "backtest_useless_if": [
+      "I dati usati includono periodi precedenti al 20 marzo 2015 senza separarli.",
+      "La conversione tra ora di Londra e ora server MT5 è sbagliata nei giorni di cambio dell'ora legale.",
+      "IBA cambia orari o regole dell'asta.",
+      "Lo storico M1 disponibile è troppo breve per avere un numero sufficiente di giorni di controllo."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 5,
+      "rationale": "Obblighi documentati per i partecipanti diretti (assorbire lo squilibrio) e riferimento contrattuale ISDA; nessun obbligo per gli utenti di negoziare in una direzione."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Due aste dell'oro e una dell'argento in ogni giorno lavorativo di Londra, con orario di inizio fisso."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Benchmark globale dell'oro usato da produttori, banche centrali e contratti; i volumi d'asta non sono documentati nelle fonti lette."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Inizio fisso alle 10:30 e 15:00 di Londra; la fine dipende dal numero di round e non è fissa."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "Nessuna base documentata per prevedere il segno dello squilibrio dopo il 2015; le derive note riguardano il vecchio fixing."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Fonti primarie aggiornate sul meccanismo; evidenze empiriche datate (pre-2015) o relative all'argento, più un commento di settore."
+    },
+    "data_availability": {
+      "score": 6,
+      "rationale": "XAUUSD e XAGUSD disponibili su MT5 in M1; mancano dati gratuiti su squilibri e durata delle aste e i controlli sono pochi."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi datati con regola semplice in ora di Londra; servono i calendari delle festività IBA."
+    }
+  },
+  "scientific_status": "documented"
+}

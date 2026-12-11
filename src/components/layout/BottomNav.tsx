@@ -3,7 +3,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Map, BookOpen, BookMarked, MessageCircle,
   Brain, Radio, TrendingUp, ExternalLink, Users, ClipboardList,
-  AlertTriangle, CalendarDays, FileText, Package, BarChart3,
+  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library,
   MoreHorizontal, X, Sun, Moon, LogOut, Compass, SlidersHorizontal, Lock, ChevronRight,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -15,6 +15,7 @@ import {
 } from '../../router/navConfig'
 import { isPathLockedForFree } from '../../lib/freeTier'
 import { useSpaceQuantAccess } from '../../lib/spacequant'
+import { useResearchAccess } from '../../lib/research'
 import UserAvatar from '../ui/UserAvatar'
 import QuantBrainIcon from '../icons/QuantBrainIcon'
 import { useNews, NewsDot } from '../../context/NewsContext'
@@ -24,7 +25,7 @@ import { useNews, NewsDot } from '../../context/NewsContext'
 const ICON_MAP: Record<string, ElementType> = {
   LayoutDashboard, Map, BookOpen, BookMarked, MessageCircle,
   Brain, Radio, TrendingUp, ExternalLink, Users, ClipboardList,
-  AlertTriangle, CalendarDays, FileText, Package, BarChart3, QuantBrain: QuantBrainIcon,
+  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library, QuantBrain: QuantBrainIcon,
 }
 
 function NavIcon({ name, size = 20, dot = false, locked = false }: { name: string; size?: number; dot?: boolean; locked?: boolean }) {
@@ -181,6 +182,7 @@ export default function BottomNav() {
   const location = useLocation()
   const [moreOpen, setMoreOpen] = useState(false)
   const spaceQuantAccess = useSpaceQuantAccess()
+  const researchAccess = useResearchAccess()
 
   // Il tour interattivo apre/chiude il pannello "Altro" tramite eventi.
   useEffect(() => {
@@ -199,7 +201,9 @@ export default function BottomNav() {
   const roles     = normalizeRoles(user.role, user.roles)
   const canManage = hasManagement(roles)
   const mode      = canManage ? navMode : 'use'
-  const { primary: primaryBase, overflow: overflowAll } = getMobileNavConfig(mode, roles)
+  const { primary: primaryBase, overflow: overflowNav } = getMobileNavConfig(mode, roles)
+  // Institutional Research: voce in "Altro" solo per chi ha accesso (verificato server-side).
+  const overflowAll = overflowNav.filter(i => i.path !== '/student/research' || researchAccess)
 
   // Beta ristretta "Quant-Brain": chi ha accesso la vede al posto di "Live &
   // Replay" nella barra primaria mobile (Live scende nel menu "Altro"); chi

@@ -1,0 +1,588 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo di assorbimento dell'offerta nelle aste dei Treasury USA da parte dei primary dealer, con pressione sui prezzi prima dell'asta e recupero dopo; i collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Ciclo delle aste dei Treasury USA: concessione prima dell'asta e recupero dopo",
+  "subtitle": "I primary dealer devono partecipare a ogni asta per la loro quota: perché i rendimenti tendono a salire nelle ore e nei giorni prima e a scendere dopo, e perché l'effetto si è ridotto dopo il 2014",
+  "summary": "I primary dealer della Federal Reserve di New York devono offrire in ogni asta del Tesoro USA almeno la loro quota pro rata a prezzi ragionevolmente competitivi, e la letteratura documenta un aumento dei rendimenti prima delle aste seguito da un'inversione dopo, legato alla capacità limitata dei dealer di assorbire l'offerta. Uno studio della New York Fed del 2026 conferma l'effetto su 33 anni di dati intraday ma mostra che è piccolo (circa 1 punto base nelle sei ore attorno all'asta) e che si è ridotto dopo il 2014.",
+  "executive_summary": "Il Tesoro USA colloca le sue note e i suoi bond con aste a calendario annunciato in anticipo: ad esempio, secondo la dichiarazione di refunding del 4 novembre 2026, il 10 anni da 42 miliardi di dollari è stato messo all'asta alle 13:00 ET di martedì 10 novembre 2026. I primary dealer, controparti della New York Fed, sono tenuti a offrire in tutte le aste la loro quota pro rata (importo offerto diviso per il numero di primary dealer) a prezzi ragionevolmente competitivi rispetto al mercato when-issued. Poiché l'offerta arriva in date note e i dealer hanno una capacità di bilancio limitata, la teoria prevede che i prezzi dei titoli in circolazione scendano prima dell'asta (i dealer riducono le scorte o vendono in anticipo) e risalgano dopo, quando le scorte vengono redistribuite agli investitori finali.\n\nLou, Yan e Zhang documentano questo andamento su dati giornalieri fino al 2008. Fleming, Liu e Nguyen (Staff Report 1188 della New York Fed, rivisto a ottobre 2026) lo misurano con dati intraday 1991-2024: i rendimenti salgono nelle ore prima dell'asta e invertono dopo, per un movimento complessivo medio di 0,7-1,2 punti base nella finestra di sei ore, pari a circa un quarto dell'effetto su dieci giorni (2-5 punti base); la pressione è più forte quando i dealer sono più vincolati e si è ridotta dopo il 2014, anche perché i fondi d'investimento assorbono una quota crescente delle aste (circa il 70% delle assegnazioni negli ultimi anni, contro una quota dei dealer scesa sotto il 20%). Fleming, Nguyen e Rosenberg confermano che, dopo la crisi, i dealer smaltiscono le scorte più in fretta e sono compensati meno per il rischio.\n\nLa ricerca propone test sui CFD del T-Note a 10 anni, dove disponibili, con eventi datati dagli annunci ufficiali del Tesoro: un test intraday (finestra di sei ore attorno alle 13:00 ET) e uno su più giorni. Le dimensioni documentate sono piccole rispetto ai costi di un CFD, quindi l'obiettivo principale è verificare se l'effetto esiste ancora, non costruire una regola operativa. Un effetto indiretto su USDJPY non è documentato dalle fonti lette e non viene proposto.",
+  "canonical_en": "U.S. Treasury primary dealers, who are expected to bid for their pro-rata share of every Treasury auction at reasonably competitive prices, absorb new coupon supply at the scheduled 1:00 p.m. ET auction close, so that yields on outstanding Treasuries tend to rise in the hours and days before each auction and reverse afterward as dealers distribute inventory.",
+  "keywords": [
+    "aste Treasury",
+    "primary dealer",
+    "concessione d'asta",
+    "auction cycle",
+    "T-Note 10 anni",
+    "inventario dei dealer",
+    "price pressure"
+  ],
+  "classification": {
+    "primary_mechanism": "liquidity_inventory",
+    "mechanisms": [
+      "liquidity_inventory",
+      "capital_constraints",
+      "market_microstructure"
+    ],
+    "participants": [
+      "investment_banks",
+      "commercial_banks",
+      "market_makers",
+      "asset_managers"
+    ],
+    "markets": [
+      "bonds",
+      "interest_rates"
+    ],
+    "constraints": [
+      "regulatory",
+      "economic",
+      "operational"
+    ],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Primary dealer della Federal Reserve Bank of New York (banche e broker-dealer che fanno mercato in Treasury), che partecipano a tutte le aste e intermediano l'offerta verso gli investitori finali; dal lato della domanda fondi d'investimento e investitori esteri.",
+    "obligation_or_incentive": "Obbligo di partecipazione: la New York Fed si aspetta che i primary dealer offrano in tutte le aste dei Treasury la loro quota pro rata (importo totale diviso per il numero di primary dealer al momento dell'asta) a prezzi ragionevolmente competitivi rispetto al mercato when-issued; la capacità di farlo è tra i criteri di idoneità, che i primary dealer devono continuare a rispettare dopo l'ammissione. Incentivo economico: chi assorbe l'offerta chiede un compenso (prezzo più basso) per il rischio di tenere le scorte, e può ridurre il rischio vendendo titoli simili prima dell'asta.",
+    "why_it_exists": "Il Tesoro deve collocare grandi volumi a date note e i dealer garantiscono che ogni asta sia coperta. La capacità di bilancio dei dealer è limitata (regole patrimoniali, limiti di rischio) e gli investitori finali non spostano capitale istantaneamente: l'offerta concentrata in una data produce una pressione temporanea sui prezzi anche se è prevista.",
+    "activation_conditions": "Ogni asta di note e bond nominali; la pressione è maggiore quando i dealer sono più vincolati (alta volatilità, bilanci sotto pressione) e quando la domanda degli investitori non-dealer è più debole o meno elastica.",
+    "timing": "Le offerte competitive vanno presentate di norma entro le 13:00 ET del giorno d'asta e i risultati sono pubblicati pochi minuti dopo (dal 2001 per quasi tutte le aste). L'effetto intraday documentato riguarda le ore prima della chiusura e le ore dopo i risultati; l'effetto su più giorni riguarda i giorni precedenti e i 3-4 giorni successivi. Secondo il Tesoro il 10 anni è una nuova emissione trimestrale con due riaperture; nel refunding di novembre 2026 è stato emesso un nuovo 10 anni con scadenza 15 novembre 2036.",
+    "exposure_to_adjust": "Le scorte di titoli dei dealer: aumentano con le assegnazioni in asta e vengono redistribuite nelle settimane successive; prima dell'asta i dealer possono ridurre le posizioni o vendere titoli simili per prepararsi all'assorbimento.",
+    "market_pressure": "Vendite nette nel mercato interdealer prima dell'asta (rendimenti in salita, prezzi in calo) e acquisti netti dopo la pubblicazione dei risultati (rendimenti in discesa). L'entità media documentata è dell'ordine di 1 punto base di rendimento nelle sei ore attorno all'asta e di alcuni punti base su dieci giorni, con riduzione dopo il 2014.",
+    "capital_involved": "Dimensioni d'asta documentate: per il refunding di novembre 2026, 58 miliardi di dollari per il 3 anni, 42 miliardi per il 10 anni e 25 miliardi per il 30 anni. La quota effettivamente assorbita dai dealer in ogni asta non è documentata nelle fonti lette per il 2026; lo studio della New York Fed indica una quota dei broker-dealer scesa poco sotto il 20% («high-teen range») entro il 2024.",
+    "opposing_flows": "Fondi d'investimento e investitori esteri che comprano direttamente in asta (riducono il carico dei dealer), operatori che comprano titoli scontati prima dell'asta, riacquisti (buyback) del Tesoro, operazioni della Federal Reserve sul portafoglio SOMA, notizie macro e decisioni di politica monetaria.",
+    "statements": [
+      {
+        "text": "La New York Fed si aspetta che i primary dealer offrano la loro quota pro rata in ogni asta, pari all'importo totale offerto diviso per il numero di primary dealer al momento dell'asta, a prezzi ragionevolmente competitivi rispetto al mercato when-issued.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il Tesoro descrive lo stesso impegno: i primary dealer devono offrire su base pro rata in tutte le aste dei Treasury a prezzi ragionevolmente competitivi.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nel refunding di novembre 2026 il 10 anni da 42 miliardi di dollari è stato messo all'asta alle 13:00 ET di martedì 10 novembre 2026; dal marzo 2027 il 7 anni passerà da nuova emissione mensile a nuova emissione trimestrale con due riaperture.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Su dati intraday 1991-2024 i rendimenti salgono nelle ore prima dell'asta e invertono dopo: il movimento medio nella finestra di sei ore va da 0,7 a 1,2 punti base secondo la scadenza, circa il 25% dell'effetto su dieci giorni (2-5 punti base).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Lo stesso studio trova che la pressione è più forte quando i dealer hanno meno capacità di rischio, più debole quando la domanda degli investitori è più forte, ed è diminuita dopo il 2014 (0,3-0,9 punti base), in modo significativo per il 3 e il 10 anni.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Secondo lo studio della New York Fed la quota delle assegnazioni ai broker-dealer è passata dal 60-80% di inizio campione a poco meno del 20% («high-teen range») nel 2024, mentre i fondi d'investimento sono saliti a circa il 70%.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Lou, Yan e Zhang mostrano che i prezzi dei Treasury nel mercato secondario scendono prima delle aste e recuperano poco dopo, con un costo di emissione stimato tra 9 e 18 punti base dell'importo d'asta, coerente con la capacità di rischio limitata dei primary dealer.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Fleming, Nguyen e Rosenberg (dati 1990-2020) trovano che le emissioni sono il principale motore delle variazioni settimanali delle scorte dei dealer, non coperte in modo significativo con futures, e che dopo la crisi i dealer riducono le posizioni e le smaltiscono più in fretta.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Se i prezzi dei CFD sul T-Note seguono i futures, che sono legati ai titoli in contanti dall'arbitraggio, l'andamento a V rovesciata dei rendimenti dovrebbe comparire come calo del prezzo del CFD prima dell'asta e recupero dopo.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Dato che l'effetto medio recente è inferiore a 1 punto base nella finestra intraday, è probabile che spread e commissioni di un CFD lo superino: l'ipotesi va verificata misurando i costi reali.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti accademiche e della New York Fed concordano su un andamento a V rovesciata dei rendimenti attorno alle aste, legato ai vincoli di bilancio dei dealer.",
+      "Le fonti ufficiali (New York Fed, Tesoro) concordano sull'impegno dei primary dealer a partecipare a ogni asta per la quota pro rata.",
+      "Più studi indicano che una maggiore partecipazione dei non-dealer riduce la pressione e il compenso dei dealer."
+    ],
+    "conflicting_behaviors": [
+      "Lou, Yan e Zhang (campione fino al 2008) documentano effetti forti su più giorni; la New York Fed (2026) trova che non persistono con la stessa intensità estendendo il campione al 2024.",
+      "L'effetto si è ridotto dopo il 2014 nonostante vincoli regolamentari più stretti sui dealer, perché i fondi d'investimento assorbono più offerta.",
+      "Secondo la sintesi dello Staff Report 1188, negli studi di Lou e coautori l'effetto era più debole per il 10 anni che per il 2 anni."
+    ],
+    "notes": "L'obbligo dei primary dealer e il calendario delle aste sono documentati da fonti primarie aggiornate (New York Fed, Tesoro, novembre 2026). L'effetto di prezzo è documentato da studi recenti ma è piccolo e in calo. I risultati riportati sono quelli dei paper, non risultati propri. Un canale verso USDJPY o altri strumenti non è documentato nelle fonti lette."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://home.treasury.gov/news/press-releases/sb0678",
+      "publisher": "U.S. Department of the Treasury",
+      "title": "Quarterly Refunding Statement of Assistant Secretary for Financial Markets Hunter McMaster",
+      "published": "November 4, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "The 10-year note will be auctioned at 1:00 p.m. ET on Tuesday, November 10, 2026.",
+      "relevance": "Documento ufficiale più recente su dimensioni, date e orari delle aste del refunding e sulle modifiche future al calendario (7 anni trimestrale dal marzo 2027).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.newyorkfed.org/markets/primarydealers",
+      "publisher": "Federal Reserve Bank of New York",
+      "title": "Primary Dealers",
+      "published": "",
+      "version": "",
+      "section": "Eligibility criteria; nota 1",
+      "excerpt": "Primary dealers are expected to bid their pro-rata share of each auction, an amount that is determined as the total amount auctioned, divided by the number of primary dealers at the time of the auction.",
+      "relevance": "Fonte primaria dell'obbligo di partecipazione alle aste e dei requisiti di competitività delle offerte.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/primary-dealers",
+      "publisher": "U.S. Department of the Treasury",
+      "title": "Primary Dealers",
+      "published": "",
+      "version": "",
+      "section": "",
+      "excerpt": "to bid on a pro-rata basis in all Treasury auctions at reasonably competitive prices",
+      "relevance": "Conferma dal Tesoro del ruolo e dell'impegno dei primary dealer nelle aste.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf",
+      "publisher": "Federal Reserve Bank of New York - M. Fleming, W. Liu, G. Nguyen",
+      "title": "Intraday Price Pressure and Order Flow Around U.S. Treasury Auctions (Staff Report no. 1188)",
+      "published": "March 2026; revised October 2026",
+      "version": "revised October 2026",
+      "section": "Abstract; Section 4",
+      "excerpt": "we provide the first high-frequency evidence on auction-day price pressure: yields rise in the hours before auction and reverse afterward.",
+      "relevance": "Evidenza più recente e dettagliata: dimensione dell'effetto intraday e su dieci giorni, ruolo dei vincoli dei dealer e del flusso d'ordini, riduzione dopo il 2014, metodo dei giorni di controllo.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr299.pdf",
+      "publisher": "Federal Reserve Bank of New York - M. Fleming, G. Nguyen, J. Rosenberg",
+      "title": "How Do Treasury Dealers Manage Their Positions? (Staff Report no. 299)",
+      "published": "August 2007; revised March 2024",
+      "version": "revised March 2024",
+      "section": "Abstract",
+      "excerpt": "Amid increased balance sheet costs attributable to post-crisis regulatory changes, dealers significantly reduce their position taking and layoff inventory faster.",
+      "relevance": "Documenta come i dealer gestiscono le scorte prese in asta e perché il compenso per questo rischio è diminuito dopo la crisi: ridimensiona l'effetto atteso oggi.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.fmg.ac.uk/sites/default/files/publications/DP684.pdf",
+      "publisher": "Financial Markets Group, London School of Economics - D. Lou, H. Yan, J. Zhang",
+      "title": "Anticipated and Repeated Shocks in Liquid Markets (FMG Discussion Paper 684)",
+      "published": "June 2011",
+      "version": "discussion paper (pubblicato poi nella Review of Financial Studies, 2013)",
+      "section": "Abstract",
+      "excerpt": "We show that Treasury security prices in the secondary market decrease significantly before subsequent auctions and recover shortly after.",
+      "relevance": "Studio di riferimento sul ciclo d'asta su dati giornalieri, che collega l'effetto alla capacità di rischio limitata dei primary dealer.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/",
+      "publisher": "U.S. Treasury Fiscal Data",
+      "title": "Treasury Securities Auctions Data",
+      "published": "",
+      "version": "Last Updated 12/10/2026",
+      "section": "Introduction",
+      "excerpt": "The Treasury Securities Auctions Data dataset provides data on announced and auctioned marketable Treasury securities.",
+      "relevance": "Dataset ufficiale gratuito con date di annuncio e d'asta dal 1979: serve a datare gli eventi senza ricostruzioni manuali.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "V intraday del prezzo del T-Note a 10 anni nel giorno d'asta",
+      "description": "Nei giorni d'asta del 10 anni il prezzo del CFD sul T-Note a 10 anni scende tra le 10:00 e le 13:00 ET e recupera tra le 13:05 e le 16:00 ET, in misura maggiore rispetto agli stessi orari dei giorni di controllo.",
+      "rationale": "Lo Staff Report 1188 documenta che i rendimenti salgono nelle ore prima della chiusura dell'asta e scendono dopo la pubblicazione dei risultati, per effetto delle vendite nette pre-asta e degli acquisti netti dopo l'asta (S4). Se i CFD sul T-Note seguono i futures, il prezzo dovrebbe mostrare una V.",
+      "activation_conditions": "Asta del 10 anni (nuova emissione o riapertura) con chiusura alle 13:00 ET; esclusi i giorni con FOMC, chiusura anticipata del mercato o altre aste di note e bond nominali.",
+      "independent_variables": [
+        "Dummy giorno d'asta del 10 anni",
+        "Dummy nuova emissione o riapertura",
+        "Volatilità del mercato obbligazionario nei giorni precedenti (proxy dei vincoli dei dealer)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio del CFD sul T-Note tra 10:00 e 13:00 ET (pre) e tra 13:05 e 16:00 ET (post).",
+      "market": "CFD sul T-Note USA a 10 anni (ad esempio simboli tipo UST10Y o US10YR, dove offerti dal broker)",
+      "time_window": "10:00-16:00 America/New_York del giorno d'asta",
+      "expected_effect": "Rendimento pre-asta negativo e rendimento post-asta positivo rispetto ai giorni di controllo; entità attesa piccola, perché lo studio di riferimento misura in media 0,7-1,2 punti base di rendimento nella finestra di sei ore e 0,3-0,9 punti base dopo il 2014.",
+      "null_hypothesis": "La differenza tra il rendimento pre-asta (e post-asta) nei giorni d'asta e negli stessi orari dei giorni di controllo è zero.",
+      "control_group": "Lo stesso giorno della settimana una settimana prima e una settimana dopo l'asta, sostituito se coincide con FOMC, chiusura anticipata o altra asta di note e bond (metodo dello Staff Report 1188).",
+      "confounders": [
+        "Dati macro delle 08:30 e 10:00 ET",
+        "Altre aste di note e bond nella stessa settimana (3 e 30 anni nel refunding)",
+        "Annunci e verbali del FOMC",
+        "Riacquisti (buyback) del Tesoro",
+        "Esito dell'asta (tail) che sposta il prezzo dopo le 13:00 per ragioni informative"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra giorni d'asta e di controllo su un campione post-2014 sufficientemente lungo",
+        "Andamento a V presente con la stessa forza nei giorni di controllo",
+        "Segno opposto a quello previsto",
+        "Prezzo del CFD che non segue i futures negli orari dell'asta"
+      ],
+      "test_plan": {
+        "instruments": [
+          "CFD sul T-Note USA a 10 anni (se disponibile)",
+          "CFD sul Bund o su altri titoli di Stato come placebo, se disponibili"
+        ],
+        "timeframe": "M1 (M5 se lo storico M1 non è disponibile)",
+        "datasets": [
+          "Storico M1 del CFD del broker",
+          "Treasury Securities Auctions Data (Fiscal Data) per date e tipo d'asta",
+          "Calendario FOMC e macro"
+        ],
+        "conditions": [
+          "Datare le aste solo da dati ufficiali (Fiscal Data o comunicati del Tesoro)",
+          "Convertire 10:00, 13:00, 13:05 e 16:00 America/New_York nell'ora server MT5 per ogni data",
+          "Escludere giorni con dati mancanti attorno alle 13:00 ET"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile, idealmente dal 2015 (periodo post-2014 in cui l'effetto è più debole)",
+        "metrics": [
+          "Differenza media giorno d'asta meno controllo per pre e post, in percentuale di prezzo e in tick",
+          "t-stat robusta o test di permutazione",
+          "Quota di aste con segno previsto",
+          "Risultato al netto di spread e commissioni"
+        ],
+        "sample_size": "Una asta del 10 anni al mese, circa 12 l'anno: con pochi anni di storico M1 il campione è di qualche decina di eventi, con potenza statistica bassa per un effetto di questa dimensione. Si possono aggiungere le aste di altre scadenze solo se il broker offre CFD corrispondenti.",
+        "baseline_comparison": "Stessa misura nei giorni di controllo e distribuzione dei rendimenti 10:00-13:00 e 13:05-16:00 ET su tutti i giorni.",
+        "robustness": [
+          "Separare nuove emissioni e riaperture",
+          "Finestre alternative (11:00-13:00, 13:05-15:00)",
+          "Escludere i giorni con dati macro alle 10:00 ET",
+          "Sotto-periodi pre e post 2020"
+        ],
+        "bias_controls": [
+          "Usare solo date e orari d'asta noti prima dell'evento (annuncio ufficiale)",
+          "Non selezionare i giorni in base all'esito dell'asta",
+          "Finestre fissate prima del test",
+          "Correzione per test multipli su finestre e scadenze"
+        ],
+        "costs_impact": "La conversione da punti base di rendimento a variazione di prezzo dipende dalla duration del contratto sottostante (non documentata nelle fonti lette) e va calcolata. Con un effetto medio inferiore a 1 punto base di rendimento, spread, commissioni e slippage di un CFD obbligazionario possono superare l'effetto; lo swap è irrilevante per posizioni intraday."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "UST10Y (CFD sul T-Note 10 anni, nome variabile secondo il broker)"
+        ],
+        "variables": [
+          {
+            "name": "auction_day_10y",
+            "role": "independent",
+            "definition": "1 nel giorno d'asta del 10 anni secondo Fiscal Data, 0 nei giorni di controllo"
+          },
+          {
+            "name": "r_pre",
+            "role": "dependent",
+            "definition": "log(mid 13:00 / mid 10:00) America/New_York"
+          },
+          {
+            "name": "r_post",
+            "role": "dependent",
+            "definition": "log(mid 16:00 / mid 13:05) America/New_York"
+          },
+          {
+            "name": "new_issue",
+            "role": "control",
+            "definition": "1 se l'asta è una nuova emissione, 0 se è una riapertura"
+          },
+          {
+            "name": "macro_10et",
+            "role": "filter",
+            "definition": "1 se alle 10:00 ET è programmato un dato macro ad alto impatto"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Esclusi giorni FOMC, chiusure anticipate e giorni con altre aste di note o bond nominali",
+          "Dati M1 completi tra 10:00 e 16:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Asta del 10 anni",
+            "rule": "Data dell'asta del Treasury a 10 anni (security term 10-Year, nota nominale) come riportata nel dataset Treasury Securities Auctions Data o nell'annuncio ufficiale del Tesoro; orario di chiusura delle offerte competitive 13:00:00 America/New_York salvo diversa indicazione nell'annuncio; conversione in ora server MT5 per ciascuna data."
+          },
+          {
+            "name": "Giorni di controllo",
+            "rule": "Stesso giorno della settimana 7 giorni di calendario prima e 7 giorni di calendario dopo l'asta; se uno di questi giorni è festivo, ha una chiusura anticipata, coincide con una decisione FOMC o con un'altra asta di note o bond nominali, sostituirlo con lo stesso giorno della settimana 14 giorni prima (o dopo)."
+          }
+        ],
+        "horizon": "Storico M1 disponibile, idealmente 2015 - oggi",
+        "control_groups": [
+          "Stesso giorno della settimana una settimana prima e dopo l'asta"
+        ],
+        "datasets": [
+          "Storico M1 del CFD",
+          "Fiscal Data Treasury Securities Auctions Data",
+          "Calendario FOMC e macro"
+        ],
+        "expected_behavior": "r_pre negativo e r_post positivo nei giorni d'asta rispetto ai controlli, con entità piccola e probabilmente inferiore ai costi.",
+        "metrics": [
+          "Differenza media asta meno controllo",
+          "Test di permutazione",
+          "Hit rate del segno",
+          "Risultato netto dei costi"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Ciclo d'asta su più giorni nel T-Note a 10 anni",
+      "description": "Il prezzo del CFD sul T-Note a 10 anni scende in media dalla chiusura di cinque giorni lavorativi prima dell'asta del 10 anni alla chiusura del giorno d'asta e recupera nei tre giorni lavorativi successivi, rispetto alle stesse finestre in periodi senza aste.",
+      "rationale": "Lou, Yan e Zhang documentano su dati giornalieri fino al 2008 un calo dei prezzi prima delle aste e un recupero poco dopo (S6); lo Staff Report 1188 stima l'effetto su dieci giorni in 2-5 punti base di rendimento sull'intero campione, ma osserva che non persiste con la stessa intensità dopo il 2014 (S4). Il test su D1 sfrutta lo storico più lungo disponibile su MT5.",
+      "activation_conditions": "Asta del 10 anni; considerare anche l'insieme delle aste annunciate nella Quarterly Refunding Statement (3, 10 e 30 anni) come evento unico nei mesi di refunding.",
+      "independent_variables": [
+        "Giorni relativi all'asta (da -5 a +3)",
+        "Dummy mese di refunding",
+        "Dimensione dell'asta"
+      ],
+      "dependent_variable": "Rendimento cumulato del prezzo di chiusura giornaliera del CFD dal giorno -5 al giorno 0 e dal giorno 0 al giorno +3.",
+      "market": "CFD sul T-Note USA a 10 anni",
+      "time_window": "Da 5 giorni lavorativi prima a 3 giorni lavorativi dopo l'asta",
+      "expected_effect": "Rendimento cumulato negativo prima dell'asta e positivo dopo; effetto probabilmente più debole dopo il 2014 e per il 10 anni rispetto alle scadenze brevi.",
+      "null_hypothesis": "Il rendimento cumulato da -5 a 0 e da 0 a +3 non differisce da quello di finestre di uguale lunghezza scelte a caso nei periodi senza aste di note e bond.",
+      "control_group": "Finestre di 5 e 3 giorni lavorativi estratte casualmente (con data fissata prima del test) dai giorni senza aste di note e bond nominali e senza FOMC.",
+      "confounders": [
+        "Pubblicazione dell'occupazione USA e dell'inflazione nelle stesse settimane",
+        "Riunioni FOMC",
+        "Fine mese e ribilanciamenti dei portafogli obbligazionari",
+        "Tendenze di fondo dei tassi (va controllata con rendimenti in eccesso o con un modello di trend)"
+      ],
+      "invalidation": [
+        "Nessuna differenza dal controllo nel periodo post-2014",
+        "Effetto presente solo nel periodo precedente al 2014",
+        "Effetto spiegato interamente dai giorni con dati macro di rilievo"
+      ],
+      "test_plan": {
+        "instruments": [
+          "CFD sul T-Note USA a 10 anni"
+        ],
+        "timeframe": "D1",
+        "datasets": [
+          "Storico D1 del CFD del broker (in genere più lungo del M1)",
+          "Treasury Securities Auctions Data (Fiscal Data)",
+          "Calendario macro e FOMC"
+        ],
+        "conditions": [
+          "Usare il prezzo di chiusura giornaliera del broker in modo coerente (stesso orario di chiusura)",
+          "Escludere gli eventi in cui le finestre di due aste del 10 anni si sovrappongono"
+        ],
+        "horizon": "Massimo storico D1 disponibile, con analisi separata pre e post 2014",
+        "metrics": [
+          "Rendimento cumulato medio e t-stat robusta",
+          "Differenza dal controllo",
+          "Hit rate",
+          "Risultato netto di costi e swap"
+        ],
+        "sample_size": "Circa 12 aste del 10 anni l'anno: 10 anni di storico D1 danno circa 120 eventi.",
+        "baseline_comparison": "Finestre casuali di uguale lunghezza nei periodi senza aste e rendimento medio giornaliero dello strumento.",
+        "robustness": [
+          "Finestre alternative (-3/0, 0/+2, 0/+5)",
+          "Separare le aste del refunding trimestrale dalle riaperture",
+          "Escludere le settimane con FOMC",
+          "Sotto-periodi"
+        ],
+        "bias_controls": [
+          "Date d'asta dagli annunci ufficiali, note in anticipo",
+          "Finestre fissate prima del test",
+          "Nessuna ottimizzazione delle finestre sullo stesso campione usato per la verifica",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "Posizioni su più giorni: oltre allo spread pesano commissioni e swap overnight del CFD, che possono essere significativi rispetto a un effetto di pochi punti base di rendimento; calcolare il risultato netto con i costi reali del broker."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "UST10Y (CFD sul T-Note 10 anni, nome variabile secondo il broker)"
+        ],
+        "variables": [
+          {
+            "name": "rel_day",
+            "role": "independent",
+            "definition": "Giorno lavorativo relativo alla data d'asta del 10 anni (da -5 a +3)"
+          },
+          {
+            "name": "cum_pre",
+            "role": "dependent",
+            "definition": "log(close giorno 0 / close giorno -5)"
+          },
+          {
+            "name": "cum_post",
+            "role": "dependent",
+            "definition": "log(close giorno +3 / close giorno 0)"
+          },
+          {
+            "name": "refunding_month",
+            "role": "control",
+            "definition": "1 se l'asta è una di quelle annunciate nella Quarterly Refunding Statement del trimestre (nuova emissione del 10 anni)"
+          },
+          {
+            "name": "fomc_in_window",
+            "role": "filter",
+            "definition": "1 se una decisione FOMC cade nella finestra da -5 a +3"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Escludere eventi con finestre sovrapposte",
+          "Analisi separata pre e post 2014"
+        ],
+        "events": [
+          {
+            "name": "Asta del 10 anni",
+            "rule": "Data dell'asta del Treasury a 10 anni (nota nominale) dal dataset Treasury Securities Auctions Data o dall'annuncio ufficiale; giorno 0 = giorno d'asta; i giorni relativi si contano sui giorni lavorativi del mercato obbligazionario USA."
+          }
+        ],
+        "horizon": "Massimo storico D1 disponibile",
+        "control_groups": [
+          "Finestre casuali di uguale lunghezza in periodi senza aste di note e bond e senza FOMC"
+        ],
+        "datasets": [
+          "Storico D1 del CFD",
+          "Fiscal Data Treasury Securities Auctions Data",
+          "Calendario FOMC"
+        ],
+        "expected_behavior": "cum_pre negativo e cum_post positivo rispetto al controllo, più evidenti prima del 2014 e deboli dopo.",
+        "metrics": [
+          "Rendimento cumulato medio",
+          "Differenza dal controllo",
+          "t-stat robusta",
+          "Risultato netto di costi e swap"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi M1 e D1 di un CFD sul T-Note USA a 10 anni",
+        "sources": "Broker MT5 che offrono CFD su obbligazioni USA (disponibilità variabile)",
+        "cost": "free",
+        "granularity": "M1 / D1",
+        "history_depth": "M1 spesso limitato a pochi anni; D1 più lungo",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Non tutti i broker offrono CFD su Treasury; il CFD segue di norma i futures e ha spread e swap propri; possibili rollover del contratto sottostante da gestire."
+      },
+      {
+        "data": "Date, tipo e dimensione delle aste",
+        "sources": "Fiscal Data - Treasury Securities Auctions Data (API gratuita); comunicati del Tesoro",
+        "cost": "free",
+        "granularity": "Per asta",
+        "history_depth": "Dal 15/11/1979",
+        "spacequant_usable": "yes",
+        "mt5_live": "partial",
+        "limitations": "L'orario di chiusura va preso dall'annuncio; i risultati di dettaglio (tail, bid-to-cover) richiedono verifica dei campi disponibili."
+      },
+      {
+        "data": "Dati intraday del mercato cash dei Treasury (BrokerTec)",
+        "sources": "Fornitori commerciali",
+        "cost": "paid",
+        "granularity": "Tick",
+        "history_depth": "Dal 2001 secondo lo studio della New York Fed",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Costosi; necessari solo per replicare lo studio, non per testare il CFD."
+      },
+      {
+        "data": "Calendario FOMC e dati macro con orari",
+        "sources": "Federal Reserve e calendari macro gratuiti",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Completezza dei calendari storici da verificare."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "La pressione d'asta si è ridotta dopo il 2014 e gli effetti forti di Lou, Yan e Zhang non persistono con la stessa intensità fino al 2024 (S4).",
+      "I dealer smaltiscono le scorte più in fretta e sono compensati meno per il rischio dopo la crisi (S5).",
+      "La quota dei dealer nelle aste è scesa a livelli bassi mentre i fondi d'investimento assorbono la maggior parte dell'offerta (S4)."
+    ],
+    "data_limits": [
+      "CFD sui Treasury non disponibili presso tutti i broker e con storico M1 breve.",
+      "Il prezzo del CFD non coincide con il mercato cash usato negli studi.",
+      "Nessun dato pubblico gratuito sul flusso d'ordini interdealer."
+    ],
+    "assumptions": [
+      "Che il CFD segua fedelmente i futures sul 10 anni negli orari dell'asta.",
+      "Che la regola di partecipazione dei primary dealer resti invariata.",
+      "Che l'orario di chiusura delle 13:00 ET resti quello standard."
+    ],
+    "competing_mechanisms": [
+      "Dati macro e decisioni di politica monetaria nelle stesse settimane.",
+      "Riacquisti del Tesoro e operazioni della Federal Reserve.",
+      "Ribilanciamenti di fine mese dei portafogli obbligazionari."
+    ],
+    "decay_risk": "Alto e già documentato: l'effetto è diminuito dopo il 2014 per la maggiore partecipazione dei non-dealer; nuove modifiche al calendario (ad esempio il 7 anni trimestrale dal 2027) o alla regolamentazione dei dealer possono cambiarlo ancora.",
+    "backtest_useless_if": [
+      "Il broker non offre un CFD sul Treasury con storico sufficiente.",
+      "Le date d'asta vengono ricostruite a mano senza verificarle sui dati ufficiali.",
+      "I costi reali (spread, commissioni, swap) non vengono inclusi.",
+      "Il fuso orario del server MT5 non viene convertito correttamente nelle settimane di cambio dell'ora legale."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 8,
+      "rationale": "L'impegno dei primary dealer a offrire la quota pro rata in ogni asta è documentato da New York Fed e Tesoro ed è condizione per restare primary dealer."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Aste di note e bond ogni mese con calendario annunciato; il 10 anni ha un'asta al mese."
+    },
+    "economic_relevance": {
+      "score": 7,
+      "rationale": "Aste da decine di miliardi di dollari (42 miliardi per il 10 anni a novembre 2026) nel mercato obbligazionario più grande del mondo; l'effetto di prezzo è però piccolo."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Date e orari (13:00 ET) annunciati in anticipo dal Tesoro."
+    },
+    "direction_predictability": {
+      "score": 5,
+      "rationale": "Il segno è previsto da teoria e studi (rendimenti su prima, giù dopo), ma l'effetto è piccolo e ridotto dopo il 2014."
+    },
+    "evidence_quality": {
+      "score": 8,
+      "rationale": "Fonti primarie aggiornate e tre studi di qualità (due Staff Report della New York Fed rivisti nel 2024 e 2026, un paper pubblicato)."
+    },
+    "data_availability": {
+      "score": 4,
+      "rationale": "Date d'asta gratuite e complete; CFD sui Treasury non sempre disponibili su MT5 e con storico intraday breve."
+    },
+    "automatability": {
+      "score": 6,
+      "rationale": "Eventi datati da un dataset ufficiale scaricabile; serve un'integrazione dei dati d'asta in SpaceQuant e uno strumento CFD adatto."
+    }
+  },
+  "scientific_status": "documented"
+}

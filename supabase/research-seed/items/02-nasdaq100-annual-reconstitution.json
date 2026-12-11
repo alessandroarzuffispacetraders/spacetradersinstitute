@@ -1,0 +1,197 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo specifico del Nasdaq-100: ricostituzione annuale di dicembre implementata alla chiusura del giorno delle scadenze trimestrali, con le regole 2026 (Fast Entry, soglia del 125° posto, cap sul flottante) e i ribilanciamenti trimestrali e speciali."
+  },
+  "title": "Nasdaq-100: ricostituzione annuale di dicembre, ribilanciamenti trimestrali e regole Fast Entry 2026",
+  "subtitle": "Selezione al 30 novembre, annuncio sei sedute prima, implementazione alla chiusura del venerdì delle scadenze: cosa cambia dal maggio 2026 e cosa si può testare su USTEC",
+  "summary": "Il Nasdaq-100 viene ricostituito una volta l'anno con dati all'ultimo giorno di borsa di novembre e la nuova composizione vale dall'apertura della prima seduta dopo il terzo venerdì di dicembre, quindi i replicanti negoziano alla chiusura del giorno delle scadenze trimestrali. Dal 1° maggio 2026 la metodologia include Fast Entry per le grandi nuove quotazioni, revisioni trimestrali basate sul 125° posto e un limite al peso dei titoli a basso flottante.",
+  "executive_summary": "La metodologia Nasdaq-100 in vigore (versione 2026) prevede una ricostituzione annuale a dicembre: le società idonee sono ordinate per capitalizzazione completa all'ultimo giorno di borsa di novembre, entrano le prime 75, restano i costituenti fra le prime 100 e, con un buffer, quelli fra il 101° e il 125° posto. L'annuncio arriva dopo la chiusura della sesta seduta prima della data di efficacia e la nuova composizione vale dall'apertura del primo giorno di borsa successivo al terzo venerdì di dicembre: i fondi che replicano l'indice devono quindi allinearsi alla chiusura di quel venerdì, che coincide con le scadenze trimestrali di futures e opzioni (le scadenze di dicembre sono tipicamente le più grandi dell'anno, secondo Nasdaq). Alla ricostituzione annuale si applicano anche i limiti di peso (24% per società con riduzione al 20%, 48% per l'aggregato dei pesi oltre il 4,5% con riduzione al 40%, e vincoli per titolo), mentre a marzo, giugno e settembre si svolgono ribilanciamenti trimestrali. È previsto un ribilanciamento speciale se i limiti del 24% o del 48% vengono superati.\n\nDopo una consultazione pubblica (febbraio 2026), dal 1° maggio 2026 sono in vigore: Fast Entry per le società la cui capitalizzazione completa rientra fra i primi 40 costituenti (di norma dopo 15 sedute di quotazione, o in coincidenza con la revisione se la quotazione è vicina alla data di riferimento), rimozione trimestrale dei costituenti oltre il 125° posto al posto della regola dei 10 punti base, conteggio delle azioni non quotate ai soli fini dell'idoneità, peso dei titoli a basso flottante limitato a tre volte le azioni flottanti e fine degli aggiustamenti infra-trimestrali delle azioni in circolazione. Il 3 dicembre 2026 Nasdaq ha comunicato che Anthropic, PBC entrerà nell'indice tramite Fast Entry insieme alla ricostituzione annuale, con efficacia prima dell'apertura di lunedì 21 dicembre 2026, e che i risultati completi sarebbero stati annunciati dopo la chiusura di venerdì 11 dicembre 2026.\n\nLe evidenze sugli effetti di prezzo vanno lette con prudenza: Greenwood e Sammon (NBER 2022) documentano che l'effetto di inclusione nell'S&P 500 è sceso a valori medi vicini allo zero nel decennio 2010-2020, pur con un aumento del volume concentrato nel giorno di efficacia; non abbiamo letto studi specifici sul Nasdaq-100. Le ipotesi proposte su USTEC riguardano la volatilità relativa della finestra di chiusura nel giorno della ricostituzione annuale rispetto agli altri giorni di scadenza trimestrale (H1) e una pressione netta in vendita sui vecchi costituenti, deducibile dal fatto che la ricostituzione è autofinanziata, quando le aggiunte hanno un peso rilevante (H2). I punteggi indicano priorità di approfondimento, non redditività.",
+  "canonical_en": "Funds tracking the Nasdaq-100 must implement its annual December reconstitution (ranked on the last trading day of November, announced after the close six trading days before the effective date, effective at the open after the third Friday of December) and its quarterly and Fast Entry changes, trading at the close of the quadruple-witching Friday.",
+  "keywords": ["Nasdaq-100", "annual reconstitution", "Fast Entry", "quarterly rebalance", "special rebalance", "USTEC", "quadruple witching", "index funds"],
+  "classification": {
+    "primary_mechanism": "institutional_rebalancing",
+    "mechanisms": ["institutional_rebalancing", "derivatives_expiration", "market_microstructure"],
+    "participants": ["index_funds", "asset_managers", "market_makers", "options_dealers"],
+    "markets": ["equity_indices", "equities", "derivatives"],
+    "constraints": ["contractual", "operational", "mathematical"],
+    "frequency": "annual"
+  },
+  "mechanism": {
+    "operator": "ETF, fondi e prodotti strutturati che replicano il Nasdaq-100 o sue varianti; dealer di futures e opzioni sull'indice; market maker che forniscono liquidità in chiusura; Nasdaq Global Indexes come amministratore dell'indice.",
+    "obligation_or_incentive": "Nasdaq applica la metodologia che fissa selezione, pesi e calendario [S1]. I prodotti passivi hanno l'incentivo di mandato a replicare l'indice con il minimo tracking error, quindi ad allinearsi alla composizione e ai pesi in vigore dall'apertura successiva, eseguendo alla chiusura dell'ultima seduta precedente: è un'inferenza coerente con il calendario, non un obbligo normativo documentato.",
+    "why_it_exists": "L'indice misura 100 delle maggiori società non finanziarie quotate sul Nasdaq [S1]; la ricostituzione annuale aggiorna la selezione e riapplica i limiti di concentrazione. Le modifiche del 2026 servono, secondo Nasdaq, a mantenere l'indice tempestivo e rappresentativo preservandone la replicabilità per i gestori passivi e a ridurre le modifiche ad hoc concentrandole nelle revisioni trimestrali [S2][S6].",
+    "activation_conditions": "Ricostituzione annuale: ordinamento per capitalizzazione completa alla data di riferimento; selezione delle prime 75, mantenimento dei costituenti fra le prime 100, buffer per i costituenti fra il 101° e il 125° posto, poi riempimento in ordine di rank [S1]. Pesi ricalcolati sulla capitalizzazione modificata con limiti per società (24% → 20%; aggregato dei pesi oltre 4,5% pari o superiore al 48% → 40%) e per titolo (15% → 14%; primi cinque pari o superiori al 40% → 38,5%) [S1]. Ribilanciamenti trimestrali: rimozione dei costituenti oltre il 125° posto e ingresso dei titoli fra i primi 40 [S1]. Ribilanciamento speciale se una società supera il 24% o l'aggregato dei pesi oltre il 4,5% supera il 48% sui valori di fine giornata [S1]. Fast Entry: nuove quotazioni valutate a fine della settima seduta, annuncio dopo la decima, ingresso di norma dopo 15 sedute [S1][S6].",
+    "timing": "Data di riferimento: ultimo giorno di borsa di novembre; annuncio: dopo la chiusura della sesta seduta prima della data di efficacia; efficacia: apertura del primo giorno di borsa successivo al terzo venerdì di dicembre [S1]. Ribilanciamenti trimestrali con riferimento all'ultimo giorno di febbraio, maggio, agosto e novembre ed efficacia all'apertura dopo il terzo venerdì di marzo, giugno, settembre e dicembre [S1]. Dicembre 2026: risultati annunciati dopo la chiusura di venerdì 11 dicembre, efficacia prima dell'apertura di lunedì 21 dicembre [S3]; la sessione di implementazione per i replicanti è quindi quella di venerdì 18 dicembre (inferenza dal calendario). L'indice è diffuso dalle 09:30:01 alle 17:16:00 ET e il valore di chiusura può essere corretto fino alle 17:15:00 ET [S1].",
+    "exposure_to_adjust": "Acquisto delle aggiunte (comprese quelle Fast Entry, che non richiedono l'uscita di un altro titolo e possono portare temporaneamente i costituenti oltre 100 [S1]), vendita delle cancellazioni, riduzione dei pesi dei titoli soggetti ai limiti e ridistribuzione sugli altri, aggiornamento di azioni e flottante.",
+    "market_pressure": "Pressione di acquisto sulle aggiunte e di vendita sulle cancellazioni concentrata nella chiusura del giorno di implementazione, sovrapposta alle scadenze trimestrali. Poiché la riallocazione di un fondo che replica l'indice è autofinanziata, l'insieme dei vecchi costituenti viene venduto, in netto, per un controvalore pari agli acquisti delle aggiunte: è un'inferenza contabile, la cui rilevanza sul prezzo dell'indice non è documentata.",
+    "capital_involved": "Secondo Nasdaq, gli ETP che replicano il Nasdaq-100 superavano i 640 miliardi di dollari di patrimonio al 31 dicembre 2025, oltre a fondi, futures, opzioni e prodotti strutturati [S4]. Il controvalore da negoziare alla ricostituzione di dicembre 2026: non documentato.",
+    "opposing_flows": "Desk che si posizionano dopo l'annuncio e forniscono liquidità in chiusura; investitori istituzionali non indicizzati che assorbono la domanda dei replicanti (meccanismo documentato da Greenwood e Sammon per l'S&P 500 [S5]); flussi di copertura delle scadenze di opzioni e futures nello stesso giorno; replicanti di altri indici che includono gli stessi titoli.",
+    "statements": [
+      {"text": "La ricostituzione annuale del Nasdaq-100 è efficace all'apertura del primo giorno di borsa successivo al terzo venerdì di dicembre, con data di riferimento l'ultimo giorno di borsa di novembre.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "I risultati della ricostituzione vengono annunciati dopo la chiusura della sesta seduta prima della data di efficacia.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Alla ricostituzione annuale si applicano limiti di peso per società (24% → 20%; aggregato oltre 4,5% → 40% se pari o superiore al 48%) e per titolo (15% → 14%; primi cinque → 38,5% se pari o superiori al 40%).", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Un ribilanciamento speciale può essere attivato se una società supera il 24% o se l'aggregato dei pesi oltre il 4,5% supera il 48%, sulla base dei valori di fine giornata.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
+      {"text": "Dal 1° maggio 2026 sono in vigore Fast Entry, la rimozione trimestrale dei costituenti oltre il 125° posto, il limite di peso per i titoli a basso flottante (tre volte le azioni flottanti) e la fine degli aggiustamenti infra-trimestrali delle azioni; il primo ribilanciamento con le nuove regole è stato quello efficace il 22 giugno 2026.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
+      {"text": "Le aggiunte Fast Entry standard vengono implementate dopo la chiusura della quindicesima seduta di quotazione, con efficacia all'apertura successiva.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S6"},
+      {"text": "Nasdaq ha comunicato il 3 dicembre 2026 che Anthropic, PBC entrerà nel Nasdaq-100 tramite Fast Entry insieme alla ricostituzione annuale, con efficacia prima dell'apertura di lunedì 21 dicembre 2026, e che i risultati completi sarebbero stati annunciati dopo la chiusura dell'11 dicembre 2026.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S3"},
+      {"text": "Gli ETP che replicano il Nasdaq-100 superavano i 640 miliardi di dollari di patrimonio al 31 dicembre 2025; la ricostituzione è programmata in coincidenza con le scadenze trimestrali e le scadenze di opzioni di dicembre sono tipicamente le più grandi dell'anno.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
+      {"text": "Per l'S&P 500 il rendimento anomalo medio delle inclusioni è sceso dal 7,6% degli anni Novanta allo 0,8% del decennio 2010-2020, mentre la quota di volume concentrata nel giorno di efficacia è salita a circa il 30%.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
+      {"text": "I replicanti eseguono alla chiusura dell'ultima seduta prima della data di efficacia per minimizzare il tracking error.", "nature": "incentivato", "basis": "inferenza_teorica", "source_ref": ""},
+      {"text": "Essendo la ricostituzione autofinanziata, i vecchi costituenti subiscono in aggregato vendite nette pari agli acquisti delle aggiunte da parte dei replicanti.", "nature": "osservato", "basis": "inferenza_teorica", "source_ref": ""},
+      {"text": "La volatilità di chiusura di USTEC, relativa a US500, è più alta nel giorno di implementazione della ricostituzione annuale che negli altri giorni di scadenza trimestrale.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti Nasdaq concordano su un calendario deterministico, con annuncio circa una settimana prima e implementazione alla chiusura del venerdì delle scadenze trimestrali [S1][S3][S4].",
+      "Le modifiche 2026 spostano le variazioni ad hoc verso date programmate (revisioni trimestrali), rendendo gli eventi più prevedibili [S2][S6].",
+      "La letteratura sugli indici azionari indica che il volume si concentra sempre di più nel giorno di efficacia e che altri istituzionali assorbono la domanda dei replicanti [S5]."
+    ],
+    "conflicting_behaviors": [
+      "La concentrazione dei flussi in chiusura convive con effetti di prezzo medi ormai piccoli sulle inclusioni nell'S&P 500 [S5]: volume elevato non implica movimento di prezzo prevedibile.",
+      "Nella consultazione alcuni investitori individuali si sono opposti a Fast Entry, temendo che flussi passivi vengano indirizzati verso titoli appena quotati, mentre gli operatori istituzionali erano in prevalenza favorevoli [S2]."
+    ],
+    "notes": "Non sono stati letti studi accademici specifici sul Nasdaq-100: l'evidenza sugli effetti di prezzo è indiretta (S&P 500). Il regime con Fast Entry e soglia del 125° posto è in vigore solo da maggio 2026, quindi non esiste storico per le nuove regole. La ricostituzione coincide con le scadenze trimestrali e con ribilanciamenti di altri indici: separare gli effetti è il problema principale di qualunque test."
+  },
+  "sources": [
+    {"ref": "S1", "url": "https://indexes.nasdaq.com/docs/methodology_NDX.pdf", "publisher": "Nasdaq, Inc. – Nasdaq Global Indexes", "title": "Nasdaq-100 Index (NDX) – Index Methodology", "published": "", "version": "Versione 2026 (include le modifiche in vigore dal 1° maggio 2026)", "section": "Annual Reconstitution & Rebalance; March, June, and September Rebalance; Index Calendar", "excerpt": "Reconstitution Effective Dates At market open on the first trading day following the third Friday in December", "relevance": "Fonte primaria: criteri di selezione, limiti di peso, Fast Entry, ribilanciamenti trimestrali e speciali, calendario di riferimento, annuncio ed efficacia.", "role": "supporting"},
+    {"ref": "S2", "url": "https://indexes.nasdaqomx.com/docs/Nasdaq-100_Index_Consultation_February_2026_Summary_of_Responses_and_Conclusion.pdf", "publisher": "Nasdaq, Inc. – Nasdaq Global Indexes", "title": "Nasdaq-100 Index Consultation – February 2026: Summary of Responses and Conclusion", "published": "", "version": "", "section": "Conclusion; Documentation Updates", "excerpt": "The updated methodology will become effective on May 1, 2026, although most updates aren’t expected to result in constituent or weight changes until the next scheduled Rebalance, effective on June 22, 2026.", "relevance": "Documenta le sei modifiche adottate nel 2026, la data di entrata in vigore e le posizioni dei partecipanti alla consultazione.", "role": "supporting"},
+    {"ref": "S3", "url": "https://finviz.com/news/430081/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution", "publisher": "Nasdaq, Inc. (comunicato GlobeNewswire ripubblicato da Finviz)", "title": "Anthropic, PBC to Join the Nasdaq-100 Index; Inclusion to Coincide with Annual December Reconstitution", "published": "December 03, 2026", "version": "", "section": "", "excerpt": "The full results of the annual reconstitution, including any other additions and removals, will be announced after the close on Friday, December 11, 2026.", "relevance": "Date ufficiali della ricostituzione di dicembre 2026 e primo caso documentato di Fast Entry abbinato alla ricostituzione annuale.", "role": "supporting"},
+    {"ref": "S4", "url": "https://indexes.nasdaqomx.com/docs/202601%20NDX%20Reconstitution%20and%20Performance%20Highlights.pdf", "publisher": "Nasdaq Global Indexes, D. Tsoi", "title": "2025 Nasdaq-100 Reconstitution and Performance Highlights", "published": "January 2026", "version": "", "section": "How does the annual reconstitution work?", "excerpt": "December options expirations are typically the biggest of the year", "relevance": "Patrimonio degli ETP sul Nasdaq-100 (dato al 31 dicembre 2025), coincidenza della ricostituzione con le scadenze trimestrali e dimensione delle scadenze di dicembre (confondente).", "role": "context"},
+    {"ref": "S5", "url": "https://www.nber.org/papers/w30748.pdf", "publisher": "Robin Greenwood, Marco C. Sammon – NBER", "title": "The Disappearing Index Effect (NBER Working Paper 30748)", "published": "December 2022", "version": "Working Paper 30748", "section": "Abstract; Section II", "excerpt": "The abnormal return associated with a stock being added to the S&P 500 has fallen from an average of 3.4% in the 1980s and 7.6% in the 1990s to 0.8% over the past decade.", "relevance": "Evidenza che gli effetti di prezzo delle modifiche di indice si sono fortemente ridotti nonostante la crescita dei fondi passivi e la concentrazione del volume nel giorno di efficacia (S&P 500, non Nasdaq-100).", "role": "contrary"},
+    {"ref": "S6", "url": "https://indexes.nasdaqomx.com/docs/2026_NDX_Changes_FAQ.pdf", "publisher": "Nasdaq Global Indexes", "title": "Nasdaq-100 Index Methodology Changes – Frequently Asked Questions", "published": "July 2026", "version": "Domande aggiunte il 31/07/2026", "section": "2.5 Fast Entry timing", "excerpt": "Standard fast entry additions are typically implemented after the close of trading on the fifteenth trading day, effective at the next market open.", "relevance": "Chiarisce tempi di Fast Entry, interazione con le revisioni trimestrali e trattamento del flottante.", "role": "context"}
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Volatilità di chiusura di USTEC più alta nel giorno della ricostituzione annuale che negli altri venerdì di scadenza trimestrale",
+      "description": "Nella sessione di implementazione della ricostituzione annuale (di norma il terzo venerdì di dicembre) la volatilità realizzata di USTEC nella finestra 15:30–16:15 ET, divisa per quella di US500 nella stessa finestra, è più alta che nelle sessioni di implementazione dei ribilanciamenti trimestrali di marzo, giugno e settembre.",
+      "rationale": "Tutti i terzi venerdì di fine trimestre combinano scadenze di derivati e ribilanciamenti; a dicembre si aggiunge la ricostituzione annuale del Nasdaq-100, con selezione completa e riapplicazione dei limiti di peso [S1]. Usare come controllo gli altri venerdì di scadenza trimestrale e normalizzare con US500 attenua l'effetto delle scadenze comuni, isolando in parte il turnover aggiuntivo della ricostituzione. Le scadenze di dicembre però sono tipicamente le più grandi dell'anno [S4], quindi il controllo è imperfetto.",
+      "activation_conditions": "Sessione di implementazione della ricostituzione annuale, cioè l'ultima seduta prima della data di efficacia pubblicata da Nasdaq.",
+      "independent_variables": ["Dummy sessione di implementazione della ricostituzione annuale", "Numero di aggiunte e cancellazioni annunciate"],
+      "dependent_variable": "Rapporto fra volatilità realizzata M1 di USTEC e di US500 nella finestra 15:30–16:15 ET",
+      "market": "USTEC (CFD sul Nasdaq-100), con US500 come normalizzazione",
+      "time_window": "15:30–16:15 ET della sessione di implementazione, convertito nell'ora server del broker",
+      "expected_effect": "Rapporto USTEC/US500 più alto nella sessione di dicembre rispetto alle sessioni di marzo, giugno e settembre; nessuna direzione di prezzo attesa.",
+      "null_hypothesis": "Il rapporto di volatilità USTEC/US500 nella finestra di chiusura della sessione di dicembre ha la stessa distribuzione di quello delle sessioni di implementazione trimestrali di marzo, giugno e settembre.",
+      "control_group": "Sessioni di implementazione dei ribilanciamenti trimestrali di marzo, giugno e settembre (stesse scadenze trimestrali, senza ricostituzione annuale); come secondo controllo, i terzi venerdì dei mesi senza scadenza trimestrale.",
+      "confounders": ["Scadenze di opzioni di dicembre tipicamente più grandi dell'anno", "Ribilanciamenti trimestrali di altri indici nello stesso giorno (non documentati in questa ricerca)", "Ribilanciamenti speciali o eventi societari straordinari", "Periodo festivo e liquidità di fine anno", "Notizie macro e decisioni di politica monetaria nella stessa settimana"],
+      "invalidation": ["Rapporto di dicembre non superiore a quello dei controlli trimestrali in un test di permutazione", "Effetto presente anche nei terzi venerdì senza scadenza trimestrale (indizio di effetto generico)", "Risultato dovuto a uno o due anni anomali"],
+      "test_plan": {
+        "instruments": ["USTEC", "US500"],
+        "timeframe": "M1",
+        "datasets": ["Storico M1 del broker MT5 per USTEC e US500", "Calendario Nasdaq-100 (metodologia e comunicati annuali)", "Calendario delle festività dei mercati USA"],
+        "conditions": ["Sessione di implementazione definita come ultima seduta prima della data di efficacia pubblicata", "Esclusione delle sessioni con chiusura anticipata", "Conversione degli orari ET nell'ora server del broker per ogni data"],
+        "horizon": "Tutto lo storico M1 disponibile (idealmente almeno 8-10 ricostituzioni annuali)",
+        "metrics": ["Rapporto di volatilità realizzata USTEC/US500 nella finestra", "Differenza dicembre meno media dei controlli trimestrali", "p-value da test di permutazione", "Escursione in multipli dello spread"],
+        "sample_size": "Una ricostituzione annuale l'anno contro tre ribilanciamenti trimestrali: con dieci anni di M1 circa 10 eventi e 30 controlli. Potenza bassa; risultato da trattare come esplorativo.",
+        "baseline_comparison": "Distribuzione dello stesso rapporto nelle sessioni trimestrali e nei terzi venerdì mensili.",
+        "robustness": ["Finestre 15:50–16:00 e 15:00–16:00 ET", "Esclusione degli anni con ribilanciamenti speciali", "Secondo broker", "Analisi separata prima e dopo il maggio 2026"],
+        "bias_controls": ["Date fissate dalla regola di calendario e dalla data di efficacia pubblicata, non dai prezzi", "Finestra e metrica definite prima del test", "Nessun uso del numero di modifiche annunciate dopo la data dell'evento come filtro", "Correzione per test multipli sulle finestre"],
+        "costs_impact": "Ipotesi sulla volatilità, non segnale operativo. Nella finestra di chiusura del giorno delle scadenze gli spread dei CFD possono allargarsi: le escursioni vanno confrontate con lo spread effettivo; swap irrilevanti intraday."
+      },
+      "spacequant_spec": {
+        "markets": ["USTEC", "US500"],
+        "variables": [
+          {"name": "ndx_annual_recon", "role": "independent", "definition": "1 nella sessione di implementazione della ricostituzione annuale, 0 nelle sessioni trimestrali di controllo"},
+          {"name": "rv_ratio_ustec_us500", "role": "dependent", "definition": "Volatilità realizzata M1 di USTEC divisa per quella di US500 fra 15:30 e 16:15 ET"},
+          {"name": "n_changes", "role": "control", "definition": "Numero di aggiunte più cancellazioni annunciate da Nasdaq per l'evento"},
+          {"name": "full_session", "role": "filter", "definition": "1 se la sessione cash USA è completa"}
+        ],
+        "timeframe": "M1",
+        "conditions": ["Sessione completa", "Nessuna barra mancante nella finestra"],
+        "events": [
+          {"name": "Implementazione ricostituzione annuale Nasdaq-100", "rule": "Ultima seduta di borsa USA prima della data di efficacia, che è l'apertura del primo giorno di borsa successivo al terzo venerdì di dicembre; di norma il terzo venerdì di dicembre (18 dicembre 2026). Finestra 15:30–16:15 ET."},
+          {"name": "Implementazione ribilanciamenti trimestrali (controllo)", "rule": "Ultima seduta di borsa USA prima dell'apertura del primo giorno successivo al terzo venerdì di marzo, giugno e settembre (se il venerdì è festivo, la seduta precedente, come il 18 giugno 2026)."}
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": ["Sessioni di implementazione trimestrali di marzo, giugno e settembre", "Terzi venerdì dei mesi senza scadenza trimestrale"],
+        "datasets": ["MT5 M1 USTEC", "MT5 M1 US500", "Calendario Nasdaq-100"],
+        "expected_behavior": "Rapporto di volatilità USTEC/US500 più alto a dicembre rispetto ai controlli trimestrali; nessuna direzione attesa.",
+        "metrics": ["Rapporto di volatilità", "p-value di permutazione", "Escursione in multipli dello spread"]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Pressione netta in vendita sui vecchi costituenti quando le aggiunte hanno un peso rilevante (es. Fast Entry)",
+      "description": "Nella finestra di chiusura della sessione di implementazione, il rendimento di USTEC relativo a US500 è tanto più negativo quanto maggiore è il peso complessivo delle aggiunte nel nuovo indice, perché i replicanti finanziano l'acquisto delle aggiunte vendendo i titoli già presenti, che sono quelli su cui si calcola l'indice fino alla chiusura.",
+      "rationale": "Per un fondo che replica l'indice la riallocazione è autofinanziata: la somma delle operazioni sui vecchi costituenti (continuanti e cancellati) è una vendita netta pari al controvalore delle aggiunte. Con Fast Entry un titolo di grandi dimensioni può entrare senza l'uscita di un altro [S1], aumentando questo controvalore. Il ragionamento è contabile e la sua rilevanza sul prezzo dell'indice non è documentata: arbitraggisti e investitori non indicizzati possono assorbire o anticipare il flusso [S5].",
+      "activation_conditions": "Sessioni di implementazione della ricostituzione annuale e dei ribilanciamenti trimestrali o Fast Entry con almeno un'aggiunta.",
+      "independent_variables": ["Peso stimato delle aggiunte nel nuovo indice, calcolato con i dati disponibili alla data di annuncio", "Dummy presenza di un'aggiunta Fast Entry"],
+      "dependent_variable": "Rendimento log USTEC meno US500 fra 15:50 e 16:00 ET della sessione di implementazione",
+      "market": "Spread USTEC–US500",
+      "time_window": "15:50–16:00 ET della sessione di implementazione; controllo di inversione fino alle 11:00 ET della sessione successiva",
+      "expected_effect": "Relazione negativa fra peso delle aggiunte e rendimento relativo di USTEC nella finestra di chiusura, eventualmente seguita da un rientro nella sessione successiva.",
+      "null_hypothesis": "Il rendimento relativo USTEC meno US500 nella finestra di chiusura non dipende dal peso stimato delle aggiunte.",
+      "control_group": "Sessioni di implementazione senza aggiunte o con aggiunte di peso trascurabile e venerdì di scadenza trimestrale senza modifiche di composizione.",
+      "confounders": ["Flussi di scadenza di opzioni e futures nello stesso giorno", "Posizionamento anticipato dopo l'annuncio", "Riduzioni di peso dei grandi costituenti dovute ai limiti di concentrazione", "Notizie specifiche sui titoli di maggior peso", "Prezzo di chiusura dell'indice correggibile fino alle 17:15 ET"],
+      "invalidation": ["Coefficiente sul peso delle aggiunte non negativo o non significativo", "Segno opposto negli eventi con aggiunte più grandi", "Effetto spiegato interamente dai pesi ridotti per i limiti di concentrazione"],
+      "test_plan": {
+        "instruments": ["USTEC", "US500"],
+        "timeframe": "M1",
+        "datasets": ["Storico M1 del broker MT5", "Comunicati Nasdaq su aggiunte e cancellazioni", "Capitalizzazioni alla data di annuncio da fonti pubbliche o a pagamento"],
+        "conditions": ["Peso delle aggiunte stimato solo con dati disponibili alla data di annuncio", "Stessa finestra oraria per tutti gli eventi", "Esclusione delle sessioni con chiusura anticipata"],
+        "horizon": "Tutto lo storico M1 disponibile; gli eventi Fast Entry esistono solo dal maggio 2026",
+        "metrics": ["Coefficiente della regressione del rendimento relativo sul peso delle aggiunte", "Rendimento relativo medio per classi di peso", "Quota di rientro nella sessione successiva"],
+        "sample_size": "Circa 4 sessioni di implementazione all'anno, di cui una annuale: poche decine di eventi su storici M1 tipici e pochissimi con aggiunte di peso rilevante. Test a bassa potenza.",
+        "baseline_comparison": "Rendimento relativo nella stessa finestra dei venerdì di scadenza senza modifiche di composizione.",
+        "robustness": ["Peso delle aggiunte calcolato con capitalizzazione completa e con capitalizzazione modificata", "Finestre 15:30–16:00 e 15:55–16:00 ET", "Esclusione degli eventi con ribilanciamento speciale"],
+        "bias_controls": ["Variabile indipendente costruita solo con informazioni note all'annuncio", "Nessuna selezione degli eventi in base all'esito", "Specificazione della regressione fissata prima del test"],
+        "costs_impact": "Il rendimento relativo atteso, se esiste, è probabilmente piccolo rispetto allo spread di due CFD nella finestra di chiusura; va valutato in multipli dello spread, senza tradurlo in un segnale operativo. Swap irrilevanti intraday."
+      },
+      "spacequant_spec": {
+        "markets": ["USTEC", "US500"],
+        "variables": [
+          {"name": "add_weight", "role": "independent", "definition": "Peso stimato delle aggiunte nel nuovo indice, calcolato con le capitalizzazioni alla data di annuncio"},
+          {"name": "fast_entry", "role": "independent", "definition": "1 se l'evento include un'aggiunta Fast Entry"},
+          {"name": "r_close_rel", "role": "dependent", "definition": "Rendimento log USTEC meno US500 fra 15:50 e 16:00 ET della sessione di implementazione"},
+          {"name": "r_next_rel", "role": "control", "definition": "Rendimento log USTEC meno US500 dalle 16:00 ET alle 11:00 ET della sessione successiva"},
+          {"name": "full_session", "role": "filter", "definition": "1 se la sessione è completa"}
+        ],
+        "timeframe": "M1",
+        "conditions": ["Evento con data di efficacia pubblicata da Nasdaq", "Peso delle aggiunte noto alla data di annuncio"],
+        "events": [
+          {"name": "Implementazione ricostituzione annuale", "rule": "Ultima seduta prima della data di efficacia (apertura del primo giorno di borsa dopo il terzo venerdì di dicembre)."},
+          {"name": "Implementazione ribilanciamento trimestrale o Fast Entry", "rule": "Ultima seduta prima della data di efficacia indicata nell'annuncio Nasdaq (ribilanciamenti: apertura dopo il terzo venerdì di marzo, giugno e settembre; Fast Entry: di norma chiusura della quindicesima seduta di quotazione)."}
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": ["Sessioni di implementazione senza aggiunte rilevanti", "Venerdì di scadenza senza modifiche di composizione"],
+        "datasets": ["MT5 M1 USTEC", "MT5 M1 US500", "Comunicati e metodologia Nasdaq-100"],
+        "expected_behavior": "Rendimento relativo di USTEC più negativo nella finestra di chiusura quando il peso delle aggiunte è maggiore; effetto atteso piccolo e incerto.",
+        "metrics": ["Coefficiente su add_weight", "Rendimento relativo per classi di peso", "Quota di rientro"]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {"data": "Prezzi M1 di USTEC e US500", "sources": "Storico del broker MT5; fornitori alternativi di dati intraday da valutare", "cost": "mixed", "granularity": "M1", "history_depth": "Variabile per broker, spesso pochi anni", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Il CFD può seguire il future o l'indice cash; ora legale e ora server da normalizzare; spread storici spesso assenti."},
+      {"data": "Calendario di ricostituzioni, ribilanciamenti trimestrali, speciali e Fast Entry", "sources": "Metodologia Nasdaq-100, comunicati Nasdaq, FAQ sulle modifiche 2026", "cost": "free", "granularity": "Date degli eventi", "history_depth": "Pluriennale per la ricostituzione annuale; Fast Entry e regola del 125° posto solo dal maggio 2026", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Le regole sono cambiate nel 2026: gli eventi precedenti seguono la metodologia storica."},
+      {"data": "Aggiunte, cancellazioni e pesi pro forma", "sources": "Comunicati pubblici di Nasdaq; file pro forma e pesi completi tramite servizi a pagamento", "cost": "mixed", "granularity": "Per evento e per titolo", "history_depth": "Comunicati pubblici pluriennali; pesi storici a pagamento", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Il peso delle aggiunte va stimato con dati disponibili all'annuncio per evitare look-ahead."},
+      {"data": "Dimensione delle scadenze di opzioni e futures (open interest)", "sources": "Dati degli exchange di derivati, in parte pubblici, storici spesso a pagamento", "cost": "mixed", "granularity": "Giornaliera", "history_depth": "Variabile", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Serve per controllare il principale confondente del giorno di implementazione."}
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": ["Gli effetti di prezzo delle inclusioni nell'S&P 500 sono scesi in media a valori vicini allo zero nel decennio 2010-2020 [S5]; non è stato letto uno studio equivalente sul Nasdaq-100.", "Altri istituzionali assorbono gran parte della domanda dei replicanti, attenuando l'impatto sui prezzi [S5]."],
+    "data_limits": ["Una sola ricostituzione annuale l'anno: campione piccolo.", "Il regime 2026 (Fast Entry, soglia del 125° posto) non ha storico.", "Pesi pro forma e dimensione delle scadenze richiedono dati a pagamento."],
+    "assumptions": ["Che i replicanti eseguano prevalentemente alla chiusura dell'ultima seduta prima della data di efficacia.", "Che il CFD USTEC rifletta la formazione del prezzo di chiusura dei costituenti."],
+    "competing_mechanisms": ["Scadenze trimestrali di futures e opzioni (le più grandi a dicembre)", "Ribilanciamenti trimestrali di altri indici nello stesso giorno", "Riduzioni di peso dei grandi costituenti per i limiti di concentrazione", "Flussi di fine anno e periodo festivo"],
+    "decay_risk": "Annuncio anticipato, crescita delle aste di chiusura e professionalizzazione dell'index trading tendono a ridurre l'impatto; le regole 2026 distribuiscono le modifiche su più date trimestrali, rendendo ogni singolo evento potenzialmente più piccolo.",
+    "backtest_useless_if": ["Lo storico M1 copre meno di cinque ricostituzioni annuali", "Non si dispone di una stima del peso delle aggiunte nota all'annuncio (per H2)", "Gli eventi vengono selezionati dopo aver osservato i prezzi"]
+  },
+  "scores": {
+    "obligation": {"score": 7, "rationale": "Selezione, pesi e calendario sono fissati dalla metodologia ufficiale [S1]; l'esecuzione in chiusura dei replicanti è un incentivo di mandato, non un obbligo normativo documentato."},
+    "recurrence": {"score": 5, "rationale": "Ricostituzione annuale, con ribilanciamenti trimestrali e Fast Entry che seguono lo stesso schema ma con modifiche in genere minori."},
+    "economic_relevance": {"score": 6, "rationale": "Oltre 640 miliardi di dollari in ETP al 31 dicembre 2025 [S4]; il controvalore negoziato alla ricostituzione non è documentato."},
+    "timing_predictability": {"score": 9, "rationale": "Date deterministiche (riferimento, annuncio, efficacia) definite dalla metodologia e confermate dai comunicati [S1][S3]."},
+    "direction_predictability": {"score": 3, "rationale": "Esiste un argomento contabile per una vendita netta sui vecchi costituenti quando le aggiunte pesano molto, ma l'effetto sul prezzo non è documentato e la letteratura indica effetti medi ridotti [S5]."},
+    "evidence_quality": {"score": 5, "rationale": "Regole documentate da fonti primarie aggiornate al 2026; evidenza sugli effetti di prezzo solo indiretta (S&P 500) e nessuno studio specifico sul Nasdaq-100 letto."},
+    "data_availability": {"score": 6, "rationale": "USTEC e US500 sono diffusi su MT5 e il calendario è pubblico; storico M1 limitato e pesi pro forma a pagamento."},
+    "automatability": {"score": 7, "rationale": "Eventi databili con regola fissa; per H2 serve una stima del peso delle aggiunte all'annuncio, raccolta in parte manualmente."}
+  },
+  "scientific_status": "documented"
+}

@@ -1,0 +1,574 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo di ribilanciamento trimestrale dell'S&P 500 e dell'effetto indice sulle inclusioni, con la sua attenuazione nel tempo; i collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Ribilanciamento trimestrale dell'S&P 500 ed effetto indice: un meccanismo che si è indebolito",
+  "subtitle": "Perché i fondi indicizzati comprano e vendono nell'asta di chiusura del terzo venerdì del trimestre e perché il premio delle inclusioni è quasi scomparso",
+  "summary": "S&P Dow Jones Indices fa coincidere le modifiche alla composizione dell'S&P 500 con il ribilanciamento trimestrale, effettivo prima dell'apertura del lunedì successivo al terzo venerdì di marzo, giugno, settembre e dicembre, e i fondi che replicano l'indice devono adeguare i portafogli, di norma nell'asta di chiusura. Il rendimento anomalo delle azioni aggiunte all'indice è però sceso da diversi punti percentuali negli anni '80 e '90 a meno dell'1% nel decennio 2010-2020.",
+  "executive_summary": "Gli annunci di S&P Dow Jones Indices del 5 giugno e del 4 dicembre 2026 indicano che le modifiche all'S&P 500 diventano effettive prima dell'apertura di lunedì 22 giugno e lunedì 21 dicembre 2026, «in coincidenza con il ribilanciamento trimestrale»: l'ultima seduta con la vecchia composizione è quindi il terzo venerdì del mese (19 giugno e 18 dicembre 2026). I fondi che replicano l'indice hanno vincoli espliciti: ad esempio l'iShares Core S&P 500 ETF, con oltre 800 miliardi di dollari di patrimonio al 10 dicembre 2026, deve investire almeno l'80% del patrimonio netto nei componenti dell'indice. Per ridurre l'errore di replica i fondi tendono a eseguire le operazioni al prezzo di chiusura del giorno effettivo, che sul NYSE si forma nell'asta di chiusura delle 16:00 ET (ordini market-on-close modificabili fino alle 15:50 ET).\n\nIl meccanismo classico è l'«effetto indice»: le azioni aggiunte all'S&P 500 salivano in modo anomalo tra annuncio e inclusione, quelle escluse scendevano. Greenwood e Sammon (NBER, 2022) mostrano che il rendimento anomalo delle inclusioni è sceso da una media del 3,4% negli anni '80 e del 7,6% negli anni '90 allo 0,8% nell'ultimo decennio, e quello delle esclusioni a -0,6% tra il 2010 e il 2020, pur essendo cresciuta la quota del mercato legata all'indice. Tra le spiegazioni: maggiore liquidità, maggiore prevedibilità delle modifiche (anticipata da arbitraggisti), e più modifiche che sono semplici «migrazioni» tra indici S&P; nel frattempo il volume si è concentrato sempre di più nel giorno effettivo.\n\nPer gli studenti la ricerca propone due test: uno sull'US500 (volatilità e rendimento negli ultimi 10 minuti del terzo venerdì dei mesi di ribilanciamento, senza previsione di direzione) e uno sui CFD delle singole azioni incluse, per verificare se esiste ancora un rendimento anomalo misurabile. Le fonti lette non documentano un effetto direzionale sull'indice nel suo complesso.",
+  "canonical_en": "Index funds and ETFs tracking the S&P 500, which must keep at least a fixed share of assets in index constituents, trade additions, deletions and weight changes at the closing auction of the third Friday of March, June, September and December, because S&P Dow Jones Indices makes constituent changes effective before the open of the following Monday to coincide with the quarterly rebalance.",
+  "keywords": [
+    "S&P 500",
+    "ribilanciamento trimestrale",
+    "effetto indice",
+    "index inclusion",
+    "asta di chiusura",
+    "fondi indicizzati",
+    "US500"
+  ],
+  "classification": {
+    "primary_mechanism": "institutional_rebalancing",
+    "mechanisms": [
+      "institutional_rebalancing",
+      "execution_benchmarking",
+      "market_microstructure"
+    ],
+    "participants": [
+      "index_funds",
+      "asset_managers",
+      "hedge_funds",
+      "market_makers"
+    ],
+    "markets": [
+      "equity_indices",
+      "equities"
+    ],
+    "constraints": [
+      "contractual",
+      "regulatory",
+      "operational"
+    ],
+    "frequency": "quarterly"
+  },
+  "mechanism": {
+    "operator": "Fondi comuni ed ETF che replicano l'S&P 500 e gestori di mandati indicizzati; dal lato opposto arbitraggisti, hedge fund e market maker che forniscono liquidità o anticipano le modifiche.",
+    "obligation_or_incentive": "Vincolo documentato: i fondi indicizzati devono mantenere una quota minima del patrimonio nei componenti dell'indice (per l'ETF iShares letto, almeno l'80%) e mirano a replicarne il rendimento; quando la composizione o i pesi cambiano devono adeguare il portafoglio. Incentivo: eseguire al prezzo di chiusura del giorno effettivo riduce l'errore di replica rispetto all'indice.",
+    "why_it_exists": "L'indice cambia composizione per restare rappresentativo della sua fascia di capitalizzazione (così motiva S&P DJI le modifiche trimestrali) e i fondi che lo replicano devono seguire. S&P DJI concentra molte modifiche nella data del ribilanciamento trimestrale, rendendo prevedibile il momento delle operazioni.",
+    "activation_conditions": "Ribilanciamento trimestrale con modifiche alla composizione annunciate da S&P DJI; il flusso netto su una singola azione dipende dalla quota di patrimonio che replica l'indice e dal fatto che l'azione provenga o meno da un altro indice S&P (migrazione).",
+    "timing": "Negli annunci letti (5 giugno e 4 dicembre 2026, entrambi il primo venerdì del mese) le modifiche sono effettive prima dell'apertura del lunedì successivo al terzo venerdì; le operazioni dei fondi si concentrano nell'asta di chiusura delle 16:00 ET del terzo venerdì. Sul NYSE gli ordini MOC/LOC si possono inserire, modificare o cancellare fino alle 15:50 ET, dopo di che viene pubblicato lo squilibrio. Le modifiche fuori calendario (ad esempio per fusioni) sono annunciate e rese effettive in altre date.",
+    "exposure_to_adjust": "Acquisto delle azioni aggiunte e vendita di quelle escluse; aggiustamenti dei pesi dei componenti esistenti in base alle regole dell'indice (il dettaglio degli aggiornamenti di azioni e flottante è nella metodologia S&P DJI, non leggibile automaticamente: non documentato qui).",
+    "market_pressure": "Pressione in acquisto sulle azioni aggiunte e in vendita su quelle escluse, concentrata tra annuncio e chiusura del giorno effettivo e soprattutto nell'asta di chiusura; a livello di indice i flussi di acquisto e vendita si compensano in larga parte (inferenza), quindi non è attesa una direzione per l'US500.",
+    "capital_involved": "Non documentato in aggregato nelle fonti lette. Esempio documentato di un solo fondo: il patrimonio netto dell'iShares Core S&P 500 ETF era di 803 miliardi di dollari al 10 dicembre 2026.",
+    "opposing_flows": "Arbitraggisti e hedge fund che comprano le probabili aggiunte prima dell'annuncio e le rivendono ai fondi indicizzati; fondi che replicano altri indici S&P (MidCap 400, SmallCap 600) che vendono le azioni in migrazione verso l'S&P 500; market maker e fornitori di liquidità nell'asta di chiusura (ordini Closing Offset sul NYSE che eseguono solo contro lo squilibrio).",
+    "statements": [
+      {
+        "text": "S&P Dow Jones Indices ha annunciato il 4 dicembre 2026 che le modifiche a S&P 500, MidCap 400 e SmallCap 600 sono effettive prima dell'apertura di lunedì 21 dicembre 2026, in coincidenza con il ribilanciamento trimestrale; per l'S&P 500 entrano Cheniere Energy e Roivant Sciences (quest'ultima proveniente dall'S&P MidCap 400) ed escono Alexandria Real Estate Equities e Mosaic, che passano all'S&P SmallCap 600.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nell'annuncio del 5 giugno 2026 le modifiche sono effettive prima dell'apertura di lunedì 22 giugno 2026, in coincidenza con il ribilanciamento trimestrale: nell'S&P 500 entrano Marvell Technology e Flex (quest'ultima proveniente dall'S&P MidCap 400) ed escono Pool Corp e The Campbell's Company.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Le date effettive del 22 giugno e del 21 dicembre 2026 sono i lunedì successivi al terzo venerdì del mese (19 giugno e 18 dicembre): l'ultima seduta con la vecchia composizione è il terzo venerdì.",
+        "nature": "obbligatorio",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sul NYSE gli ordini market-on-close e limit-on-close possono essere inseriti, modificati o cancellati fino alle 15:50 ET; dopo le 15:50 si possono inserire solo ordini di segno opposto a uno squilibrio significativo pubblicato.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "L'iShares Core S&P 500 ETF, in condizioni normali, non investe meno dell'80% del patrimonio netto nei componenti del suo indice sottostante.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il patrimonio netto dell'iShares Core S&P 500 ETF era di 803 miliardi di dollari al 10 dicembre 2026.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Greenwood e Sammon documentano che il rendimento anomalo delle inclusioni nell'S&P 500 è sceso dal 3,4% medio degli anni '80 e dal 7,6% degli anni '90 allo 0,8% nell'ultimo decennio, e quello delle esclusioni a -0,6% nel 2010-2020; il rendimento del giorno effettivo è sceso quasi a zero alla fine degli anni 2010.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Nello stesso studio la quota del volume del mese attorno alla modifica che avviene nel giorno effettivo sale dal 15% degli anni '90 a quasi il 30% negli anni 2010, e una parte crescente del rendimento avviene prima dell'annuncio.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Sul Nasdaq il Closing Cross inizia alle 16:00 ET e unisce il book on-close con il book continuo in un unico prezzo di chiusura.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "A livello di indice i flussi di acquisto delle aggiunte e di vendita delle esclusioni tendono a compensarsi, quindi un effetto direzionale sull'US500 non è atteso; può invece aumentare la volatilità negli ultimi minuti della seduta.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti concordano sul ruolo dell'asta di chiusura come momento di esecuzione dei fondi indicizzati (annunci S&P DJI con data effettiva all'apertura del lunedì, regole d'asta NYSE e Nasdaq, studio NBER sulla concentrazione del volume nel giorno effettivo).",
+      "Gli annunci S&P DJI del 2026 collegano esplicitamente le modifiche di composizione al ribilanciamento trimestrale."
+    ],
+    "conflicting_behaviors": [
+      "Il patrimonio legato all'indice è cresciuto, ma il rendimento anomalo delle inclusioni è diminuito invece di aumentare (Greenwood e Sammon).",
+      "Una parte crescente del movimento avviene prima dell'annuncio, segno che arbitraggisti anticipano le modifiche e assorbono parte della domanda dei fondi.",
+      "Le migrazioni da altri indici S&P (come Roivant Sciences a dicembre 2026) riducono il flusso netto, perché i fondi dell'indice di provenienza vendono mentre quelli dell'S&P 500 comprano."
+    ],
+    "notes": "La metodologia ufficiale S&P DJI non è leggibile automaticamente (spglobal.com blocca il download): date e meccanismo sono documentati con gli annunci ufficiali S&P DJI pubblicati su press.spglobal.com, con le regole d'asta di NYSE e Nasdaq e con il prospetto di un ETF che replica l'indice. Il dettaglio delle regole di ribilanciamento (aggiornamenti di azioni e flottante, criteri di inclusione) resta non documentato in questa ricerca. Non è stato necessario sostituire l'argomento con le revisioni del FTSE 100."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600",
+      "publisher": "S&P Dow Jones Indices (S&P Global)",
+      "title": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
+      "published": "Dec 4, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "effective prior to the open of trading on Monday, December 21, 2026, to coincide with the quarterly rebalance",
+      "relevance": "Annuncio ufficiale più recente: data effettiva del ribilanciamento di dicembre 2026, elenco di aggiunte, esclusioni e migrazioni.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://press.spglobal.com/2026-06-05-Marvell-Technology-and-Flex-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600",
+      "publisher": "S&P Dow Jones Indices (S&P Global)",
+      "title": "Marvell Technology and Flex Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
+      "published": "Jun 5, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "effective prior to the open of trading on Monday, June 22, 2026, to coincide with the quarterly rebalance",
+      "relevance": "Secondo annuncio ufficiale che conferma la regola di calendario (lunedì successivo al terzo venerdì del mese di ribilanciamento).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse/NYSE_Opening_and_Closing_Auctions_Fact_Sheet.pdf",
+      "publisher": "New York Stock Exchange (Intercontinental Exchange)",
+      "title": "NYSE opening and closing auctions",
+      "published": "2024",
+      "version": "",
+      "section": "Closing order types; Closing timeline",
+      "excerpt": "Can be entered, modified or canceled until 3:50 p.m.",
+      "relevance": "Regole dell'asta di chiusura del NYSE: termine delle 15:50 per gli ordini MOC/LOC, pubblicazione dello squilibrio, ordini Closing Offset.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.ishares.com/us/literature/summary-prospectus/sp-ishares-core-s-and-p-500-etf-3-31.pdf",
+      "publisher": "BlackRock - iShares Trust",
+      "title": "iShares Core S&P 500 ETF (IVV) Summary Prospectus",
+      "published": "July 31, 2026",
+      "version": "",
+      "section": "Principal Investment Strategies",
+      "excerpt": "the Fund will not invest less than 80% of the value of its net assets, plus the amount of any borrowings for investment purposes, in components of its Underlying Index",
+      "relevance": "Documenta il vincolo di investimento di un grande fondo che replica l'S&P 500 e il rischio di rinvio di un ribilanciamento programmato da parte del fornitore dell'indice.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf",
+      "publisher": "BlackRock - iShares",
+      "title": "iShares Core S&P 500 ETF | IVV",
+      "published": "",
+      "version": "dati al 10 dicembre 2026",
+      "section": "Key Facts",
+      "excerpt": "Net Assets of Fund $803,018,080,072 as of Dec 10, 2026",
+      "relevance": "Ordine di grandezza del patrimonio di un solo fondo che deve seguire le modifiche dell'indice.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.nber.org/system/files/working_papers/w30748/w30748.pdf",
+      "publisher": "NBER - Robin Greenwood, Marco C. Sammon",
+      "title": "The Disappearing Index Effect (NBER Working Paper 30748)",
+      "published": "December 2022",
+      "version": "working paper (pubblicato poi nel Journal of Finance, 2025)",
+      "section": "Abstract; Section 1",
+      "excerpt": "The abnormal return associated with a stock being added to the S&P 500 has fallen from an average of 3.4% in the 1980s and 7.6% in the 1990s to 0.8% over the past decade.",
+      "relevance": "Evidenza principale dell'indebolimento dell'effetto indice e delle sue possibili cause (liquidità, anticipazione, migrazioni).",
+      "role": "contrary"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.nasdaqtrader.com/content/productsservices/trading/crosses/openclose_faqs.pdf",
+      "publisher": "Nasdaq",
+      "title": "The Nasdaq Opening and Closing Crosses - Frequently Asked Questions",
+      "published": "",
+      "version": "",
+      "section": "5. What time do the Crosses execute?",
+      "excerpt": "At 4:00 p.m., the Closing Cross is initiated and the on-close book and the continuous book are brought together to create a single Nasdaq Closing Cross.",
+      "relevance": "Regole dell'asta di chiusura per i titoli quotati sul Nasdaq, dove sono quotati molti componenti dell'S&P 500.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Volatilità dell'US500 negli ultimi 10 minuti del terzo venerdì dei mesi di ribilanciamento",
+      "description": "Nel terzo venerdì di marzo, giugno, settembre e dicembre la volatilità realizzata e il valore assoluto del rendimento dell'US500 tra le 15:50 e le 16:00 ET sono più alti che nel terzo venerdì degli altri mesi e negli altri venerdì, senza una direzione media diversa da zero.",
+      "rationale": "I fondi indicizzati concentrano le operazioni nell'asta di chiusura del giorno effettivo (S1, S2, S3, S6); dopo le 15:50 ET viene pubblicato lo squilibrio MOC/LOC e gli altri operatori reagiscono. A livello di indice acquisti e vendite tendono a compensarsi, quindi l'effetto atteso riguarda la volatilità più che la direzione.",
+      "activation_conditions": "Terzo venerdì di marzo, giugno, settembre e dicembre con sessione regolare fino alle 16:00 ET.",
+      "independent_variables": [
+        "Dummy terzo venerdì del mese di ribilanciamento",
+        "Dummy terzo venerdì degli altri mesi",
+        "Volatilità dell'US500 nelle sedute precedenti"
+      ],
+      "dependent_variable": "Volatilità realizzata M1 e valore assoluto del rendimento dell'US500 tra 15:50 e 16:00 America/New_York, in rapporto alla volatilità media per 10 minuti tra 14:00 e 15:30 dello stesso giorno.",
+      "market": "US500 (CFD sull'S&P 500)",
+      "time_window": "15:50-16:00 America/New_York (e 16:00-16:15 se il CFD quota dopo la chiusura del mercato a pronti)",
+      "expected_effect": "Rapporto di volatilità più alto nei venerdì di ribilanciamento; rendimento medio non diverso da zero.",
+      "null_hypothesis": "Il rapporto di volatilità nella finestra 15:50-16:00 non differisce tra terzi venerdì dei mesi di ribilanciamento, terzi venerdì degli altri mesi e altri venerdì.",
+      "control_group": "Terzi venerdì dei mesi senza ribilanciamento trimestrale (stessa scadenza mensile delle opzioni ma senza modifica dell'indice) e gli altri venerdì dello stesso trimestre.",
+      "confounders": [
+        "Scadenza trimestrale di futures e opzioni sugli indici nello stesso venerdì (le regole delle scadenze non sono documentate nelle fonti lette e vanno verificate)",
+        "Ribilanciamenti di altri indici nello stesso giorno",
+        "Dati macro e notizie del pomeriggio",
+        "Fine trimestre e window dressing nei giorni vicini"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra venerdì di ribilanciamento e terzi venerdì degli altri mesi",
+        "Differenza presente con la stessa forza nei terzi venerdì di tutti i mesi (effetto scadenze, non ribilanciamento)",
+        "Rendimento medio sistematicamente diverso da zero senza spiegazione nei flussi (da verificare fuori campione)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 dell'US500 del broker MT5",
+          "Archivio degli annunci S&P DJI (press.spglobal.com) per verificare le date effettive"
+        ],
+        "conditions": [
+          "Datare gli eventi in ora America/New_York e convertirli nell'ora server MT5 per ogni data",
+          "Escludere le sedute con chiusura anticipata"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "metrics": [
+          "Rapporto medio di volatilità e test di differenza tra gruppi",
+          "Rendimento medio e valore assoluto medio della finestra",
+          "Test non parametrici sulle mediane"
+        ],
+        "sample_size": "4 eventi l'anno: con 5 anni di storico M1 circa 20 eventi, contro circa 40 terzi venerdì di controllo; potenza statistica bassa da dichiarare.",
+        "baseline_comparison": "Profilo intraday medio della volatilità dell'US500 nei venerdì; finestra 15:40-15:50 degli stessi giorni.",
+        "robustness": [
+          "Finestra 15:55-16:00",
+          "Escludere i giorni con dati macro rilevanti nel pomeriggio",
+          "Confronto con le sedute successive (lunedì effettivo)"
+        ],
+        "bias_controls": [
+          "Date fissate da regola di calendario e verificate sugli annunci ufficiali, senza usare informazioni successive all'evento",
+          "Finestre e misure fissate prima del test",
+          "Correzione per test multipli tra finestre"
+        ],
+        "costs_impact": "L'ipotesi riguarda soprattutto la volatilità: serve a capire se negli ultimi minuti della seduta del venerdì di ribilanciamento spread e slippage dell'US500 aumentano. Misurare lo spread effettivo del broker nella finestra; un uso direzionale non è giustificato dalle fonti."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500"
+        ],
+        "variables": [
+          {
+            "name": "rebal_friday",
+            "role": "independent",
+            "definition": "1 se il giorno è il terzo venerdì di marzo, giugno, settembre o dicembre secondo la regola dell'evento"
+          },
+          {
+            "name": "vol_ratio_close",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 15:50-16:00 America/New_York divisa per la volatilità media per 10 minuti tra 14:00 e 15:30"
+          },
+          {
+            "name": "abs_ret_close",
+            "role": "dependent",
+            "definition": "|log(prezzo 16:00 / prezzo 15:50)| America/New_York"
+          },
+          {
+            "name": "third_friday_other",
+            "role": "control",
+            "definition": "1 se il giorno è il terzo venerdì di un mese senza ribilanciamento trimestrale"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Sedute regolari con chiusura alle 16:00 ET",
+          "Dati M1 completi tra 14:00 e 16:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Ribilanciamento trimestrale S&P 500",
+            "rule": "Terzo venerdì di marzo, giugno, settembre e dicembre (ultima seduta prima della data effettiva, che è l'apertura del lunedì successivo); finestra 15:50:00-16:00:00 America/New_York convertita nell'ora server MT5; verificare ogni data sull'annuncio S&P DJI e, se il terzo venerdì è festivo per il NYSE, usare la seduta indicata nell'annuncio."
+          }
+        ],
+        "horizon": "Storico M1 disponibile",
+        "control_groups": [
+          "Terzi venerdì degli altri mesi",
+          "Altri venerdì del trimestre"
+        ],
+        "datasets": [
+          "Storico M1 dell'US500",
+          "Annunci S&P DJI"
+        ],
+        "expected_behavior": "vol_ratio_close più alto nei venerdì di ribilanciamento, rendimento medio vicino a zero.",
+        "metrics": [
+          "Differenza media di vol_ratio_close",
+          "Test non parametrico",
+          "Rendimento medio della finestra"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Rendimento anomalo residuo delle azioni aggiunte all'S&P 500 tra annuncio e giorno effettivo",
+      "description": "Le azioni annunciate come aggiunte all'S&P 500 nei ribilanciamenti trimestrali hanno un rendimento in eccesso rispetto all'US500, misurato dalla chiusura della prima seduta dopo l'annuncio alla chiusura del terzo venerdì, diverso da zero, con un parziale ritracciamento nelle cinque sedute successive.",
+      "rationale": "La domanda dei fondi indicizzati si concentra nel giorno effettivo (S6); se la liquidità offerta da arbitraggisti e market maker non è completa, il prezzo dovrebbe salire fino alla chiusura del giorno effettivo e poi ritracciare. Greenwood e Sammon documentano che l'effetto si è quasi annullato nel 2010-2020: il test verifica se ne resta una parte misurabile su CFD.",
+      "activation_conditions": "Aggiunte annunciate da S&P DJI con data effettiva coincidente con il ribilanciamento trimestrale, per le quali il broker offre un CFD sull'azione con storico dalla data di annuncio; analisi separata per le migrazioni da altri indici S&P.",
+      "independent_variables": [
+        "Dummy aggiunta (o esclusione)",
+        "Dummy migrazione da S&P MidCap 400",
+        "Capitalizzazione e liquidità dell'azione prima dell'annuncio"
+      ],
+      "dependent_variable": "Rendimento in eccesso (azione meno US500) dalla chiusura della prima seduta completa dopo l'annuncio alla chiusura del terzo venerdì; rendimento in eccesso dalla chiusura del terzo venerdì alla chiusura della quinta seduta successiva.",
+      "market": "CFD sulle singole azioni USA disponibili presso il broker; US500 come riferimento",
+      "time_window": "Dall'annuncio (primo venerdì del mese negli annunci letti) a cinque sedute dopo il terzo venerdì",
+      "expected_effect": "Rendimento in eccesso piccolo, vicino ai valori di Greenwood e Sammon per il 2010-2020 (0,8% totale per le aggiunte, effetto del giorno effettivo quasi nullo); eventuale ritracciamento dopo il giorno effettivo.",
+      "null_hypothesis": "Il rendimento in eccesso medio delle aggiunte tra annuncio e giorno effettivo, e quello delle cinque sedute successive, sono uguali a zero e non diversi da quelli di azioni simili non aggiunte.",
+      "control_group": "Azioni dello stesso settore e capitalizzazione simile non incluse nello stesso periodo (ad esempio componenti dell'S&P MidCap 400 non promossi), con le stesse finestre di calendario.",
+      "confounders": [
+        "Notizie societarie e trimestrali nella stessa finestra",
+        "Anticipazione delle inclusioni prima dell'annuncio (rendimento già avvenuto)",
+        "Migrazioni da altri indici con vendite dei fondi di provenienza",
+        "Rotazioni settoriali del mercato"
+      ],
+      "invalidation": [
+        "Rendimento in eccesso medio non diverso da zero né dal gruppo di controllo",
+        "Effetto concentrato in pochi titoli o in un solo anno",
+        "Nessun CFD disponibile per la maggior parte delle aggiunte (campione non rappresentativo)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "CFD su singole azioni USA",
+          "US500"
+        ],
+        "timeframe": "D1 (M1 per la sola seduta del terzo venerdì)",
+        "datasets": [
+          "Archivio degli annunci S&P DJI su press.spglobal.com (date di annuncio, data effettiva, aggiunte, esclusioni)",
+          "Storico D1 dei CFD azionari del broker",
+          "Dati di capitalizzazione e settore da fonti pubbliche"
+        ],
+        "conditions": [
+          "Usare come inizio la chiusura della prima seduta completa dopo la data dell'annuncio, perché l'orario dell'annuncio non è documentato nelle fonti lette",
+          "Includere tutte le aggiunte annunciate, non solo quelle con CFD disponibile, e dichiarare quante restano escluse"
+        ],
+        "horizon": "Ultimi 5-10 anni compatibilmente con lo storico dei CFD",
+        "metrics": [
+          "Rendimento in eccesso medio e mediano",
+          "t-stat robusta e test di permutazione rispetto al controllo",
+          "Quota di aggiunte con rendimento positivo",
+          "Risultato netto di spread, commissioni e swap"
+        ],
+        "sample_size": "Pochi eventi per trimestre (2 aggiunte all'S&P 500 sia a giugno sia a dicembre 2026): in 10 anni alcune decine di aggiunte trimestrali, meno se il broker non offre i CFD; il numero esatto va contato dall'archivio degli annunci.",
+        "baseline_comparison": "Rendimento in eccesso del gruppo di controllo nelle stesse finestre e rendimento medio delle azioni nei periodi senza annunci.",
+        "robustness": [
+          "Separare migrazioni e nuove entrate dall'esterno degli indici S&P",
+          "Analizzare anche le esclusioni (segno opposto)",
+          "Sotto-periodi",
+          "Finestre alternative (annuncio-giovedì prima del giorno effettivo)"
+        ],
+        "bias_controls": [
+          "Lista delle aggiunte presa dagli annunci con data, non dalla composizione attuale dell'indice (evita il survivorship bias)",
+          "Nessun uso di informazioni successive all'annuncio per selezionare i titoli",
+          "Finestre fissate prima del test",
+          "Correzione per test multipli tra aggiunte, esclusioni e finestre"
+        ],
+        "costs_impact": "Un rendimento in eccesso medio inferiore all'1% su circa due settimane va confrontato con spread dei CFD azionari (più ampi dell'indice), commissioni e swap overnight; i CFD su titoli appena inclusi possono avere liquidità e storico limitati."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "CFD su azioni USA incluse nell'S&P 500",
+          "US500"
+        ],
+        "variables": [
+          {
+            "name": "is_addition",
+            "role": "independent",
+            "definition": "1 se l'azione è annunciata come aggiunta all'S&P 500 con data effettiva al ribilanciamento trimestrale"
+          },
+          {
+            "name": "is_migration",
+            "role": "control",
+            "definition": "1 se l'azione proviene dall'S&P MidCap 400 o dall'S&P SmallCap 600 secondo l'annuncio"
+          },
+          {
+            "name": "xret_pre",
+            "role": "dependent",
+            "definition": "log(close azione al terzo venerdì / close azione alla prima seduta dopo l'annuncio) meno lo stesso rendimento dell'US500"
+          },
+          {
+            "name": "xret_post",
+            "role": "dependent",
+            "definition": "log(close alla quinta seduta dopo il terzo venerdì / close al terzo venerdì) meno lo stesso rendimento dell'US500"
+          },
+          {
+            "name": "has_cfd_history",
+            "role": "filter",
+            "definition": "1 se il broker ha storico D1 del CFD dalla data dell'annuncio"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Solo modifiche con data effettiva coincidente con il ribilanciamento trimestrale",
+          "Lista eventi dagli annunci ufficiali con data"
+        ],
+        "events": [
+          {
+            "name": "Annuncio delle modifiche",
+            "rule": "Data dell'annuncio S&P DJI su press.spglobal.com relativo al ribilanciamento trimestrale; inizio misura alla chiusura della prima seduta NYSE completa successiva alla data dell'annuncio."
+          },
+          {
+            "name": "Giorno effettivo",
+            "rule": "Terzo venerdì di marzo, giugno, settembre e dicembre, ultima seduta prima della data effettiva indicata nell'annuncio (apertura del lunedì successivo); chiusura alle 16:00 America/New_York."
+          }
+        ],
+        "horizon": "Ultimi 5-10 anni secondo lo storico dei CFD",
+        "control_groups": [
+          "Azioni dello stesso settore e capitalizzazione simile non incluse nello stesso trimestre"
+        ],
+        "datasets": [
+          "Annunci S&P DJI",
+          "Storico D1 dei CFD azionari e dell'US500"
+        ],
+        "expected_behavior": "xret_pre piccolo e vicino a zero, coerente con il «disappearing index effect»; xret_post eventualmente negativo ma piccolo.",
+        "metrics": [
+          "Rendimento in eccesso medio e mediano",
+          "Differenza dal controllo",
+          "Hit rate",
+          "Risultato netto di costi e swap"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi M1 e D1 dell'US500",
+        "sources": "Broker MT5",
+        "cost": "free",
+        "granularity": "M1 / D1",
+        "history_depth": "M1 spesso limitato a pochi anni; D1 più lungo",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "L'US500 dei broker segue di norma i futures e quota anche dopo le 16:00 ET; il prezzo delle 16:00 del CFD può differire dalla chiusura ufficiale dell'indice."
+      },
+      {
+        "data": "Elenco storico di annunci, aggiunte, esclusioni e date effettive",
+        "sources": "Annunci S&P DJI su press.spglobal.com (gratuiti); metodologia e file degli annunci su spglobal.com (download automatico bloccato)",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Da verificare nell'archivio dei comunicati",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Va costruito a mano o con uno script dall'archivio dei comunicati; l'orario di pubblicazione dell'annuncio non è documentato nelle fonti lette."
+      },
+      {
+        "data": "Prezzi D1 dei CFD sulle singole azioni",
+        "sources": "Broker MT5",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Variabile per titolo; spesso assente per titoli appena inclusi",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Copertura incompleta delle aggiunte: rischio di campione non rappresentativo."
+      },
+      {
+        "data": "Volumi e squilibri dell'asta di chiusura",
+        "sources": "Dati di mercato NYSE e Nasdaq (commerciali)",
+        "cost": "paid",
+        "granularity": "Per titolo e giorno",
+        "history_depth": "Non documentato",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Utili per spiegare il meccanismo, non necessari per i test proposti."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Il rendimento anomalo delle inclusioni è sceso allo 0,8% nell'ultimo decennio e quello del giorno effettivo è quasi nullo (S6).",
+      "Una parte crescente del movimento avviene prima dell'annuncio, quindi fuori dalla finestra osservabile dopo l'annuncio (S6).",
+      "Molte modifiche sono migrazioni tra indici S&P con flusso netto ridotto (S1, S6)."
+    ],
+    "data_limits": [
+      "Metodologia ufficiale S&P DJI non leggibile automaticamente: le regole di dettaglio non sono documentate qui.",
+      "Pochi eventi l'anno (4 ribilanciamenti) e poche aggiunte per evento.",
+      "CFD sulle singole azioni non disponibili per tutte le aggiunte."
+    ],
+    "assumptions": [
+      "Che la regola osservata negli annunci 2026 (effettività all'apertura del lunedì dopo il terzo venerdì) valga anche per gli anni analizzati; va verificata evento per evento.",
+      "Che i fondi indicizzati eseguano in prevalenza nell'asta di chiusura del giorno effettivo.",
+      "Che l'US500 del broker rifletta l'andamento dell'indice negli ultimi minuti della seduta."
+    ],
+    "competing_mechanisms": [
+      "Scadenze trimestrali di futures e opzioni sugli indici nello stesso venerdì (regole non documentate nelle fonti lette).",
+      "Ribilanciamenti di altri indici azionari eventualmente programmati nelle stesse date (da verificare sui rispettivi calendari).",
+      "Fine trimestre e window dressing dei gestori."
+    ],
+    "decay_risk": "Molto alto e già documentato: l'effetto indice sulle inclusioni è passato da diversi punti percentuali a meno dell'1% e il rendimento del giorno effettivo è quasi nullo; la crescente prevedibilità delle modifiche e la liquidità dell'asta di chiusura riducono ulteriormente le opportunità.",
+    "backtest_useless_if": [
+      "La lista delle aggiunte viene ricavata dalla composizione attuale dell'indice invece che dagli annunci storici.",
+      "Le date effettive non vengono verificate sugli annunci (modifiche fuori calendario o festività).",
+      "Non si separano gli effetti delle scadenze dei derivati da quelli del ribilanciamento.",
+      "Spread e swap dei CFD azionari non vengono inclusi."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 7,
+      "rationale": "I fondi indicizzati hanno vincoli documentati di investimento nei componenti e le date effettive sono fissate da S&P DJI; il momento esatto dell'esecuzione (asta di chiusura) è una scelta incentivata, non un obbligo."
+    },
+    "recurrence": {
+      "score": 5,
+      "rationale": "Quattro ribilanciamenti l'anno, con poche modifiche di composizione per evento."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Patrimonio indicizzato molto grande (un solo ETF supera 800 miliardi di dollari), ma flussi netti per titolo ridotti da migrazioni e anticipazione; capitale aggregato non documentato."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Data effettiva annunciata e coerente con la regola del terzo venerdì negli annunci letti; asta di chiusura alle 16:00 ET."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "A livello di indice nessuna direzione attesa; a livello di singola azione l'effetto è quasi scomparso secondo la letteratura recente."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Annunci ufficiali 2026, regole d'asta di NYSE e Nasdaq, prospetto ETF e un paper NBER solido; manca la metodologia S&P DJI leggibile."
+    },
+    "data_availability": {
+      "score": 6,
+      "rationale": "US500 disponibile su MT5; annunci gratuiti ma da raccogliere; CFD azionari con copertura e storico incompleti."
+    },
+    "automatability": {
+      "score": 6,
+      "rationale": "Regola di calendario semplice per H1; H2 richiede la costruzione manuale della lista degli eventi."
+    }
+  },
+  "scientific_status": "documented"
+}

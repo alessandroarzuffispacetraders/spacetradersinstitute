@@ -1,0 +1,613 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Riguarda la riduzione meccanica dell'esposizione di indici risk-control, fondi a volatilità target e risk parity quando sale la volatilità realizzata: regola di portafoglio, distinta dai margini delle CCP (11) e dalla copertura delle opzioni (09, 10)."
+  },
+  "title": "Volatilità target e risk parity: quando la volatilità sale l'esposizione si riduce per regola",
+  "subtitle": "Metodologia Nasdaq-100 Volatility Control, analisi della BCE su marzo 2020 e flussi di segno opposto",
+  "summary": "Gli indici risk-control e i fondi a volatilità target fissano ogni giorno l'esposizione come rapporto fra un livello di rischio obiettivo e la volatilità realizzata: se la volatilità sale, l'esposizione scende e il fondo vende. La regola è documentata nelle metodologie degli indici; l'impatto sui prezzi è plausibile ma, secondo la BCE, difficile da quantificare.",
+  "executive_summary": "Negli indici Nasdaq-100 Volatility Control l'esposizione al Nasdaq-100 è ricalcolata ogni giorno: aumenta quando la volatilità scende e si riduce quando sale, con ribilanciamento giornaliero alla chiusura (S1). L'esposizione di base è il rapporto fra la volatilità obiettivo (dal 5% al 15%) e la più alta fra due stime di varianza a media esponenziale (λ 0,93 e 0,97), con esposizione massima del 150% (200% per il target 15%) e variazione giornaliera massima fra il 15% e il 25% (S1). Una parte del calcolo (i fattori di scala del motore truVol) è proprietaria, e la metodologia precisa che il modulo di calcolo è fornito alle banche che svolgono attività di copertura degli indici (S1): chi replica o copre questi indici deve seguire la regola, che è quindi un vincolo contrattuale e matematico, non una scelta discrezionale.\n\nLa BCE descrive lo stesso legame prociclico per i fondi a volatilità target e risk parity: più leva quando la volatilità è bassa, vendite quando volatilità e correlazioni salgono. In un modello stilizzato di fondo risk parity, nel marzo 2020 si sarebbero dovuti vendere attivi pari a circa il 225% del capitale, comprese le obbligazioni più sicure; ma la BCE avverte che il contributo effettivo di queste strategie ai movimenti di mercato resta incerto (S2). Altre regole meccaniche vanno nella direzione opposta: nel marzo 2020 i fondi di fondi hanno ribilanciato vendendo fondi obbligazionari e comprando fondi azionari (S4). Studi accademici mostrano che la regola introduce un elemento di momentum nelle strategie (S3) e che leve che si riducono quando la volatilità sale possono generare cicli di leva (S5).\n\nIl vantaggio per chi fa ricerca su MT5 è che una versione semplificata della regola si può replicare con i soli prezzi giornalieri (la parte proprietaria truVol non è pubblica). Le ipotesi proposte calcolano in anticipo i giorni in cui questa regola ridurrebbe l'esposizione e verificano se US500, USTEC, GER40 e i futures obbligazionari mostrano pressione nella finestra di chiusura o nei giorni successivi. Stato: «documented» per la regola; l'effetto sui prezzi resta un'ipotesi da testare.",
+  "canonical_en": "Volatility-target and risk-control strategies set equity (and bond) exposure daily as a target volatility divided by trailing realised volatility, so when realised volatility rises they mechanically sell, typically rebalancing at the close on exposure computed with data up to the previous day, and re-lever when volatility falls.",
+  "keywords": [
+    "volatility targeting",
+    "risk control index",
+    "risk parity",
+    "deleveraging",
+    "volatilità realizzata",
+    "leva",
+    "ribilanciamento in chiusura",
+    "US500"
+  ],
+  "classification": {
+    "primary_mechanism": "volatility_targeting",
+    "mechanisms": [
+      "volatility_targeting",
+      "portfolio_allocation",
+      "institutional_rebalancing"
+    ],
+    "participants": [
+      "asset_managers",
+      "hedge_funds",
+      "index_funds"
+    ],
+    "markets": [
+      "equity_indices",
+      "bonds"
+    ],
+    "constraints": [
+      "contractual",
+      "mathematical"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Gestori di prodotti che replicano indici volatility control e banche che ne coprono l'esposizione (S1); fondi a volatilità target e fondi risk parity multi-asset (S2).",
+    "obligation_or_incentive": "Per i prodotti che replicano un indice la regola di esposizione è fissata dalla metodologia: esposizione = volatilità obiettivo / volatilità stimata, con limiti di esposizione e di variazione giornaliera (S1). Per i fondi a volatilità target e risk parity l'obiettivo di volatilità del mandato impone di ridurre la leva quando la volatilità del portafoglio supera il target (S2). Nessun obbligo normativo specifico nelle fonti lette.",
+    "why_it_exists": "Mantenere costante il rischio del portafoglio invece del nozionale. Secondo Harvey e coautori lo scaling per volatilità migliora l'indice di Sharpe per le attività rischiose (azioni e credito), riduce la probabilità di rendimenti estremi e introduce un elemento di momentum perché la volatilità tende a salire nei ribassi (S3).",
+    "activation_conditions": "Aumento della volatilità stimata sopra il livello che rende l'esposizione calcolata inferiore a quella corrente; la riduzione in un solo giorno è limitata dalla variazione giornaliera massima (dal 15% al 25% negli indici Nasdaq, S1). Per il risk parity anche aumento delle correlazioni fra attività (S2).",
+    "timing": "Calcolo giornaliero. Nasdaq-100 Volatility Control: le unità del giorno sono fissate con l'esposizione finale del giorno di borsa precedente e il ribilanciamento è giornaliero alla chiusura del mercato, salvo interruzioni (S1). La finestra in cui i singoli gestori e le banche eseguono gli ordini non è documentata nelle fonti lette.",
+    "exposure_to_adjust": "Unità del Nasdaq-100 Total Return detenute dall'indice (S1); per il risk parity, leva complessiva su azioni, obbligazioni governative e societarie (S2).",
+    "market_pressure": "Vendite dell'attività rischiosa quando la volatilità sale e acquisti quando scende (S1); nel risk parity vendite estese a tutte le classi di attività, comprese le obbligazioni più sicure, quando salgono anche le correlazioni (S2).",
+    "capital_involved": "Non documentato da dati ufficiali. La BCE riporta fino a 2.000 miliardi di dollari investiti in qualche forma di strategie di volatilità (stima tratta da un articolo di stampa del 2017) e 300 miliardi in circa 100 fondi risk parity (fonte non specificata nel box) (S2); la dimensione dei prodotti legati agli indici volatility control non è documentata nelle fonti lette.",
+    "opposing_flows": "Fondi di fondi e altri ribilanciamenti a pesi costanti che comprano azioni dopo i ribassi (S4); strategie con regole anti-prociclicità (la BCE cita caratteristiche che possono mitigarne la natura prociclica, S2); investitori con capitale disponibile; dealer lunghi opzioni.",
+    "statements": [
+      {
+        "text": "Negli indici Nasdaq-100 Volatility Control l'esposizione al Nasdaq-100 è ricalcolata ogni giorno: aumenta quando la volatilità scende e si riduce quando sale, con ribilanciamento giornaliero alla chiusura.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il rapporto di esposizione è la volatilità obiettivo divisa per la più alta fra due stime di varianza a media esponenziale (λ 0,93 e 0,97), con esposizione massima del 150% (200% per il target 15%) e variazione giornaliera massima fra il 15% e il 25%.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Una parte del calcolo (i fattori di scala del motore truVol) è proprietaria: il modulo di calcolo è fornito solo a un gruppo ristretto di persone autorizzate presso le banche che svolgono attività di copertura degli indici.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "I gestori di strategie a volatilità target devono liquidare posizioni a leva quando volatilità e correlazioni fra attività salgono, rafforzando le pressioni di vendita.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "In un modello stilizzato di fondo risk parity con target di volatilità dell'8%, nel marzo 2020 si sarebbero dovuti vendere attivi pari a circa il 225% del capitale, con vendite estese anche alle obbligazioni più sicure.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo la BCE il contributo effettivo di queste strategie ai movimenti di mercato del marzo 2020 resta incerto per mancanza di dati su dimensione, leva e calibrazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Lo scaling per volatilità migliora l'indice di Sharpe per azioni e credito, ha effetto trascurabile su obbligazioni, valute e materie prime e introduce un elemento di momentum.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nel marzo 2020 i fondi di fondi hanno ribilanciato meccanicamente dopo le perdite azionarie vendendo fondi obbligazionari e comprando fondi azionari.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "In un modello dinamico di una banca con obiettivo di leva, le politiche in cui la leva scende quando la volatilità sale possono generare cicli di leva (bolla lenta seguita da crollo); il rischio sistemico diminuisce riducendo la velocità di aggiustamento della leva.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Poiché la regola usa solo prezzi passati, i giorni di riduzione dell'esposizione sono calcolabili prima della seduta in cui avverrebbe il ribilanciamento, in forma approssimata perché una parte del calcolo è proprietaria.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Se i flussi sono rilevanti, nei giorni di riduzione dell'esposizione l'indice dovrebbe mostrare rendimenti più deboli nella finestra di chiusura rispetto ai giorni senza ribilanciamento.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "La metodologia Nasdaq e l'analisi della BCE descrivono la stessa regola: esposizione inversamente proporzionale alla volatilità, con un tetto alla leva (S1, S2).",
+      "Il ribilanciamento è giornaliero e avviene alla chiusura, con l'esposizione fissata il giorno di borsa precedente (S1).",
+      "Le strategie riducono la leva in tutte le classi di attività quando salgono volatilità e correlazioni (S2)."
+    ],
+    "conflicting_behaviors": [
+      "La BCE stessa ritiene incerto il contributo effettivo di queste strategie ai movimenti di mercato (S2).",
+      "Altri ribilanciamenti meccanici (fondi di fondi) hanno comprato azioni nel marzo 2020, in direzione opposta (S4).",
+      "Le regole differiscono fra prodotti (finestre, stimatori, limiti di variazione giornaliera, componenti proprietarie nel motore truVol di Nasdaq, S1): i flussi non sono sincronizzati e possono distribuirsi su più giorni.",
+      "Harvey e coautori trovano effetti sullo Sharpe trascurabili per obbligazioni, valute e materie prime (S3): l'incentivo ad adottare la regola è più forte per le azioni."
+    ],
+    "notes": "Situazione al dicembre 2026: la metodologia Nasdaq-100 Volatility Control letta riporta © 2024 senza data di versione (S1). La ricerca si basa su questa sola metodologia di indice: altre famiglie di indici risk control non sono state esaminate. Non sono stati trovati rapporti BRI letti che trattino specificamente le strategie a volatilità target; le fonti di banca centrale sono BCE (S2) e Federal Reserve (S4). Le stime di patrimonio citate dalla BCE (2020) si basano in parte su un articolo di stampa del 2017 e non sono aggiornate. Gli autori di S3 sono in gran parte affiliati a Man Group, gestore che usa queste tecniche."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://indexes.nasdaq.com/docs/methodology_Nasdaq-100_Volatility_Control_Indexes.pdf",
+      "publisher": "Nasdaq, Inc.",
+      "title": "Nasdaq-100 Volatility Control Indexes – Index Methodology",
+      "published": "",
+      "version": "© 2024",
+      "section": "Index Description, Rebalancing process, Appendici B e C",
+      "excerpt": "The mechanism generally increases exposure to the Component when volatility falls and decreases exposure when it rises.",
+      "relevance": "Metodologia primaria della regola, sul Nasdaq-100 (USTEC): stima della volatilità, esposizione massima, variazione giornaliera massima e ribilanciamento giornaliero alla chiusura.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2020/html/ecb.fsrbox202005_02~f6616db9be.en.html",
+      "publisher": "Banca centrale europea (Vassallo, Hermans, Kostka)",
+      "title": "Volatility-targeting strategies and the market sell-off",
+      "published": "May 2020",
+      "version": "Financial Stability Review, May 2020 (box)",
+      "section": "Box",
+      "excerpt": "Conversely, fund managers have to liquidate leveraged positions when market volatility and cross-asset correlations surge, thereby reinforcing the selling pressure in asset markets.",
+      "relevance": "Analisi di banca centrale del meccanismo e stima stilizzata delle vendite del risk parity nel marzo 2020, con la cautela sulla quantificazione.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf",
+      "publisher": "Campbell R. Harvey, Edward Hoyle, Russell Korgaonkar, Sandy Rattray, Matthew Sargaison, Otto Van Hemert",
+      "title": "The Impact of Volatility Targeting",
+      "published": "Fall 2018",
+      "version": "The Journal of Portfolio Management 45(1), 14-33",
+      "section": "Introduzione",
+      "excerpt": "volatility scaling effectively introduces some momentum into strategies",
+      "relevance": "Spiega perché la regola è diffusa (Sharpe e code) e che introduce momentum; dati su oltre 60 attività.",
+      "role": "context"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.federalreserve.gov/econres/feds/files/2025106pap.pdf",
+      "publisher": "Federal Reserve Board (Nathan Foley-Fisher, Jeongmin Lee)",
+      "title": "Funds of Funds' Portfolio Rebalancing during the COVID-19 Crisis",
+      "published": "This version: November 2025",
+      "version": "Finance and Economics Discussion Series 2025-106",
+      "section": "Abstract",
+      "excerpt": "They rebalanced their portfolios mechanically in response to equity market losses, selling bond funds and purchasing equity funds.",
+      "relevance": "Documenta flussi meccanici di segno opposto sulle azioni nello stesso episodio: ridimensiona l'effetto netto atteso delle vendite dei fondi a volatilità target.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S5",
+      "url": "https://arxiv.org/abs/1507.04136",
+      "publisher": "Christoph Aymanns, Fabio Caccioli, J. Doyne Farmer, Vincent W.C. Tan (arXiv)",
+      "title": "Taming the Basel Leverage Cycle",
+      "published": "Submitted on 15 Jul 2015",
+      "version": "v1",
+      "section": "Abstract",
+      "excerpt": "the procyclical policies of Basel II or III, in which leverage decreases when volatility increases",
+      "relevance": "Modello teorico in cui una leva che scende al crescere della volatilità genera cicli di leva; mostra che la velocità di aggiustamento conta.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Pressione in chiusura su US500 e USTEC nei giorni in cui una regola risk-control riduce l'esposizione",
+      "description": "Nei giorni in cui una regola semplificata di tipo volatility control (esposizione = target / volatilità stimata, con i limiti della metodologia Nasdaq), calcolata solo con dati passati, riduce l'esposizione di oltre 5 punti, il rendimento dell'ultima ora della seduta USA di US500 e USTEC è più basso che nei giorni con variazione trascurabile, e più alto nei giorni di aumento dell'esposizione.",
+      "rationale": "La regola è pubblica nelle linee principali e il ribilanciamento avviene alla chiusura (S1): se il patrimonio che la segue è rilevante, gli ordini dovrebbero concentrarsi nella finestra di chiusura dei giorni prevedibili. S2 e S4 suggeriscono che l'effetto netto potrebbe essere piccolo o compensato.",
+      "activation_conditions": "Giorno D in cui l'esposizione calcolata con le chiusure fino a D-1 (variante 1) o fino a D-2 (variante 2) differisce da quella del giorno precedente di oltre 5 punti (soglia scelta come ipotesi, non presente nella metodologia).",
+      "independent_variables": [
+        "Variazione dell'esposizione della regola in punti (deleva/rileva)",
+        "Target di volatilità (10% principale; 5%, 7%, 12%, 15% in robustezza, come negli indici Nasdaq)",
+        "Variante di ritardo (1 o 2 giorni)",
+        "r_ROD: rendimento dalla chiusura precedente alle 15:00 ET (controllo per il momentum intraday)"
+      ],
+      "dependent_variable": "r_close: rendimento logaritmico fra le 15:00 e le 16:00 ET del giorno D; in secondo piano rendimento overnight fra le 16:00 di D e l'apertura di D+1 (possibile inversione).",
+      "market": "US500, USTEC",
+      "time_window": "Ultima ora della seduta USA del giorno di ribilanciamento previsto.",
+      "expected_effect": "r_close mediamente più basso nei giorni di riduzione dell'esposizione e più alto in quelli di aumento rispetto ai giorni senza ribilanciamento, a parità di r_ROD; possibile inversione overnight.",
+      "null_hypothesis": "La media di r_close, a parità di r_ROD, è uguale nei giorni di riduzione, di aumento e con variazione trascurabile dell'esposizione.",
+      "control_group": "Giorni in cui la variazione dell'esposizione calcolata è entro 5 punti (variazione trascurabile); confronto speculare con i giorni di aumento dell'esposizione.",
+      "confounders": [
+        "Momentum intraday di fine seduta indipendente dalla regola",
+        "Ribilanciamento degli ETF a leva e ordini di chiusura di indici e fondi",
+        "Scadenze di opzioni (terzo venerdì) e fine mese",
+        "Annunci FOMC e dati macro",
+        "Altre strategie sistematiche (CTA, risk parity) con regole simili ma tempi diversi"
+      ],
+      "invalidation": [
+        "Nessuna differenza significativa fra gruppi per tutte le varianti di target e ritardo",
+        "Differenze presenti anche in una finestra non di chiusura (es. 11:00-12:00 ET) con la stessa intensità",
+        "Effetto che scompare controllando per r_ROD"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "D1 per la regola; M1/M5 per la finestra di chiusura",
+        "datasets": [
+          "Storico D1 di US500 e USTEC (o degli indici cash da fonti gratuite) per calcolare la regola",
+          "Storico M1 dei CFD per i rendimenti intraday",
+          "Calendario macro, FOMC e scadenze"
+        ],
+        "conditions": [
+          "Calcolo della regola solo con chiusure fino a D-1 o D-2",
+          "Esposizione massima 150% e variazione giornaliera massima 20% come per il target 10% negli indici Nasdaq (S1)",
+          "Soglia di 5 punti per definire gli eventi, fissata prima del test"
+        ],
+        "horizon": "Massimo storico M1 disponibile; la regola D1 può partire prima per avere 60 giorni di riscaldamento",
+        "metrics": [
+          "Differenza di r_close medio fra gruppi con errori robusti",
+          "Coefficiente della variazione di leva in regressione con r_ROD",
+          "Quota di giorni con segno coerente",
+          "Rendimento overnight successivo"
+        ],
+        "sample_size": "Il numero di giorni di ribilanciamento dipende dal target e dalla soglia: va contato sui dati prima di analizzare i rendimenti; su più anni di dati ci si attende un campione di centinaia di giorni per gruppo.",
+        "baseline_comparison": "Rendimento dell'ultima ora nei giorni con variazione trascurabile e nella stessa finestra degli anni precedenti.",
+        "robustness": [
+          "Tutti i target Nasdaq (5%, 7%, 10%, 12%, 15%)",
+          "Ritardo 1 e 2 giorni",
+          "Soglia di 2,5 e 10 punti",
+          "Esclusione del 2020",
+          "Finestre di 30 e 60 minuti"
+        ],
+        "bias_controls": [
+          "Parametri presi dalla metodologia (S1) e soglia fissata prima del test, senza ottimizzazione",
+          "Tutti i parametri provati riportati, con correzione per test multipli",
+          "Eventi calcolati con soli dati disponibili prima della seduta",
+          "Verifica fuori campione su anni non usati per la specificazione"
+        ],
+        "costs_impact": "L'effetto atteso, se esiste, è nell'ordine di pochi punti base nell'ultima ora: lo spread del CFD su indici in chiusura, le commissioni e lo slippage possono superarlo. Nessuno swap se la posizione è chiusa in giornata; swap overnight da considerare per la variante con inversione."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "var93",
+            "role": "independent",
+            "definition": "Varianza a media esponenziale dei rendimenti log giornalieri: var93(t) = 0,93 x var93(t-1) + 0,07 x r(t)^2 (approssimazione pubblica della stima truVol, S1)"
+          },
+          {
+            "name": "var97",
+            "role": "independent",
+            "definition": "Come var93 con lambda 0,97"
+          },
+          {
+            "name": "lev_target",
+            "role": "independent",
+            "definition": "min(1,5; 0,10 / sqrt(252 x max(var93, var97)))"
+          },
+          {
+            "name": "lev_applied",
+            "role": "independent",
+            "definition": "max(lev_applied(D-1) - 0,20; min(lev_applied(D-1) + 0,20; lev_target)): variazione giornaliera massima di 20 punti"
+          },
+          {
+            "name": "dlev",
+            "role": "independent",
+            "definition": "lev_applied(D) - lev_applied(D-1) in punti di esposizione, con lev calcolata su chiusure fino a D-1 (variante 1) o D-2 (variante 2)"
+          },
+          {
+            "name": "r_close",
+            "role": "dependent",
+            "definition": "ln(prezzo 16:00 ET / prezzo 15:00 ET) del giorno D"
+          },
+          {
+            "name": "r_rod",
+            "role": "control",
+            "definition": "ln(prezzo 15:00 ET di D / prezzo 16:00 ET di D-1)"
+          },
+          {
+            "name": "full_session",
+            "role": "filter",
+            "definition": "1 se seduta USA completa"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Regola calcolata solo con dati passati",
+          "Solo sedute USA complete"
+        ],
+        "events": [
+          {
+            "name": "Giorno di riduzione dell'esposizione",
+            "rule": "Giorno di borsa D con dlev < -0,05 secondo la regola calcolata con chiusure fino a D-1 (variante 1) o D-2 (variante 2)"
+          },
+          {
+            "name": "Giorno di aumento dell'esposizione",
+            "rule": "Giorno di borsa D con dlev > +0,05 secondo la stessa regola"
+          },
+          {
+            "name": "Giorno con variazione trascurabile",
+            "rule": "Giorno di borsa D con |dlev| <= 0,05"
+          }
+        ],
+        "horizon": "15:00-16:00 ET del giorno D; overnight fino all'apertura di D+1",
+        "control_groups": [
+          "Giorni con variazione trascurabile dell'esposizione",
+          "Giorni di aumento dell'esposizione (confronto speculare)",
+          "Finestra placebo 11:00-12:00 ET"
+        ],
+        "datasets": [
+          "Storico D1 e M1 di US500 e USTEC"
+        ],
+        "expected_behavior": "r_close più basso nei giorni di riduzione e più alto in quelli di aumento rispetto ai giorni con variazione trascurabile, a parità di r_rod.",
+        "metrics": [
+          "Differenza media r_close per gruppo",
+          "Coefficiente di dlev in regressione con r_rod",
+          "Intervalli bootstrap",
+          "p-value corretti per test multipli"
+        ]
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Deleva di un portafoglio risk parity stilizzato e rendimenti successivi di azioni e obbligazioni",
+      "description": "Nei giorni in cui un portafoglio risk parity stilizzato (indice azionario + future obbligazionario, target 8%) dovrebbe ridurre la leva di almeno il 20% in cinque giorni, sia l'indice azionario sia il future obbligazionario mostrano rendimenti nei 5 giorni successivi inferiori ai giorni di controllo.",
+      "rationale": "La BCE mostra che, quando salgono volatilità e correlazioni, una regola risk parity impone vendite in tutte le classi di attività, comprese le obbligazioni più sicure (S2). Se il patrimonio che segue regole simili è rilevante, la pressione dovrebbe vedersi anche sulle obbligazioni, contro il normale effetto rifugio.",
+      "activation_conditions": "Primo giorno in cui la leva della regola, calcolata con dati fino al giorno precedente, è almeno il 20% più bassa di cinque giorni prima, senza altri eventi nei 20 giorni precedenti.",
+      "independent_variables": [
+        "Variazione a 5 giorni della leva del portafoglio stilizzato",
+        "Correlazione a 21 giorni fra azioni e obbligazioni",
+        "Volatilità a 21 giorni di ciascuna attività"
+      ],
+      "dependent_variable": "Rendimenti cumulati da D a D+5 dell'indice azionario (US500 o GER40) e del future obbligazionario (T-Note 10 anni o Bund) disponibili come CFD.",
+      "market": "US500 con T-Note 10 anni; GER40 con Bund (dove il broker offre CFD obbligazionari)",
+      "time_window": "Da D a D+5 sedute.",
+      "expected_effect": "Rendimenti più bassi dei controlli per entrambe le attività; in particolare rendimento obbligazionario negativo o meno positivo del normale nei giorni di stress azionario.",
+      "null_hypothesis": "I rendimenti a 5 giorni di azioni e obbligazioni dopo gli eventi sono uguali a quelli dei giorni di controllo con rendimento azionario a 5 giorni simile.",
+      "control_group": "Giorni con rendimento azionario dei 5 giorni precedenti nello stesso decile ma senza riduzione della leva della regola oltre il 20% (tipicamente quando le obbligazioni hanno fatto da copertura).",
+      "confounders": [
+        "Effetto rifugio delle obbligazioni nelle crisi",
+        "Shock di inflazione e tassi che muovono insieme azioni e obbligazioni (correlazione positiva)",
+        "Interventi delle banche centrali (S2 cita il marzo 2020)",
+        "Ribilanciamenti di segno opposto dei fondi di fondi (S4)",
+        "Margini delle CCP e vincoli di liquidità attivati dagli stessi shock"
+      ],
+      "invalidation": [
+        "Nessuna differenza dai controlli per entrambe le attività",
+        "Risultato dovuto solo al marzo 2020 o al 2022",
+        "Effetto presente anche con regole placebo (es. leva calcolata su dati sfasati di 60 giorni)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "GER40",
+          "CFD su future T-Note 10 anni o Bund (se disponibili)"
+        ],
+        "timeframe": "D1",
+        "datasets": [
+          "Storico D1 dei CFD azionari e obbligazionari del broker",
+          "In alternativa storici giornalieri gratuiti di futures obbligazionari (da verificare) per la sola ricerca"
+        ],
+        "conditions": [
+          "Calcolo di volatilità, correlazione e leva solo con dati fino a D-1",
+          "Pesi a contributo di rischio uguale (per due attività, inversamente proporzionali alla volatilità)",
+          "Leva = min(2; 0,08 / volatilità del portafoglio): target dell'8% come nel modello stilizzato di S2, tetto a 2 scelto come ipotesi (nel modello BCE la leva arrivava fino al doppio del patrimonio)"
+        ],
+        "horizon": "Massimo storico D1 disponibile, idealmente almeno 15 anni per includere più regimi di correlazione",
+        "metrics": [
+          "Rendimento cumulato medio D..D+5 per attività, evento vs controllo",
+          "Quota di eventi con rendimento negativo in entrambe le attività",
+          "Differenza con intervallo bootstrap"
+        ],
+        "sample_size": "Pochi eventi all'anno con la regola proposta: contare gli eventi prima di analizzare i rendimenti; con 15 anni ci si attende alcune decine di eventi, campione piccolo da trattare con test non parametrici.",
+        "baseline_comparison": "Rendimenti a 5 giorni nei giorni di controllo abbinati e distribuzione non condizionata.",
+        "robustness": [
+          "Soglie 15%, 20%, 30%",
+          "Finestra di volatilità 21 e 63 giorni",
+          "Target 6%, 8%, 10%",
+          "Coppia europea (GER40/Bund) come verifica fuori campione"
+        ],
+        "bias_controls": [
+          "Parametri presi dal modello stilizzato di S2 e fissati prima del test",
+          "Eventi calcolati con dati fino a D-1",
+          "Nessuna selezione a posteriori degli episodi",
+          "Tutte le varianti riportate"
+        ],
+        "costs_impact": "Orizzonte di 5 giorni: swap overnight su CFD azionari e obbligazionari, spread più ampi nei periodi di stress e rollover dei CFD su futures obbligazionari possono incidere quanto l'effetto atteso."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "GER40",
+          "CFD future T-Note 10Y",
+          "CFD future Bund"
+        ],
+        "variables": [
+          {
+            "name": "sigma_eq_21",
+            "role": "independent",
+            "definition": "Volatilità annualizzata dei 21 rendimenti log giornalieri dell'indice azionario fino a D-1"
+          },
+          {
+            "name": "sigma_bd_21",
+            "role": "independent",
+            "definition": "Come sopra per il future obbligazionario"
+          },
+          {
+            "name": "rho_21",
+            "role": "independent",
+            "definition": "Correlazione dei 21 rendimenti giornalieri azioni-obbligazioni fino a D-1"
+          },
+          {
+            "name": "lev_rp",
+            "role": "independent",
+            "definition": "min(2; 0,08 / sigma_p), con pesi w_i proporzionali a 1/sigma_i normalizzati a somma 1 e sigma_p calcolata da sigma e rho"
+          },
+          {
+            "name": "dlev5",
+            "role": "independent",
+            "definition": "lev_rp(D) / lev_rp(D-5) - 1"
+          },
+          {
+            "name": "ret_eq_5",
+            "role": "dependent",
+            "definition": "ln(close D+5 / close D-1) dell'indice azionario"
+          },
+          {
+            "name": "ret_bd_5",
+            "role": "dependent",
+            "definition": "ln(close D+5 / close D-1) del future obbligazionario"
+          },
+          {
+            "name": "ret_eq_pre5",
+            "role": "control",
+            "definition": "ln(close D-1 / close D-6) dell'indice azionario"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Dati fino a D-1 per definire l'evento",
+          "Pausa di 20 sedute fra eventi"
+        ],
+        "events": [
+          {
+            "name": "Deleva risk parity",
+            "rule": "Primo giorno D con dlev5 <= -20% e nessun evento nelle 20 sedute precedenti"
+          },
+          {
+            "name": "Giorno di controllo",
+            "rule": "Giorno con ret_eq_pre5 nello stesso decile dell'evento abbinato e dlev5 > -20%, senza eventi nelle 20 sedute circostanti"
+          }
+        ],
+        "horizon": "D..D+5 sedute",
+        "control_groups": [
+          "Giorni abbinati per rendimento azionario precedente",
+          "Regola placebo sfasata"
+        ],
+        "datasets": [
+          "Storico D1 CFD azionari e obbligazionari"
+        ],
+        "expected_behavior": "ret_eq_5 e ret_bd_5 inferiori ai controlli dopo gli eventi; nei controlli ret_bd_5 tende a compensare ret_eq_5.",
+        "metrics": [
+          "Differenze medie evento-controllo per attività",
+          "Quota di eventi con entrambi i rendimenti negativi",
+          "Intervalli bootstrap"
+        ]
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi D1 di US500, USTEC, GER40",
+        "sources": "Server MT5 del broker; storici gratuiti degli indici",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "La chiusura giornaliera del CFD può essere a un orario diverso dalla chiusura cash: per la regola conviene usare il prezzo delle 16:00 ET (17:30 CET per GER40)."
+      },
+      {
+        "data": "Prezzi M1/M5 di US500 e USTEC",
+        "sources": "Server MT5 del broker; fornitori gratuiti di storico CFD (da verificare)",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "Spesso pochi anni sul broker",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Lo storico M1 corto limita il numero di giorni di ribilanciamento osservabili."
+      },
+      {
+        "data": "Prezzi D1 di futures obbligazionari (T-Note 10 anni, Bund)",
+        "sources": "CFD del broker se disponibili; storici gratuiti di futures da verificare",
+        "cost": "mixed",
+        "granularity": "D1",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Non tutti i broker offrono CFD obbligazionari; i CFD su futures hanno rollover."
+      },
+      {
+        "data": "Patrimonio e regole dei prodotti a volatilità target e risk parity",
+        "cost": "mixed",
+        "granularity": "Variabile",
+        "history_depth": "Limitata",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Il patrimonio aggregato non è documentato da fonti ufficiali; le regole dei singoli fondi spesso non sono pubbliche.",
+        "sources": "Metodologia dell'indice (S1), analisi della BCE (S2), documenti dei fondi, stime di fornitori commerciali"
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Contributo effettivo ai movimenti di mercato giudicato incerto dalla BCE (S2)",
+      "Flussi meccanici di segno opposto dei fondi di fondi nel marzo 2020 (S4)",
+      "Regole eterogenee e in parte proprietarie (S1) che distribuiscono i flussi nel tempo"
+    ],
+    "data_limits": [
+      "Nessun dato ufficiale sul patrimonio che segue regole di volatilità target",
+      "Storico M1 dei broker spesso limitato",
+      "CFD obbligazionari non sempre disponibili"
+    ],
+    "assumptions": [
+      "Una regola semplificata di tipo volatility control, senza la parte proprietaria truVol, rappresenta abbastanza bene il comportamento medio delle strategie a volatilità target",
+      "Gli ordini si concentrano vicino alla chiusura",
+      "Il modello risk parity stilizzato della BCE approssima i fondi reali"
+    ],
+    "competing_mechanisms": [
+      "Aumenti dei margini delle CCP con la stessa volatilità (ricerca 11)",
+      "Copertura gamma dei dealer e degli ETF a leva in chiusura (ricerca 10)",
+      "CTA trend following",
+      "Ribilanciamenti a pesi costanti (S4)"
+    ],
+    "decay_risk": "Se i gestori distribuiscono gli ordini su più giorni, usano stimatori diversi o introducono limiti alla variazione giornaliera (come Nasdaq, S1), il segnale calcolato con una sola regola perde precisione; la notorietà del meccanismo può inoltre portare altri operatori ad anticiparlo, riducendo l'effetto nella finestra di chiusura.",
+    "backtest_useless_if": [
+      "Il campione di giorni di ribilanciamento è dominato da un solo episodio",
+      "Non si controlla per il momentum intraday e per gli altri flussi di chiusura",
+      "La chiusura del CFD non corrisponde alla chiusura cash usata dalle regole"
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 6,
+      "rationale": "Per i prodotti che replicano un indice la regola è fissata dalla metodologia (S1); per i fondi è un vincolo di mandato, non normativo."
+    },
+    "recurrence": {
+      "score": 7,
+      "rationale": "Calcolo giornaliero; ribilanciamenti significativi solo quando la volatilità cambia oltre la soglia, più volte all'anno."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Le uniche stime lette (fino a 2.000 miliardi di dollari in strategie di volatilità, da un articolo di stampa del 2017, e 300 miliardi in risk parity) sono riportate dalla BCE nel 2020 (S2); patrimonio attuale non documentato."
+    },
+    "timing_predictability": {
+      "score": 6,
+      "rationale": "Ribilanciamento giornaliero alla chiusura con esposizione fissata il giorno prima (S1), ma una parte del calcolo è proprietaria; tempi dei singoli fondi non documentati."
+    },
+    "direction_predictability": {
+      "score": 5,
+      "rationale": "Il verso dei flussi della regola è noto (vendite quando la volatilità sale), ma l'effetto netto sui prezzi è incerto per i flussi opposti (S2, S4)."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Una metodologia primaria e un'analisi di banca centrale documentano la regola; mancano evidenze empiriche lette sull'impatto di prezzo."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "La regola si replica con soli prezzi giornalieri disponibili su MT5; servono M1 per la finestra di chiusura e CFD obbligazionari per H2."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Regola deterministica e interamente calcolabile dai prezzi, facile da codificare in SpaceQuant."
+    }
+  },
+  "scientific_status": "documented"
+}
