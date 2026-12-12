@@ -10,16 +10,40 @@
   "title": "Fix WM/Reuters delle 16:00 di Londra a fine mese: coperture valutarie e ordini benchmark",
   "subtitle": "Perché gestori e banche concentrano gli scambi in una finestra di 5 minuti l'ultimo giorno del mese, e cosa resta oggi dell'effetto di prezzo documentato prima del 2015",
   "summary": "Il WMR Closing Spot Rate delle 16:00 di Londra è il cambio di riferimento usato dagli indici azionari e obbligazionari globali, e molti gestori eseguono al fix le operazioni valutarie legate al portafoglio, in particolare il ribilanciamento mensile delle coperture. La letteratura documenta volumi e squilibri più alti a fine mese e un effetto di prezzo prima del fix seguito da parziale ritracciamento, ma uno studio della FCA rileva che i ritracciamenti di breve periodo attorno al fix sono scomparsi dal 2015.",
-  "executive_summary": "Il WMR Closing Spot Rate (il «fix delle 16 di Londra») è amministrato da FTSE International Limited (gruppo LSEG). Secondo la metodologia in vigore (v32, novembre 2026) per le valute principali, tra cui EUR, GBP e JPY, il tasso si calcola come mediana delle transazioni e degli ordini rilevati ogni secondo sulle piattaforme LSEG Matching ed EBS in una finestra di cinque minuti, da 2 minuti e 30 secondi prima a 2 minuti e 30 secondi dopo le 16:00 ora del Regno Unito. La finestra era di un minuto fino al 15 febbraio 2015, quando è stata allungata su raccomandazione del Financial Stability Board. La metodologia ricorda che la maggior parte dei grandi compilatori di indici usa i tassi WMR e che molte banche garantiscono ai clienti l'esecuzione al tasso WMR: chi ha un portafoglio confrontato con un indice ha quindi un incentivo a regolare le operazioni valutarie proprio al fix per azzerare le differenze di riconciliazione.\n\nIl rapporto FSB del 2014 osserva che i picchi di volume al fix sono più ampi a fine mese e a fine trimestre, probabilmente per i maggiori ribilanciamenti dei portafogli. Melvin e Prins (BlackRock), in una versione di lavoro del loro studio, spiegano che molti gestori azionari internazionali coprono il rischio di cambio al fix e adeguano le coperture solo all'ultimo fix del mese; nel campione 2004-2012 trovano che la sovraperformance azionaria di un paese nel mese predice un deprezzamento della sua valuta nell'ora prima del fix di fine mese e che il movimento si ritraccia in buona parte entro il giorno dopo. Krohn, Mueller e Whelan documentano che il dollaro tende ad apprezzarsi prima dei fix e a deprezzarsi dopo, su tutti i giorni.\n\nL'evidenza più recente ridimensiona l'effetto: l'Occasional Paper 46 della FCA rileva che i ritracciamenti di breve periodo attorno al fix sono diminuiti nel tempo e scomparsi dal 2015, dopo l'allungamento della finestra. La ricerca propone quindi test su EURUSD, GBPUSD e USDJPY con dati M1 post-2015, con eventi datati in ora di Londra, per verificare se la relazione tra rendimenti azionari del mese e movimento pre-fix e il ritracciamento post-fix esistano ancora e se sopravvivano ai costi di un CFD."
-  ,
+  "executive_summary": "Il WMR Closing Spot Rate (il «fix delle 16 di Londra») è amministrato da FTSE International Limited (gruppo LSEG). Secondo la metodologia in vigore (v32, novembre 2026) per le valute principali, tra cui EUR, GBP e JPY, il tasso si calcola come mediana delle transazioni e degli ordini rilevati ogni secondo sulle piattaforme LSEG Matching ed EBS in una finestra di cinque minuti, da 2 minuti e 30 secondi prima a 2 minuti e 30 secondi dopo le 16:00 ora del Regno Unito. La finestra era di un minuto fino al 15 febbraio 2015, quando è stata allungata su raccomandazione del Financial Stability Board. La metodologia ricorda che la maggior parte dei grandi compilatori di indici usa i tassi WMR e che molte banche garantiscono ai clienti l'esecuzione al tasso WMR: chi ha un portafoglio confrontato con un indice ha quindi un incentivo a regolare le operazioni valutarie proprio al fix per azzerare le differenze di riconciliazione.\n\nIl rapporto FSB del 2014 osserva che i picchi di volume al fix sono più ampi a fine mese e a fine trimestre, probabilmente per i maggiori ribilanciamenti dei portafogli. Melvin e Prins (BlackRock), in una versione di lavoro del loro studio, spiegano che molti gestori azionari internazionali coprono il rischio di cambio al fix e adeguano le coperture solo all'ultimo fix del mese; nel campione 2004-2012 trovano che la sovraperformance azionaria di un paese nel mese predice un deprezzamento della sua valuta nell'ora prima del fix di fine mese e che il movimento si ritraccia in buona parte entro il giorno dopo. Krohn, Mueller e Whelan documentano che il dollaro tende ad apprezzarsi prima dei fix e a deprezzarsi dopo, su tutti i giorni.\n\nL'evidenza più recente ridimensiona l'effetto: l'Occasional Paper 46 della FCA rileva che i ritracciamenti di breve periodo attorno al fix sono diminuiti nel tempo e scomparsi dal 2015, dopo l'allungamento della finestra. La ricerca propone quindi test su EURUSD, GBPUSD e USDJPY con dati M1 post-2015, con eventi datati in ora di Londra, per verificare se la relazione tra rendimenti azionari del mese e movimento pre-fix e il ritracciamento post-fix esistano ancora e se sopravvivano ai costi di un CFD.",
   "canonical_en": "Asset managers and custodian banks executing portfolio-related FX orders, notably the monthly rebalancing of currency hedges on foreign equity holdings, concentrate their trades at the WM/Reuters 4pm London closing spot fix on the last business day of the month, computed as the median of trades in a five-minute window from 15:57:30 to 16:02:30 London time.",
-  "keywords": ["WM/Reuters", "fix delle 16 di Londra", "fine mese", "copertura valutaria", "currency hedging", "EURUSD", "GBPUSD", "USDJPY"],
+  "keywords": [
+    "WM/Reuters",
+    "fix delle 16 di Londra",
+    "fine mese",
+    "copertura valutaria",
+    "currency hedging",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+  ],
   "classification": {
     "primary_mechanism": "currency_hedging",
-    "mechanisms": ["currency_hedging", "execution_benchmarking", "institutional_rebalancing"],
-    "participants": ["asset_managers", "index_funds", "pension_funds", "commercial_banks", "investment_banks"],
-    "markets": ["forex"],
-    "constraints": ["contractual", "operational", "economic"],
+    "mechanisms": [
+      "currency_hedging",
+      "execution_benchmarking",
+      "institutional_rebalancing"
+    ],
+    "participants": [
+      "asset_managers",
+      "index_funds",
+      "pension_funds",
+      "commercial_banks",
+      "investment_banks"
+    ],
+    "markets": [
+      "forex"
+    ],
+    "constraints": [
+      "contractual",
+      "operational",
+      "economic"
+    ],
     "frequency": "monthly"
   },
   "mechanism": {
@@ -33,16 +57,66 @@
     "capital_involved": "Non documentato nelle fonti lette in termini di volumi complessivi al fix di fine mese. Le fonti documentano solo che i picchi di volume e gli squilibri di ordini sono più grandi a fine mese e fine trimestre.",
     "opposing_flows": "Gestori che evitano deliberatamente il fix (ad esempio per la copertura delle classi di azioni) o che negoziano prima del ribilanciamento; operazioni di novation e trasferimento di mandato che si compensano per costruzione; trader ad alta frequenza e fornitori di liquidità che assorbono lo squilibrio; flussi di copertura di investitori di segno opposto (ad esempio investitori europei o giapponesi che coprono posizioni in dollari).",
     "statements": [
-      {"text": "Il WMR Closing Spot Rate è pubblicato alle 16:00 ora del Regno Unito; per le valute negoziate (tra cui EUR, GBP, JPY) si calcola dalla mediana di transazioni e ordini rilevati ogni secondo da 2 minuti e 30 secondi prima a 2 minuti e 30 secondi dopo l'orario di calcolo.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Secondo la metodologia WMR la maggior parte dei principali compilatori di indici azionari e obbligazionari usa i tassi WMR e molte banche garantiscono ai clienti l'esecuzione di alcune coppie al tasso WMR.", "nature": "incentivato", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "La finestra di calcolo è stata allungata da un minuto a cinque minuti il 15 febbraio 2015, dopo la raccomandazione del Financial Stability Board del 30 settembre 2014.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Il rapporto FSB osserva che i picchi di volume al fix delle 16 sono più ampi a fine mese e a fine trimestre, probabilmente per i maggiori ribilanciamenti dei portafogli, e che lo squilibrio degli ordini è anch'esso maggiore in quelle date.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Secondo Melvin e Prins molti gestori azionari internazionali coprono il cambio al fix e adeguano le coperture solo all'ultimo fix del mese; nel loro campione 2004-2012 una sovraperformance azionaria del 10% nel mese corrisponde a circa 14 punti base di deprezzamento della valuta nell'ora prima del fix di fine mese.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Nello stesso studio il ritracciamento dopo il fix è circa due volte più forte nei giorni di fine mese: il 72% del movimento dell'ora prima del fix risulta ritracciato entro mezzogiorno del giorno successivo.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "L'Occasional Paper 46 della FCA rileva che i ritracciamenti di breve periodo attorno al fix sono diminuiti nel campione 2012-2017 e scomparsi dal 2015, mentre il volume al fix resta significativamente più alto a fine mese.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Krohn, Mueller e Whelan documentano che il dollaro tende ad apprezzarsi prima dei principali fix (Tokyo, BCE, Londra) e a deprezzarsi dopo, su tutti i giorni e non solo a fine mese, con lo yen come eccezione dopo il fix di Londra.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "Se la pressione da coperture si concentra prima del fix e viene assorbita da fornitori di liquidità con capacità di rischio limitata, il movimento pre-fix di fine mese dovrebbe dipendere dalla performance azionaria relativa del mese ed essere parzialmente ritracciato dopo il fix.", "nature": "incentivato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "Dopo l'allungamento della finestra a cinque minuti e i cambiamenti di comportamento dei dealer, l'effetto di prezzo misurabile con CFD su dati M1 potrebbe essere troppo piccolo rispetto a spread e slippage: è un'ipotesi da verificare.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+      {
+        "text": "Il WMR Closing Spot Rate è pubblicato alle 16:00 ora del Regno Unito; per le valute negoziate (tra cui EUR, GBP, JPY) si calcola dalla mediana di transazioni e ordini rilevati ogni secondo da 2 minuti e 30 secondi prima a 2 minuti e 30 secondi dopo l'orario di calcolo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Secondo la metodologia WMR la maggior parte dei principali compilatori di indici azionari e obbligazionari usa i tassi WMR e molte banche garantiscono ai clienti l'esecuzione di alcune coppie al tasso WMR.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "La finestra di calcolo è stata allungata da un minuto a cinque minuti il 15 febbraio 2015, dopo la raccomandazione del Financial Stability Board del 30 settembre 2014.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il rapporto FSB osserva che i picchi di volume al fix delle 16 sono più ampi a fine mese e a fine trimestre, probabilmente per i maggiori ribilanciamenti dei portafogli, e che lo squilibrio degli ordini è anch'esso maggiore in quelle date.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo Melvin e Prins molti gestori azionari internazionali coprono il cambio al fix e adeguano le coperture solo all'ultimo fix del mese; nel loro campione 2004-2012 una sovraperformance azionaria del 10% nel mese corrisponde a circa 14 punti base di deprezzamento della valuta nell'ora prima del fix di fine mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nello stesso studio il ritracciamento dopo il fix è circa due volte più forte nei giorni di fine mese: il 72% del movimento dell'ora prima del fix risulta ritracciato entro mezzogiorno del giorno successivo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "L'Occasional Paper 46 della FCA rileva che i ritracciamenti di breve periodo attorno al fix sono diminuiti nel campione 2012-2017 e scomparsi dal 2015, mentre il volume al fix resta significativamente più alto a fine mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Krohn, Mueller e Whelan documentano che il dollaro tende ad apprezzarsi prima dei principali fix (Tokyo, BCE, Londra) e a deprezzarsi dopo, su tutti i giorni e non solo a fine mese, con lo yen come eccezione dopo il fix di Londra.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Se la pressione da coperture si concentra prima del fix e viene assorbita da fornitori di liquidità con capacità di rischio limitata, il movimento pre-fix di fine mese dovrebbe dipendere dalla performance azionaria relativa del mese ed essere parzialmente ritracciato dopo il fix.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Dopo l'allungamento della finestra a cinque minuti e i cambiamenti di comportamento dei dealer, l'effetto di prezzo misurabile con CFD su dati M1 potrebbe essere troppo piccolo rispetto a spread e slippage: è un'ipotesi da verificare.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -59,12 +133,78 @@
     "notes": "Il meccanismo (uso del tasso WMR come benchmark, finestra di calcolo, concentrazione dei volumi a fine mese) è documentato da fonti primarie. La direzione del movimento e la sua persistenza dopo il 2015 non lo sono: le evidenze accademiche più forti riguardano campioni precedenti alla riforma. A luglio 2026 LSEG ha avviato consultazioni sull'arrotondamento dei dati in ingresso e sul calcolo dei cross; secondo il documento letto la proposta riguarda l'uso di tassi non arrotondati nel calcolo, non l'orario del fix: verificare l'esito prima di ogni backtest."
   },
   "sources": [
-    {"ref": "S1", "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/wmr-fx-methodology.pdf", "publisher": "FTSE Russell (LSEG) - FTSE International Limited", "title": "WMR FX Benchmarks Spot, Forward, NDF and Metals Rates - Methodology", "published": "November 2026", "version": "v32", "section": "Section 1.2 Use of the Rates; Section 4 WMR Spot Rates (4.2 Timing, 4.4.2 Traded rates)", "excerpt": "Over a five-minute period, actual trades executed and bid and offer order rates from the order matching systems are captured every second from 2 minutes 30 seconds before to 2 minutes 30 seconds after the time of the calculation", "relevance": "Fonte primaria della regola in vigore: orario del Closing Spot Rate, finestra di cinque minuti, fonti dati (LSEG Matching, EBS), uso del tasso da parte di indici e banche, politica sulle festività.", "role": "supporting"},
-    {"ref": "S2", "url": "https://www.fsb.org/uploads/r_140930.pdf", "publisher": "Financial Stability Board", "title": "Foreign Exchange Benchmarks - Final Report", "published": "30 September 2014", "version": "", "section": "Summary of recommendations; analisi dei pattern di scambio attorno al fix WMR delle 16", "excerpt": "The volume spikes associated with the WMR 4pm fix tend to be largest at month ends and quarter ends, likely reflecting larger portfolio rebalancing needs at those times.", "relevance": "Rapporto ufficiale che descrive l'uso del fix da parte di gestori, banche custodi e fondi passivi, la concentrazione a fine mese e la raccomandazione di allungare la finestra di calcolo.", "role": "supporting"},
-    {"ref": "S3", "url": "https://www.ecb.europa.eu/events/pdf/conferences/131216/Third_FX_Workshop_MELVIN_PRINS_Equity%20hedging%20and%20exchange%20rates%20Nov%202013.pdf", "publisher": "Michael Melvin, John Prins (BlackRock) - versione presentata al Third FX Workshop della BCE", "title": "Equity hedging and exchange rates at the London 4pm Fix", "published": "November 2013", "version": "working paper (pubblicato poi nel Journal of Financial Markets, 2015)", "section": "Introduction; Section 5", "excerpt": "most international fund managers hedge the foreign exchange exposure of their international equity portfolios at this point in the day. Moreover, they usually do not adjust their hedges every day, but only on the last fix of the month.", "relevance": "Descrive il processo operativo delle coperture di fine mese e stima, su dati 2004-2012, l'effetto della performance azionaria del mese sul cambio prima del fix e il ritracciamento successivo.", "role": "supporting"},
-    {"ref": "S4", "url": "https://www.fca.org.uk/publication/occasional-papers/occasional-paper-46.pdf", "publisher": "Financial Conduct Authority - M. Evans, P. O'Neill, D. Rime, J. Saakvitne", "title": "Occasional Paper 46: Fixing the Fix? Assessing the Effectiveness of the 4pm Fix", "published": "October 2018", "version": "", "section": "", "excerpt": "We find that short-term price reversals in prices around the fix decrease steadily throughout our sample period, and disappear from 2015 onwards.", "relevance": "Studio del regolatore britannico su dati 2012-2017: documenta l'allungamento della finestra del 15 febbraio 2015 e la scomparsa dei ritracciamenti di breve periodo, ridimensionando l'effetto sfruttabile.", "role": "contrary"},
-    {"ref": "S5", "url": "https://www.wu.ac.at/fileadmin/wu/d/ri/isk/VSFX_2022/Paper/Session_III_1a_Krohn__foreign_Exchange_Fixings_Returns_Around_The_Clock_0712.pdf", "publisher": "Ingomar Krohn, Philippe Mueller, Paul Whelan (versione presentata al VSFX 2022, WU Vienna)", "title": "Foreign Exchange Fixings and Returns Around the Clock", "published": "July 2022", "version": "working paper (pubblicato poi nel Journal of Finance, 2024)", "section": "Abstract; Introduction", "excerpt": "This paper documents that the U.S. dollar appreciates in the run up to foreign exchange fixes, in both Asian and European time zones, and depreciates thereafter.", "relevance": "Evidenza su dati 1999-2019 di un andamento sistematico del dollaro attorno ai fix su tutti i giorni: è un confondente da controllare quando si isola l'effetto di fine mese.", "role": "context"},
-    {"ref": "S6", "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/consultation/wmr-spot-rates-rounding-decimals-consultation-paper-july-2026.pdf", "publisher": "FTSE Russell (LSEG)", "title": "WMR Spot Rate Rounding Methodology Consultation", "published": "July 2026", "version": "", "section": "1. Introduction", "excerpt": "This consultation seeks your feedback on a proposal to use unrounded rates as input to the calculations and only round the final rates before publication using a round-to-even methodology.", "relevance": "Modifica metodologica in consultazione nel 2026: va monitorata perché cambia il calcolo del tasso, anche se non l'orario né la finestra.", "role": "context"}
+    {
+      "ref": "S1",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/wmr-fx-methodology.pdf",
+      "publisher": "FTSE Russell (LSEG) - FTSE International Limited",
+      "title": "WMR FX Benchmarks Spot, Forward, NDF and Metals Rates - Methodology",
+      "published": "November 2026",
+      "version": "v32",
+      "section": "Section 1.2 Use of the Rates; Section 4 WMR Spot Rates (4.2 Timing, 4.4.2 Traded rates)",
+      "excerpt": "Over a five-minute period, actual trades executed and bid and offer order rates from the order matching systems are captured every second from 2 minutes 30 seconds before to 2 minutes 30 seconds after the time of the calculation",
+      "relevance": "Fonte primaria della regola in vigore: orario del Closing Spot Rate, finestra di cinque minuti, fonti dati (LSEG Matching, EBS), uso del tasso da parte di indici e banche, politica sulle festività.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.fsb.org/uploads/r_140930.pdf",
+      "publisher": "Financial Stability Board",
+      "title": "Foreign Exchange Benchmarks - Final Report",
+      "published": "30 September 2014",
+      "version": "",
+      "section": "Summary of recommendations; analisi dei pattern di scambio attorno al fix WMR delle 16",
+      "excerpt": "The volume spikes associated with the WMR 4pm fix tend to be largest at month ends and quarter ends, likely reflecting larger portfolio rebalancing needs at those times.",
+      "relevance": "Rapporto ufficiale che descrive l'uso del fix da parte di gestori, banche custodi e fondi passivi, la concentrazione a fine mese e la raccomandazione di allungare la finestra di calcolo.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.ecb.europa.eu/events/pdf/conferences/131216/Third_FX_Workshop_MELVIN_PRINS_Equity%20hedging%20and%20exchange%20rates%20Nov%202013.pdf",
+      "publisher": "Michael Melvin, John Prins (BlackRock) - versione presentata al Third FX Workshop della BCE",
+      "title": "Equity hedging and exchange rates at the London 4pm Fix",
+      "published": "November 2013",
+      "version": "working paper (pubblicato poi nel Journal of Financial Markets, 2015)",
+      "section": "Introduction; Section 5",
+      "excerpt": "most international fund managers hedge the foreign exchange exposure of their international equity portfolios at this point in the day. Moreover, they usually do not adjust their hedges every day, but only on the last fix of the month.",
+      "relevance": "Descrive il processo operativo delle coperture di fine mese e stima, su dati 2004-2012, l'effetto della performance azionaria del mese sul cambio prima del fix e il ritracciamento successivo.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.fca.org.uk/publication/occasional-papers/occasional-paper-46.pdf",
+      "publisher": "Financial Conduct Authority - M. Evans, P. O'Neill, D. Rime, J. Saakvitne",
+      "title": "Occasional Paper 46: Fixing the Fix? Assessing the Effectiveness of the 4pm Fix",
+      "published": "October 2018",
+      "version": "",
+      "section": "",
+      "excerpt": "We find that short-term price reversals in prices around the fix decrease steadily throughout our sample period, and disappear from 2015 onwards.",
+      "relevance": "Studio del regolatore britannico su dati 2012-2017: documenta l'allungamento della finestra del 15 febbraio 2015 e la scomparsa dei ritracciamenti di breve periodo, ridimensionando l'effetto sfruttabile.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.wu.ac.at/fileadmin/wu/d/ri/isk/VSFX_2022/Paper/Session_III_1a_Krohn__foreign_Exchange_Fixings_Returns_Around_The_Clock_0712.pdf",
+      "publisher": "Ingomar Krohn, Philippe Mueller, Paul Whelan (versione presentata al VSFX 2022, WU Vienna)",
+      "title": "Foreign Exchange Fixings and Returns Around the Clock",
+      "published": "July 2022",
+      "version": "working paper (pubblicato poi nel Journal of Finance, 2024)",
+      "section": "Abstract; Introduction",
+      "excerpt": "This paper documents that the U.S. dollar appreciates in the run up to foreign exchange fixes, in both Asian and European time zones, and depreciates thereafter.",
+      "relevance": "Evidenza su dati 1999-2019 di un andamento sistematico del dollaro attorno ai fix su tutti i giorni: è un confondente da controllare quando si isola l'effetto di fine mese.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/consultation/wmr-spot-rates-rounding-decimals-consultation-paper-july-2026.pdf",
+      "publisher": "FTSE Russell (LSEG)",
+      "title": "WMR Spot Rate Rounding Methodology Consultation",
+      "published": "July 2026",
+      "version": "",
+      "section": "1. Introduction",
+      "excerpt": "This consultation seeks your feedback on a proposal to use unrounded rates as input to the calculations and only round the final rates before publication using a round-to-even methodology.",
+      "relevance": "Modifica metodologica in consultazione nel 2026: va monitorata perché cambia il calcolo del tasso, anche se non l'orario né la finestra.",
+      "role": "context"
+    }
   ],
   "hypotheses": [
     {
@@ -73,47 +213,168 @@
       "description": "Nell'ultimo giorno lavorativo del mese, il rendimento di EURUSD, GBPUSD e USDJPY tra le 15:00 e le 15:57:30 di Londra è legato con segno negativo (per la valuta estera) alla sovraperformance del mercato azionario dell'area rispetto agli Stati Uniti dall'inizio del mese, come previsto dal ribilanciamento delle coperture; la relazione è assente o più debole negli altri giorni.",
       "rationale": "Se i gestori che coprono posizioni azionarie estere adeguano la copertura una volta al mese al fix, un apprezzamento delle azioni estere richiede vendite aggiuntive della valuta estera concentrate prima del fix (S3). Lo studio originale copre il 2004-2012: il test verifica se la relazione esiste ancora dopo la riforma del 2015.",
       "activation_conditions": "Ultimo giorno lavorativo del mese con pubblicazione del Closing Spot Rate WMR; sovraperformance azionaria del mese non trascurabile in valore assoluto (filtro da fissare prima del test, ad esempio quintile estremo della distribuzione storica).",
-      "independent_variables": ["Differenza di rendimento dall'ultima chiusura del mese precedente alla chiusura del giorno T-1 tra l'indice azionario dell'area (Euro Stoxx 50 o GER40 per EUR, FTSE 100 per GBP, Nikkei 225 per JPY) e l'S&P 500", "Dummy fine mese", "Dummy fine trimestre"],
+      "independent_variables": [
+        "Differenza di rendimento dall'ultima chiusura del mese precedente alla chiusura del giorno T-1 tra l'indice azionario dell'area (Euro Stoxx 50 o GER40 per EUR, FTSE 100 per GBP, Nikkei 225 per JPY) e l'S&P 500",
+        "Dummy fine mese",
+        "Dummy fine trimestre"
+      ],
       "dependent_variable": "Rendimento logaritmico del prezzo medio (bid+ask)/2 della coppia tra 15:00:00 e 15:57:30 ora di Londra del giorno T, espresso per la valuta estera contro dollaro (per USDJPY si inverte il segno).",
       "market": "EURUSD, GBPUSD, USDJPY (CFD o spot su MT5)",
       "time_window": "15:00:00-15:57:30 ora di Londra dell'ultimo giorno lavorativo del mese",
       "expected_effect": "Coefficiente negativo tra sovraperformance azionaria dell'area e rendimento della sua valuta nella finestra pre-fix nei giorni di fine mese; nessuna relazione negli altri giorni. Melvin e Prins stimavano circa 14 punti base di deprezzamento per un 10% di sovraperformance mensile nel campione 2004-2012.",
       "null_hypothesis": "Il coefficiente della sovraperformance azionaria sul rendimento pre-fix è uguale a zero nei giorni di fine mese e non differisce da quello stimato sugli altri giorni.",
       "control_group": "Gli altri giorni lavorativi dello stesso mese nella stessa finestra oraria, con la sovraperformance azionaria calcolata fino al giorno precedente (test placebo); in aggiunta, la finestra 14:00-14:57:30 dello stesso giorno di fine mese.",
-      "confounders": ["Andamento sistematico del dollaro prima dei fix su tutti i giorni (S5)", "Dati macro USA delle 10:00 ET che cadono alle 15:00 di Londra (alle 14:00 nelle settimane di disallineamento dell'ora legale)", "Fine trimestre e fine anno con flussi di bilancio e window dressing", "Riunioni FOMC o BCE vicine al fine mese", "Ribilanciamenti degli indici azionari e obbligazionari nello stesso giorno"],
-      "invalidation": ["Coefficiente nullo o di segno positivo su EURUSD e GBPUSD nel campione post-15 febbraio 2015", "Relazione di pari intensità nei giorni non di fine mese (effetto non legato alle coperture mensili)", "Risultato che dipende da pochi mesi estremi (crisi) e scompare escludendoli", "Effetto inferiore allo spread effettivo del CFD alle 15:00 di Londra"],
+      "confounders": [
+        "Andamento sistematico del dollaro prima dei fix su tutti i giorni (S5)",
+        "Dati macro USA delle 10:00 ET che cadono alle 15:00 di Londra (alle 14:00 nelle settimane di disallineamento dell'ora legale)",
+        "Fine trimestre e fine anno con flussi di bilancio e window dressing",
+        "Riunioni FOMC o BCE vicine al fine mese",
+        "Ribilanciamenti degli indici azionari e obbligazionari nello stesso giorno"
+      ],
+      "invalidation": [
+        "Coefficiente nullo o di segno positivo su EURUSD e GBPUSD nel campione post-15 febbraio 2015",
+        "Relazione di pari intensità nei giorni non di fine mese (effetto non legato alle coperture mensili)",
+        "Risultato che dipende da pochi mesi estremi (crisi) e scompare escludendoli",
+        "Effetto inferiore allo spread effettivo del CFD alle 15:00 di Londra"
+      ],
       "test_plan": {
-        "instruments": ["EURUSD", "GBPUSD", "USDJPY", "US500", "GER40", "UK100", "JP225"],
+        "instruments": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "US500",
+          "GER40",
+          "UK100",
+          "JP225"
+        ],
         "timeframe": "M1 (dati tick se disponibili)",
-        "datasets": ["Storico M1 bid/ask del broker MT5", "Chiusure giornaliere degli indici azionari (CFD su MT5 o fonti pubbliche gratuite)", "Calendario delle festività WMR (service alterations) per la datazione dei fine mese"],
-        "conditions": ["Usare solo dati successivi al 15 febbraio 2015 per il test principale; il periodo precedente solo come confronto", "Calcolare la sovraperformance con chiusure note prima delle 15:00 di Londra del giorno T", "Datare gli eventi in ora Europe/London e convertirli nell'ora del server MT5 data per data"],
+        "datasets": [
+          "Storico M1 bid/ask del broker MT5",
+          "Chiusure giornaliere degli indici azionari (CFD su MT5 o fonti pubbliche gratuite)",
+          "Calendario delle festività WMR (service alterations) per la datazione dei fine mese"
+        ],
+        "conditions": [
+          "Usare solo dati successivi al 15 febbraio 2015 per il test principale; il periodo precedente solo come confronto",
+          "Calcolare la sovraperformance con chiusure note prima delle 15:00 di Londra del giorno T",
+          "Datare gli eventi in ora Europe/London e convertirli nell'ora del server MT5 data per data"
+        ],
         "horizon": "Dal 2015 a oggi; il periodo 2010-2015 come confronto se disponibile",
-        "metrics": ["Coefficiente e t-statistica robusta della regressione rendimento pre-fix su sovraperformance azionaria", "Differenza tra coefficienti fine mese e altri giorni", "Hit rate del segno previsto", "Rendimento medio in punti base al netto dello spread"],
+        "metrics": [
+          "Coefficiente e t-statistica robusta della regressione rendimento pre-fix su sovraperformance azionaria",
+          "Differenza tra coefficienti fine mese e altri giorni",
+          "Hit rate del segno previsto",
+          "Rendimento medio in punti base al netto dello spread"
+        ],
         "sample_size": "12 eventi l'anno per coppia: circa 130 fine mese da febbraio 2015 a novembre 2026 se lo storico M1 lo consente; lo storico dei broker spesso copre pochi anni, quindi il campione reale va verificato prima del test.",
         "baseline_comparison": "Stessa regressione sui giorni non di fine mese e sulla finestra 14:00-14:57:30; distribuzione dei rendimenti della finestra 15:00-15:57:30 su tutti i giorni.",
-        "robustness": ["Separare EUR, GBP e JPY e stimare anche un panel", "Escludere fine trimestre e fine anno", "Escludere i giorni con dati USA alle 10:00 ET", "Sotto-periodi 2015-2019 e 2020-2026", "Finestra alternativa 15:30-15:57:30"],
-        "bias_controls": ["Nessun dato del giorno T oltre le 15:00 di Londra nelle variabili indipendenti", "Fissare finestre, indici e filtri prima di guardare i risultati e registrarli", "Correggere per test multipli (tre coppie, più finestre)", "Validazione fuori campione: stimare fino al 2020 e verificare sul 2021-2026"],
+        "robustness": [
+          "Separare EUR, GBP e JPY e stimare anche un panel",
+          "Escludere fine trimestre e fine anno",
+          "Escludere i giorni con dati USA alle 10:00 ET",
+          "Sotto-periodi 2015-2019 e 2020-2026",
+          "Finestra alternativa 15:30-15:57:30"
+        ],
+        "bias_controls": [
+          "Nessun dato del giorno T oltre le 15:00 di Londra nelle variabili indipendenti",
+          "Fissare finestre, indici e filtri prima di guardare i risultati e registrarli",
+          "Correggere per test multipli (tre coppie, più finestre)",
+          "Validazione fuori campione: stimare fino al 2020 e verificare sul 2021-2026"
+        ],
         "costs_impact": "Con il coefficiente stimato da Melvin e Prins, una sovraperformance mensile di pochi punti percentuali implica un movimento di pochi punti base: lo stesso ordine di grandezza di spread, commissioni e slippage di un CFD. Misurare lo spread effettivo registrato alle 15:00 e alle 16:00 di Londra nei dati del broker; lo swap è trascurabile per posizioni chiuse in giornata."
       },
       "spacequant_spec": {
-        "markets": ["EURUSD", "GBPUSD", "USDJPY"],
+        "markets": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY"
+        ],
         "variables": [
-          {"name": "eq_rel_mtd", "role": "independent", "definition": "Rendimento dall'ultima chiusura del mese precedente alla chiusura di T-1 dell'indice azionario dell'area meno quello dell'S&P 500"},
-          {"name": "r_prefix", "role": "dependent", "definition": "log(mid 15:57:30 / mid 15:00:00) ora di Londra del giorno T, per la valuta estera contro dollaro"},
-          {"name": "is_month_end", "role": "filter", "definition": "1 se T è il giorno del fix di fine mese secondo la regola dell'evento, altrimenti 0"},
-          {"name": "us_data_in_window", "role": "control", "definition": "1 se un dato macro USA programmato cade tra 15:00 e 15:57:30 di Londra"}
+          {
+            "name": "eq_rel_mtd",
+            "role": "independent",
+            "definition": "Rendimento dall'ultima chiusura del mese precedente alla chiusura di T-1 dell'indice azionario dell'area meno quello dell'S&P 500"
+          },
+          {
+            "name": "r_prefix",
+            "role": "dependent",
+            "definition": "log(mid 15:57:30 / mid 15:00:00) ora di Londra del giorno T, per la valuta estera contro dollaro"
+          },
+          {
+            "name": "is_month_end",
+            "role": "filter",
+            "definition": "1 se T è il giorno del fix di fine mese secondo la regola dell'evento, altrimenti 0"
+          },
+          {
+            "name": "us_data_in_window",
+            "role": "control",
+            "definition": "1 se un dato macro USA programmato cade tra 15:00 e 15:57:30 di Londra"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Solo giorni con Closing Spot Rate WMR pubblicato", "Dati successivi al 15/02/2015 per il test principale"],
+        "conditions": [
+          "Solo giorni con Closing Spot Rate WMR pubblicato",
+          "Dati successivi al 15/02/2015 per il test principale"
+        ],
         "events": [
-          {"name": "Fix WMR di fine mese", "rule": "Ultimo giorno da lunedì a venerdì di ogni mese di calendario; se è il 25 dicembre o il 1° gennaio si usa il giorno feriale precedente; verificare le eccezioni nel calendario service alterations di WMR. Orario 16:00:00 Europe/London (GMT d'inverno, BST d'estate), finestra di calcolo 15:57:30-16:02:30 Europe/London, convertita nell'ora del server MT5 per ciascuna data."},
-          {"name": "Finestra pre-fix", "rule": "Dalle 15:00:00 alle 15:57:30 Europe/London dello stesso giorno dell'evento."}
+          {
+            "name": "Fix WMR di fine mese",
+            "rule": "Ultimo giorno da lunedì a venerdì di ogni mese di calendario; se è il 25 dicembre o il 1° gennaio si usa il giorno feriale precedente; verificare le eccezioni nel calendario service alterations di WMR. Orario 16:00:00 Europe/London (GMT d'inverno, BST d'estate), finestra di calcolo 15:57:30-16:02:30 Europe/London, convertita nell'ora del server MT5 per ciascuna data."
+          },
+          {
+            "name": "Finestra pre-fix",
+            "rule": "Dalle 15:00:00 alle 15:57:30 Europe/London dello stesso giorno dell'evento."
+          }
         ],
         "horizon": "Febbraio 2015 - ultimo mese disponibile",
-        "control_groups": ["Altri giorni lavorativi del mese, stessa finestra", "Finestra 14:00-14:57:30 Europe/London del giorno di fine mese"],
-        "datasets": ["Storico M1 bid/ask del broker", "Chiusure giornaliere di US500, GER40 o EU50, UK100, JP225"],
+        "control_groups": [
+          "Altri giorni lavorativi del mese, stessa finestra",
+          "Finestra 14:00-14:57:30 Europe/London del giorno di fine mese"
+        ],
+        "datasets": [
+          "Storico M1 bid/ask del broker",
+          "Chiusure giornaliere di US500, GER40 o EU50, UK100, JP225"
+        ],
         "expected_behavior": "Pendenza negativa tra eq_rel_mtd e r_prefix nei giorni di fine mese, assente negli altri giorni; effetto atteso piccolo e forse più debole dopo il 2015.",
-        "metrics": ["Coefficiente di regressione e t-stat robusta", "Differenza fine mese vs altri giorni", "Rendimento medio netto dello spread", "Hit rate"]
+        "metrics": [
+          "Coefficiente di regressione e t-stat robusta",
+          "Differenza fine mese vs altri giorni",
+          "Rendimento medio netto dello spread",
+          "Hit rate"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Ultimo giorno lavorativo del mese + festività del Regno Unito",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendari ufficiali UK",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di EURUSD, GBPUSD, USDJPY",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Chiusure D1 degli indici (US500, EU50 o GER40, UK100, JPN225) per la performance del mese",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     },
     {
@@ -122,75 +383,260 @@
       "description": "Nei giorni di fine mese il movimento del cambio nella finestra pre-fix viene parzialmente ritracciato tra la fine della finestra di calcolo e le 12:00 di Londra del giorno lavorativo successivo, in misura maggiore rispetto agli altri giorni.",
       "rationale": "Se la pressione da coperture è assorbita da intermediari che poi smaltiscono le posizioni, il prezzo dovrebbe tornare in parte indietro dopo il fix (S3). La FCA (S4) trova però che i ritracciamenti di breve periodo sono scomparsi dal 2015: il test serve a stabilire quale evidenza vale oggi su un orizzonte più lungo.",
       "activation_conditions": "Fix di fine mese con movimento pre-fix superiore a una soglia fissata ex ante (ad esempio il valore assoluto mediano dei movimenti pre-fix dell'anno precedente).",
-      "independent_variables": ["Rendimento pre-fix 15:00-15:57:30 Europe/London", "Dummy fine mese", "Interazione rendimento pre-fix x fine mese"],
+      "independent_variables": [
+        "Rendimento pre-fix 15:00-15:57:30 Europe/London",
+        "Dummy fine mese",
+        "Interazione rendimento pre-fix x fine mese"
+      ],
       "dependent_variable": "Rendimento logaritmico del prezzo medio tra 16:02:30 Europe/London del giorno T e 12:00 Europe/London del giorno lavorativo successivo.",
       "market": "EURUSD, GBPUSD, USDJPY",
       "time_window": "16:02:30 del giorno T - 12:00 del giorno T+1, ora di Londra",
       "expected_effect": "Coefficiente negativo del rendimento pre-fix sul rendimento post-fix, più negativo nei giorni di fine mese. Nel campione 2004-2012 Melvin e Prins trovano un ritracciamento del 72% entro mezzogiorno del giorno dopo nei fine mese.",
       "null_hypothesis": "Il coefficiente dell'interazione rendimento pre-fix x fine mese è uguale a zero: il ritracciamento a fine mese non differisce da quello degli altri giorni.",
       "control_group": "Tutti gli altri giorni lavorativi nella stessa finestra oraria; in aggiunta, la stessa analisi con orari spostati di un'ora (pre 14:00-14:57:30, post 15:02:30-11:00 del giorno dopo) come placebo.",
-      "confounders": ["Andamento sistematico del dollaro dopo il fix su tutti i giorni (S5)", "Dati macro del primo giorno del mese (ad esempio indici PMI) nella finestra post-fix", "Apertura asiatica e fix di Tokyo nella notte", "Notizie e annunci di banche centrali tra T e T+1"],
-      "invalidation": ["Interazione non significativa o di segno opposto nel campione post-2015", "Ritracciamento uguale nei giorni normali e a fine mese", "Effetto concentrato nel periodo precedente al 2015 e assente dopo", "Effetto netto negativo dopo spread e swap overnight"],
+      "confounders": [
+        "Andamento sistematico del dollaro dopo il fix su tutti i giorni (S5)",
+        "Dati macro del primo giorno del mese (ad esempio indici PMI) nella finestra post-fix",
+        "Apertura asiatica e fix di Tokyo nella notte",
+        "Notizie e annunci di banche centrali tra T e T+1"
+      ],
+      "invalidation": [
+        "Interazione non significativa o di segno opposto nel campione post-2015",
+        "Ritracciamento uguale nei giorni normali e a fine mese",
+        "Effetto concentrato nel periodo precedente al 2015 e assente dopo",
+        "Effetto netto negativo dopo spread e swap overnight"
+      ],
       "test_plan": {
-        "instruments": ["EURUSD", "GBPUSD", "USDJPY"],
+        "instruments": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY"
+        ],
         "timeframe": "M1 per la misura dei prezzi agli orari evento; H1 per la robustezza",
-        "datasets": ["Storico M1 bid/ask del broker MT5", "Calendario macro con orari (gratuito) per i filtri"],
-        "conditions": ["Usare il prezzo medio alla prima barra M1 dopo 16:02:30 Europe/London come punto di partenza", "Escludere i giorni in cui T+1 è festivo nel Regno Unito"],
+        "datasets": [
+          "Storico M1 bid/ask del broker MT5",
+          "Calendario macro con orari (gratuito) per i filtri"
+        ],
+        "conditions": [
+          "Usare il prezzo medio alla prima barra M1 dopo 16:02:30 Europe/London come punto di partenza",
+          "Escludere i giorni in cui T+1 è festivo nel Regno Unito"
+        ],
         "horizon": "Dal 2015 a oggi, con il periodo precedente come confronto se disponibile",
-        "metrics": ["Coefficiente dell'interazione e t-stat robusta", "Quota media del movimento pre-fix ritracciata", "Rendimento medio di una regola contraria al movimento pre-fix, al netto dei costi"],
+        "metrics": [
+          "Coefficiente dell'interazione e t-stat robusta",
+          "Quota media del movimento pre-fix ritracciata",
+          "Rendimento medio di una regola contraria al movimento pre-fix, al netto dei costi"
+        ],
         "sample_size": "Circa 12 eventi l'anno per coppia contro circa 240 giorni di controllo; da verificare con lo storico effettivamente disponibile.",
         "baseline_comparison": "Ritracciamento medio negli altri giorni e nelle finestre placebo spostate di un'ora.",
-        "robustness": ["Sotto-periodi 2015-2019 e 2020-2026", "Orizzonti di uscita alternativi (17:00 di Londra, chiusura di New York, 12:00 del giorno dopo)", "Escludere fine trimestre", "Ponderare per la volatilità del giorno"],
-        "bias_controls": ["Orizzonti e soglie fissati prima del test", "Nessun uso di informazioni successive alle 16:02:30 per decidere l'ingresso", "Correzione per test multipli su coppie e orizzonti", "Verifica fuori campione"],
+        "robustness": [
+          "Sotto-periodi 2015-2019 e 2020-2026",
+          "Orizzonti di uscita alternativi (17:00 di Londra, chiusura di New York, 12:00 del giorno dopo)",
+          "Escludere fine trimestre",
+          "Ponderare per la volatilità del giorno"
+        ],
+        "bias_controls": [
+          "Orizzonti e soglie fissati prima del test",
+          "Nessun uso di informazioni successive alle 16:02:30 per decidere l'ingresso",
+          "Correzione per test multipli su coppie e orizzonti",
+          "Verifica fuori campione"
+        ],
         "costs_impact": "La posizione attraversa la notte: oltre a spread e commissioni pesa lo swap overnight, e il rollover del broker (spesso alle 17:00 di New York) può avere spread allargati. Se il ritracciamento medio è di pochi punti base, i costi possono annullarlo."
       },
       "spacequant_spec": {
-        "markets": ["EURUSD", "GBPUSD", "USDJPY"],
+        "markets": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY"
+        ],
         "variables": [
-          {"name": "r_prefix", "role": "independent", "definition": "log(mid 15:57:30 / mid 15:00:00) Europe/London del giorno T"},
-          {"name": "r_postfix", "role": "dependent", "definition": "log(mid 12:00 del giorno lavorativo successivo / mid 16:02:30 del giorno T), Europe/London"},
-          {"name": "is_month_end", "role": "filter", "definition": "1 se T è il fix di fine mese, altrimenti 0"},
-          {"name": "macro_next_morning", "role": "control", "definition": "1 se tra 16:02:30 di T e 12:00 di T+1 cade un dato macro programmato ad alto impatto"}
+          {
+            "name": "r_prefix",
+            "role": "independent",
+            "definition": "log(mid 15:57:30 / mid 15:00:00) Europe/London del giorno T"
+          },
+          {
+            "name": "r_postfix",
+            "role": "dependent",
+            "definition": "log(mid 12:00 del giorno lavorativo successivo / mid 16:02:30 del giorno T), Europe/London"
+          },
+          {
+            "name": "is_month_end",
+            "role": "filter",
+            "definition": "1 se T è il fix di fine mese, altrimenti 0"
+          },
+          {
+            "name": "macro_next_morning",
+            "role": "control",
+            "definition": "1 se tra 16:02:30 di T e 12:00 di T+1 cade un dato macro programmato ad alto impatto"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Solo giorni con Closing Spot Rate WMR pubblicato", "T+1 giorno lavorativo nel Regno Unito"],
+        "conditions": [
+          "Solo giorni con Closing Spot Rate WMR pubblicato",
+          "T+1 giorno lavorativo nel Regno Unito"
+        ],
         "events": [
-          {"name": "Fix WMR di fine mese", "rule": "Ultimo giorno da lunedì a venerdì del mese di calendario (se 25 dicembre o 1° gennaio, il giorno feriale precedente); orario 16:00:00 Europe/London, fine finestra di calcolo 16:02:30 Europe/London, convertita nell'ora server MT5 data per data."},
-          {"name": "Fine finestra post-fix", "rule": "12:00:00 Europe/London del primo giorno da lunedì a venerdì successivo all'evento che non sia festivo nel Regno Unito."}
+          {
+            "name": "Fix WMR di fine mese",
+            "rule": "Ultimo giorno da lunedì a venerdì del mese di calendario (se 25 dicembre o 1° gennaio, il giorno feriale precedente); orario 16:00:00 Europe/London, fine finestra di calcolo 16:02:30 Europe/London, convertita nell'ora server MT5 data per data."
+          },
+          {
+            "name": "Fine finestra post-fix",
+            "rule": "12:00:00 Europe/London del primo giorno da lunedì a venerdì successivo all'evento che non sia festivo nel Regno Unito."
+          }
         ],
         "horizon": "Febbraio 2015 - ultimo mese disponibile",
-        "control_groups": ["Tutti gli altri giorni lavorativi, stesse finestre", "Finestre placebo spostate di un'ora"],
-        "datasets": ["Storico M1 bid/ask del broker", "Calendario macro con orari"],
+        "control_groups": [
+          "Tutti gli altri giorni lavorativi, stesse finestre",
+          "Finestre placebo spostate di un'ora"
+        ],
+        "datasets": [
+          "Storico M1 bid/ask del broker",
+          "Calendario macro con orari"
+        ],
         "expected_behavior": "Relazione negativa tra r_prefix e r_postfix più forte nei fine mese; possibile assenza dell'effetto dopo il 2015, come suggerito dalla FCA.",
-        "metrics": ["Coefficiente dell'interazione", "Quota di ritracciamento", "Rendimento netto di costi e swap"]
+        "metrics": [
+          "Coefficiente dell'interazione",
+          "Quota di ritracciamento",
+          "Rendimento netto di costi e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Ultimo giorno lavorativo del mese + festività del Regno Unito",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendari ufficiali UK",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di EURUSD, GBPUSD, USDJPY",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi bid/ask M1 di EURUSD, GBPUSD, USDJPY", "sources": "Storico del broker MT5; archivi tick di alcuni fornitori gratuiti (profondità e qualità da verificare)", "cost": "mixed", "granularity": "M1 o tick", "history_depth": "Lo storico M1 dei broker spesso copre pochi anni; per il periodo dal 2015 può servire una fonte esterna", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "I prezzi CFD del broker non sono i prezzi di LSEG Matching o EBS usati da WMR; differenze di fuso orario del server da gestire."},
-      {"data": "Tassi WMR Closing Spot storici", "sources": "LSEG / FTSE Russell (licenza), distribuzione tramite terminali professionali", "cost": "paid", "granularity": "Giornaliera alle 16:00 di Londra", "history_depth": "Dal 1994 secondo la metodologia", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Non necessari per i test proposti, che usano i prezzi di mercato attorno al fix; utili solo per controllare la qualità dei dati."},
-      {"data": "Chiusure giornaliere degli indici azionari (S&P 500, Euro Stoxx 50 o DAX, FTSE 100, Nikkei 225)", "sources": "CFD su indici del broker MT5; fonti pubbliche gratuite di dati giornalieri", "cost": "free", "granularity": "D1", "history_depth": "Molti anni", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Le chiusure dei CFD su indici possono differire dalle chiusure ufficiali; Melvin e Prins usavano rendimenti relativi alla media dei paesi."},
-      {"data": "Calendario delle festività WMR e dei dati macro con orari", "sources": "Documento service alterations di WMR; calendari macro gratuiti", "cost": "free", "granularity": "Per evento", "history_depth": "Calendario WMR fino a cinque anni in avanti; storico dei calendari macro variabile", "spacequant_usable": "partial", "mt5_live": "partial", "limitations": "Il calendario macro storico va verificato per completezza."}
+      {
+        "data": "Prezzi bid/ask M1 di EURUSD, GBPUSD, USDJPY",
+        "sources": "Storico del broker MT5; archivi tick di alcuni fornitori gratuiti (profondità e qualità da verificare)",
+        "cost": "mixed",
+        "granularity": "M1 o tick",
+        "history_depth": "Lo storico M1 dei broker spesso copre pochi anni; per il periodo dal 2015 può servire una fonte esterna",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "I prezzi CFD del broker non sono i prezzi di LSEG Matching o EBS usati da WMR; differenze di fuso orario del server da gestire."
+      },
+      {
+        "data": "Tassi WMR Closing Spot storici",
+        "sources": "LSEG / FTSE Russell (licenza), distribuzione tramite terminali professionali",
+        "cost": "paid",
+        "granularity": "Giornaliera alle 16:00 di Londra",
+        "history_depth": "Dal 1994 secondo la metodologia",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Non necessari per i test proposti, che usano i prezzi di mercato attorno al fix; utili solo per controllare la qualità dei dati."
+      },
+      {
+        "data": "Chiusure giornaliere degli indici azionari (S&P 500, Euro Stoxx 50 o DAX, FTSE 100, Nikkei 225)",
+        "sources": "CFD su indici del broker MT5; fonti pubbliche gratuite di dati giornalieri",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le chiusure dei CFD su indici possono differire dalle chiusure ufficiali; Melvin e Prins usavano rendimenti relativi alla media dei paesi."
+      },
+      {
+        "data": "Calendario delle festività WMR e dei dati macro con orari",
+        "sources": "Documento service alterations di WMR; calendari macro gratuiti",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Calendario WMR fino a cinque anni in avanti; storico dei calendari macro variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Il calendario macro storico va verificato per completezza."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["La FCA trova che i ritracciamenti di breve periodo attorno al fix sono scomparsi dal 2015 (S4).", "Alcuni gestori evitano deliberatamente il fix (S2).", "L'effetto stimato da Melvin e Prins è piccolo in valore assoluto e riguarda il periodo 2004-2012 (S3)."],
-    "data_limits": ["Nessun dato pubblico sugli ordini effettivi di copertura: la direzione si deduce solo dai rendimenti azionari.", "I prezzi CFD non coincidono con quelli delle piattaforme usate da WMR.", "Lo storico M1 dei broker è spesso breve: il campione di fine mese può essere di poche decine di eventi."],
-    "assumptions": ["Che i gestori continuino a ribilanciare le coperture in prevalenza all'ultimo fix del mese.", "Che la performance relativa degli indici azionari approssimi la variazione dell'esposizione da coprire.", "Che i flussi di copertura di investitori di segno opposto non si compensino del tutto."],
-    "competing_mechanisms": ["Andamento sistematico del dollaro attorno a tutti i fix (S5).", "Ribilanciamenti degli indici, flussi di fine trimestre e window dressing.", "Notizie macro delle 10:00 ET che cadono all'inizio della finestra pre-fix."],
+    "contrary_evidence": [
+      "La FCA trova che i ritracciamenti di breve periodo attorno al fix sono scomparsi dal 2015 (S4).",
+      "Alcuni gestori evitano deliberatamente il fix (S2).",
+      "L'effetto stimato da Melvin e Prins è piccolo in valore assoluto e riguarda il periodo 2004-2012 (S3)."
+    ],
+    "data_limits": [
+      "Nessun dato pubblico sugli ordini effettivi di copertura: la direzione si deduce solo dai rendimenti azionari.",
+      "I prezzi CFD non coincidono con quelli delle piattaforme usate da WMR.",
+      "Lo storico M1 dei broker è spesso breve: il campione di fine mese può essere di poche decine di eventi."
+    ],
+    "assumptions": [
+      "Che i gestori continuino a ribilanciare le coperture in prevalenza all'ultimo fix del mese.",
+      "Che la performance relativa degli indici azionari approssimi la variazione dell'esposizione da coprire.",
+      "Che i flussi di copertura di investitori di segno opposto non si compensino del tutto."
+    ],
+    "competing_mechanisms": [
+      "Andamento sistematico del dollaro attorno a tutti i fix (S5).",
+      "Ribilanciamenti degli indici, flussi di fine trimestre e window dressing.",
+      "Notizie macro delle 10:00 ET che cadono all'inizio della finestra pre-fix."
+    ],
     "decay_risk": "Alto. La finestra di cinque minuti, le sanzioni del 2013-2015, l'esecuzione algoritmica degli ordini al fix e la maggiore conoscenza del fenomeno hanno già ridotto i ritracciamenti di breve periodo secondo la FCA; l'effetto pre-fix legato alle coperture potrebbe essersi ridotto nello stesso modo.",
-    "backtest_useless_if": ["Lo storico disponibile non copre almeno alcuni anni dopo il 2015.", "Il fuso orario del server non viene convertito correttamente (errore di un'ora nelle settimane di disallineamento dell'ora legale).", "Lo spread del CFD attorno alle 16:00 di Londra non viene misurato dai dati reali.", "La metodologia WMR cambia orario o finestra di calcolo."]
+    "backtest_useless_if": [
+      "Lo storico disponibile non copre almeno alcuni anni dopo il 2015.",
+      "Il fuso orario del server non viene convertito correttamente (errore di un'ora nelle settimane di disallineamento dell'ora legale).",
+      "Lo spread del CFD attorno alle 16:00 di Londra non viene misurato dai dati reali.",
+      "La metodologia WMR cambia orario o finestra di calcolo."
+    ]
   },
   "scores": {
-    "obligation": {"score": 5, "rationale": "Nessun obbligo legale di negoziare al fix; incentivo contrattuale forte (indici e mandati usano WMR, banche che garantiscono il tasso) documentato da fonti primarie; la cadenza mensile delle coperture è una pratica descritta, non un obbligo."},
-    "recurrence": {"score": 8, "rationale": "Evento mensile con data e ora deterministiche (12 eventi l'anno per coppia)."},
-    "economic_relevance": {"score": 7, "rationale": "Il fix WMR è il cambio di riferimento degli indici globali e concentra volumi elevati a fine mese, ma il capitale coinvolto non è documentato nelle fonti lette."},
-    "timing_predictability": {"score": 9, "rationale": "Orario e finestra di calcolo fissati dalla metodologia in vigore (v32, novembre 2026)."},
-    "direction_predictability": {"score": 4, "rationale": "La direzione dipende dalla performance azionaria relativa del mese ed è stata documentata su dati 2004-2012; dopo il 2015 l'evidenza è mista."},
-    "evidence_quality": {"score": 7, "rationale": "Metodologia ufficiale aggiornata, rapporto FSB, studio della FCA e due paper accademici letti; l'evidenza sull'effetto di prezzo è però in parte datata."},
-    "data_availability": {"score": 6, "rationale": "Prezzi M1 FX e chiusure degli indici facilmente reperibili; lo storico M1 dei broker è spesso breve e non coincide con i prezzi usati da WMR."},
-    "automatability": {"score": 7, "rationale": "Regola di datazione semplice e variabili calcolabili in SpaceQuant; richiede una gestione accurata dei fusi orari."}
+    "obligation": {
+      "score": 5,
+      "rationale": "Nessun obbligo legale di negoziare al fix; incentivo contrattuale forte (indici e mandati usano WMR, banche che garantiscono il tasso) documentato da fonti primarie; la cadenza mensile delle coperture è una pratica descritta, non un obbligo."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Evento mensile con data e ora deterministiche (12 eventi l'anno per coppia)."
+    },
+    "economic_relevance": {
+      "score": 7,
+      "rationale": "Il fix WMR è il cambio di riferimento degli indici globali e concentra volumi elevati a fine mese, ma il capitale coinvolto non è documentato nelle fonti lette."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Orario e finestra di calcolo fissati dalla metodologia in vigore (v32, novembre 2026)."
+    },
+    "direction_predictability": {
+      "score": 4,
+      "rationale": "La direzione dipende dalla performance azionaria relativa del mese ed è stata documentata su dati 2004-2012; dopo il 2015 l'evidenza è mista."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Metodologia ufficiale aggiornata, rapporto FSB, studio della FCA e due paper accademici letti; l'evidenza sull'effetto di prezzo è però in parte datata."
+    },
+    "data_availability": {
+      "score": 6,
+      "rationale": "Prezzi M1 FX e chiusure degli indici facilmente reperibili; lo storico M1 dei broker è spesso breve e non coincide con i prezzi usati da WMR."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Regola di datazione semplice e variabili calcolabili in SpaceQuant; richiede una gestione accurata dei fusi orari."
+    }
   },
   "scientific_status": "documented"
 }

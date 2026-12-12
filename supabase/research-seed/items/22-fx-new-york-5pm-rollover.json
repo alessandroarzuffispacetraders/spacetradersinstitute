@@ -1,0 +1,882 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo di regolamento e di microstruttura che si ripete ogni giorno alle 17:00 di New York (cambio della data valuta, rollover delle posizioni aperte, pausa delle piattaforme); è distinto dagli effetti di calendario mensili (ricerche 14 e 17) e riguarda soprattutto costi e liquidità. I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Cut-off delle 17:00 di New York: cambio della data valuta, rollover tom-next e spread al cambio di giornata FX",
+  "subtitle": "Perché alle 17:00 ET il mercato valutario chiude la giornata, sposta in avanti il regolamento delle posizioni aperte e resta con poca liquidità, e cosa significa per spread e swap dei CFD su MT5",
+  "summary": "Alle 17:00 ora di New York il mercato FX cambia giornata: le operazioni eseguite dopo quell'ora prendono la data valuta del giorno lavorativo successivo e le posizioni aperte vengono spostate in avanti (rollover tom-next), con tre giorni di interessi il mercoledì per coprire il fine settimana (il giovedì per USDCAD, che regola a T+1). Nella stessa fascia molte piattaforme sospendono gli scambi per la manutenzione e la liquidità è storicamente bassa: la ricerca propone test su spread, attività e salti di prezzo di EURUSD, GBPUSD, USDJPY e XAUUSD su dati MT5.",
+  "executive_summary": "Il mercato dei cambi è aperto 24 ore, ma ha una convenzione per dire quando finisce la giornata: le 17:00 ora di New York. Un'operazione a pronti (spot) si regola di norma due giorni lavorativi dopo la data di contrattazione (T+2, definizione BIS); fanno eccezione alcune valute, tra cui il dollaro canadese, che regolano a T+1 (metodologia WMR v32, novembre 2026); l'oro loco Londra regola a due giorni lavorativi di Londra (LBMA). Un white paper di LSEG ricorda che alle 17:00 EST cambia la data valuta e che un'operazione inviata dopo quell'ora viene registrata come del giorno lavorativo successivo. Chi vuole tenere aperta una posizione oltre la data di regolamento deve spostarla in avanti (rollover, nel mercato interbancario con uno swap tom-next) e paga o riceve il differenziale dei tassi d'interesse fra le due valute (NFA). Poiché il fine settimana non ha date di regolamento, la posizione tenuta oltre le 17:00 del mercoledì passa dal venerdì al lunedì: i broker addebitano tre giorni di swap il mercoledì (IG) e su MT5 il giorno del triplo swap è un parametro del simbolo impostato dal broker (documentazione MQL5); per le coppie a T+1 come USDCAD il triplo cade il giovedì.\n\nLa stessa ora coincide con il momento di minore liquidità. Il Foreign Exchange Committee della Fed di New York (verbali di maggio 2024) descrive la fascia 16:00-18:00 ET come storicamente a bassa liquidità e ricorda che molte piattaforme sospendono gli scambi dalle 17:00 alle 18:00 ET per azzerare la giornata di trading (manutenzione) e ritirano liquidità alla chiusura delle 17:00 del venerdì. Krohn, Mueller e Whelan scelgono le 17:00 di New York come fine della giornata perché è il momento con spread più alti e volumi più bassi, quando le grandi banche regolano le posizioni e calcolano i rischi di fine giornata; LSEG parla di «witching hour» in cui anche i partecipanti più grandi riducono rischi ed esposizioni.\n\nIl meccanismo non genera una pressione direzionale documentata: il rollover è uno swap che non cambia l'esposizione a pronti. Per chi opera con CFD contano invece i costi: spread più larghi attorno alle 17:00 ET (21:00 UTC con l'ora legale USA, 22:00 UTC senza; di solito le 23:00 in Italia), possibili quotazioni anomale che fanno scattare gli stop e swap addebitati alla posizione tenuta oltre il cambio di giornata. Le fonti lette non quantificano l'allargamento dello spread: la ricerca propone test sui tick bid/ask del proprio broker, datati in ora di New York e convertiti nell'ora del server MT5, che varia da broker a broker.",
+  "canonical_en": "At the 5pm New York time cut-off the FX trading day ends: spot trades executed afterwards take the next value date, open spot positions are rolled forward via tom-next swaps (three days on Wednesday for T+2 pairs because of the weekend, Thursday for T+1 pairs such as USD/CAD), while many trading platforms pause for maintenance and liquidity is at its daily low.",
+  "keywords": [
+    "17:00 New York",
+    "rollover",
+    "tom-next",
+    "data valuta",
+    "triplo swap",
+    "spread",
+    "liquidità",
+    "MT5"
+  ],
+  "classification": {
+    "primary_mechanism": "settlement_rollover",
+    "mechanisms": [
+      "settlement_rollover",
+      "market_microstructure",
+      "liquidity_inventory"
+    ],
+    "participants": [
+      "commercial_banks",
+      "investment_banks",
+      "market_makers",
+      "other_institutional"
+    ],
+    "markets": [
+      "forex",
+      "precious_metals"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Banche e dealer che chiudono i libri alle 17:00 di New York, regolano le posizioni e calcolano i rischi di fine giornata; fornitori di liquidità e piattaforme elettroniche che sospendono gli scambi per la manutenzione; broker CFD e retail che spostano in avanti le posizioni dei clienti e addebitano o accreditano lo swap; chiunque tenga una posizione aperta oltre il cambio di giornata.",
+    "obligation_or_incentive": "Convenzione di mercato vincolante per il regolamento: lo spot si regola entro due giorni lavorativi (T+1 per il dollaro canadese e poche altre valute) e alle 17:00 di New York cambia la data valuta. Una posizione che resta aperta deve essere spostata alla data di regolamento successiva con il costo o il ricavo del differenziale dei tassi; per i CFD il broker applica lo swap secondo il contratto e i parametri del simbolo (incluso il giorno del triplo swap). La riduzione della liquidità non è un obbligo ma una pratica operativa (manutenzione delle piattaforme, chiusura dei libri, riduzione dei rischi).",
+    "why_it_exists": "Un mercato aperto 24 ore ha bisogno di un'ora convenzionale per assegnare data di contrattazione e data valuta, chiudere i conti della giornata e preparare il regolamento. Secondo Krohn, Mueller e Whelan alle 17:00 di New York le grandi banche regolano le posizioni e calcolano i rischi di fine giornata; secondo il Foreign Exchange Committee molte piattaforme sospendono gli scambi dalle 17:00 alle 18:00 ET per azzerare la giornata di trading.",
+    "activation_conditions": "Ogni giorno lavorativo alle 17:00 di New York. Il mercoledì (per le coppie a T+2) il rollover copre anche il fine settimana; per le coppie a T+1 come USDCAD il triplo cade il giovedì; le festività delle due valute spostano le date. La chiusura del venerdì alle 17:00 è anche la chiusura settimanale, con ritiro di liquidità documentato dal Foreign Exchange Committee.",
+    "timing": "17:00 America/New_York: 21:00 UTC quando gli Stati Uniti sono in ora legale (dalla seconda domenica di marzo alla prima domenica di novembre), 22:00 UTC nel resto dell'anno. In Italia di solito le 23:00; le 22:00 nelle settimane in cui l'ora legale americana ed europea non coincidono (fine marzo, fine ottobre-inizio novembre). L'ora del server MT5 dipende dal broker: molti la allineano al cambio di giornata, ma va verificata e convertita data per data.",
+    "exposure_to_adjust": "La data valuta di ogni posizione spot aperta: con il rollover tom-next la posizione viene chiusa per la data più vicina e riaperta per quella successiva, con il differenziale dei tassi incorporato. Il mercoledì la data passa dal venerdì al lunedì (tre giorni di interessi). Per il trader CFD l'esposizione resta invariata ma il conto riceve l'addebito o l'accredito dello swap.",
+    "market_pressure": "Nessuna pressione direzionale documentata: il rollover è uno swap che non modifica l'esposizione netta a pronti. Pressione attesa sulla liquidità: spread più larghi, meno quotazioni, possibili salti e quotazioni anomale che rientrano dopo pochi minuti, soprattutto nella prima mezz'ora dopo le 17:00 ET e alla chiusura del venerdì.",
+    "capital_involved": "Non documentato nelle fonti lette.",
+    "opposing_flows": "Fornitori di liquidità automatici che restano attivi (il Foreign Exchange Committee prevede un ruolo crescente dei sistemi automatici fuori dall'orario standard); banche dell'area Asia-Pacifico che iniziano la loro giornata; flussi valutari legati al regolamento T+1 dei titoli USA e canadesi, che secondo le attese del Foreign Exchange Committee (maggio 2024) avrebbero spostato attività verso la fascia 16:00-18:00 ET; piattaforme che hanno posticipato la finestra di manutenzione.",
+    "statements": [
+      {
+        "text": "Il Foreign Exchange Committee della Fed di New York (riunione del 3 maggio 2024) descrive la fascia 16:00-18:00 ET come storicamente a bassa liquidità nel mercato FX e ricorda che molte piattaforme sospendono gli scambi dalle 17:00 alle 18:00 ET per azzerare la giornata di trading (periodo di manutenzione); alcune hanno posticipato la manutenzione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nella riunione del 22 maggio 2024 lo stesso comitato riporta che molte piattaforme sospendono gli scambi per la manutenzione di fine giornata e ritirano liquidità alla chiusura delle 17:00 del venerdì, e che per le operazioni eseguite più tardi nella giornata di New York potrebbero aumentare premio di prezzo e impatto di mercato.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il white paper di LSEG sul passaggio a T+1 ricorda che alle 17:00 EST cambia la data valuta nel mercato FX e che un'operazione inviata dopo quell'ora viene registrata come del giorno lavorativo successivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Lo stesso documento osserva che anche i partecipanti più grandi riducono livelli di rischio ed esposizioni durante la «witching hour» che inizia alle 17:00 EST.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Krohn, Mueller e Whelan definiscono le 17:00 di New York come fine e inizio della giornata FX perché è il momento in cui gli spread denaro-lettera sono più alti e i volumi più bassi, e quello in cui le grandi banche regolano le posizioni e calcolano i rischi di fine giornata.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Secondo il glossario statistico della BIS, una operazione spot è lo scambio di due valute a un cambio concordato alla data del contratto con regolamento entro due giorni lavorativi.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "La metodologia WMR in vigore (v32, novembre 2026) indica che il dollaro canadese, il rublo, la lira turca e il peso filippino (e il dong vietnamita) seguono la convenzione di mercato con data spot a T+1; la stessa metodologia pubblica tassi anche alle 17:00 di New York.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Per l'oro e l'argento loco Londra la LBMA indica che, escluse le festività, un'operazione del lunedì si regola il mercoledì e una del venerdì il martedì successivo (due giorni lavorativi di Londra).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "La NFA spiega che le operazioni forex retail hanno una data di regolamento: per tenere aperta la posizione oltre quella data bisogna spostarla alla successiva e la maggior parte dei dealer applica un costo basato sul differenziale dei tassi d'interesse fra le due valute.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "IG spiega che, con il regolamento T+2, una posizione tenuta aperta il mercoledì passa dal venerdì al lunedì e che il mercoledì si addebitano tre giorni di costi di finanziamento; le festività possono spostare il giorno. Nella tabella della settimana 7-14 dicembre 2026 USDCAD, USDTRY e USDRUB hanno il triplo il giovedì.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Nella documentazione MQL5 il giorno della settimana in cui si addebita il rollover di tre giorni è una proprietà del simbolo (SYMBOL_SWAP_ROLLOVER3DAYS), quindi dipende dalle impostazioni del broker.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S10"
+      },
+      {
+        "text": "Nella riunione del 30 settembre 2026 il Foreign Exchange Committee osserva che il passaggio a un regolamento 24/7 con depositi tokenizzati potrebbe richiedere di adattare anche i prezzi FX e che fuori dall'orario standard i prezzi potrebbero dipendere di più da sistemi automatici; l'adozione è attesa graduale.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S11"
+      },
+      {
+        "text": "Poiché il rollover è uno swap che non cambia l'esposizione a pronti, non ci si attende una direzione sistematica del prezzo alle 17:00 ET; gli effetti misurabili dovrebbero riguardare spread, numero di quotazioni e salti di prezzo che rientrano.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Uno spread che si allarga senza movimento del prezzo medio può far scattare ordini stop confrontati con il bid o con l'ask: per i conti CFD il rischio di uscite indesiderate nella finestra del rollover è da misurare sui dati del proprio broker.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Foreign Exchange Committee, LSEG e Krohn-Mueller-Whelan concordano sulle 17:00 di New York come fine della giornata FX e come momento di bassa liquidità.",
+      "BIS, WMR e LBMA concordano sulle convenzioni di regolamento: T+2 come regola generale, T+1 per il dollaro canadese, due giorni lavorativi di Londra per i metalli.",
+      "NFA, IG e la documentazione MQL5 concordano che le posizioni retail e CFD vengono spostate in avanti con un costo legato ai tassi, con il triplo addebito in un giorno della settimana fissato dal broker."
+    ],
+    "conflicting_behaviors": [
+      "Il Foreign Exchange Committee segnala che alcune piattaforme hanno posticipato la manutenzione e prevede che il regolamento T+1 dei titoli sposti attività proprio nella fascia 16:00-18:00 ET, con una liquidità che potrebbe adattarsi nel tempo.",
+      "Il giorno del triplo swap e l'orario esatto del rollover su un CFD sono decisi dal broker e possono non coincidere esattamente con le 17:00 di New York o con il mercoledì.",
+      "Nessuna fonte letta misura quantitativamente l'allargamento dello spread alle 17:00 dopo il 2019: l'affermazione di Krohn, Mueller e Whelan è una motivazione della scelta dell'orario, non un risultato stimato nel paper."
+    ],
+    "notes": "Le convenzioni di regolamento sono documentate da fonti primarie aggiornate (WMR v32 novembre 2026, BIS, LBMA, verbali del Foreign Exchange Committee 2024-2026). La riduzione di liquidità alle 17:00 ET è documentata in modo qualitativo da fonti ufficiali e di settore. Le pagine della CME sulla pausa giornaliera dei futures e sul rollover non sono state consultate perché il sito blocca il download automatico: la pausa dei futures sull'oro non è quindi documentata nelle fonti lette."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.newyorkfed.org/medialibrary/Microsites/fxc/files/2024/FXC-May-3-2024-Meeting-Minutes",
+      "publisher": "Federal Reserve Bank of New York - Foreign Exchange Committee",
+      "title": "Minutes of the Foreign Exchange Committee Intermeeting Call",
+      "published": "May 3, 2024",
+      "version": "",
+      "section": "1. U.S. securities transition to T+1 settlement",
+      "excerpt": "many platforms pause trading from 5pm-6pm ET in order to reset their trading day (known as a “maintenance period”)",
+      "relevance": "Fonte ufficiale che descrive la fascia 16:00-18:00 ET come storicamente a bassa liquidità e la pausa delle piattaforme alle 17:00 ET per il cambio di giornata.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.newyorkfed.org/medialibrary/Microsites/fxc/files/2024/FXC-May-22-2024-Meeting-Minutes",
+      "publisher": "Federal Reserve Bank of New York - Foreign Exchange Committee",
+      "title": "Minutes of the Foreign Exchange Committee - Meeting May 22, 2024",
+      "published": "May 22, 2024",
+      "version": "",
+      "section": "2. GFMA presentation on market readiness for the U.S. securities transition to T+1",
+      "excerpt": "there could be an uptick in price premium and market impact for trades executed later in the NY trading day",
+      "relevance": "Documenta la manutenzione di fine giornata, il ritiro di liquidità alla chiusura delle 17:00 del venerdì e il possibile maggiore costo delle operazioni tardive.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://images.communications.lseg.com/Web/LSEG/%7B62ead029-c962-44aa-97d5-da0798f91394%7D_LSEG_FX_T_1_Settlement_White_Paper_(2).pdf",
+      "publisher": "LSEG (London Stock Exchange Group) - FX",
+      "title": "A new market structure? The challenges and opportunities for FX from the US and Canada shift to T+1",
+      "published": "",
+      "version": "white paper (data non indicata, scritto prima del 28 maggio 2024)",
+      "section": "",
+      "excerpt": "An extra complexity comes from the 5pm EST value date change in FX markets – any trade submitted for execution after this time is automatically time-stamped for the next working day",
+      "relevance": "Documento di un grande operatore di piattaforme FX che descrive il cambio della data valuta alle 17:00 EST e la riduzione dei rischi nella «witching hour».",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://benny.aeaweb.org/conference/2020/preliminary/paper/2dedYfDH",
+      "publisher": "Ingomar Krohn, Philippe Mueller, Paul Whelan (paper preliminare, convegno AEA 2020)",
+      "title": "Foreign Exchange Fixings and Returns Around the Clock",
+      "published": "December 2019",
+      "version": "versione di dicembre 2019",
+      "section": "Definizione delle finestre intraday",
+      "excerpt": "As the end (and beginning) of the day we define 5:00 p.m. New York time—this is the time when bid-ask spreads in the FX market are the highest and trading volume is the lowest.",
+      "relevance": "Fonte accademica che motiva le 17:00 di New York come fine della giornata FX con spread massimi, volumi minimi e regolamento delle posizioni bancarie.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://data.bis.org/help/glossary?item=Spot",
+      "publisher": "Bank for International Settlements - BIS Data Portal",
+      "title": "Glossary - Spot",
+      "published": "",
+      "version": "",
+      "section": "Spot",
+      "excerpt": "The exchange of two currencies at a rate agreed on the date of the contract for value or delivery (cash settlement) within two business days.",
+      "relevance": "Definizione ufficiale di operazione spot usata nelle statistiche BIS: regolamento entro due giorni lavorativi.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/wmr-fx-methodology.pdf",
+      "publisher": "FTSE Russell (LSEG) - FTSE International Limited",
+      "title": "WMR FX Benchmarks Spot, Forward, NDF and Metals Rates - Methodology",
+      "published": "November 2026",
+      "version": "v32",
+      "section": "1.1 History; 4.4.4.1 T+1 Currencies; 9 Cross Calculations",
+      "excerpt": "The following currencies follow the market convention where the spot date is T+1: CAD Canadian Dollar",
+      "relevance": "Metodologia ufficiale in vigore che documenta le valute con data spot a T+1 (tra cui CAD) e la pubblicazione di tassi alle 17:00 di New York.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.lbma.org.uk/prices-and-data/value-dates",
+      "publisher": "LBMA - London Bullion Market Association",
+      "title": "Value Dates",
+      "published": "",
+      "version": "",
+      "section": "",
+      "excerpt": "Excluding bank holidays, it means that a trade entered into on a Monday will settle on a Wednesday and a trade entered into on a Friday will settle on the following Tuesday.",
+      "relevance": "Convenzione di regolamento dei metalli preziosi loco Londra (due giorni lavorativi di Londra): base per il rollover di XAUUSD.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.nasdaqtrader.com/content/phlxwco/forex.pdf",
+      "publisher": "National Futures Association (copia ospitata da Nasdaq)",
+      "title": "Trading in the Retail Off-Exchange Foreign Currency Market: What Investors Need to Know",
+      "published": "",
+      "version": "data non indicata",
+      "section": "Rollover; glossario (Spot transaction)",
+      "excerpt": "Most dealers charge a rollover fee based upon the interest rate differential between the two currencies in the pair.",
+      "relevance": "Guida dell'organismo di autoregolamentazione USA: spiega il rollover delle posizioni retail e il costo legato al differenziale dei tassi.",
+      "role": "context"
+    },
+    {
+      "ref": "S9",
+      "url": "https://www.ig.com/uk/help-and-support/spread-betting-and-cfds-5064504a/fees-and-costs-efcb88d2/fx-rollover-calendar-4789930c",
+      "publisher": "IG Help Centre UK (broker CFD)",
+      "title": "FX Rollover Calendar",
+      "published": "",
+      "version": "aggiornata settimanalmente (letta la settimana 7-14 dicembre 2026)",
+      "section": "",
+      "excerpt": "To account for this, Wednesday carries three days' worth of overnight funding fees in a single charge, covering Friday, Saturday, and Sunday.",
+      "relevance": "Esempio documentato della pratica di un broker CFD: triplo addebito il mercoledì, spostamenti per festività e triplo il giovedì per le coppie a T+1 come USDCAD.",
+      "role": "context"
+    },
+    {
+      "ref": "S10",
+      "url": "https://www.mql5.com/en/docs/constants/environment_state/marketinfoconstants",
+      "publisher": "MetaQuotes - MQL5 Reference",
+      "title": "Symbol Properties - Environment State - Constants, Enumerations and Structures",
+      "published": "",
+      "version": "",
+      "section": "ENUM_SYMBOL_INFO_INTEGER",
+      "excerpt": "SYMBOL_SWAP_ROLLOVER3DAYS The day of week to charge 3-day swap rollover",
+      "relevance": "Documentazione ufficiale della piattaforma: il giorno del triplo swap e il modello di calcolo dello swap sono proprietà del simbolo leggibili su MT5.",
+      "role": "context"
+    },
+    {
+      "ref": "S11",
+      "url": "https://www.newyorkfed.org/medialibrary/Microsites/fxc/files/2026/FXC-September-30-2026-Meeting-Minutes",
+      "publisher": "Federal Reserve Bank of New York - Foreign Exchange Committee",
+      "title": "Minutes of the Foreign Exchange Committee - Meeting September 30, 2026",
+      "published": "September 30, 2026",
+      "version": "",
+      "section": "2. Topical Discussion: Tokenized Money Adoption within Wholesale FX Markets",
+      "excerpt": "Members observed that this shift toward 24/7 settlement may ultimately require FX pricing to adapt similarly",
+      "relevance": "Evoluzione in discussione che potrebbe cambiare nel tempo la liquidità fuori dall'orario standard: rilevante per il rischio di decadimento.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Allargamento dello spread attorno alle 17:00 di New York",
+      "description": "Su EURUSD, GBPUSD, USDJPY e XAUUSD lo spread medio del broker (ask meno bid) fra le 17:00:00 e le 17:10:00 di New York è significativamente più ampio che nelle finestre 16:00-16:30 e 18:30-19:00 dello stesso giorno, e il numero di quotazioni al minuto è più basso; il picco segue l'ora di New York anche nelle settimane in cui l'ora legale americana ed europea non coincidono.",
+      "rationale": "Alle 17:00 ET le banche chiudono i libri, molte piattaforme sospendono gli scambi per la manutenzione e la liquidità è storicamente la più bassa della giornata (S1, S3, S4). I CFD del broker riflettono la liquidità che ricevono dai propri fornitori: lo spread misurato su MT5 è il costo effettivo per chi opera.",
+      "activation_conditions": "Ogni giorno da lunedì a giovedì alle 17:00 America/New_York; il venerdì e la riapertura domenicale si studiano a parte (H3).",
+      "independent_variables": [
+        "Minuto relativo alle 17:00:00 America/New_York",
+        "Dummy finestra del rollover 17:00-17:10",
+        "Giorno della settimana",
+        "Regime di ora legale USA ed europea"
+      ],
+      "dependent_variable": "Spread mediano ask-bid per minuto, in punti e in punti base del prezzo medio, e numero di tick per minuto, rapportati alla mediana delle finestre di controllo dello stesso giorno.",
+      "market": "EURUSD, GBPUSD, USDJPY, XAUUSD (CFD su MT5)",
+      "time_window": "16:50-17:30 America/New_York, con finestra principale 17:00-17:10 (21:00-21:10 UTC con ora legale USA, 22:00-22:10 UTC senza)",
+      "expected_effect": "Rapporto fra spread della finestra del rollover e spread di controllo maggiore di 1 e numero di tick inferiore, con ritorno alla norma entro la prima ora. L'ampiezza non è documentata nelle fonti lette.",
+      "null_hypothesis": "Lo spread mediano e il numero di tick nella finestra 17:00-17:10 ET non differiscono da quelli delle finestre di controllo dello stesso giorno.",
+      "control_group": "Finestre 16:00-16:30 e 18:30-19:00 ET dello stesso giorno; stessa ora UTC nei giorni in cui New York è nell'altro regime di ora legale (ad esempio 21:00-21:10 UTC d'inverno, quando il rollover cade alle 22:00 UTC).",
+      "confounders": [
+        "Orario del rollover impostato dal broker sul server MT5",
+        "Dati macro di Nuova Zelanda e Australia nelle ore successive (da verificare sul calendario)",
+        "Giornate con volatilità eccezionale o notizie fuori orario",
+        "Fine mese e fine trimestre",
+        "Festività USA o di una delle due valute"
+      ],
+      "invalidation": [
+        "Nessuna differenza di spread fra la finestra del rollover e i controlli",
+        "Picco che segue l'ora del server o l'ora di Londra invece di quella di New York nelle settimane di disallineamento",
+        "Spread più ampio in altre ore della notte senza un picco alle 17:00 ET"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "XAUUSD"
+        ],
+        "timeframe": "Tick (aggregati per minuto)",
+        "datasets": [
+          "Storico tick bid/ask del broker MT5",
+          "Registrazione propria dei tick in tempo reale se lo storico è breve",
+          "Calendario festività USA, UK, area euro, Giappone"
+        ],
+        "conditions": [
+          "Eventi datati in ora America/New_York e convertiti nell'ora del server MT5 per ciascuna data",
+          "Escludere i giorni con quotazioni assenti per più di N minuti fuori dalla finestra (N fissato ex ante)",
+          "Usare solo tick con bid e ask entrambi presenti"
+        ],
+        "horizon": "Tutto lo storico tick disponibile, almeno un anno per coprire entrambi i regimi di ora legale",
+        "metrics": [
+          "Rapporto spread finestra/controllo (mediana e 90° percentile)",
+          "Rapporto numero di tick finestra/controllo",
+          "Minuti necessari per tornare allo spread di controllo",
+          "Differenza fra strumenti"
+        ],
+        "sample_size": "Circa 200 giorni da lunedì a giovedì l'anno per strumento; le settimane di disallineamento dell'ora legale sono 3-4 l'anno, quindi il confronto orario ha meno osservazioni.",
+        "baseline_comparison": "Profilo dello spread minuto per minuto su tutte le 24 ore, mediato sui giorni da lunedì a giovedì.",
+        "robustness": [
+          "Separare i regimi di ora legale USA",
+          "Escludere fine mese e festività",
+          "Confrontare due broker diversi se disponibili",
+          "Usare il 90° percentile oltre alla mediana"
+        ],
+        "bias_controls": [
+          "Finestre e metriche fissate prima di guardare i dati",
+          "Nessun filtro sui giorni deciso dopo aver visto gli spread",
+          "Correzione per test multipli su strumenti e finestre"
+        ],
+        "costs_impact": "Qui l'ipotesi misura direttamente un costo, non un rendimento da sfruttare. Confrontare spread (in punti e in bp) e commissione per lotto convertita in bp fra la finestra 17:00-17:10 ET e i controlli, sui tick del proprio conto. Chi apre o chiude posizioni o ha stop vicini in questa finestra paga il costo extra; chi tiene la posizione oltre il cambio di giornata paga o riceve lo swap (triplo il mercoledì per le coppie a T+2)."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "spread_bp",
+            "role": "dependent",
+            "definition": "Mediana per minuto di (ask-bid)/mid x 10000 dai tick del broker"
+          },
+          {
+            "name": "tick_count",
+            "role": "dependent",
+            "definition": "Numero di tick per minuto"
+          },
+          {
+            "name": "min_from_roll",
+            "role": "independent",
+            "definition": "Minuti dalle 17:00:00 America/New_York della stessa data"
+          },
+          {
+            "name": "us_dst",
+            "role": "control",
+            "definition": "1 se New York è in ora legale (EDT), 0 altrimenti"
+          },
+          {
+            "name": "weekday",
+            "role": "filter",
+            "definition": "Giorno della settimana in ora di New York (solo lunedì-giovedì in H1)"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Solo minuti con bid e ask validi",
+          "Eventi in ora America/New_York convertiti nell'ora server per data"
+        ],
+        "events": [
+          {
+            "name": "Rollover delle 17:00 di New York",
+            "rule": "Ogni giorno da lunedì a giovedì alle 17:00:00 America/New_York (21:00 UTC dalla seconda domenica di marzo alla prima domenica di novembre, 22:00 UTC nel resto dell'anno); finestra 16:50-17:30, principale 17:00-17:10."
+          },
+          {
+            "name": "Finestre di controllo",
+            "rule": "16:00-16:30 e 18:30-19:00 America/New_York dello stesso giorno."
+          }
+        ],
+        "horizon": "Tutto lo storico tick disponibile",
+        "control_groups": [
+          "Finestre 16:00-16:30 e 18:30-19:00 ET",
+          "Stessa ora UTC nell'altro regime di ora legale"
+        ],
+        "datasets": [
+          "Storico tick bid/ask del broker",
+          "Calendario festività"
+        ],
+        "expected_behavior": "Spread massimo e tick minimi nei primi minuti dopo le 17:00 ET, con ritorno graduale; il picco si sposta di un'ora in UTC con l'ora legale americana.",
+        "metrics": [
+          "Rapporto spread finestra/controllo",
+          "Rapporto tick",
+          "Tempo di ritorno alla norma"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Festività FX (USA, Regno Unito, Giappone)",
+              "kind": "calendar",
+              "source": "Calendari ufficiali",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Tick bid/ask di EURUSD, GBPUSD, USDJPY, XAUUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Salti di prezzo e quotazioni anomale nella finestra del rollover",
+      "description": "Nella finestra 17:00-17:15 di New York la frequenza di variazioni del prezzo medio molto ampie (salti) e di escursioni del bid o dell'ask lontano dal prezzo medio è più alta che nelle finestre di controllo, e la maggior parte di queste escursioni rientra entro pochi minuti, cioè non riflette nuove informazioni.",
+      "rationale": "Con meno fornitori di liquidità attivi e piattaforme in manutenzione (S1, S2) bastano ordini piccoli per spostare il prezzo o allargare il book; LSEG descrive una «witching hour» in cui anche i partecipanti più grandi riducono i rischi (S3). Per un trader CFD il rischio rilevante è l'uscita per stop causata dallo spread o da un salto che poi rientra.",
+      "activation_conditions": "Ogni giorno da lunedì a giovedì alle 17:00 America/New_York.",
+      "independent_variables": [
+        "Dummy finestra 17:00-17:15 ET",
+        "Spread del minuto precedente",
+        "Volatilità realizzata della giornata fino alle 16:00 ET"
+      ],
+      "dependent_variable": "Numero di minuti con |variazione del prezzo medio| superiore a k volte la deviazione robusta delle finestre di controllo (k fissato ex ante); quota di questi salti che rientra per almeno metà entro 5 minuti; escursione massima del bid sotto il prezzo medio e dell'ask sopra.",
+      "market": "EURUSD, GBPUSD, USDJPY, XAUUSD (CFD su MT5)",
+      "time_window": "17:00-17:15 America/New_York (21:00-21:15 UTC con ora legale USA, 22:00-22:15 UTC senza)",
+      "expected_effect": "Più salti e più escursioni del bid e dell'ask nella finestra del rollover che nei controlli, in prevalenza seguiti da un rientro. Ampiezza non documentata nelle fonti lette.",
+      "null_hypothesis": "La frequenza dei salti e delle escursioni bid/ask nella finestra 17:00-17:15 ET è uguale a quella delle finestre di controllo.",
+      "control_group": "Finestre 16:00-16:15 e 18:45-19:00 ET dello stesso giorno; finestra 17:00-17:15 di Londra come placebo orario.",
+      "confounders": [
+        "Notizie fuori orario e dati dell'area Asia-Pacifico",
+        "Giornate di forte volatilità",
+        "Filtri del broker sui tick anomali",
+        "Festività che riducono la liquidità"
+      ],
+      "invalidation": [
+        "Nessuna differenza nella frequenza di salti",
+        "Salti che non rientrano (contenuto informativo) più che nei controlli",
+        "Effetto presente solo in un broker e assente in un altro"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "XAUUSD"
+        ],
+        "timeframe": "Tick (aggregati per minuto e per 10 secondi)",
+        "datasets": [
+          "Storico tick bid/ask del broker MT5",
+          "Calendario macro con orari"
+        ],
+        "conditions": [
+          "Soglia k e orizzonte di rientro fissati prima del test",
+          "Eventi in ora America/New_York convertiti nell'ora server per data"
+        ],
+        "horizon": "Tutto lo storico tick disponibile, almeno un anno",
+        "metrics": [
+          "Frequenza dei salti per finestra",
+          "Quota di salti con rientro",
+          "Escursione massima bid/ask rispetto al prezzo medio",
+          "Frequenza con cui uno stop a distanza fissa dal prezzo medio sarebbe colpito dal solo bid o ask"
+        ],
+        "sample_size": "Circa 200 giorni da lunedì a giovedì l'anno per strumento; i salti estremi sono rari, quindi servono più anni o più strumenti insieme.",
+        "baseline_comparison": "Frequenza dei salti in tutte le finestre di 15 minuti della giornata.",
+        "robustness": [
+          "Soglie k alternative fissate ex ante",
+          "Separare i regimi di ora legale",
+          "Escludere i giorni con notizie fuori orario",
+          "Confronto fra broker"
+        ],
+        "bias_controls": [
+          "Definizione di salto fissata prima del test",
+          "Nessuna esclusione di giorni dopo aver visto i salti",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "Anche questa ipotesi riguarda un rischio di costo: misura quanto spesso uno stop vicino verrebbe eseguito per effetto dello spread o di un salto che rientra, e il relativo slippage. Il confronto va fatto con spread e commissione del proprio conto; non si propone una strategia sui salti, che avverrebbe proprio quando lo spread è più largo."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "jump_flag",
+            "role": "dependent",
+            "definition": "1 se |variazione del mid nel minuto| > k x deviazione robusta delle finestre di controllo del giorno"
+          },
+          {
+            "name": "reverted_5m",
+            "role": "dependent",
+            "definition": "1 se almeno metà del salto rientra entro 5 minuti"
+          },
+          {
+            "name": "bid_excursion",
+            "role": "dependent",
+            "definition": "Massima distanza del bid sotto il mid (e dell'ask sopra) nel minuto, in bp"
+          },
+          {
+            "name": "in_roll_window",
+            "role": "independent",
+            "definition": "1 se il minuto è fra 17:00 e 17:15 America/New_York"
+          },
+          {
+            "name": "spread_prev",
+            "role": "control",
+            "definition": "Spread mediano del minuto precedente in bp"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Solo minuti con tick validi",
+          "Soglia k fissata ex ante"
+        ],
+        "events": [
+          {
+            "name": "Finestra del rollover",
+            "rule": "17:00:00-17:15:00 America/New_York, ogni giorno da lunedì a giovedì, convertita nell'ora server per data."
+          },
+          {
+            "name": "Finestre di controllo",
+            "rule": "16:00-16:15 e 18:45-19:00 America/New_York dello stesso giorno."
+          }
+        ],
+        "horizon": "Tutto lo storico tick disponibile",
+        "control_groups": [
+          "Finestre 16:00-16:15 e 18:45-19:00 ET",
+          "Finestra 17:00-17:15 Europe/London (placebo)"
+        ],
+        "datasets": [
+          "Storico tick bid/ask del broker"
+        ],
+        "expected_behavior": "Più salti e più escursioni bid/ask nella finestra del rollover, in prevalenza con rientro.",
+        "metrics": [
+          "Frequenza dei salti",
+          "Quota con rientro",
+          "Escursione bid/ask",
+          "Frequenza di stop colpiti dal solo spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Festività FX (USA, Regno Unito, Giappone)",
+              "kind": "calendar",
+              "source": "Calendari ufficiali",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Tick bid/ask di EURUSD, GBPUSD, USDJPY, XAUUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Chiusura del venerdì, riapertura e giorno del triplo rollover",
+      "description": "L'allargamento dello spread è maggiore alla chiusura del venerdì (16:30-17:00 ET) e nella prima ora dopo la riapertura settimanale che nei rollover da lunedì a giovedì; il mercoledì, giorno del triplo swap per le coppie a T+2, non mostra uno spread diverso da martedì e giovedì. Lo swap addebitato su MT5 il mercoledì è circa tre volte quello degli altri giorni per EURUSD, GBPUSD, USDJPY e XAUUSD e il giovedì per USDCAD.",
+      "rationale": "Il Foreign Exchange Committee documenta il ritiro di liquidità alla chiusura del venerdì (S2); il triplo rollover del mercoledì deriva invece dal calendario di regolamento (S5, S7, S9) ed è un fatto di finanziamento, non di liquidità. Separare i due effetti aiuta a capire quale costo si paga e quando.",
+      "activation_conditions": "Venerdì alle 17:00 ET (chiusura settimanale), prima ora di quotazioni dopo la riapertura, rollover del mercoledì (giovedì per USDCAD).",
+      "independent_variables": [
+        "Giorno della settimana del rollover",
+        "Dummy chiusura del venerdì",
+        "Dummy prima ora dopo la riapertura",
+        "Giorno del triplo swap letto dal simbolo MT5"
+      ],
+      "dependent_variable": "Rapporto fra lo spread mediano della finestra evento e quello di controllo; swap effettivamente addebitato o accreditato per lotto e per giorno.",
+      "market": "EURUSD, GBPUSD, USDJPY, XAUUSD, USDCAD (CFD su MT5)",
+      "time_window": "Venerdì 16:30-17:00 ET; prima ora di quotazioni della settimana; 17:00-17:10 ET da lunedì a giovedì",
+      "expected_effect": "Spread relativo più ampio il venerdì e alla riapertura che nei rollover infrasettimanali; nessuna differenza di spread il mercoledì; swap del mercoledì circa triplo (giovedì per USDCAD), salvo festività.",
+      "null_hypothesis": "Il rapporto di spread alla chiusura del venerdì e alla riapertura è uguale a quello dei rollover da lunedì a giovedì, e lo swap del mercoledì è uguale a quello degli altri giorni.",
+      "control_group": "Rollover del martedì e del giovedì per il confronto con il mercoledì; rollover da lunedì a giovedì per il confronto con venerdì e riapertura.",
+      "confounders": [
+        "Festività che spostano il triplo swap",
+        "Notizie del fine settimana che aprono gap alla riapertura",
+        "Orario di chiusura e riapertura deciso dal broker",
+        "Fine mese"
+      ],
+      "invalidation": [
+        "Spread del venerdì e della riapertura non diverso dai rollover infrasettimanali",
+        "Spread del mercoledì sistematicamente diverso da martedì e giovedì",
+        "Triplo swap in un giorno diverso da quello indicato dal simbolo"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "XAUUSD",
+          "USDCAD"
+        ],
+        "timeframe": "Tick (aggregati per minuto); dati giornalieri per lo swap",
+        "datasets": [
+          "Storico tick bid/ask del broker MT5",
+          "Storico delle operazioni del conto con lo swap addebitato",
+          "Proprietà del simbolo MT5 (SYMBOL_SWAP_LONG, SYMBOL_SWAP_SHORT, SYMBOL_SWAP_ROLLOVER3DAYS)",
+          "Calendario festività"
+        ],
+        "conditions": [
+          "Eventi in ora America/New_York convertiti nell'ora server",
+          "Riapertura definita come primo tick valido della settimana sul server"
+        ],
+        "horizon": "Almeno un anno di tick; lo swap si verifica su qualche settimana di posizioni minime o sullo storico del conto",
+        "metrics": [
+          "Rapporto di spread per tipo di evento",
+          "Differenza mercoledì meno martedì/giovedì",
+          "Rapporto swap del giorno triplo / swap medio degli altri giorni"
+        ],
+        "sample_size": "Circa 50 venerdì e 50 riaperture l'anno; circa 50 mercoledì, martedì e giovedì l'anno per strumento.",
+        "baseline_comparison": "Rapporto di spread medio dei rollover da lunedì a giovedì.",
+        "robustness": [
+          "Escludere le settimane con festività",
+          "Separare i regimi di ora legale",
+          "Confronto fra broker"
+        ],
+        "bias_controls": [
+          "Definizioni di finestre e riapertura fissate prima del test",
+          "Nessuna esclusione di settimane dopo aver visto i dati"
+        ],
+        "costs_impact": "Lo swap triplo e gli spread del venerdì e della riapertura sono costi certi o probabili per chi tiene posizioni nel fine settimana o oltre il mercoledì. Misurare sullo storico del proprio conto lo swap per lotto e confrontarlo con il guadagno atteso della posizione; verificare le regole della prop firm su posizioni nel fine settimana e overnight, che variano."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD",
+          "GBPUSD",
+          "USDJPY",
+          "XAUUSD",
+          "USDCAD"
+        ],
+        "variables": [
+          {
+            "name": "spread_ratio",
+            "role": "dependent",
+            "definition": "Spread mediano della finestra evento / spread mediano della finestra di controllo"
+          },
+          {
+            "name": "swap_per_lot",
+            "role": "dependent",
+            "definition": "Swap addebitato o accreditato per lotto nella data, dallo storico del conto"
+          },
+          {
+            "name": "event_type",
+            "role": "independent",
+            "definition": "Rollover lun-gio, chiusura venerdì, riapertura, rollover del giorno triplo"
+          },
+          {
+            "name": "triple_day",
+            "role": "control",
+            "definition": "Giorno della settimana letto da SYMBOL_SWAP_ROLLOVER3DAYS"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Settimane senza festività nel test principale"
+        ],
+        "events": [
+          {
+            "name": "Chiusura del venerdì",
+            "rule": "Venerdì 16:30:00-17:00:00 America/New_York, convertito nell'ora server per data."
+          },
+          {
+            "name": "Riapertura settimanale",
+            "rule": "Prima ora dopo il primo tick valido della settimana sul server del broker."
+          },
+          {
+            "name": "Rollover del giorno triplo",
+            "rule": "17:00:00 America/New_York del giorno indicato da SYMBOL_SWAP_ROLLOVER3DAYS (di norma mercoledì; giovedì per le coppie a T+1 come USDCAD), salvo spostamenti per festività."
+          }
+        ],
+        "horizon": "Almeno un anno",
+        "control_groups": [
+          "Rollover del martedì e del giovedì",
+          "Rollover da lunedì a giovedì"
+        ],
+        "datasets": [
+          "Storico tick bid/ask",
+          "Storico operazioni del conto",
+          "Proprietà del simbolo MT5"
+        ],
+        "expected_behavior": "Spread relativo più ampio il venerdì e alla riapertura; mercoledì simile agli altri giorni per lo spread ma con swap triplo.",
+        "metrics": [
+          "Rapporto di spread per evento",
+          "Differenza mercoledì vs martedì/giovedì",
+          "Rapporto swap triplo/swap medio"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Festività FX (USA, Regno Unito, Giappone)",
+              "kind": "calendar",
+              "source": "Calendari ufficiali",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Tick bid/ask di EURUSD, GBPUSD, USDJPY, XAUUSD, USDCAD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Swap e giorno del triplo swap del simbolo; storico degli swap del conto",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Tick bid/ask di EURUSD, GBPUSD, USDJPY, XAUUSD, USDCAD",
+        "sources": "Storico tick del broker MT5; registrazione propria dei tick in tempo reale",
+        "cost": "free",
+        "granularity": "Tick",
+        "history_depth": "Lo storico tick dei broker copre spesso pochi mesi o anni; per più profondità conviene registrare i tick da subito",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Gli spread sono quelli del proprio broker (è il costo che conta per il trader) ma non quelli interbancari; alcuni broker filtrano o sospendono le quotazioni durante il rollover; i dati M1 standard possono contenere solo lo spread minimo della barra."
+      },
+      {
+        "data": "Ora del server MT5 e sua politica di ora legale",
+        "sources": "Broker; confronto fra ora del server e UTC sui tick",
+        "cost": "free",
+        "granularity": "Per data",
+        "history_depth": "Ricostruibile",
+        "spacequant_usable": "partial",
+        "mt5_live": "yes",
+        "limitations": "Se il broker cambia politica nel tempo, la conversione va fatta data per data."
+      },
+      {
+        "data": "Swap del simbolo e giorno del triplo swap",
+        "sources": "Proprietà del simbolo MT5 (SYMBOL_SWAP_LONG, SYMBOL_SWAP_SHORT, SYMBOL_SWAP_ROLLOVER3DAYS); storico operazioni del conto",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Solo i valori attuali dal simbolo; lo storico dagli addebiti effettivi del conto",
+        "spacequant_usable": "partial",
+        "mt5_live": "yes",
+        "limitations": "I valori dello swap cambiano nel tempo e da broker a broker; per lo storico servono istantanee salvate o operazioni reali."
+      },
+      {
+        "data": "Calendari delle festività (USA, Regno Unito, area euro, Giappone, Canada)",
+        "sources": "Calendari pubblici; calendario dei rollover del broker",
+        "cost": "free",
+        "granularity": "Per data",
+        "history_depth": "Ricostruibile",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Le festività spostano le date valuta e il giorno del triplo swap: vanno caricate a parte."
+      },
+      {
+        "data": "Spread e volumi interbancari (EBS, LSEG Matching)",
+        "sources": "Fornitori di dati di mercato (licenza)",
+        "cost": "paid",
+        "granularity": "Tick",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Utili per separare la liquidità del mercato da quella del singolo broker; non necessari per misurare il costo del proprio conto."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Il Foreign Exchange Committee segnala che alcune piattaforme hanno posticipato la manutenzione e prevede che il regolamento T+1 dei titoli sposti attività nella fascia 16:00-18:00 ET, con una liquidità che potrebbe adattarsi (S1): la bassa liquidità alle 17:00 potrebbe attenuarsi.",
+      "Nessuna fonte letta quantifica l'allargamento dello spread alle 17:00 ET in anni recenti; l'affermazione di Krohn, Mueller e Whelan (S4) motiva una scelta di metodo."
+    ],
+    "data_limits": [
+      "Lo storico tick dei broker è spesso breve e i dati M1 possono non contenere lo spread reale.",
+      "Il prezzo CFD dipende dai fornitori di liquidità del broker: i risultati non si trasferiscono automaticamente ad altri broker.",
+      "Alcuni broker sospendono le quotazioni nei minuti del rollover: i minuti senza tick vanno trattati in modo esplicito.",
+      "La pausa giornaliera dei futures sull'oro non è documentata nelle fonti lette (sito CME non consultabile)."
+    ],
+    "assumptions": [
+      "Che il cambio di giornata del broker sia allineato alle 17:00 di New York.",
+      "Che lo swap venga applicato una volta per giorno di regolamento, con triplo nel giorno indicato dal simbolo.",
+      "Che XAUUSD del broker segua le convenzioni di regolamento dei metalli loco Londra."
+    ],
+    "competing_mechanisms": [
+      "Dati macro dell'area Asia-Pacifico nelle ore successive al rollover.",
+      "Gap del fine settimana alla riapertura.",
+      "Fine mese e fine trimestre, con flussi e spread propri.",
+      "Notizie e annunci fuori dall'orario standard."
+    ],
+    "decay_risk": "Basso per la convenzione (la data valuta cambierà alle 17:00 di New York finché il regolamento resta su giorni lavorativi), medio per l'effetto sulla liquidità: piattaforme che spostano la manutenzione, più attività nella fascia 16:00-18:00 ET per il regolamento T+1 dei titoli e un possibile passaggio a regolamento 24/7 con prezzi automatici (S11) potrebbero ridurre l'allargamento degli spread.",
+    "backtest_useless_if": [
+      "La conversione fra ora di New York e ora del server MT5 è sbagliata nei giorni di cambio dell'ora legale.",
+      "Lo storico non contiene bid e ask reali per tick.",
+      "Si mescolano dati di broker diversi senza separarli.",
+      "Il broker cambia l'orario del rollover o i parametri dello swap nel periodo di test.",
+      "Le regole della prop firm su posizioni overnight, nel fine settimana o durante le notizie non vengono verificate: variano da una società all'altra."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 7,
+      "rationale": "Il cambio della data valuta alle 17:00 di New York e lo spostamento delle posizioni aperte sono convenzioni di regolamento vincolanti, documentate da fonti primarie; lo swap è contrattuale per i CFD. Nessun obbligo riguarda però la direzione degli scambi."
+    },
+    "recurrence": {
+      "score": 10,
+      "rationale": "Ogni giorno lavorativo alle 17:00 di New York, con triplo rollover settimanale e chiusura del venerdì a date fisse."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Riguarda ogni posizione tenuta oltre il cambio di giornata e i costi di chi opera nella finestra, ma non sposta capitali in una direzione e il capitale coinvolto non è documentato."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Orario fisso in ora di New York; in UTC si sposta di un'ora con l'ora legale americana e sul server MT5 dipende dal broker."
+    },
+    "direction_predictability": {
+      "score": 1,
+      "rationale": "Nessuna direzione di prezzo attesa né documentata: il rollover è uno swap e gli effetti previsti riguardano spread e liquidità."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Convenzioni documentate da fonti primarie aggiornate (WMR 2026, BIS, LBMA, verbali del Foreign Exchange Committee 2024-2026); la bassa liquidità è descritta in modo qualitativo e manca una misura empirica recente dello spread alle 17:00 ET."
+    },
+    "data_availability": {
+      "score": 8,
+      "rationale": "Tick bid/ask, proprietà dello swap e storico degli addebiti sono disponibili direttamente su MT5 e misurano proprio il costo del proprio conto; lo storico tick è spesso breve."
+    },
+    "automatability": {
+      "score": 9,
+      "rationale": "Eventi deterministici in ora di New York, metriche semplici su tick; serve solo la conversione verso l'ora del server e il calendario delle festività."
+    }
+  },
+  "scientific_status": "documented"
+}

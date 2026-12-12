@@ -1,0 +1,786 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo specifico del mercato giapponese: il cambio cliente (TTM) fissato da ogni banca alle 9:55 di Tokyo e la concentrazione dei pagamenti in dollari degli importatori nei giorni gotobi. È distinto dal fix WM/Reuters delle 16:00 di Londra (ricerca 17), che riguarda le coperture dei gestori a fine mese; i collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Fix di Tokyo delle 9:55 e giorni gotobi: la domanda di dollari degli importatori giapponesi su USDJPY",
+  "subtitle": "Come il cambio TTM fissato ogni mattina dalle banche giapponesi concentra gli ordini in acquisto di dollari prima delle 9:55, soprattutto il 5, 10, 15, 20, 25, 30 e a fine mese, e quanto resta dell'effetto dopo i costi",
+  "summary": "Ogni mattina le banche giapponesi eseguono gli ordini aggregati dei clienti a un unico cambio fissato attorno alle 9:55 ora di Tokyo (il TTM, valido per tutta la giornata) e, poiché gli importatori pagano in dollari soprattutto nei giorni «gotobi» (multipli di cinque) e a fine mese, prima del fix prevalgono gli acquisti di dollari. Gli studi documentano un rialzo di USDJPY verso le 9:55 più marcato in quei giorni, ma l'effetto è di pochi punti base, nel 2014-2019 risulta più debole e per chi prende liquidità può non coprire i costi.",
+  "executive_summary": "In Giappone le banche non usano un benchmark esterno per le operazioni in valuta della clientela: ogni istituto fissa ogni mattina il proprio cambio medio cliente (TTM, telegraphic transfer middle rate) sulla base dei prezzi di mercato attorno alle 9:55 ora di Tokyo (00:55 UTC, il Giappone non adotta l'ora legale). Secondo il rapporto FSB del 2014 ogni istituto aggrega gli ordini dei clienti e li esegue attorno alle 9:55 a un prezzo unico; Ito e Yamada (Columbia/NBER, 2016) aggiungono che non esiste una formula comune, che ogni banca decide il proprio tasso sulle proprie transazioni e che quel tasso vale per il resto della giornata. La metodologia WMR in vigore (v32, novembre 2026) calcola un benchmark di Tokyo proprio alle 9:55 JST, segno che l'orario resta il riferimento del mercato.\n\nLa domanda non è bilanciata. Gli operatori intervistati da Ito e Yamada spiegano che attorno al fix gli acquisti di dollari ed euro degli importatori superano regolarmente le vendite degli esportatori, perché i grandi importatori (ad esempio le società elettriche) chiedono di regolare al fix, mentre gli esportatori gestiscono il rischio con ordini limite. Lo squilibrio è più evidente nei giorni in cui scadono i pagamenti, per consuetudine il 5, 10, 15, 20, 25 e 30 del mese (gotobi, «giorni del cinque e del dieci») e a fine mese. Su dati EBS gli autori trovano che una posizione lunga USDJPY nei 5 minuti prima del fix e corta nei 5 minuti dopo rende in media 1,8 punti base, appena sopra lo spread interbancario, con valori più alti nei giorni gotobi e a fine mese. Krohn, Mueller e Whelan (1999-2019) documentano che il dollaro si apprezza prima del fix di Tokyo e si deprezza dopo, che l'andamento scompare nei giorni festivi giapponesi (quando il fix non viene pubblicato) e che nel 2014-2019 il ritracciamento attorno al fix di Tokyo è più piccolo; per chi prende liquidità i rendimenti diventano negativi dopo i costi. Un preprint del 2023 (Bessho, Sugimoto, Suzuki) conferma su dati EBS 2018-2020 il rialzo di USDJPY verso le 9:55 nei giorni gotobi e un calo subito dopo.\n\nNessuna delle fonti lette copre gli anni dopo il 2020 e nessuna pagina bancaria giapponese con la descrizione aggiornata del TTM è risultata leggibile: la pratica è documentata da FSB (2014) e Ito-Yamada (2016) e confermata indirettamente dal benchmark WMR delle 9:55. La ricerca propone test su USDJPY (ed EURJPY) con dati MT5, eventi datati in ora di Tokyo, giorni festivi giapponesi come controllo naturale ed EURUSD come controllo dell'effetto dollaro generale, misurando sempre l'effetto contro lo spread effettivo del proprio conto nella mattina asiatica.",
+  "canonical_en": "Japanese banks execute their customers' aggregated FX orders at a single bank-set fixing rate (TTM) determined around 9:55 a.m. Tokyo time and valid for the whole day, and because Japanese importers settle dollar payments mostly on 'gotobi' days (the 5th, 10th, 15th, 20th, 25th and 30th) and at month-end, dollar-buying orders concentrate before the fix on those days.",
+  "keywords": [
+    "fix di Tokyo",
+    "TTM",
+    "gotobi",
+    "9:55 JST",
+    "USDJPY",
+    "importatori giapponesi",
+    "squilibrio degli ordini",
+    "EURJPY"
+  ],
+  "classification": {
+    "primary_mechanism": "execution_benchmarking",
+    "mechanisms": [
+      "execution_benchmarking",
+      "market_microstructure",
+      "liquidity_inventory"
+    ],
+    "participants": [
+      "multinational_corporations",
+      "commercial_banks"
+    ],
+    "markets": [
+      "forex"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Imprese giapponesi importatrici (ad esempio le società elettriche citate da Ito e Yamada) che pagano forniture in dollari ed euro e chiedono alla banca di regolare al cambio del fix; banche giapponesi che aggregano gli ordini dei clienti, li eseguono al proprio tasso fissato attorno alle 9:55 JST e coprono l'esposizione sul mercato interbancario prima e attorno al fix.",
+    "obligation_or_incentive": "Non c'è un obbligo di legge. C'è un vincolo contrattuale e operativo: il cliente che chiede di regolare al TTM riceve il tasso fissato dalla banca attorno alle 9:55, che vale per il resto della giornata; la banca deve quindi procurarsi la valuta per l'insieme degli ordini attorno a quell'ora. La concentrazione nei giorni gotobi deriva da una consuetudine commerciale giapponese (pagamenti nei giorni multipli di cinque, «goto-barai»), descritta dalle fonti ma non imposta da norme.",
+    "why_it_exists": "Il fix mattutino permette alle banche di trattare a un prezzo unico e prevedibile la gran parte degli ordini della clientela durante l'orario d'ufficio di Tokyo. Secondo Ito e Yamada la differenza di comportamento fra importatori (che non seguono il cambio durante la giornata, anche perché possono trasferire i costi ai consumatori) ed esportatori (che gestiscono il rischio con ordini limite) rende gli ordini al fix sbilanciati in acquisto di valuta estera.",
+    "activation_conditions": "Ogni giorno lavorativo bancario in Giappone; il fix non viene pubblicato nei giorni festivi giapponesi. Lo squilibrio atteso è più forte nei giorni gotobi (5, 10, 15, 20, 25, 30; se festivo o fine settimana, secondo Bessho e coautori il giorno lavorativo precedente) e nell'ultimo giorno lavorativo del mese.",
+    "timing": "Fix alle 9:55:00 ora di Tokyo (JST = UTC+9, senza ora legale), cioè 00:55 UTC tutto l'anno; il TTM viene annunciato poco dopo (Ito e Yamada parlano di annuncio delle 10). Bessho e coautori stimano che nei giorni gotobi la salita di USDJPY possa iniziare già verso le 3:00 JST (18:00 UTC del giorno prima). In ora italiana: 01:55 d'inverno, 02:55 d'estate. L'ora del server MT5 dipende dal broker e va convertita data per data.",
+    "exposure_to_adjust": "Il saldo netto degli ordini cliente da eseguire al fix: per le banche, acquisti netti di dollari (ed euro) contro yen da coprire sul mercato prima o durante la finestra del fix; per gli importatori, il pagamento in valuta delle forniture con scadenza nei giorni gotobi o a fine mese.",
+    "market_pressure": "Pressione in acquisto su USDJPY (e, secondo Ito e Yamada, anche su EURJPY) nell'ora che precede le 9:55 JST, con possibili picchi di prezzo di pochi secondi esattamente al fix e un possibile ritracciamento successivo. La direzione è documentata (acquisti di valuta estera), l'ampiezza è di pochi punti base.",
+    "capital_involved": "Non documentato per il fix di Tokyo. Krohn, Mueller e Whelan stimano che l'insieme degli andamenti attorno ai fix (Tokyo, BCE, Londra) implichi oscillazioni superiori a un miliardo di dollari al giorno, ma la stima riguarda tutti i fix e non gli ordini degli importatori giapponesi.",
+    "opposing_flows": "Esportatori giapponesi che vendono dollari con ordini limite durante la giornata invece che al fix; operatori che anticipano l'effetto comprando prima e vendendo al fix (Bessho e coautori discutono proprio queste strategie, che possono ridurre l'anomalia); flussi di investitori giapponesi verso o dall'estero; dati macro e notizie nella mattina asiatica.",
+    "statements": [
+      {
+        "text": "Secondo il rapporto FSB, ogni istituto finanziario giapponese aggrega quotidianamente gli ordini dei clienti e li esegue attorno alle 9:55 ora di Tokyo a un prezzo unico per tutti gli ordini; i prezzi sono decisi dai singoli istituti e spesso differiscono fra loro.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il rapporto FSB osserva che il volume degli scambi è elevato anche nelle finestre dei fix locali, fra cui quella dello yen a Tokyo alle 9:55 ora locale.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Ito e Yamada riportano che non esiste una formula comune: ogni banca fissa il proprio tasso sulla base delle proprie transazioni attorno alle 9:55 JST, il tasso vale per il resto della giornata e lo spread per i clienti è di più o meno 100 punti base attorno al tasso medio.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo gli operatori sentiti da Ito e Yamada, attorno al fix gli acquisti di valuta estera (dollaro ed euro) degli importatori superano regolarmente le vendite degli esportatori; la situazione è più evidente quando scadono grandi pagamenti, tipicamente il 5, 10, 15, 20, 25 e 30 del mese e l'ultimo giorno lavorativo del mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Ito e Yamada spiegano lo squilibrio con il diverso comportamento delle imprese: i grandi importatori, come le società elettriche, chiedono di regolare al fix; gli esportatori gestiscono il rischio di cambio con ordini limite e di solito non chiedono il fix.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Su dati EBS, una posizione lunga USDJPY nei 5 minuti prima del fix delle 00:55 GMT e corta nei 5 minuti dopo rende in media 1,8 punti base, appena sopra il costo dello spread denaro-lettera secondo gli autori; il rendimento è particolarmente alto nei giorni del 5 e del 10 e a fine mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Ito e Yamada non trovano ritracciamenti coerenti su orizzonti da 1 a 30 minuti attorno al fix di Tokyo (correlazioni dei rendimenti prima e dopo di segno non uniforme), a differenza di quanto documentato per il fix di Londra.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "La pagina NBER del working paper 22820 (novembre 2016) riassume che gli ordini dei clienti sono sbilanciati in acquisto di valuta estera in modo prevedibile e che gli effetti di calendario contano per il tasso di fix e per le oscillazioni attorno al fix; il paper è poi uscito nel Journal of International Economics (vol. 109, 2017).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "La metodologia WMR in vigore (v32, novembre 2026) calcola i benchmark di Tokyo alle 9:55 JST (00:55 GMT) e da novembre 2025 pubblica cambi incrociati contro yen alle 10 di Tokyo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Krohn, Mueller e Whelan (dati 1999-2019) documentano che il dollaro si apprezza contro tutte le valute nel periodo che precede il fix di Tokyo e si deprezza dopo; nei 304 giorni festivi giapponesi del campione, quando il fix non è pubblicato, l'andamento non è significativo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nello stesso studio il ritracciamento attorno al fix di Tokyo è nettamente più piccolo nel sotto-campione 2014-2019, pur restando significativo, e per chi prende liquidità sul mercato clienti i rendimenti diventano negativi una volta considerati i costi di transazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Bessho, Sugimoto e Suzuki (preprint 2023, dati EBS 2018-2020) confermano che nei giorni gotobi USDJPY tende a salire fino alle 9:55 e scende subito dopo; la salita potrebbe iniziare verso le 3:00 JST. Spiegano che le banche, conoscendo in anticipo la domanda, comprano dollari prima del fix per coprirla.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Se lo squilibrio è prevedibile e i fornitori di liquidità lo coprono in anticipo, il rialzo di USDJPY prima delle 9:55 dovrebbe essere più forte nei giorni gotobi e a fine mese, assente nei festivi giapponesi e indipendente dall'andamento generale del dollaro sulle altre coppie.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Dopo la diffusione dell'anomalia e con spread CFD più ampi nella mattina asiatica, l'effetto misurabile su dati MT5 dopo il 2020 potrebbe essere inferiore al costo di un'operazione completa: va verificato.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "FSB, Ito-Yamada, Krohn-Mueller-Whelan e la metodologia WMR concordano sulle 9:55 JST come orario di riferimento del fix di Tokyo.",
+      "Ito-Yamada, Krohn-Mueller-Whelan e Bessho-Sugimoto-Suzuki concordano su una pressione in acquisto di dollari contro yen prima del fix.",
+      "Ito-Yamada e Bessho-Sugimoto-Suzuki concordano che l'effetto è più forte nei giorni gotobi e a fine mese."
+    ],
+    "conflicting_behaviors": [
+      "Ito e Yamada non trovano ritracciamenti coerenti nei 30 minuti attorno al fix; Krohn, Mueller e Whelan trovano un ritracciamento su orizzonti di ore e Bessho e coautori un calo subito dopo le 9:55 nei soli giorni gotobi.",
+      "Ito e Yamada stimano un rendimento medio di 1,8 punti base appena sopra lo spread interbancario; Krohn, Mueller e Whelan trovano rendimenti negativi dopo i costi per chi prende liquidità; Bessho e coautori riportano simulazioni favorevoli al netto dello spread, ma su un campione breve e senza revisione paritaria.",
+      "Krohn, Mueller e Whelan rilevano un ritracciamento più debole nel 2014-2019, mentre Bessho e coautori trovano l'anomalia ancora presente nel 2018-2020."
+    ],
+    "notes": "La pratica del fix è documentata da fonti ufficiali (FSB 2014) e accademiche (Ito-Yamada 2016); la metodologia WMR del novembre 2026 conferma che le 9:55 JST restano un orario di riferimento. Le pagine delle banche giapponesi con la descrizione aggiornata del TTM non erano leggibili con lo strumento di download (blocco o codifica dei caratteri), quindi la pratica attuale delle banche non è verificata direttamente. L'evidenza empirica copre 1999-2020: nessun dato letto sugli anni successivi."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.fsb.org/uploads/r_140930.pdf",
+      "publisher": "Financial Stability Board",
+      "title": "Foreign Exchange Benchmarks - Final Report",
+      "published": "30 September 2014",
+      "version": "",
+      "section": "Analisi dei volumi attorno ai fix, nota 19",
+      "excerpt": "Each financial institution aggregates clients’ orders on a daily basis and executes them around 9:55am Tokyo time at a single price applicable to all orders.",
+      "relevance": "Fonte ufficiale che descrive la pratica del fix di Tokyo: aggregazione degli ordini dei clienti, esecuzione attorno alle 9:55 a prezzo unico deciso da ogni istituto, volumi elevati nella finestra.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://business.columbia.edu/sites/default/files-efs/imce-uploads/Research/Research_Papers/WP_352.Ito-Yamada.Tokyo_Fixing_Puzzles.pdf",
+      "publisher": "Takatoshi Ito, Masahiro Yamada - Center on Japanese Economy and Business, Columbia University",
+      "title": "Puzzles in the Forex Tokyo “Fixing”: Order Imbalances and Biased Pricing by Banks",
+      "published": "June 2016",
+      "version": "Working Paper No. 352 (versione gratuita; poi NBER WP 22820)",
+      "section": "Section 3 (descrizione del fix); 5.2 Puzzle 2; 6 Conclusion",
+      "excerpt": "It is commonly known that the USD tends to appreciate vis-à-vis the yen around the fixing time. This situation is more evident when large amounts of payments are due, typically on the days of the 5th, 10th, 15th, 20th, 25th, and 30th",
+      "relevance": "Studio di riferimento sul fix di Tokyo con dati EBS: come le banche fissano il tasso, perché gli ordini sono sbilanciati in acquisto di dollari, rendimento medio attorno al fix ed effetto dei giorni gotobi e di fine mese.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.nber.org/papers/w22820",
+      "publisher": "National Bureau of Economic Research",
+      "title": "Puzzles in the Forex Tokyo “Fixing”: Order Imbalances and Biased Pricing by Banks (NBER Working Paper 22820)",
+      "published": "November 2016",
+      "version": "Working Paper 22820 (poi J. of International Economics 109, 2017)",
+      "section": "Abstract",
+      "excerpt": "The customer orders are biased toward buying the foreign currencies, which is predictable.",
+      "relevance": "Pagina ufficiale NBER del paper (il PDF NBER non era scaricabile): conferma numero, data e pubblicazione e riassume i risultati principali.",
+      "role": "context"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/wmr-fx-methodology.pdf",
+      "publisher": "FTSE Russell (LSEG) - FTSE International Limited",
+      "title": "WMR FX Benchmarks Spot, Forward, NDF and Metals Rates - Methodology",
+      "published": "November 2026",
+      "version": "v32",
+      "section": "1.1 History; 4.2 Timing; 4.7 Coverage of Tokyo Spot Rates",
+      "excerpt": "The Tokyo benchmarks are calculated at 9.55JST (00:55GMT), see section 4.7 for details of the currencies covered.",
+      "relevance": "Metodologia ufficiale in vigore: conferma che le 9:55 JST sono ancora un orario di benchmark (servizio Tokyo dal 2014, cross contro yen alle 10 di Tokyo da novembre 2025).",
+      "role": "context"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.wu.ac.at/fileadmin/wu/d/ri/isk/VSFX_2022/Paper/Session_III_1a_Krohn__foreign_Exchange_Fixings_Returns_Around_The_Clock_0712.pdf",
+      "publisher": "Ingomar Krohn, Philippe Mueller, Paul Whelan (versione presentata al VSFX 2022, WU Vienna)",
+      "title": "Foreign Exchange Fixings and Returns Around the Clock",
+      "published": "July 2022",
+      "version": "working paper, versione di luglio 2022",
+      "section": "Introduction; Robustness over time; Asynchronous Holidays; Transaction costs",
+      "excerpt": "In the 2014 to 2019 sample, the reversal around the Tokyo fix is notably smaller but remains statistically significant.",
+      "relevance": "Evidenza indipendente su dati 1999-2019: apprezzamento del dollaro prima del fix di Tokyo, scomparsa dell'effetto nei festivi giapponesi, indebolimento nel 2014-2019 e rendimenti negativi dopo i costi per chi prende liquidità.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://arxiv.org/pdf/2301.13204",
+      "publisher": "Hiroki Bessho, Takanari Sugimoto, Tomoya Suzuki (Ibaraki University; Gaika ex byGMO) - arXiv",
+      "title": "Forex Trading Strategy That Might Be Executed Due to the Popularity of Gotobi Anomaly",
+      "published": "29 January 2023",
+      "version": "arXiv:2301.13204v1 (preprint)",
+      "section": "Abstract; 1 Introduction; 2 Statistical Properties Before and After 9:55",
+      "excerpt": "Our previous research has confirmed that the USD/JPY rate tends to rise toward 9:55 every morning in the Gotobi days, which are divisible by five.",
+      "relevance": "Conferma più recente (dati EBS 2018-2020) dell'anomalia gotobi e del calo subito dopo le 9:55; preprint breve, senza revisione paritaria, con un autore di una società di intermediazione FX.",
+      "role": "supporting"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Rialzo di USDJPY prima del fix delle 9:55 nei giorni gotobi e a fine mese",
+      "description": "Nei giorni gotobi (5, 10, 15, 20, 25, 30 o giorno lavorativo precedente) e nell'ultimo giorno lavorativo del mese, il rendimento di USDJPY fra le 9:00 e le 9:55 JST è in media positivo e superiore a quello degli altri giorni lavorativi; nei giorni festivi giapponesi, senza fix, la differenza scompare. Il confronto con EURUSD nella stessa finestra separa l'effetto yen-specifico dall'apprezzamento generale del dollaro prima dei fix.",
+      "rationale": "Gli importatori giapponesi concentrano i pagamenti in dollari nei giorni gotobi e a fine mese e regolano al TTM; le banche coprono gli ordini prima del fix (S1, S2, S6). Il test verifica se la pressione è ancora misurabile su prezzi CFD dopo il periodo coperto dagli studi (1999-2020).",
+      "activation_conditions": "Giorno lavorativo bancario giapponese che sia gotobi (regola dell'evento) o ultimo giorno lavorativo del mese; mercato FX aperto.",
+      "independent_variables": [
+        "Dummy giorno gotobi",
+        "Dummy ultimo giorno lavorativo del mese",
+        "Dummy venerdì",
+        "Dummy festivo giapponese (nessun fix)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio (bid+ask)/2 di USDJPY da 9:00:00 a 9:55:00 JST (00:00-00:55 UTC), in punti base.",
+      "market": "USDJPY (CFD o spot su MT5); EURUSD come controllo",
+      "time_window": "9:00:00-9:55:00 JST (00:00-00:55 UTC tutto l'anno); robustezza 8:00-9:55 JST e 3:00-9:55 JST",
+      "expected_effect": "Rendimento medio positivo di USDJPY nella finestra pre-fix nei giorni gotobi e di fine mese, maggiore che negli altri giorni; differenza nulla nei festivi giapponesi; differenza gotobi meno non-gotobi maggiore per USDJPY che per EURUSD. Ampiezza attesa di pochi punti base (Ito-Yamada: 1,8 bp per una strategia di 10 minuti su tutti i giorni).",
+      "null_hypothesis": "Il rendimento medio di USDJPY fra 9:00 e 9:55 JST nei giorni gotobi e di fine mese è uguale a quello degli altri giorni lavorativi, e la differenza non è maggiore di quella misurata su EURUSD.",
+      "control_group": "Giorni lavorativi non gotobi da martedì a venerdì nella stessa finestra; giorni festivi giapponesi in cui il mercato FX è aperto (fix non pubblicato); EURUSD nella stessa finestra e negli stessi giorni (differenza nelle differenze).",
+      "confounders": [
+        "Apprezzamento generale del dollaro prima dei fix su tutte le valute (S5)",
+        "Dati macro giapponesi programmati nella mattina di Tokyo (da verificare sul calendario)",
+        "Apertura della borsa di Tokyo e flussi su JPN225",
+        "Riunioni della Banca del Giappone e interventi sul cambio",
+        "Effetti di fine mese e fine trimestre non legati agli importatori",
+        "Lunedì con ripresa dal fine settimana (esclusi da Bessho e coautori)"
+      ],
+      "invalidation": [
+        "Differenza gotobi meno non-gotobi nulla o negativa nel campione recente",
+        "Differenza uguale o maggiore su EURUSD (effetto dollaro generale, non yen-specifico)",
+        "Effetto presente anche nei festivi giapponesi",
+        "Effetto inferiore al costo effettivo di un'operazione completa sul CFD nella finestra",
+        "Risultato dipendente da pochi giorni estremi"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USDJPY",
+          "EURUSD"
+        ],
+        "timeframe": "M1 (tick per lo spread)",
+        "datasets": [
+          "Storico M1 e tick bid/ask del broker MT5",
+          "Calendario delle festività bancarie giapponesi",
+          "Calendario macro con orari (gratuito) per i filtri"
+        ],
+        "conditions": [
+          "Eventi datati in ora Asia/Tokyo (UTC+9, senza ora legale) e convertiti nell'ora del server MT5 per ogni data",
+          "Escludere i giorni senza quotazioni regolari nella finestra",
+          "Definire gotobi, fine mese e festivi prima di guardare i risultati"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile; separare il periodo fino al 2020 (coperto dagli studi) da quello successivo",
+        "metrics": [
+          "Differenza dei rendimenti medi gotobi meno non-gotobi con t-statistica robusta",
+          "Differenza nelle differenze USDJPY meno EURUSD",
+          "Percentuale di giorni con rendimento positivo",
+          "Rendimento medio netto dello spread misurato"
+        ],
+        "sample_size": "Circa 6 giorni gotobi e 1 fine mese al mese, cioè 70-80 eventi l'anno (meno quelli che cadono di lunedì o in festivi). I festivi giapponesi utilizzabili come controllo sono pochi: Krohn, Mueller e Whelan ne contano 304 in 21 anni. Con pochi anni di storico M1 il campione dei festivi è piccolo e va dichiarato.",
+        "baseline_comparison": "Distribuzione dei rendimenti 9:00-9:55 JST su tutti i giorni lavorativi e rendimento della finestra 8:00-8:55 JST degli stessi giorni come placebo orario.",
+        "robustness": [
+          "Finestre alternative 8:00-9:55 e 3:00-9:55 JST (la seconda attraversa il rollover delle 17:00 di New York)",
+          "Escludere i giorni con dati macro giapponesi nella finestra",
+          "Sotto-periodi annuali per misurare il decadimento",
+          "Separare gotobi e fine mese",
+          "Rendimento fino alle 9:54 per evitare il picco al secondo esatto"
+        ],
+        "bias_controls": [
+          "Regola gotobi fissata ex ante (giorno lavorativo precedente se festivo)",
+          "Nessuna informazione successiva alle 9:00 JST nelle variabili di selezione",
+          "Correzione per test multipli su finestre e strumenti",
+          "Verifica fuori campione sugli anni più recenti"
+        ],
+        "costs_impact": "L'effetto documentato è di pochi punti base: Ito e Yamada stimano 1,8 bp in media, appena sopra lo spread interbancario EBS; Krohn, Mueller e Whelan trovano rendimenti negativi dopo i costi per chi prende liquidità. Su un CFD lo spread della mattina asiatica può essere più ampio: misurarlo dai tick bid/ask del proprio conto alle 9:00 e 9:55 JST e aggiungere la commissione per lotto convertita in bp. Serve un effetto medio maggiore del costo completo. La finestra 3:00-9:55 JST attraversa il rollover di New York (swap, triplo se si passa la sera del mercoledì a New York)."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USDJPY",
+          "EURUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_prefix",
+            "role": "dependent",
+            "definition": "log(mid 09:55:00 JST / mid 09:00:00 JST) in punti base, per ciascuna coppia"
+          },
+          {
+            "name": "is_gotobi",
+            "role": "independent",
+            "definition": "1 se la data è il giorno gotobi secondo la regola dell'evento, altrimenti 0"
+          },
+          {
+            "name": "is_month_end",
+            "role": "independent",
+            "definition": "1 se la data è l'ultimo giorno lavorativo bancario giapponese del mese"
+          },
+          {
+            "name": "is_jp_holiday",
+            "role": "control",
+            "definition": "1 se la data è festiva in Giappone con mercato FX aperto (nessun fix)"
+          },
+          {
+            "name": "spread_bp",
+            "role": "filter",
+            "definition": "Spread medio ask-bid in bp fra 9:00 e 9:55 JST, dai tick del broker"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Solo giorni da martedì a venerdì nel test principale",
+          "Eventi in ora Asia/Tokyo convertiti nell'ora server per data"
+        ],
+        "events": [
+          {
+            "name": "Fix di Tokyo in giorno gotobi",
+            "rule": "Giorni 5, 10, 15, 20, 25 e 30 di ogni mese; se il giorno è sabato, domenica o festivo giapponese si usa il giorno lavorativo bancario precedente. Orario 09:55:00 Asia/Tokyo (00:55 UTC), finestra pre-fix 09:00:00-09:55:00."
+          },
+          {
+            "name": "Fix di Tokyo di fine mese",
+            "rule": "Ultimo giorno lavorativo bancario giapponese del mese di calendario, stessa finestra 09:00:00-09:55:00 Asia/Tokyo."
+          },
+          {
+            "name": "Festivo giapponese (controllo)",
+            "rule": "Giorno festivo in Giappone da martedì a venerdì in cui le quotazioni FX del broker sono regolari; stessa finestra oraria."
+          }
+        ],
+        "horizon": "Tutto lo storico disponibile, con separazione pre e post 2020",
+        "control_groups": [
+          "Giorni lavorativi non gotobi, stessa finestra",
+          "Festivi giapponesi con mercato aperto",
+          "EURUSD stessa finestra"
+        ],
+        "datasets": [
+          "Storico M1 e tick bid/ask del broker",
+          "Calendario festività giapponesi"
+        ],
+        "expected_behavior": "r_prefix di USDJPY più alto nei giorni gotobi e di fine mese, nullo nei festivi; effetto minore o assente su EURUSD; ampiezza di pochi bp, forse in calo negli anni recenti.",
+        "metrics": [
+          "Differenza delle medie e t-stat robusta",
+          "Differenza nelle differenze USDJPY-EURUSD",
+          "Hit rate",
+          "Rendimento medio netto dello spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Giorni gotobi e fine mese + festività giapponesi",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendari ufficiali giapponesi",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 e tick bid/ask di USDJPY ed EURUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Ritorno di USDJPY dopo il fix nei giorni gotobi",
+      "description": "Nei giorni gotobi in cui USDJPY è salito prima del fix, il rendimento dalle 9:55 alle 12:00 JST è in media negativo e più negativo che negli altri giorni con un rialzo pre-fix analogo.",
+      "rationale": "Se il rialzo pre-fix è dovuto a una domanda temporanea già soddisfatta al fix, il prezzo dovrebbe tornare indietro (Bessho e coautori, S6; Krohn, Mueller e Whelan, S5). Ito e Yamada (S2) non trovano però ritracciamenti coerenti entro 30 minuti: il test serve a capire quale evidenza regge su dati recenti e su quale orizzonte.",
+      "activation_conditions": "Giorno gotobi o di fine mese con rendimento 9:00-9:55 JST positivo (soglia fissata ex ante, ad esempio maggiore della mediana dei rendimenti assoluti della finestra nell'anno precedente).",
+      "independent_variables": [
+        "Rendimento pre-fix 9:00-9:55 JST",
+        "Dummy gotobi o fine mese",
+        "Interazione rendimento pre-fix x gotobi"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio di USDJPY da 9:55:00 a 12:00:00 JST (00:55-03:00 UTC), in punti base.",
+      "market": "USDJPY (CFD o spot su MT5)",
+      "time_window": "9:55:00-12:00:00 JST; robustezza 9:55-10:30 JST e 9:55-15:00 JST",
+      "expected_effect": "Rendimento post-fix medio negativo nei giorni gotobi con rialzo pre-fix, più negativo che nei giorni non gotobi con rialzo pre-fix simile. Bessho e coautori riportano, per una vendita 9:55-12:00 nei giorni gotobi con anomalia, 113 operazioni con profit factor 2,09 e 57% di operazioni positive (2018-2020, al netto dello spread, senza test di significatività).",
+      "null_hypothesis": "Il coefficiente dell'interazione rendimento pre-fix x gotobi sul rendimento 9:55-12:00 JST è uguale a zero.",
+      "control_group": "Giorni lavorativi non gotobi con rendimento pre-fix positivo superiore alla stessa soglia; festivi giapponesi con mercato aperto; finestra placebo spostata di un'ora (8:55-11:00 JST).",
+      "confounders": [
+        "Deprezzamento generale del dollaro dopo i fix (S5)",
+        "Dati e notizie della mattina asiatica",
+        "Apertura dei mercati cinesi e fix dello yuan",
+        "Interventi o dichiarazioni delle autorità giapponesi"
+      ],
+      "invalidation": [
+        "Interazione nulla o positiva nel campione recente",
+        "Ritorno uguale nei giorni non gotobi",
+        "Effetto concentrato nel 2018-2020 e assente dopo",
+        "Effetto inferiore allo spread più la commissione"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USDJPY"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 e tick bid/ask del broker MT5",
+          "Calendario delle festività giapponesi",
+          "Calendario macro con orari"
+        ],
+        "conditions": [
+          "Partenza dal prezzo medio della prima barra M1 dopo le 9:55:00 JST",
+          "Soglia del rendimento pre-fix fissata ex ante"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile, con separazione pre e post 2020",
+        "metrics": [
+          "Coefficiente dell'interazione e t-stat robusta",
+          "Quota media del rialzo pre-fix ritracciata",
+          "Rendimento medio netto dello spread"
+        ],
+        "sample_size": "Circa 70-80 giorni gotobi o di fine mese l'anno, di cui solo una parte con rialzo pre-fix sopra soglia: poche decine di eventi l'anno, da dichiarare.",
+        "baseline_comparison": "Rendimento 9:55-12:00 JST su tutti i giorni e nei giorni non gotobi con rialzo pre-fix simile.",
+        "robustness": [
+          "Orizzonti 9:55-10:30 e 9:55-15:00 JST",
+          "Soglie pre-fix alternative fissate prima del test",
+          "Sotto-periodi annuali",
+          "Escludere i giorni con dati macro nella finestra"
+        ],
+        "bias_controls": [
+          "Nessuna informazione successiva alle 9:55 JST per selezionare gli eventi",
+          "Correzione per test multipli su orizzonti e soglie",
+          "Verifica fuori campione"
+        ],
+        "costs_impact": "Il ritorno atteso è dello stesso ordine del rialzo pre-fix (pochi punti base). Gli spread CFD subito dopo il fix possono essere più ampi: misurarli dai tick del proprio conto alle 9:55-10:00 JST. Una posizione aperta e chiusa fra 9:55 e 12:00 JST non attraversa il rollover di New York, quindi niente swap; il costo da coprire è spread più commissione."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USDJPY"
+        ],
+        "variables": [
+          {
+            "name": "r_prefix",
+            "role": "independent",
+            "definition": "log(mid 09:55:00 / mid 09:00:00) Asia/Tokyo in bp"
+          },
+          {
+            "name": "r_postfix",
+            "role": "dependent",
+            "definition": "log(mid 12:00:00 / mid prima barra dopo 09:55:00) Asia/Tokyo in bp"
+          },
+          {
+            "name": "is_gotobi_or_me",
+            "role": "filter",
+            "definition": "1 se giorno gotobi o ultimo giorno lavorativo del mese secondo la regola dell'evento"
+          },
+          {
+            "name": "pre_above_threshold",
+            "role": "filter",
+            "definition": "1 se r_prefix supera la soglia fissata ex ante"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Giorni lavorativi bancari giapponesi",
+          "Soglia pre-fix fissata prima del test"
+        ],
+        "events": [
+          {
+            "name": "Fine del fix di Tokyo in giorno gotobi o di fine mese",
+            "rule": "09:55:00 Asia/Tokyo (00:55 UTC) dei giorni 5, 10, 15, 20, 25, 30 (giorno lavorativo precedente se festivo o fine settimana) e dell'ultimo giorno lavorativo del mese."
+          },
+          {
+            "name": "Fine della finestra post-fix",
+            "rule": "12:00:00 Asia/Tokyo (03:00 UTC) dello stesso giorno."
+          }
+        ],
+        "horizon": "Tutto lo storico disponibile, con separazione pre e post 2020",
+        "control_groups": [
+          "Giorni non gotobi con rialzo pre-fix sopra soglia",
+          "Finestra placebo 8:55-11:00 JST"
+        ],
+        "datasets": [
+          "Storico M1 e tick bid/ask del broker",
+          "Calendario festività giapponesi"
+        ],
+        "expected_behavior": "r_postfix negativo dopo un rialzo pre-fix nei giorni gotobi, più che negli altri giorni; possibile assenza dell'effetto su orizzonti brevi, come in Ito-Yamada.",
+        "metrics": [
+          "Coefficiente dell'interazione",
+          "Quota di ritracciamento",
+          "Rendimento netto di spread e commissione"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Giorni gotobi e fine mese + festività giapponesi",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendari ufficiali giapponesi",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di USDJPY",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Effetto gotobi su EURJPY e controllo sugli altri cross dello yen",
+      "description": "Nei giorni gotobi e di fine mese anche EURJPY sale fra le 9:00 e le 9:55 JST più che negli altri giorni, perché secondo Ito e Yamada gli importatori comprano al fix sia dollari sia euro; l'effetto atteso è più debole che su USDJPY. GBPJPY viene analizzato solo come prova esplorativa: le fonti lette non documentano acquisti di sterline al fix.",
+      "rationale": "Ito e Yamada riportano che gli acquisti di valuta estera (dollaro ed euro) degli importatori superano le vendite degli esportatori attorno al fix e studiano anche EUR/JPY (S2). Se il meccanismo è la domanda degli importatori, l'effetto deve comparire sui cross dello yen in proporzione alla valuta di fatturazione.",
+      "activation_conditions": "Giorno gotobi o ultimo giorno lavorativo del mese, giorno lavorativo bancario giapponese.",
+      "independent_variables": [
+        "Dummy gotobi",
+        "Dummy fine mese",
+        "Rendimento di EURUSD nella stessa finestra (per separare la componente euro-dollaro)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio di EURJPY (e, in via esplorativa, GBPJPY) da 9:00:00 a 9:55:00 JST, in punti base.",
+      "market": "EURJPY; GBPJPY solo esplorativo",
+      "time_window": "9:00:00-9:55:00 JST (00:00-00:55 UTC)",
+      "expected_effect": "Differenza gotobi meno non-gotobi positiva su EURJPY, minore che su USDJPY; nessuna attesa documentata per GBPJPY.",
+      "null_hypothesis": "Il rendimento medio di EURJPY fra 9:00 e 9:55 JST nei giorni gotobi e di fine mese è uguale a quello degli altri giorni lavorativi.",
+      "control_group": "Giorni non gotobi e festivi giapponesi nella stessa finestra; scomposizione EURJPY = EURUSD + USDJPY per verificare se il rialzo di EURJPY è solo il riflesso di USDJPY.",
+      "confounders": [
+        "Movimenti di EURUSD nella finestra",
+        "Apprezzamento generale del dollaro prima dei fix (S5)",
+        "Dati macro giapponesi della mattina"
+      ],
+      "invalidation": [
+        "Nessuna differenza su EURJPY",
+        "Rialzo di EURJPY interamente spiegato da USDJPY con EURUSD invariato",
+        "Effetto sotto il costo del CFD, che sui cross è spesso più alto"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURJPY",
+          "GBPJPY",
+          "USDJPY",
+          "EURUSD"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 e tick bid/ask del broker MT5",
+          "Calendario festività giapponesi"
+        ],
+        "conditions": [
+          "Stessa regola eventi di H1",
+          "Eventi in ora Asia/Tokyo convertiti nell'ora server per data"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "metrics": [
+          "Differenza delle medie gotobi meno non-gotobi",
+          "Quota del rendimento di EURJPY spiegata da USDJPY ed EURUSD",
+          "Rendimento medio netto dello spread"
+        ],
+        "sample_size": "Come H1: circa 70-80 eventi l'anno per coppia.",
+        "baseline_comparison": "Rendimento medio della finestra su tutti i giorni e nella finestra placebo 8:00-8:55 JST.",
+        "robustness": [
+          "Sotto-periodi annuali",
+          "Escludere fine trimestre",
+          "Escludere i giorni con dati macro"
+        ],
+        "bias_controls": [
+          "GBPJPY dichiarato in anticipo come esplorativo",
+          "Correzione per test multipli sulle coppie",
+          "Verifica fuori campione"
+        ],
+        "costs_impact": "Sui cross dello yen lo spread CFD è in genere più ampio che su USDJPY: misurarlo dai tick del proprio conto nella finestra 9:00-9:55 JST. Con un effetto atteso più debole che su USDJPY, il test serve soprattutto a confermare il meccanismo; un uso operativo richiederebbe un effetto medio superiore a spread e commissione."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURJPY",
+          "GBPJPY",
+          "USDJPY",
+          "EURUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_prefix_cross",
+            "role": "dependent",
+            "definition": "log(mid 09:55:00 / mid 09:00:00) Asia/Tokyo di EURJPY o GBPJPY in bp"
+          },
+          {
+            "name": "is_gotobi",
+            "role": "independent",
+            "definition": "1 se giorno gotobi secondo la regola dell'evento"
+          },
+          {
+            "name": "r_eurusd",
+            "role": "control",
+            "definition": "Rendimento di EURUSD nella stessa finestra"
+          },
+          {
+            "name": "is_jp_holiday",
+            "role": "control",
+            "definition": "1 se festivo giapponese con mercato aperto"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Stessi giorni e orari di H1"
+        ],
+        "events": [
+          {
+            "name": "Fix di Tokyo in giorno gotobi o di fine mese",
+            "rule": "Giorni 5, 10, 15, 20, 25, 30 (giorno lavorativo precedente se festivo o fine settimana) e ultimo giorno lavorativo del mese; finestra 09:00:00-09:55:00 Asia/Tokyo."
+          }
+        ],
+        "horizon": "Tutto lo storico disponibile",
+        "control_groups": [
+          "Giorni non gotobi",
+          "Festivi giapponesi",
+          "Scomposizione EURUSD + USDJPY"
+        ],
+        "datasets": [
+          "Storico M1 e tick bid/ask del broker"
+        ],
+        "expected_behavior": "Rialzo pre-fix di EURJPY nei giorni gotobi più debole che su USDJPY; nessuna attesa per GBPJPY.",
+        "metrics": [
+          "Differenza delle medie",
+          "Quota spiegata dalla scomposizione",
+          "Rendimento netto dello spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Giorni gotobi e fine mese + festività giapponesi",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendari ufficiali giapponesi",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di EURJPY, GBPJPY, USDJPY, EURUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi bid/ask M1 e tick di USDJPY, EURJPY, GBPJPY, EURUSD",
+        "sources": "Storico del broker MT5; archivi tick gratuiti di alcuni fornitori (qualità da verificare)",
+        "cost": "mixed",
+        "granularity": "Tick o M1",
+        "history_depth": "Lo storico dei broker copre spesso pochi anni; serve almeno il periodo dopo il 2020 per verificare il decadimento",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il prezzo CFD non è il prezzo EBS usato negli studi; lo spread della mattina asiatica dipende dal broker; l'ora del server va convertita data per data."
+      },
+      {
+        "data": "Calendario delle festività bancarie giapponesi e dei giorni gotobi",
+        "sources": "Calendari pubblici delle festività nazionali giapponesi; regola di calendario per i gotobi",
+        "cost": "free",
+        "granularity": "Per data",
+        "history_depth": "Ricostruibile per tutti gli anni",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Va costruito e caricato a parte; le festività bancarie possono differire dalle festività nazionali in casi particolari."
+      },
+      {
+        "data": "Tassi TTM storici pubblicati dalle banche giapponesi",
+        "sources": "Pagine dei cambi delle banche giapponesi e archivi pubblici dei tassi di cambio cliente",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Variabile secondo la banca",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Non necessari per i test proposti; utili per confrontare il tasso fissato con il prezzo di mercato alle 9:55. Le pagine giapponesi non erano leggibili con lo strumento usato."
+      },
+      {
+        "data": "Flussi di ordini e volumi interbancari al fix (EBS, LSEG Matching)",
+        "sources": "Fornitori di dati di mercato (licenza)",
+        "cost": "paid",
+        "granularity": "Secondo o tick",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Servirebbero per misurare lo squilibrio degli ordini; con i soli dati MT5 la pressione si deduce dai prezzi."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Krohn, Mueller e Whelan trovano un ritracciamento più debole attorno al fix di Tokyo nel 2014-2019 e rendimenti negativi dopo i costi per chi prende liquidità (S5).",
+      "Ito e Yamada non trovano ritracciamenti coerenti entro 30 minuti dal fix (S2).",
+      "L'unica conferma recente (2018-2020) è un preprint breve senza revisione paritaria, con un autore di una società di intermediazione FX (S6)."
+    ],
+    "data_limits": [
+      "Nessun dato pubblico gratuito sugli ordini dei clienti al fix: la pressione si deduce solo dai prezzi.",
+      "I prezzi CFD non coincidono con quelli EBS degli studi e gli spread della mattina asiatica possono essere più ampi.",
+      "Lo storico M1 dei broker è spesso breve: i festivi giapponesi utilizzabili come controllo sono pochi.",
+      "Nessuna fonte letta copre gli anni dopo il 2020."
+    ],
+    "assumptions": [
+      "Che le banche giapponesi continuino a eseguire gli ordini dei clienti al tasso fissato attorno alle 9:55 JST (documentato al 2014-2016, non verificato su pagine bancarie attuali).",
+      "Che la consuetudine dei pagamenti nei giorni gotobi resti diffusa fra gli importatori.",
+      "Che il CFD del broker segua il mercato interbancario anche nei minuti attorno al fix."
+    ],
+    "competing_mechanisms": [
+      "Apprezzamento generale del dollaro prima di tutti i fix (S5).",
+      "Dati macro e notizie della mattina di Tokyo, apertura della borsa giapponese.",
+      "Flussi di fine mese e fine trimestre non legati agli importatori.",
+      "Interventi o dichiarazioni delle autorità giapponesi sul cambio."
+    ],
+    "decay_risk": "Medio-alto. L'anomalia è nota da tempo fra gli operatori (Bessho e coautori la descrivono come una regola empirica diffusa) e la sua pubblicazione può attirare strategie che la anticipano; Krohn, Mueller e Whelan rilevano un indebolimento nel 2014-2019. Un cambiamento delle consuetudini di pagamento o del modo in cui le banche fissano il TTM ridurrebbe l'effetto.",
+    "backtest_useless_if": [
+      "La conversione fra ora di Tokyo e ora del server MT5 è sbagliata (il server di molti broker cambia ora legale, il Giappone no).",
+      "Lo storico non contiene spread reali bid/ask nella mattina asiatica.",
+      "Lo storico disponibile non include anni dopo il 2020.",
+      "Si usano finestre che attraversano il rollover di New York senza contare swap e spread del rollover.",
+      "Le regole della prop firm vietano operazioni su notizie o in determinate fasce orarie: verificarle prima, perché variano da una società all'altra."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 5,
+      "rationale": "Nessun obbligo di legge; vincolo contrattuale documentato (gli ordini dei clienti eseguiti al tasso del fix, valido per tutta la giornata) e consuetudine di pagamento nei giorni gotobi descritta dalle fonti, non imposta da norme."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Fix ogni giorno lavorativo giapponese; circa sei giorni gotobi e un fine mese al mese, con date deterministiche."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Il fix concentra volumi elevati nella mattina asiatica (FSB) e riguarda il cambio usato da gran parte della clientela bancaria giapponese, ma il capitale coinvolto non è documentato nelle fonti lette."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Orario fisso alle 9:55 JST, 00:55 UTC tutto l'anno perché il Giappone non adotta l'ora legale; i giorni gotobi seguono una regola di calendario."
+    },
+    "direction_predictability": {
+      "score": 6,
+      "rationale": "Tre studi indipendenti concordano su acquisti di dollari contro yen prima del fix, più forti nei giorni gotobi; l'effetto però non c'è tutti i giorni, è di pochi punti base e risulta più debole negli anni recenti."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Fonte ufficiale FSB, metodologia WMR aggiornata al 2026, paper di Ito-Yamada (NBER, poi rivista) e di Krohn-Mueller-Whelan; la conferma più recente è un preprint e nessun dato copre gli anni dopo il 2020."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "USDJPY ed EURJPY disponibili su MT5 in M1 e tick, calendario gotobi e festività ricostruibile; mancano dati gratuiti sugli ordini e lo storico dei broker è spesso breve."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Regole di calendario deterministiche in ora di Tokyo senza ora legale; serve solo la conversione verso l'ora del server e il calendario delle festività giapponesi."
+    }
+  },
+  "scientific_status": "documented"
+}

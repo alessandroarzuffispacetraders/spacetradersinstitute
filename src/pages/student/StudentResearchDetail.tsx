@@ -4,7 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import {
   AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, BookOpen, Braces, CandlestickChart, Check, ChevronDown, ChevronLeft, ChevronRight, Copy,
-  Database, ExternalLink, FileSearch, FileText, GitBranch, Landmark, Link2, Quote, RefreshCcw, Settings2, Target, X,
+  Database, ExternalLink, FileSearch, FileText, GitBranch, Landmark, Link2, Quote, RadioTower, RefreshCcw, Settings2, Target, X,
   type LucideIcon,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -19,6 +19,7 @@ import { researchCoverUrl } from '../../lib/researchCovers'
 import {
   useArticle, useBookmarks, useResearchAccess, useTaxonomy, formatDate, RELATION_LABELS, SCORE_KEYS, SCORE_LABELS,
   HYPOTHESIS_LABELS, SOURCE_ROLE_LABELS, VERIFICATION_LABELS, STATEMENT_BASIS, STATEMENT_NATURE,
+  LIVE_LABELS, LIVE_HINTS, LIVE_COLORS, LIVE_KIND_LABELS, liveOf,
   type ArticleDetail, type Hypothesis, type RelatedArticle, type TaxonomyItem,
 } from '../../lib/research'
 
@@ -872,6 +873,8 @@ function TestingSection({ a, hyp, setHyp }: { a: ArticleDetail; hyp: number; set
         ))}
       </div>
 
+      <LiveBlock spec={h.spacequant_spec} />
+
       <Block title="Schema per SpaceQuant" icon={Braces}>
         <p className="text-[13px] leading-relaxed mb-4" style={{ color: 'var(--ist-text-muted)' }}>
           È la ricetta del backtest scritta in un formato che un programma sa leggere. Non è una strategia, non è codice da
@@ -907,6 +910,40 @@ const VAR_ROLE: Record<string, string> = {
 const strList = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()) : []
 const objList = (v: unknown) => Array.isArray(v) ? v.filter((x): x is Record<string, unknown> => !!x && typeof x === 'object') : []
 const str = (v: unknown) => typeof v === 'string' && v.trim() ? v : null
+
+// Cosa serve per far girare l'ipotesi in live su MT5 (non per verificarla).
+function LiveBlock({ spec }: { spec: Record<string, unknown> }) {
+  const live = liveOf(spec?.live)
+  if (!live) return null
+  const c = LIVE_COLORS[live.level]
+  return (
+    <Block title="In live su MT5" icon={RadioTower}>
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-[12px] font-bold px-2.5 py-1 rounded-full" style={{ color: c, background: `${c}1F`, border: `1px solid ${c}40` }}>
+          {LIVE_LABELS[live.level]}
+        </span>
+        <span className="text-[13px]" style={{ color: 'var(--ist-text-muted)' }}>{LIVE_HINTS[live.level]}</span>
+      </div>
+      {live.note && <p className="mt-2.5 text-[13px]" style={{ color: '#E8C46A' }}>{live.note}</p>}
+      {live.inputs.length > 0 && (
+        <div className="mt-3.5 rounded-xl overflow-hidden" style={{ border: '1px solid rgba(124,187,208,0.14)' }}>
+          {live.inputs.map((x, i) => (
+            <div key={i} className="px-4 py-3 grid grid-cols-1 sm:grid-cols-[110px_minmax(0,1fr)] gap-x-4 gap-y-1"
+              style={{ background: i % 2 ? 'transparent' : 'rgba(124,187,208,0.035)', borderTop: i ? '1px solid rgba(124,187,208,0.1)' : undefined }}>
+              <span className="text-[11px] font-semibold self-start inline-block px-2 py-0.5 rounded-full w-fit" style={iconTile(SHADE[0])}>
+                {LIVE_KIND_LABELS[x.kind] ?? x.kind}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[13.5px] font-semibold text-white">{x.name}{x.optional && <span className="font-normal" style={{ color: 'var(--ist-text-dim)' }}> · facoltativo</span>}</p>
+                <p className="text-[12.5px]" style={{ color: 'var(--ist-text-muted)' }}>{[x.source, x.timing].filter(Boolean).join(' · ')}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </Block>
+  )
+}
 
 function SpecReadable({ spec }: { spec: Record<string, unknown> }) {
   const markets = strList(spec.markets)

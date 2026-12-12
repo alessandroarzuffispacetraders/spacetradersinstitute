@@ -347,7 +347,20 @@
         "metrics": [
           "Rapporto tra |D| e variazione d'apertura nei controlli",
           "Media di D_open"
-        ]
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Valori SOQ e VIX giornaliero",
+              "kind": "free",
+              "source": "Cboe",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": "Riguarda il VIX: non tradabile in prop."
+        }
       }
     },
     {
@@ -468,7 +481,41 @@
         "metrics": [
           "Rapporto tra i range medi",
           "Differenza di |rendimento|"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date di settlement dei derivati VIX",
+              "kind": "calendar",
+              "source": "Regola + calendario Cboe Futures Exchange",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500 e USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Chiusura del VIX del giorno prima",
+              "kind": "free",
+              "source": "Cboe (gratuito)",
+              "timing": "giornaliero",
+              "optional": true
+            }
+          ],
+          "note": ""
+        }
       }
     }
   ],

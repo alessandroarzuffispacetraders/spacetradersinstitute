@@ -12,13 +12,38 @@
   "summary": "Il DAX (40 società) viene rivisto ogni trimestre con le regole Fast Exit e Fast Entry e, a marzo e settembre, anche con Regular Exit e Regular Entry; le modifiche sono annunciate dopo le 22:00 CET del terzo giorno di borsa del mese di revisione e implementate dopo la chiusura del terzo venerdì, giorno di scadenza dei futures sul DAX. I replicanti si allineano alla chiusura di quel venerdì, ma l'evento coincide con scadenze e revisioni di altri indici: le ipotesi proposte servono a separare questi effetti sul GER40.",
   "executive_summary": "Secondo la DAX Equity Index Methodology Guide di STOXX (versione 12.7.3, agosto 2026) la composizione del DAX è rivista trimestralmente con le regole Fast Exit (uscita se la capitalizzazione flottante scende oltre il 60° posto) e Fast Entry (ingresso se si colloca al 33° posto o meglio, con uscita del costituente peggiore), e semestralmente, a marzo e settembre, con Regular Exit (oltre il 53° posto, se esiste un sostituto al 47° posto o meglio) e Regular Entry (40° posto o meglio, se esiste un costituente oltre il 47°). Per entrare nel DAX serve anche un EBITDA positivo negli ultimi due esercizi. La classifica si basa sulle liste di selezione mensili, con dati alle 17:30 CET dell'ultimo giorno di borsa del mese precedente; le modifiche sono annunciate dopo le 22:00 CET del terzo giorno di borsa del mese di revisione, i fattori di ponderazione e di cap (limite del 15% per componente) sono pubblicati cinque sedute prima dell'implementazione, di norma il secondo venerdì, e la revisione viene implementata dopo la chiusura del terzo venerdì di marzo, giugno, settembre e dicembre, con effetto dalla seduta successiva. Deutsche Börse spiega che la data è scelta perché in quei venerdì scadono i futures sul DAX, così la nuova composizione si riflette anche nei futures.\n\nNella revisione annunciata il 3 dicembre 2026 (efficace il 21 dicembre 2026) il documento di STOXX elenca variazioni per MDAX, SDAX e indici derivati, ma nessuna per il DAX: non tutte le revisioni modificano il DAX. Le evidenze accademiche lette sono limitate: Kaserer e Deininger (2002) trovano forti reazioni il giorno dell'annuncio per DAX e MDAX, con effetti che appaiono persistenti e quindi non coerenti con la sola ipotesi di pressione di prezzo; Bektić, Khan e Körber (2025) documentano che i titoli inclusi nel DAX fra il 2010 e il 2023 avevano sovraperformato del 33,2% nei 12 mesi prima dell'inclusione e sottoperformato del 36,1% nei 24 mesi successivi, un risultato di lungo periodo su singoli titoli, non sul giorno di implementazione.\n\nIl capitale che replica il DAX non è documentato nelle fonti lette. Poiché l'implementazione coincide con la scadenza trimestrale dei derivati e con le revisioni di altri indici, le ipotesi sul GER40 confrontano i terzi venerdì trimestrali con quelli mensili (H1) e, fra i venerdì trimestrali, quelli con modifiche al DAX con quelli senza modifiche (H2). Nessuna direzione di prezzo è attesa a livello di indice. I punteggi indicano priorità di approfondimento, non redditività.",
   "canonical_en": "DAX-tracking ETFs and index portfolios must implement STOXX's quarterly DAX review (Fast Exit/Fast Entry every quarter, Regular Exit/Regular Entry in March and September), announced after 22:00 CET on the third trading day of the review month and implemented after the close of the third Friday, the day Eurex DAX futures expire.",
-  "keywords": ["DAX index review", "Fast Entry", "Fast Exit", "STOXX", "GER40", "terzo venerdì", "Xetra closing auction", "index ETF"],
+  "keywords": [
+    "DAX index review",
+    "Fast Entry",
+    "Fast Exit",
+    "STOXX",
+    "GER40",
+    "terzo venerdì",
+    "Xetra closing auction",
+    "index ETF"
+  ],
   "classification": {
     "primary_mechanism": "institutional_rebalancing",
-    "mechanisms": ["institutional_rebalancing", "derivatives_expiration", "market_microstructure"],
-    "participants": ["index_funds", "asset_managers", "market_makers", "options_dealers"],
-    "markets": ["equity_indices", "equities", "derivatives"],
-    "constraints": ["contractual", "operational"],
+    "mechanisms": [
+      "institutional_rebalancing",
+      "derivatives_expiration",
+      "market_microstructure"
+    ],
+    "participants": [
+      "index_funds",
+      "asset_managers",
+      "market_makers",
+      "options_dealers"
+    ],
+    "markets": [
+      "equity_indices",
+      "equities",
+      "derivatives"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
     "frequency": "quarterly"
   },
   "mechanism": {
@@ -32,17 +57,72 @@
     "capital_involved": "Non documentato: le fonti lette indicano solo che il DAX è sottostante di un gran numero di ETF, derivati quotati e prodotti strutturati e che rappresenta circa l'80% della capitalizzazione delle società quotate in Germania [S3].",
     "opposing_flows": "Operatori che si posizionano dopo l'annuncio (circa due settimane prima dell'implementazione); fornitori di liquidità nell'asta di chiusura; flussi di chiusura delle posizioni in derivati in scadenza; replicanti di altri indici (MDAX, STOXX, MSCI) che negoziano gli stessi titoli in direzione opposta quando un titolo passa da un indice all'altro.",
     "statements": [
-      {"text": "La revisione dei DAX blue-chip indices viene implementata dopo la chiusura del terzo venerdì di marzo, giugno, settembre e dicembre e le modifiche valgono dalla seduta successiva.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Fast Exit (oltre il 60° posto) e Fast Entry (33° posto o meglio) si applicano ogni trimestre; Regular Exit (oltre il 53°, con sostituto al 47° o meglio) e Regular Entry (40° o meglio, con costituente oltre il 47°) solo a marzo e settembre.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Le modifiche alla composizione dei DAX blue-chip indices sono annunciate dopo le 22:00 CET del terzo giorno di borsa del mese di revisione.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Fattori di ponderazione e di cap sono pubblicati cinque sedute prima dell'implementazione, di norma il secondo venerdì del mese di revisione.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "I componenti del DAX sono limitati a un peso massimo del 15% a ogni trimestre, con regole aggiuntive per gruppi e per superamenti infra-trimestrali.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "La revisione annunciata il 3 dicembre 2026 è efficace dal 21 dicembre 2026 e il documento STOXX non riporta variazioni del DAX, solo di MDAX, SDAX e indici derivati.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Secondo Deutsche Börse gli indici sono ribilanciati il lunedì successivo al terzo venerdì perché in quei venerdì scadono i futures sul DAX.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "I titoli inclusi nel DAX fra il 2010 e il 2023 hanno sovraperformato l'indice del 33,2% nei 12 mesi prima dell'inclusione e sottoperformato del 36,1% nei 24 mesi successivi.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Su dati storici (studio del 2002) le reazioni a inclusioni ed esclusioni da DAX e MDAX sono forti il giorno dell'annuncio e appaiono persistenti, risultato non coerente con la sola pressione di prezzo.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "I replicanti del DAX negoziano prevalentemente alla chiusura del giorno di implementazione per minimizzare il tracking error.", "nature": "incentivato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "Nei terzi venerdì trimestrali con modifiche al DAX la volatilità della finestra di chiusura del GER40 è più alta che in quelli senza modifiche.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+      {
+        "text": "La revisione dei DAX blue-chip indices viene implementata dopo la chiusura del terzo venerdì di marzo, giugno, settembre e dicembre e le modifiche valgono dalla seduta successiva.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Fast Exit (oltre il 60° posto) e Fast Entry (33° posto o meglio) si applicano ogni trimestre; Regular Exit (oltre il 53°, con sostituto al 47° o meglio) e Regular Entry (40° o meglio, con costituente oltre il 47°) solo a marzo e settembre.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Le modifiche alla composizione dei DAX blue-chip indices sono annunciate dopo le 22:00 CET del terzo giorno di borsa del mese di revisione.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Fattori di ponderazione e di cap sono pubblicati cinque sedute prima dell'implementazione, di norma il secondo venerdì del mese di revisione.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "I componenti del DAX sono limitati a un peso massimo del 15% a ogni trimestre, con regole aggiuntive per gruppi e per superamenti infra-trimestrali.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "La revisione annunciata il 3 dicembre 2026 è efficace dal 21 dicembre 2026 e il documento STOXX non riporta variazioni del DAX, solo di MDAX, SDAX e indici derivati.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo Deutsche Börse gli indici sono ribilanciati il lunedì successivo al terzo venerdì perché in quei venerdì scadono i futures sul DAX.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "I titoli inclusi nel DAX fra il 2010 e il 2023 hanno sovraperformato l'indice del 33,2% nei 12 mesi prima dell'inclusione e sottoperformato del 36,1% nei 24 mesi successivi.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Su dati storici (studio del 2002) le reazioni a inclusioni ed esclusioni da DAX e MDAX sono forti il giorno dell'annuncio e appaiono persistenti, risultato non coerente con la sola pressione di prezzo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "I replicanti del DAX negoziano prevalentemente alla chiusura del giorno di implementazione per minimizzare il tracking error.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Nei terzi venerdì trimestrali con modifiche al DAX la volatilità della finestra di chiusura del GER40 è più alta che in quelli senza modifiche.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -58,11 +138,66 @@
     "notes": "Lo studio del 2002 riflette regole dell'indice superate; quello del 2025 riguarda performance di lungo periodo dei singoli titoli. Nessuna fonte letta quantifica il patrimonio che replica il DAX né documenta un effetto sul prezzo dell'indice nel giorno di implementazione. Le soglie attuali vanno verificate sulle versioni storiche della guida per gli anni passati del backtest."
   },
   "sources": [
-    {"ref": "S1", "url": "https://www.stoxx.com/documents/stoxxnet/Documents/News/2026/August/DAX_Equity_Index_Methodology_Guide_20260819.pdf", "publisher": "STOXX Ltd. (gruppo Deutsche Börse)", "title": "DAX Equity Index Methodology Guide", "published": "August 20, 2026", "version": "Version 12.7.3", "section": "4.2 Selection lists; 4.3 Index review; 5.11 Weighting cap factors; 7.1 DAX, MDAX, SDAX and TecDAX", "excerpt": "this review implementation process (also known as “rebalancing”) is performed quarterly after the close on every third Friday in March, June, September and December, and the changes take effect as of the next trading day.", "relevance": "Fonte primaria in vigore: calendario di revisione, annunci, dati di ponderazione, soglie Fast/Regular Entry ed Exit, criterio EBITDA e limiti di peso.", "role": "supporting"},
-    {"ref": "S2", "url": "https://www.stoxx.com/document/News/2026/December/STOXX_Components_Changes_DAX_Blue_Chip_Indices_20261203.pdf", "publisher": "STOXX Ltd.", "title": "STOXX Changes composition of DAX Blue Chip Indices effective on December 21, 2026", "published": "December 03, 2026", "version": "", "section": "", "excerpt": "STOXX Ltd. today announced the new composition of DAX Blue Chip Indices as part of the regular review effective on December 21, 2026", "relevance": "Esempio concreto del calendario 2026 e prova che una revisione può non modificare il DAX (variazioni solo per MDAX, SDAX e indici derivati).", "role": "supporting"},
-    {"ref": "S3", "url": "https://deutsche-boerse.com/dbg-en/media/news-stories/explainers/financial-market-know-how/explainer-dax", "publisher": "Deutsche Börse Group", "title": "DAX – Benchmark and Barometer for the German Economy (explainer)", "published": "", "version": "", "section": "The rules", "excerpt": "the indices are rebalanced on the Monday following the third Friday in March, June, September and December, as the DAX futures expire on those particular Fridays.", "relevance": "Spiega il legame fra data di implementazione e scadenza dei futures, conferma soglie e limite del 15% e descrive l'uso del DAX come sottostante di ETF e derivati.", "role": "supporting"},
-    {"ref": "S4", "url": "https://ideas.repec.org/p/dar/wpaper/156063.html", "publisher": "Demir Bektić, Asad Khan, Lukas Körber – TU Darmstadt (RePEc)", "title": "Passive investing, active decisions: The DAX index inclusion effect", "published": "2025", "version": "Working paper (pubblicato su Review of Financial Economics, DOI 10.1002/rfe.70001)", "section": "Abstract", "excerpt": "newly included stocks between 2010 and 2023 outperformed the DAX 40 by an average of 33.2% during the 12 months before inclusion but underperformed an average of 36.1% over the subsequent 24 months", "relevance": "Evidenza recente sulle dinamiche di lungo periodo dei titoli inclusi nel DAX; non riguarda il giorno di implementazione né il prezzo dell'indice.", "role": "context"},
-    {"ref": "S5", "url": "https://www.fbv.kit.edu/symposium/8th/8thabstracts/kade.htm", "publisher": "Christoph Kaserer, C. Deininger – Symposium on Finance, Banking, and Insurance, Universität Karlsruhe", "title": "Stock Price Effects Associated with Index Replacements in Germany (abstract)", "published": "December 2002", "version": "", "section": "Abstract", "excerpt": "This evidence does not fit into the price pressure hypothesis.", "relevance": "Evidenza storica su DAX e MDAX: reazioni forti all'annuncio e persistenti, che ridimensionano l'idea di una pressione di prezzo temporanea nel giorno di implementazione.", "role": "contrary"}
+    {
+      "ref": "S1",
+      "url": "https://www.stoxx.com/documents/stoxxnet/Documents/News/2026/August/DAX_Equity_Index_Methodology_Guide_20260819.pdf",
+      "publisher": "STOXX Ltd. (gruppo Deutsche Börse)",
+      "title": "DAX Equity Index Methodology Guide",
+      "published": "August 20, 2026",
+      "version": "Version 12.7.3",
+      "section": "4.2 Selection lists; 4.3 Index review; 5.11 Weighting cap factors; 7.1 DAX, MDAX, SDAX and TecDAX",
+      "excerpt": "this review implementation process (also known as “rebalancing”) is performed quarterly after the close on every third Friday in March, June, September and December, and the changes take effect as of the next trading day.",
+      "relevance": "Fonte primaria in vigore: calendario di revisione, annunci, dati di ponderazione, soglie Fast/Regular Entry ed Exit, criterio EBITDA e limiti di peso.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.stoxx.com/document/News/2026/December/STOXX_Components_Changes_DAX_Blue_Chip_Indices_20261203.pdf",
+      "publisher": "STOXX Ltd.",
+      "title": "STOXX Changes composition of DAX Blue Chip Indices effective on December 21, 2026",
+      "published": "December 03, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "STOXX Ltd. today announced the new composition of DAX Blue Chip Indices as part of the regular review effective on December 21, 2026",
+      "relevance": "Esempio concreto del calendario 2026 e prova che una revisione può non modificare il DAX (variazioni solo per MDAX, SDAX e indici derivati).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://deutsche-boerse.com/dbg-en/media/news-stories/explainers/financial-market-know-how/explainer-dax",
+      "publisher": "Deutsche Börse Group",
+      "title": "DAX – Benchmark and Barometer for the German Economy (explainer)",
+      "published": "",
+      "version": "",
+      "section": "The rules",
+      "excerpt": "the indices are rebalanced on the Monday following the third Friday in March, June, September and December, as the DAX futures expire on those particular Fridays.",
+      "relevance": "Spiega il legame fra data di implementazione e scadenza dei futures, conferma soglie e limite del 15% e descrive l'uso del DAX come sottostante di ETF e derivati.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://ideas.repec.org/p/dar/wpaper/156063.html",
+      "publisher": "Demir Bektić, Asad Khan, Lukas Körber – TU Darmstadt (RePEc)",
+      "title": "Passive investing, active decisions: The DAX index inclusion effect",
+      "published": "2025",
+      "version": "Working paper (pubblicato su Review of Financial Economics, DOI 10.1002/rfe.70001)",
+      "section": "Abstract",
+      "excerpt": "newly included stocks between 2010 and 2023 outperformed the DAX 40 by an average of 33.2% during the 12 months before inclusion but underperformed an average of 36.1% over the subsequent 24 months",
+      "relevance": "Evidenza recente sulle dinamiche di lungo periodo dei titoli inclusi nel DAX; non riguarda il giorno di implementazione né il prezzo dell'indice.",
+      "role": "context"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.fbv.kit.edu/symposium/8th/8thabstracts/kade.htm",
+      "publisher": "Christoph Kaserer, C. Deininger – Symposium on Finance, Banking, and Insurance, Universität Karlsruhe",
+      "title": "Stock Price Effects Associated with Index Replacements in Germany (abstract)",
+      "published": "December 2002",
+      "version": "",
+      "section": "Abstract",
+      "excerpt": "This evidence does not fit into the price pressure hypothesis.",
+      "relevance": "Evidenza storica su DAX e MDAX: reazioni forti all'annuncio e persistenti, che ridimensionano l'idea di una pressione di prezzo temporanea nel giorno di implementazione.",
+      "role": "contrary"
+    }
   ],
   "hypotheses": [
     {
@@ -71,47 +206,142 @@
       "description": "Nei terzi venerdì di marzo, giugno, settembre e dicembre (implementazione della revisione DAX e scadenza trimestrale dei futures) la volatilità realizzata del GER40 nella finestra 17:15–17:45 CET, attorno alla chiusura di Xetra, è più alta che nei terzi venerdì degli altri mesi.",
       "rationale": "Nei venerdì trimestrali si sommano l'implementazione della revisione DAX [S1], la scadenza dei futures [S3] e revisioni di altri indici; i terzi venerdì degli altri mesi condividono la struttura di fine settimana e le scadenze mensili ma non la revisione. Il test misura l'impronta dell'evento composito, non del solo DAX; serve come base per H2.",
       "activation_conditions": "Terzo venerdì di marzo, giugno, settembre e dicembre, o seduta precedente se il venerdì non è di borsa.",
-      "independent_variables": ["Dummy terzo venerdì trimestrale", "Mese dell'evento"],
+      "independent_variables": [
+        "Dummy terzo venerdì trimestrale",
+        "Mese dell'evento"
+      ],
       "dependent_variable": "Volatilità realizzata M1 del GER40 fra 17:15 e 17:45 CET, divisa per la mediana della stessa misura nei terzi venerdì mensili dello stesso anno",
       "market": "GER40 (CFD sul DAX)",
       "time_window": "17:15–17:45 CET del giorno di implementazione (verificare gli orari dell'asta di chiusura Xetra e l'ora server del broker)",
       "expected_effect": "Rapporto evento/controllo maggiore di 1; nessuna direzione attesa.",
       "null_hypothesis": "La volatilità della finestra di chiusura del GER40 nei terzi venerdì trimestrali ha la stessa distribuzione di quella dei terzi venerdì degli altri mesi.",
       "control_group": "Terzi venerdì di gennaio, febbraio, aprile, maggio, luglio, agosto, ottobre e novembre con sessione completa.",
-      "confounders": ["Scadenza trimestrale di futures e opzioni sul DAX", "Revisioni trimestrali di altri indici con la stessa data di efficacia (es. indici STOXX)", "Scadenze e ribilanciamenti statunitensi nello stesso giorno", "Notizie macro e decisioni BCE nella stessa settimana", "Liquidità ridotta prima delle festività di dicembre"],
-      "invalidation": ["Rapporto non superiore a 1 in un test di permutazione", "Effetto presente con la stessa forza nei terzi venerdì mensili più vicini", "Effetto dovuto a pochi anni anomali"],
+      "confounders": [
+        "Scadenza trimestrale di futures e opzioni sul DAX",
+        "Revisioni trimestrali di altri indici con la stessa data di efficacia (es. indici STOXX)",
+        "Scadenze e ribilanciamenti statunitensi nello stesso giorno",
+        "Notizie macro e decisioni BCE nella stessa settimana",
+        "Liquidità ridotta prima delle festività di dicembre"
+      ],
+      "invalidation": [
+        "Rapporto non superiore a 1 in un test di permutazione",
+        "Effetto presente con la stessa forza nei terzi venerdì mensili più vicini",
+        "Effetto dovuto a pochi anni anomali"
+      ],
       "test_plan": {
-        "instruments": ["GER40"],
+        "instruments": [
+          "GER40"
+        ],
         "timeframe": "M1",
-        "datasets": ["Storico M1 del broker MT5 per GER40", "Calendario di negoziazione Xetra", "Calendario delle revisioni dalla guida STOXX"],
-        "conditions": ["Solo sedute complete", "Orari CET convertiti nell'ora server del broker", "Esclusione delle finestre con barre mancanti"],
+        "datasets": [
+          "Storico M1 del broker MT5 per GER40",
+          "Calendario di negoziazione Xetra",
+          "Calendario delle revisioni dalla guida STOXX"
+        ],
+        "conditions": [
+          "Solo sedute complete",
+          "Orari CET convertiti nell'ora server del broker",
+          "Esclusione delle finestre con barre mancanti"
+        ],
         "horizon": "Tutto lo storico M1 disponibile, con analisi separata per i periodi con regole dell'indice diverse",
-        "metrics": ["Volatilità realizzata 17:15–17:45 CET", "Rapporto evento/controllo", "Escursione in multipli dello spread", "p-value da test di permutazione"],
+        "metrics": [
+          "Volatilità realizzata 17:15–17:45 CET",
+          "Rapporto evento/controllo",
+          "Escursione in multipli dello spread",
+          "p-value da test di permutazione"
+        ],
         "sample_size": "Quattro eventi l'anno contro otto controlli: con cinque anni di M1 circa 20 eventi e 40 controlli.",
         "baseline_comparison": "Distribuzione della stessa misura nei terzi venerdì mensili e negli altri venerdì.",
-        "robustness": ["Finestre 17:25–17:40 e 17:00–17:30 CET", "Esclusione di dicembre", "Secondo broker", "Misure robuste (escursione, mediana)"],
-        "bias_controls": ["Eventi datati con la regola del terzo venerdì, non con i prezzi", "Finestra fissata prima del test", "Correzione per test multipli se si provano più finestre"],
+        "robustness": [
+          "Finestre 17:25–17:40 e 17:00–17:30 CET",
+          "Esclusione di dicembre",
+          "Secondo broker",
+          "Misure robuste (escursione, mediana)"
+        ],
+        "bias_controls": [
+          "Eventi datati con la regola del terzo venerdì, non con i prezzi",
+          "Finestra fissata prima del test",
+          "Correzione per test multipli se si provano più finestre"
+        ],
         "costs_impact": "Ipotesi sulla volatilità, non segnale operativo. Attorno alla chiusura di Xetra gli spread del GER40 possono allargarsi; le escursioni vanno confrontate con lo spread effettivo. Swap irrilevanti intraday."
       },
       "spacequant_spec": {
-        "markets": ["GER40"],
+        "markets": [
+          "GER40"
+        ],
         "variables": [
-          {"name": "quarterly_third_friday", "role": "independent", "definition": "1 nel terzo venerdì di marzo, giugno, settembre e dicembre (o seduta precedente se festivo), 0 nei terzi venerdì degli altri mesi"},
-          {"name": "rv_close_ger40", "role": "dependent", "definition": "Volatilità realizzata M1 del GER40 fra 17:15 e 17:45 CET"},
-          {"name": "rv_prev_monthly", "role": "control", "definition": "Mediana della stessa misura nei terzi venerdì mensili dei 12 mesi precedenti"},
-          {"name": "full_session", "role": "filter", "definition": "1 se la seduta Xetra è completa"}
+          {
+            "name": "quarterly_third_friday",
+            "role": "independent",
+            "definition": "1 nel terzo venerdì di marzo, giugno, settembre e dicembre (o seduta precedente se festivo), 0 nei terzi venerdì degli altri mesi"
+          },
+          {
+            "name": "rv_close_ger40",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 del GER40 fra 17:15 e 17:45 CET"
+          },
+          {
+            "name": "rv_prev_monthly",
+            "role": "control",
+            "definition": "Mediana della stessa misura nei terzi venerdì mensili dei 12 mesi precedenti"
+          },
+          {
+            "name": "full_session",
+            "role": "filter",
+            "definition": "1 se la seduta Xetra è completa"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Seduta Xetra completa", "Nessuna barra mancante nella finestra"],
+        "conditions": [
+          "Seduta Xetra completa",
+          "Nessuna barra mancante nella finestra"
+        ],
         "events": [
-          {"name": "Implementazione revisione DAX", "rule": "Terzo venerdì di marzo, giugno, settembre e dicembre; se non è giorno di borsa, la seduta precedente. Finestra 17:15–17:45 CET."},
-          {"name": "Terzo venerdì mensile (controllo)", "rule": "Terzo venerdì dei mesi senza revisione (gennaio, febbraio, aprile, maggio, luglio, agosto, ottobre, novembre). Stessa finestra."}
+          {
+            "name": "Implementazione revisione DAX",
+            "rule": "Terzo venerdì di marzo, giugno, settembre e dicembre; se non è giorno di borsa, la seduta precedente. Finestra 17:15–17:45 CET."
+          },
+          {
+            "name": "Terzo venerdì mensile (controllo)",
+            "rule": "Terzo venerdì dei mesi senza revisione (gennaio, febbraio, aprile, maggio, luglio, agosto, ottobre, novembre). Stessa finestra."
+          }
         ],
         "horizon": "Tutto lo storico M1 disponibile",
-        "control_groups": ["Terzi venerdì mensili", "Altri venerdì con seduta completa"],
-        "datasets": ["MT5 M1 GER40", "Calendario Xetra", "Guida metodologica STOXX"],
+        "control_groups": [
+          "Terzi venerdì mensili",
+          "Altri venerdì con seduta completa"
+        ],
+        "datasets": [
+          "MT5 M1 GER40",
+          "Calendario Xetra",
+          "Guida metodologica STOXX"
+        ],
         "expected_behavior": "Volatilità di chiusura più alta nei terzi venerdì trimestrali; effetto attribuibile all'evento composito, non al solo DAX.",
-        "metrics": ["Rapporto RV evento/controllo", "p-value di permutazione", "Escursione in multipli dello spread"]
+        "metrics": [
+          "Rapporto RV evento/controllo",
+          "p-value di permutazione",
+          "Escursione in multipli dello spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date di implementazione della revisione DAX (terzi venerdì trimestrali)",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendario Xetra",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     },
     {
@@ -120,75 +350,252 @@
       "description": "Fra i terzi venerdì trimestrali, quelli in cui la revisione modifica la composizione del DAX mostrano una volatilità realizzata del GER40 nella finestra di chiusura più alta di quelli in cui il DAX non cambia (come nella revisione di dicembre 2026).",
       "rationale": "Scadenze dei derivati e revisioni di altri indici sono presenti in tutti i venerdì trimestrali, mentre l'ingresso o l'uscita di un costituente del DAX aggiunge flussi specifici dei replicanti [S1]. Il confronto interno ai venerdì trimestrali isola meglio il contributo del DAX. Le modifiche sono annunciate circa due settimane prima [S1], quindi la classificazione degli eventi è nota in anticipo.",
       "activation_conditions": "Venerdì trimestrali di implementazione; evento classificato come con modifica se l'annuncio STOXX del terzo giorno di borsa del mese include almeno un'aggiunta o una cancellazione nel DAX.",
-      "independent_variables": ["Dummy modifica della composizione del DAX annunciata", "Tipo di regola applicata (Fast o Regular)", "Peso stimato dei titoli in entrata e in uscita alla data di annuncio"],
+      "independent_variables": [
+        "Dummy modifica della composizione del DAX annunciata",
+        "Tipo di regola applicata (Fast o Regular)",
+        "Peso stimato dei titoli in entrata e in uscita alla data di annuncio"
+      ],
       "dependent_variable": "Volatilità realizzata M1 del GER40 fra 17:15 e 17:45 CET del giorno di implementazione",
       "market": "GER40",
       "time_window": "17:15–17:45 CET del terzo venerdì trimestrale",
       "expected_effect": "Volatilità più alta negli eventi con modifiche al DAX; effetto atteso piccolo perché entrate e uscite riguardano di solito titoli di peso ridotto (inferenza).",
       "null_hypothesis": "La volatilità della finestra di chiusura del GER40 non differisce fra venerdì trimestrali con e senza modifiche alla composizione del DAX.",
       "control_group": "Venerdì trimestrali in cui la revisione annunciata non modifica il DAX.",
-      "confounders": ["Diversa dimensione delle scadenze dei derivati fra trimestri", "Modifiche di peso dovute al limite del 15% anche senza cambi di composizione", "Revisioni di altri indici con titoli tedeschi nello stesso giorno", "Notizie societarie sui titoli coinvolti"],
-      "invalidation": ["Nessuna differenza fra eventi con e senza modifiche", "Differenza spiegata dalla dimensione delle scadenze o da un solo evento", "Effetto di segno opposto a quello atteso"],
+      "confounders": [
+        "Diversa dimensione delle scadenze dei derivati fra trimestri",
+        "Modifiche di peso dovute al limite del 15% anche senza cambi di composizione",
+        "Revisioni di altri indici con titoli tedeschi nello stesso giorno",
+        "Notizie societarie sui titoli coinvolti"
+      ],
+      "invalidation": [
+        "Nessuna differenza fra eventi con e senza modifiche",
+        "Differenza spiegata dalla dimensione delle scadenze o da un solo evento",
+        "Effetto di segno opposto a quello atteso"
+      ],
       "test_plan": {
-        "instruments": ["GER40"],
+        "instruments": [
+          "GER40"
+        ],
         "timeframe": "M1",
-        "datasets": ["Storico M1 del broker MT5 per GER40", "Annunci di revisione STOXX (aggiunte e cancellazioni)", "Liste di selezione mensili STOXX per i ranghi"],
-        "conditions": ["Classificazione degli eventi basata solo sull'annuncio del terzo giorno di borsa del mese di revisione", "Stessa finestra oraria per tutti gli eventi", "Esclusione delle sedute ridotte"],
+        "datasets": [
+          "Storico M1 del broker MT5 per GER40",
+          "Annunci di revisione STOXX (aggiunte e cancellazioni)",
+          "Liste di selezione mensili STOXX per i ranghi"
+        ],
+        "conditions": [
+          "Classificazione degli eventi basata solo sull'annuncio del terzo giorno di borsa del mese di revisione",
+          "Stessa finestra oraria per tutti gli eventi",
+          "Esclusione delle sedute ridotte"
+        ],
         "horizon": "Tutto lo storico M1 disponibile; regole storiche da verificare sulle versioni precedenti della guida",
-        "metrics": ["Differenza di volatilità con e senza modifiche", "Intervallo bootstrap della differenza", "Escursione in multipli dello spread"],
+        "metrics": [
+          "Differenza di volatilità con e senza modifiche",
+          "Intervallo bootstrap della differenza",
+          "Escursione in multipli dello spread"
+        ],
         "sample_size": "Quattro venerdì trimestrali l'anno, solo una parte con modifiche al DAX: su storici M1 tipici pochi eventi per gruppo. Test esplorativo a bassa potenza.",
         "baseline_comparison": "Venerdì trimestrali senza modifiche al DAX e terzi venerdì mensili (H1).",
-        "robustness": ["Esclusione degli eventi con aggiustamenti di cap rilevanti", "Uso del peso dei titoli coinvolti invece della dummy", "Secondo broker"],
-        "bias_controls": ["Classificazione degli eventi con informazioni disponibili all'annuncio", "Nessuna esclusione di eventi in base ai risultati", "Specificazione fissata prima del test"],
+        "robustness": [
+          "Esclusione degli eventi con aggiustamenti di cap rilevanti",
+          "Uso del peso dei titoli coinvolti invece della dummy",
+          "Secondo broker"
+        ],
+        "bias_controls": [
+          "Classificazione degli eventi con informazioni disponibili all'annuncio",
+          "Nessuna esclusione di eventi in base ai risultati",
+          "Specificazione fissata prima del test"
+        ],
         "costs_impact": "Ipotesi sulla volatilità, non segnale operativo; le differenze vanno lette rispetto allo spread del GER40 nella finestra di chiusura. Swap irrilevanti intraday."
       },
       "spacequant_spec": {
-        "markets": ["GER40"],
+        "markets": [
+          "GER40"
+        ],
         "variables": [
-          {"name": "dax_change", "role": "independent", "definition": "1 se l'annuncio STOXX della revisione include almeno un'aggiunta o una cancellazione nel DAX, 0 altrimenti"},
-          {"name": "rule_type", "role": "control", "definition": "Fast (giugno e dicembre) o Regular più Fast (marzo e settembre)"},
-          {"name": "rv_close_ger40", "role": "dependent", "definition": "Volatilità realizzata M1 del GER40 fra 17:15 e 17:45 CET del giorno di implementazione"},
-          {"name": "full_session", "role": "filter", "definition": "1 se la seduta Xetra è completa"}
+          {
+            "name": "dax_change",
+            "role": "independent",
+            "definition": "1 se l'annuncio STOXX della revisione include almeno un'aggiunta o una cancellazione nel DAX, 0 altrimenti"
+          },
+          {
+            "name": "rule_type",
+            "role": "control",
+            "definition": "Fast (giugno e dicembre) o Regular più Fast (marzo e settembre)"
+          },
+          {
+            "name": "rv_close_ger40",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 del GER40 fra 17:15 e 17:45 CET del giorno di implementazione"
+          },
+          {
+            "name": "full_session",
+            "role": "filter",
+            "definition": "1 se la seduta Xetra è completa"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Solo terzi venerdì trimestrali", "Classificazione nota alla data di annuncio"],
+        "conditions": [
+          "Solo terzi venerdì trimestrali",
+          "Classificazione nota alla data di annuncio"
+        ],
         "events": [
-          {"name": "Implementazione revisione DAX con modifiche", "rule": "Terzo venerdì di marzo, giugno, settembre o dicembre (o seduta precedente se festivo) quando l'annuncio STOXX dopo le 22:00 CET del terzo giorno di borsa del mese include modifiche al DAX."},
-          {"name": "Implementazione revisione DAX senza modifiche", "rule": "Terzo venerdì trimestrale quando l'annuncio non modifica il DAX (esempio: revisione annunciata il 3 dicembre 2026)."}
+          {
+            "name": "Implementazione revisione DAX con modifiche",
+            "rule": "Terzo venerdì di marzo, giugno, settembre o dicembre (o seduta precedente se festivo) quando l'annuncio STOXX dopo le 22:00 CET del terzo giorno di borsa del mese include modifiche al DAX."
+          },
+          {
+            "name": "Implementazione revisione DAX senza modifiche",
+            "rule": "Terzo venerdì trimestrale quando l'annuncio non modifica il DAX (esempio: revisione annunciata il 3 dicembre 2026)."
+          }
         ],
         "horizon": "Tutto lo storico M1 disponibile",
-        "control_groups": ["Venerdì trimestrali senza modifiche al DAX"],
-        "datasets": ["MT5 M1 GER40", "Annunci di revisione STOXX"],
+        "control_groups": [
+          "Venerdì trimestrali senza modifiche al DAX"
+        ],
+        "datasets": [
+          "MT5 M1 GER40",
+          "Annunci di revisione STOXX"
+        ],
         "expected_behavior": "Volatilità di chiusura un po' più alta negli eventi con modifiche al DAX; nessuna direzione attesa.",
-        "metrics": ["Differenza di RV", "Intervallo bootstrap", "Escursione in multipli dello spread"]
+        "metrics": [
+          "Differenza di RV",
+          "Intervallo bootstrap",
+          "Escursione in multipli dello spread"
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Date di implementazione della revisione DAX (terzi venerdì trimestrali)",
+              "kind": "calendar",
+              "source": "Regola di calendario + calendario Xetra",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Esito della revisione DAX (aggiunte o cancellazioni)",
+              "kind": "free",
+              "source": "Comunicato STOXX",
+              "timing": "qualche giorno prima dell’implementazione",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi M1 del GER40", "sources": "Storico del broker MT5; fornitori alternativi di dati intraday da valutare", "cost": "mixed", "granularity": "M1", "history_depth": "Variabile per broker, spesso pochi anni", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Il CFD può seguire il future o l'indice cash; dopo la chiusura di Xetra le quotazioni riflettono di norma il future."},
-      {"data": "Calendario delle revisioni e annunci di modifiche al DAX", "sources": "Guida metodologica e annunci di revisione pubblicati da STOXX", "cost": "free", "granularity": "Date degli eventi e liste di aggiunte/cancellazioni", "history_depth": "Annunci pluriennali sul sito STOXX", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Le regole sono cambiate nel tempo: per gli anni passati usare la versione della guida allora in vigore."},
-      {"data": "Liste di selezione mensili con ranghi e capitalizzazione flottante", "sources": "Pubblicazioni STOXX (in parte pubbliche) e fornitori di dati a pagamento", "cost": "mixed", "granularity": "Mensile per titolo", "history_depth": "Variabile", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Servono per stimare in anticipo i candidati e i pesi coinvolti."},
-      {"data": "Volumi dell'asta di chiusura Xetra e open interest dei derivati in scadenza", "sources": "Statistiche di Deutsche Börse ed Eurex, in parte pubbliche; storici dettagliati a pagamento", "cost": "mixed", "granularity": "Giornaliera", "history_depth": "Variabile", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Necessari per controllare il confondente della scadenza trimestrale."}
+      {
+        "data": "Prezzi M1 del GER40",
+        "sources": "Storico del broker MT5; fornitori alternativi di dati intraday da valutare",
+        "cost": "mixed",
+        "granularity": "M1",
+        "history_depth": "Variabile per broker, spesso pochi anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il CFD può seguire il future o l'indice cash; dopo la chiusura di Xetra le quotazioni riflettono di norma il future."
+      },
+      {
+        "data": "Calendario delle revisioni e annunci di modifiche al DAX",
+        "sources": "Guida metodologica e annunci di revisione pubblicati da STOXX",
+        "cost": "free",
+        "granularity": "Date degli eventi e liste di aggiunte/cancellazioni",
+        "history_depth": "Annunci pluriennali sul sito STOXX",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le regole sono cambiate nel tempo: per gli anni passati usare la versione della guida allora in vigore."
+      },
+      {
+        "data": "Liste di selezione mensili con ranghi e capitalizzazione flottante",
+        "sources": "Pubblicazioni STOXX (in parte pubbliche) e fornitori di dati a pagamento",
+        "cost": "mixed",
+        "granularity": "Mensile per titolo",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Servono per stimare in anticipo i candidati e i pesi coinvolti."
+      },
+      {
+        "data": "Volumi dell'asta di chiusura Xetra e open interest dei derivati in scadenza",
+        "sources": "Statistiche di Deutsche Börse ed Eurex, in parte pubbliche; storici dettagliati a pagamento",
+        "cost": "mixed",
+        "granularity": "Giornaliera",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Necessari per controllare il confondente della scadenza trimestrale."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["Su dati storici le reazioni sono concentrate all'annuncio e persistenti, non coerenti con una pressione temporanea nel giorno di implementazione [S5].", "L'effetto documentato di recente riguarda performance di lungo periodo dei titoli inclusi, non il prezzo dell'indice [S4]."],
-    "data_limits": ["Poche revisioni con modifiche effettive al DAX.", "Storico M1 dei broker limitato.", "Patrimonio dei replicanti non documentato."],
-    "assumptions": ["Che i replicanti eseguano prevalentemente nell'asta di chiusura di Xetra del giorno di implementazione.", "Che il CFD GER40 rifletta la formazione del prezzo di chiusura."],
-    "competing_mechanisms": ["Scadenza trimestrale di futures e opzioni sul DAX", "Revisioni di altri indici (STOXX, MSCI, FTSE) con titoli tedeschi", "Flussi di fine trimestre", "Regolazioni del limite di peso del 15%"],
+    "contrary_evidence": [
+      "Su dati storici le reazioni sono concentrate all'annuncio e persistenti, non coerenti con una pressione temporanea nel giorno di implementazione [S5].",
+      "L'effetto documentato di recente riguarda performance di lungo periodo dei titoli inclusi, non il prezzo dell'indice [S4]."
+    ],
+    "data_limits": [
+      "Poche revisioni con modifiche effettive al DAX.",
+      "Storico M1 dei broker limitato.",
+      "Patrimonio dei replicanti non documentato."
+    ],
+    "assumptions": [
+      "Che i replicanti eseguano prevalentemente nell'asta di chiusura di Xetra del giorno di implementazione.",
+      "Che il CFD GER40 rifletta la formazione del prezzo di chiusura."
+    ],
+    "competing_mechanisms": [
+      "Scadenza trimestrale di futures e opzioni sul DAX",
+      "Revisioni di altri indici (STOXX, MSCI, FTSE) con titoli tedeschi",
+      "Flussi di fine trimestre",
+      "Regolazioni del limite di peso del 15%"
+    ],
     "decay_risk": "Annunci con due settimane di anticipo e liquidità concentrata nell'asta di chiusura favoriscono un assorbimento efficiente; le entrate e uscite riguardano in genere titoli di peso ridotto, quindi l'impronta sull'indice può essere trascurabile.",
-    "backtest_useless_if": ["Lo storico M1 non copre almeno alcune revisioni con modifiche al DAX", "Le finestre non vengono allineate correttamente all'orario della chiusura Xetra nell'ora server del broker", "Gli eventi vengono classificati usando informazioni successive all'annuncio"]
+    "backtest_useless_if": [
+      "Lo storico M1 non copre almeno alcune revisioni con modifiche al DAX",
+      "Le finestre non vengono allineate correttamente all'orario della chiusura Xetra nell'ora server del broker",
+      "Gli eventi vengono classificati usando informazioni successive all'annuncio"
+    ]
   },
   "scores": {
-    "obligation": {"score": 7, "rationale": "Regole e calendario sono fissati dalla guida STOXX [S1]; l'esecuzione in chiusura dei replicanti è un incentivo di mandato, non un obbligo normativo documentato."},
-    "recurrence": {"score": 7, "rationale": "Revisione ogni trimestre, ma non tutte modificano il DAX (es. dicembre 2026) [S2]."},
-    "economic_relevance": {"score": 4, "rationale": "Il DAX è sottostante di molti ETF e derivati [S3], ma il patrimonio replicante non è documentato e le modifiche riguardano di solito titoli di peso ridotto."},
-    "timing_predictability": {"score": 9, "rationale": "Date deterministiche: annuncio il terzo giorno di borsa, dati di ponderazione il secondo venerdì, implementazione il terzo venerdì [S1]."},
-    "direction_predictability": {"score": 2, "rationale": "Riallocazione in gran parte autofinanziata e sovrapposta alla scadenza dei derivati; le evidenze sui titoli sono discordi [S4][S5]."},
-    "evidence_quality": {"score": 5, "rationale": "Regole documentate da fonti primarie aggiornate; evidenze accademiche limitate (abstract, uno studio datato e uno di lungo periodo)."},
-    "data_availability": {"score": 7, "rationale": "GER40 è molto diffuso su MT5 e annunci e calendario sono pubblici; storico M1 limitato e dati d'asta a pagamento."},
-    "automatability": {"score": 7, "rationale": "Regola di calendario semplice; la classificazione con o senza modifiche richiede la lettura degli annunci STOXX."}
+    "obligation": {
+      "score": 7,
+      "rationale": "Regole e calendario sono fissati dalla guida STOXX [S1]; l'esecuzione in chiusura dei replicanti è un incentivo di mandato, non un obbligo normativo documentato."
+    },
+    "recurrence": {
+      "score": 7,
+      "rationale": "Revisione ogni trimestre, ma non tutte modificano il DAX (es. dicembre 2026) [S2]."
+    },
+    "economic_relevance": {
+      "score": 4,
+      "rationale": "Il DAX è sottostante di molti ETF e derivati [S3], ma il patrimonio replicante non è documentato e le modifiche riguardano di solito titoli di peso ridotto."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Date deterministiche: annuncio il terzo giorno di borsa, dati di ponderazione il secondo venerdì, implementazione il terzo venerdì [S1]."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "Riallocazione in gran parte autofinanziata e sovrapposta alla scadenza dei derivati; le evidenze sui titoli sono discordi [S4][S5]."
+    },
+    "evidence_quality": {
+      "score": 5,
+      "rationale": "Regole documentate da fonti primarie aggiornate; evidenze accademiche limitate (abstract, uno studio datato e uno di lungo periodo)."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "GER40 è molto diffuso su MT5 e annunci e calendario sono pubblici; storico M1 limitato e dati d'asta a pagamento."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Regola di calendario semplice; la classificazione con o senza modifiche richiede la lettura degli annunci STOXX."
+    }
   },
   "scientific_status": "documented"
 }

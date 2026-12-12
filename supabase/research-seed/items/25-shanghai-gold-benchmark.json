@@ -1,0 +1,882 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo distinto dalle aste LBMA di Londra (ricerca 18): asta in yuan della Shanghai Gold Exchange su lingotti da 1 kg alle 10:15 e 15:00 di Pechino, con obbligo dei Fixing Members di assorbire lo squilibrio, e premio Shanghai-Londra legato ai controlli sulle importazioni; i collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Shanghai Gold Benchmark Price: le aste in yuan delle 10:15 e delle 15:00 di Pechino, il premio Shanghai-Londra e l'oro nella sessione asiatica",
+  "subtitle": "Come funziona l'asta SHAU della Shanghai Gold Exchange, perché l'oro in Cina costa spesso più che a Londra e cosa si sa, poco, del suo effetto su XAUUSD nelle ore asiatiche",
+  "summary": "La Shanghai Gold Exchange fissa in ogni giorno di contrattazione lo Shanghai Gold Benchmark Price in yuan per grammo con due aste a round che iniziano alle 10:15 e alle 15:00 ora di Pechino (02:15 e 07:00 UTC), nelle quali i Fixing Members devono assorbire lo squilibrio residuo. Il meccanismo è documentato da fonti primarie, mentre l'effetto sul prezzo internazionale dell'oro è poco studiato: le evidenze lette indicano una price discovery guidata da New York e Londra e un legame positivo ma modesto tra premio di Shanghai e prezzi successivi.",
+  "executive_summary": "Secondo le regole della Shanghai Gold Exchange (SGE) sul benchmark price trading (versione inglese emendata a novembre 2019, l'ultima trovata), il contratto SHAU (lingotti da 1 kg con purezza 999,9, prezzo in yuan per grammo, consegna fisica a T+2) si negozia in una sessione mattutina e in una pomeridiana. I prezzi di riferimento si inseriscono dalle 10:09 alle 10:14 e dalle 14:55 alle 14:59; la fissazione inizia alle 10:15 e alle 15:00 ora di Pechino. Pechino non ha ora legale, quindi le aste cadono sempre alle 02:15 e alle 07:00 UTC (a Londra 02:15 e 07:00 d'inverno, 03:15 e 08:00 d'estate). Il primo round dura 60 secondi più 10 di integrazione, i successivi 30 più 10; l'asta si chiude quando la differenza tra quantità in acquisto e in vendita è entro 400 kg e lo squilibrio residuo è diviso in parti uguali tra i Fixing Members. Il prezzo pomeridiano è il prezzo di regolamento di tutte le posizioni SHAU del giorno. Al lancio, nell'aprile 2016, l'asta pomeridiana era alle 14:15: alcuni siti di dati riportano ancora quell'orario. Nel 2025 SHAU ha scambiato 639,55 tonnellate, una piccola parte delle 62.900 tonnellate di oro scambiate in totale sulla SGE.\n\nIl benchmark conta perché è il prezzo dell'oro fisico in Cina. Il World Gold Council misura il premio di Shanghai come differenza tra il prezzo SHAU pomeridiano convertito in dollari e il LBMA Gold Price del mattino; secondo il WGC il premio è normalmente tra 5 e 15 dollari l'oncia, dipende dalla scarsità di oro dovuta ai controlli sulle importazioni e ai costi di importazione, e a settembre 2023 ha toccato il record di 121 dollari. Nell'aggiornamento di novembre 2026 il WGC collega l'aumento delle importazioni al premio locale in crescita e riporta 94 tonnellate di ritiri dalla SGE a ottobre e il 24° mese consecutivo di acquisti della banca centrale cinese. Un'analisi pubblicata su Alchemist (dati 2005-2016) trova che il premio ha un effetto positivo, modesto ma statisticamente significativo, sui movimenti successivi del prezzo internazionale.\n\nSull'effetto nelle ore asiatiche le evidenze sono deboli o contrarie: uno studio con dati al minuto trova che i futures di New York guidano la price discovery in tutti i fusi orari e che le notizie cinesi hanno un impatto trascurabile; uno studio sul mercato cinese (2012-2013) cita evidenze di un mercato dell'oro cinese poco collegato agli altri; una tesi di laurea magistrale (futures COMEX 2001-2018) documenta un apprezzamento medio dell'oro nelle ore orientali. Non è stato trovato alcuno studio sull'effetto delle aste SHAU su XAUUSD. La ricerca propone tre test su XAUUSD: attività nelle finestre delle aste rispetto ai giorni di chiusura della SGE, rendimento della sessione asiatica con SGE aperta o chiusa, e il premio come variabile di condizione.",
+  "canonical_en": "Shanghai Gold Exchange fixing members, who must submit reference prices and absorb any residual quantity imbalance in equal shares, and SGE members and clients trading physical kilobar gold set the yuan-denominated Shanghai Gold Benchmark Price in two daily auctions starting at 10:15 and 15:00 Beijing time (02:15 and 07:00 UTC), whose afternoon price settles all SHAU positions and anchors the Shanghai-London gold premium.",
+  "keywords": [
+    "Shanghai Gold Benchmark Price",
+    "SHAU",
+    "Shanghai Gold Exchange",
+    "premio Shanghai-Londra",
+    "domanda fisica cinese",
+    "sessione asiatica",
+    "XAUUSD",
+    "price discovery"
+  ],
+  "classification": {
+    "primary_mechanism": "execution_benchmarking",
+    "mechanisms": [
+      "execution_benchmarking",
+      "market_microstructure",
+      "market_structure"
+    ],
+    "participants": [
+      "commercial_banks",
+      "central_banks",
+      "multinational_corporations",
+      "other_institutional"
+    ],
+    "markets": [
+      "precious_metals",
+      "commodities",
+      "forex"
+    ],
+    "constraints": [
+      "regulatory",
+      "contractual",
+      "operational"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Fixing Members della SGE (nel 2016 erano 12 banche commerciali cinesi ed estere secondo il white paper SGE; l'elenco attuale non è stato consultato), Reference Price Members (istituzioni finanziarie o grandi imprese del settore), membri e clienti corporate della SGE che negoziano SHAU e, a monte, la domanda fisica cinese (gioiellieri, investitori in lingotti, ETF, banca centrale) che passa dai ritiri di oro dalla SGE e dalle importazioni.",
+    "obligation_or_incentive": "Obblighi documentati: prima di ogni sessione i Fixing Members e i Reference Price Members devono inserire un prezzo di riferimento; i Fixing Members devono fare da controparte allo squilibrio residuo, diviso in parti uguali, e possono inserire quantità integrative solo per ridurre lo squilibrio senza invertirne il segno. Il prezzo dell'asta pomeridiana è il prezzo di regolamento delle posizioni SHAU di entrambe le sessioni, con consegna fisica a T+2. Incentivo: chi compra o vende oro fisico in yuan ottiene un prezzo unico e trasparente; un premio alto rispetto a Londra rende conveniente importare.",
+    "why_it_exists": "Secondo il white paper SGE del 2016, mancava un prezzo di riferimento per l'oro in yuan, negoziabile e affidabile, che riflettesse domanda e offerta del più grande mercato fisico; il benchmark serve anche a sviluppare derivati e prodotti in yuan. Londra prezza in dollari lingotti da 400 once con purezza minima 995, Shanghai in yuan lingotti da 1 kg con purezza 999,9: per la SGE i due prezzi sono complementari, non in concorrenza.",
+    "activation_conditions": "Ogni giorno di contrattazione della SGE. Nessuna asta nei giorni di chiusura per le festività cinesi; prima di un giorno festivo la SGE non tiene la sessione notturna. L'eventuale effetto sul prezzo internazionale dovrebbe crescere con lo squilibrio d'asta e con l'ampiezza del premio locale.",
+    "timing": "Asta AM: prezzi di riferimento 10:09-10:14, inizio 10:15 ora di Pechino (UTC+8, senza ora legale) = 02:15 UTC, cioè 02:15 a Londra d'inverno e 03:15 d'estate. Asta PM: prezzi di riferimento 14:55-14:59, inizio 15:00 = 07:00 UTC, cioè 07:00 a Londra d'inverno e 08:00 d'estate; cade mezz'ora prima della fine della sessione diurna SGE (9:00-15:30). Primo round di 70 secondi, poi round di 40 secondi fino al bilanciamento: la fine non è fissa. L'ora del server MT5 dipende dal broker: convertire ogni data partendo da UTC.",
+    "exposure_to_adjust": "Acquisti e vendite di oro fisico in yuan (gioiellieri, banche che vendono lingotti ai clienti, produttori), coperture delle banche che operano sia a Shanghai sia a Londra, flussi di importazione regolati dalle quote.",
+    "market_pressure": "Nell'asta: squilibri tra domanda e offerta in yuan, assorbiti dai Fixing Members e trasmessi al mercato continuo locale e, tramite le banche attive anche all'estero, potenzialmente a XAUUSD. Fuori asta: un premio alto segnala domanda locale superiore all'offerta e incentiva le importazioni. La trasmissione al prezzo in dollari è limitata dai controlli sulle importazioni, che impediscono un arbitraggio libero: l'effetto intraday su XAUUSD non è documentato e potrebbe essere piccolo.",
+    "capital_involved": "Nel 2025 SHAU ha scambiato 639,55 tonnellate per 488,52 miliardi di yuan, contro 62.900 tonnellate di oro scambiate in totale sulla SGE (S3). I volumi per singola asta non sono stati consultati. Ritiri di oro dalla SGE: 94 tonnellate a ottobre 2026 (S7).",
+    "opposing_flows": "Venditori locali (produttori cinesi, oro riciclato), banche importatrici che vendono quando il premio è alto, operatori che arbitrano tra futures di Shanghai e COMEX; a livello globale la price discovery guidata dai futures di New York e da Londra (S9) e i flussi degli ETF occidentali.",
+    "statements": [
+      {
+        "text": "Il benchmark price trading SGE ha una sessione mattutina e una pomeridiana: per SHAU i prezzi di riferimento si inseriscono alle 10:09-10:14 e alle 14:55-14:59 e la fissazione inizia alle 10:15 e alle 15:00; il primo round dura 60+10 secondi, i successivi 30+10, e l'asta si chiude con uno squilibrio entro 400 kg.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "I Fixing Members devono fornire un prezzo di riferimento e fare da controparte allo squilibrio residuo, diviso in parti uguali tra loro; le loro quantità integrative possono solo ridurre lo squilibrio, senza invertirne la direzione.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il prezzo dell'asta pomeridiana è il prezzo di regolamento delle posizioni SHAU di entrambe le sessioni; le posizioni nette si regolano con consegna fisica a T+2. Le regole prevedono che la SGE possa cambiare orari e parametri con propri annunci e che prevalga la versione cinese.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Al lancio, il 19 aprile 2016, l'asta mattutina era alle 10:15 e quella pomeridiana alle 14:15 ora di Pechino; nelle regole emendate a novembre 2019 l'asta pomeridiana inizia alle 15:00. La data esatta del cambio non è documentata nelle fonti lette.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S12"
+      },
+      {
+        "text": "Nel 2016 i Fixing Members erano 12 banche commerciali cinesi ed estere; la soglia di squilibrio di Shanghai (400 kg) era confrontata con le 10.000 once (circa 311 kg) dell'asta di Londra.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "La SGE non tiene la sessione notturna il giorno prima di una festività pubblica e lo comunica sul proprio sito: i giorni di chiusura cinesi sono un gruppo di controllo naturale senza asta.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Nel 2025 il benchmark price trading SHAU ha scambiato 639,55 tonnellate (488,52 miliardi di yuan), contro 62.900 tonnellate di oro scambiate in totale sulla SGE.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Il WGC misura il premio di Shanghai come differenza tra il prezzo SHAU pomeridiano convertito in dollari l'oncia e il LBMA Gold Price AM; la formula non considera i costi di trasporto, quindi il premio realizzabile è più basso.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Secondo il WGC il premio locale, normalmente tra 5 e 15 dollari l'oncia, riflette la scarsità di oro in Cina dovuta ai controlli sulle importazioni e i costi di importazione; ha raggiunto 121 dollari il 14 settembre 2023 e il modello trimestrale del WGC attribuisce il 55% delle sue variazioni a ritorno verso la media e offerta netta.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "A ottobre 2026 i ritiri di oro dalla SGE sono stati 94 tonnellate e la banca centrale cinese ha aggiunto 26 tonnellate (24° mese consecutivo); le importazioni di settembre (129 tonnellate) sono state sostenute anche dal premio locale in crescita.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Un'analisi di Metals Focus su Alchemist (premi 2005-2016) trova correlazioni negative tra premio e variazione del prezzo nello stesso giorno, ma un effetto positivo, modesto e statisticamente significativo dei premi passati sui movimenti successivi del LBMA Gold Price AM.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Uno studio con dati al minuto su New York, Londra e Shanghai trova che i futures di New York guidano la price discovery in tutti e cinque i fusi orari (quota informativa del 56%) e che le notizie cinesi hanno un impatto trascurabile.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Nel mercato cinese (dati 2012-2013) la price discovery avviene soprattutto sui futures e nella sessione notturna; gli autori citano evidenze di un mercato dell'oro cinese molto scollegato dagli altri.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S10"
+      },
+      {
+        "text": "Una tesi di laurea magistrale (futures COMEX a 5 minuti, 2001-2018) trova un andamento intraday a cappello: l'oro si apprezza in media nelle ore di negoziazione orientali e si deprezza nel resto della giornata.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S11"
+      },
+      {
+        "text": "Poiché le importazioni sono contingentate, l'arbitraggio tra Shanghai e Londra non è libero: uno squilibrio nell'asta SHAU può spostare il premio più che il prezzo in dollari, e l'effetto su XAUUSD dovrebbe essere piccolo.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Se la domanda fisica cinese si concentra nella sessione diurna della SGE, il rendimento medio di XAUUSD nelle ore asiatiche dovrebbe essere più alto nei giorni con SGE aperta che nei giorni di chiusura per festività cinesi.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti SGE concordano sul funzionamento dell'asta: prezzi di riferimento dei membri, round a tempo, soglia di squilibrio, squilibrio residuo a carico dei Fixing Members, prezzo pomeridiano come prezzo di regolamento.",
+      "Le fonti del WGC concordano nel legare il premio di Shanghai alla domanda e offerta locali, ai controlli sulle importazioni e ai costi di importazione, e nel considerarlo un incentivo alle importazioni.",
+      "Gli studi letti sulla price discovery attribuiscono il ruolo principale ai futures di New York e alla sovrapposizione New York-Londra."
+    ],
+    "conflicting_behaviors": [
+      "Metals Focus (Alchemist) trova un effetto positivo dei premi passati sul prezzo internazionale, mentre Sobti, Sehgal e Ilango trovano un impatto trascurabile delle notizie cinesi sulla price discovery e Jin e coautori citano un mercato cinese molto scollegato.",
+      "La tesi CBS documenta un apprezzamento medio nelle ore orientali, ma nota anche che l'apertura di Shanghai muove i prezzi meno di quella di Tokyo: l'andamento asiatico potrebbe non dipendere dalla Cina.",
+      "Le regole SGE del 2019 indicano l'asta pomeridiana alle 15:00, mentre il lancio del 2016 la fissava alle 14:15 e alcuni siti di dati riportano ancora le 14:15."
+    ],
+    "notes": "Il meccanismo d'asta è documentato da fonti primarie SGE, ma l'ultima versione inglese delle regole trovata è di novembre 2019: eventuali modifiche successive (annunci SGE, versione cinese prevalente) non sono state verificate. I dati sul premio e sulla domanda cinese sono aggiornati (WGC, novembre 2026). Le evidenze sull'effetto per il prezzo internazionale sono vecchie (Alchemist con dati fino al 2016, Jin e coautori 2012-2013), limitate all'abstract (Sobti e coautori, 2021) o non sottoposte a revisione (tesi di laurea, dati fino al 2018). Nessuno studio leggibile sull'effetto delle aste SHAU su XAUUSD nelle finestre delle 02:15 e 07:00 UTC."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://en.sge.com.cn/upload/file/202001/17/RnByn7qMIWiZca3s.pdf",
+      "publisher": "Shanghai Gold Exchange",
+      "title": "Detailed Rules of the Shanghai Gold Exchange on Benchmark Price Trading",
+      "published": "",
+      "version": "Amended November 2019",
+      "section": "Articles 7, 13, 19, 23-31, 36; Annex 1 (SHAU); Annex 2 (Trading Hours); Annex 3",
+      "excerpt": "Any Quantity Imbalance shall be divided equally among and assumed by all Fixing Members; all valid orders submitted in the final round shall be executed at the benchmark price.",
+      "relevance": "Fonte primaria sulle regole dell'asta: orari, durata dei round, soglia di 400 kg, obblighi dei Fixing Members, prezzo pomeridiano come prezzo di regolamento, possibilità di cambiare orari con annunci.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://en.sge.com.cn/upload/file/201703/23/dQ9nse8KyRy3StIX.pdf",
+      "publisher": "Shanghai Gold Exchange",
+      "title": "Shanghai Gold Benchmark Price White Paper",
+      "published": "April 2016",
+      "version": "",
+      "section": "3. Comparison between Shanghai Gold and Loco London Gold; 5. Trading - Participants",
+      "excerpt": "the relationship between Shanghai Gold and Loco London Gold is non-competitive while the two complement and facilitate each other and share mutual benefits.",
+      "relevance": "Spiega perché esiste il benchmark, le differenze con Londra (unità, lingotti, purezza, fuso orario) e la composizione dei membri al lancio; documento del 2016, con l'orario pomeridiano originario delle 14:15.",
+      "role": "context"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.sge.com.cn/upload/file/202605/26/b45b8f2c34254aa295cacd8c3309ea02.pdf",
+      "publisher": "Shanghai Gold Exchange",
+      "title": "Shanghai Gold Exchange Central Counterparty Clearing services - Principles for Financial Market Infrastructures (PFMI) Information Disclosure",
+      "published": "2026",
+      "version": "2026",
+      "section": "III. General Background on SGE",
+      "excerpt": "In 2025, SGE recorded a total turnover of RMB 562.03 billion in benchmark price trading, including RMB 488.52 billion for 639.55 tons of SHAU",
+      "relevance": "Dimensione aggiornata del benchmark price trading rispetto al totale degli scambi di oro sulla SGE nel 2025.",
+      "role": "context"
+    },
+    {
+      "ref": "S4",
+      "url": "https://en.sge.com.cn/eng_trading_ProductsIntroduce",
+      "publisher": "Shanghai Gold Exchange",
+      "title": "Trading Hours",
+      "published": "",
+      "version": "",
+      "section": "Trading > Trading Hours",
+      "excerpt": "There will be no night trading session on the previous day before any public holidays.",
+      "relevance": "Orari delle sessioni SGE (notturna 20:00-2:30, diurna 9:00-15:30 ora di Pechino) e regola sui giorni festivi, utile per costruire il gruppo di controllo dei giorni di chiusura.",
+      "role": "context"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.gold.org/sites/default/files/downloads/2019-01/Chinese-premium-discount-methodology.pdf",
+      "publisher": "World Gold Council",
+      "title": "Methodology: Chinese gold price premium/discount data set",
+      "published": "",
+      "version": "",
+      "section": "1.1; 2.3 How is the data compiled?",
+      "excerpt": "The Shanghai gold price premium/discount is measured as the difference between the reference prices of the Shanghai Gold Exchange and the LBMA Gold Price AM (US$/oz).",
+      "relevance": "Definizione del premio Shanghai-Londra usata dal WGC (SHAU PM contro LBMA Gold Price AM), con i suoi limiti: costi di trasporto esclusi, prezzi rilevati in orari diversi, purezze diverse.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.gold.org/goldhub/gold-focus/2023/09/chinese-gold-premium-has-dust-settled-record-surge",
+      "publisher": "World Gold Council - Ray Jia",
+      "title": "The Chinese gold premium: has the dust settled on the record surge?",
+      "published": "25 September 2023",
+      "version": "",
+      "section": "",
+      "excerpt": "And due to import controls, gold has become a scarcer commodity relative to other markets where it flows freely.",
+      "relevance": "Spiega le cause del premio (controlli sulle importazioni, scarsità, costi di importazione), il suo intervallo normale e il record del 2023.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/china-gold-market-update-robust-demand-october",
+      "publisher": "World Gold Council - Ray Jia",
+      "title": "China gold market update: Robust demand in October",
+      "published": "17 November 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "favourable import incentives from the rising local gold price premium",
+      "relevance": "Dati aggiornati sulla domanda fisica cinese (ritiri dalla SGE, acquisti della banca centrale, importazioni) e sul ruolo del premio come incentivo alle importazioni.",
+      "role": "context"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.lbma.org.uk/alchemist/issue-83/links-between-the-chinese-and-international-gold-prices",
+      "publisher": "LBMA Alchemist - Neil Meader (Metals Focus)",
+      "title": "Links Between the Chinese and International Gold Prices",
+      "published": "",
+      "version": "Issue 83",
+      "section": "",
+      "excerpt": "The results of these estimations suggest that SGE premiums have a modest but positive and statistically significant impact on future gold price moves.",
+      "relevance": "Unica analisi letta che collega il premio di Shanghai ai movimenti successivi del prezzo internazionale; dati 2005-2016, in gran parte precedenti al benchmark SHAU; commento di settore, non studio sottoposto a revisione.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S9",
+      "url": "https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002209.html",
+      "publisher": "Neharika Sobti, Sanjay Sehgal, Balakrishnan Ilango (IDEAS/RePEc)",
+      "title": "How do macroeconomic news surprises affect round-the-clock price discovery of gold?",
+      "published": "2021",
+      "version": "International Review of Financial Analysis, vol. 78",
+      "section": "Abstract",
+      "excerpt": "we find global leadership of the US as New York gold futures lead across five time zones with 56% information share",
+      "relevance": "Evidenza contraria a un ruolo guida di Shanghai: price discovery dominata dai futures di New York in tutti i fusi orari, impatto trascurabile delle notizie cinesi. Letto solo l'abstract.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S10",
+      "url": "https://mpra.ub.uni-muenchen.de/71135/1/MPRA_paper_71135.pdf",
+      "publisher": "Muzhao Jin, Youwei Li, Jianxin Wang, Yung Chiang Yang (MPRA)",
+      "title": "Price Discovery in the Chinese Gold Market",
+      "published": "May 2016",
+      "version": "MPRA Paper No. 71135",
+      "section": "Abstract; 1. Introduction; 3.2 Data and Sample Selection",
+      "excerpt": "Lucey et al. (2014) find that the gold market in China is very disconnected from the other markets with negligible effect on or from other markets.",
+      "relevance": "Price discovery interna alla Cina (futures prevalenti, sessione notturna) e citazione di evidenze sul distacco del mercato cinese; dati 2012-2013, prima del benchmark.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S11",
+      "url": "https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf",
+      "publisher": "Francesco Donati, Johannes A. Jung - Copenhagen Business School (tesi magistrale)",
+      "title": "Gold Price Dynamics Around the Clock",
+      "published": "15 May 2019",
+      "version": "Master's thesis",
+      "section": "Abstract; 1.4 Main Findings; 4.1 Returns",
+      "excerpt": "We find a hat-shaped intraday seasonality, with gold appreciating during eastern trading hours in a robust way and depreciating for the rest of the day.",
+      "relevance": "Unica evidenza letta su un andamento sistematico dell'oro nelle ore asiatiche (futures COMEX, 2001-2018); tesi di laurea non sottoposta a revisione, da usare solo come spunto per i test.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S12",
+      "url": "https://en.sge.com.cn/eng_news_Announcement/537284",
+      "publisher": "Shanghai Gold Exchange",
+      "title": "Notice of Launching Shanghai Gold Benchmark Price Trading",
+      "published": "2016-04-13",
+      "version": "",
+      "section": "punto 2",
+      "excerpt": "The auction runs twice daily with the AM session begins at 10:15an and PM session at 2:15pm.",
+      "relevance": "Documenta l'orario originario dell'asta pomeridiana (14:15), diverso da quello delle regole 2019 (15:00): serve a datare correttamente gli eventi nello storico.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Le finestre delle aste SHAU (02:15 e 07:00 UTC) concentrano attività e volatilità su XAUUSD rispetto ai giorni di chiusura della SGE",
+      "description": "Nei giorni di contrattazione della SGE, la volatilità realizzata e il numero di tick di XAUUSD nelle finestre 02:15-02:25 UTC (asta AM) e 07:00-07:10 UTC (asta PM) sono più alti, in rapporto alle finestre immediatamente precedenti, che nelle stesse finestre dei giorni feriali in cui la SGE è chiusa per festività cinesi e i mercati internazionali sono aperti.",
+      "rationale": "Le aste concentrano in pochi minuti ordini di acquisto e vendita di oro fisico e lo squilibrio residuo è assorbito dai Fixing Members (S1), banche che operano anche sul mercato internazionale. Se parte di questo squilibrio viene coperta su Londra o sui futures, l'attività su XAUUSD dovrebbe aumentare durante l'asta. Il controllo con i giorni di chiusura della SGE separa l'asta dagli altri eventi alla stessa ora (dati cinesi, apertura europea). L'evidenza di una price discovery guidata da New York (S9) suggerisce che l'effetto, se esiste, sia piccolo.",
+      "activation_conditions": "Giorni feriali con SGE aperta; per l'asta PM, dati successivi al passaggio dalle 14:15 alle 15:00 (data non documentata: usare dati dal 2020, quando le regole del novembre 2019 sono in vigore).",
+      "independent_variables": [
+        "Dummy giorno con asta SHAU (SGE aperta)",
+        "Dummy stagione (ora legale europea), perché le 07:00 UTC sono le 07:00 di Londra d'inverno e le 08:00 d'estate",
+        "Dummy dato macro cinese o fixing dello yuan nella finestra"
+      ],
+      "dependent_variable": "Rapporto tra volatilità realizzata (somma dei quadrati dei rendimenti M1) e numero di tick di XAUUSD nella finestra d'asta e la media delle tre finestre di 10 minuti precedenti dello stesso giorno.",
+      "market": "XAUUSD",
+      "time_window": "02:15-02:25 UTC e 07:00-07:10 UTC (finestre convenzionali, perché la fine dell'asta varia)",
+      "expected_effect": "Rapporto più alto nei giorni con asta che nei giorni di chiusura della SGE, soprattutto per l'asta PM, più vicina all'apertura europea e con più liquidità sul mercato internazionale.",
+      "null_hypothesis": "Il rapporto di volatilità e di tick nelle finestre d'asta non differisce tra giorni con SGE aperta e giorni di chiusura per festività cinesi.",
+      "control_group": "Giorni feriali di chiusura della SGE per festività cinesi (ad esempio Capodanno lunare e Festa nazionale) con mercati di Londra e New York aperti; stesse finestre UTC.",
+      "confounders": [
+        "Dati macro cinesi delle 09:30 e 10:00 di Pechino (01:30 e 02:00 UTC) e fixing dello yuan delle 09:15 (01:15 UTC)",
+        "Sessione di Tokyo e fixing di Tokyo (ricerca 21)",
+        "Inizio dell'attività europea attorno alle 07:00 UTC (08:00 CET d'inverno, 08:00 di Londra d'estate)",
+        "Liquidità asiatica ridotta in tutta la regione nei giorni festivi cinesi (il controllo è imperfetto)"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra giorni con e senza asta",
+        "Picco di attività presente anche nei giorni di chiusura della SGE, quindi legato ad altri eventi alla stessa ora",
+        "Risultato guidato solo dai giorni con dati macro cinesi"
+      ],
+      "test_plan": {
+        "instruments": [
+          "XAUUSD"
+        ],
+        "timeframe": "M1 e tick",
+        "datasets": [
+          "Storico M1 e tick di XAUUSD del broker MT5",
+          "Calendario dei giorni di chiusura della SGE (annunci SGE)",
+          "Calendario dei dati macro cinesi con orari"
+        ],
+        "conditions": [
+          "Eventi datati in UTC (Pechino è UTC+8 tutto l'anno) e convertiti nell'ora del server MT5 per ogni data",
+          "Test principale dal 2020; il periodo precedente solo per l'asta AM, il cui orario non risulta cambiato",
+          "Escludere i giorni di chiusura anticipata o senza prezzi validi nel feed del broker"
+        ],
+        "horizon": "2020 - oggi, limitato dalla profondità dello storico disponibile",
+        "metrics": [
+          "Rapporto medio di volatilità e di tick, test di differenza tra gruppi",
+          "Test non parametrico sulle mediane",
+          "Profilo minuto per minuto attorno alle 02:15 e alle 07:00 UTC"
+        ],
+        "sample_size": "Circa 240 giorni di asta l'anno; i giorni feriali di chiusura della SGE sono alcune decine l'anno (da contare sugli annunci SGE): il gruppo di controllo è piccolo e concentrato in poche settimane.",
+        "baseline_comparison": "Profilo intraday medio di XAUUSD su tutti i giorni; finestre 02:00-02:10 e 06:45-06:55 UTC degli stessi giorni.",
+        "robustness": [
+          "Separare inverno ed estate per l'asta PM",
+          "Escludere i giorni con dati cinesi alle 01:30 e 02:00 UTC",
+          "Finestre alternative di 5 e 20 minuti",
+          "Sotto-periodi annuali"
+        ],
+        "bias_controls": [
+          "Finestre e misure fissate prima del test",
+          "Calendario delle chiusure SGE costruito da fonti ufficiali e non dai dati di prezzo",
+          "Correzione per test multipli tra asta AM, asta PM e finestre alternative"
+        ],
+        "costs_impact": "L'ipotesi riguarda attività e volatilità, non un rendimento: serve soprattutto a capire se nelle finestre d'asta lo spread di XAUUSD si allarga. Nelle ore asiatiche lo spread dei metalli può essere più ampio che nella sessione europea: misurarlo dai tick del proprio conto nelle finestre 02:10-02:30 e 06:55-07:15 UTC e confrontarlo con il resto della giornata."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "sge_open",
+            "role": "independent",
+            "definition": "1 se la SGE tiene le aste SHAU nel giorno, 0 se il giorno è feriale ma la SGE è chiusa per festività cinese"
+          },
+          {
+            "name": "vol_ratio_pm",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 07:00-07:10 UTC divisa per la media delle tre finestre di 10 minuti tra 06:30 e 07:00 UTC"
+          },
+          {
+            "name": "vol_ratio_am",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 02:15-02:25 UTC divisa per la media delle tre finestre di 10 minuti tra 01:45 e 02:15 UTC"
+          },
+          {
+            "name": "summer",
+            "role": "control",
+            "definition": "1 se Londra è in ora legale (BST) nella data"
+          },
+          {
+            "name": "china_macro",
+            "role": "control",
+            "definition": "1 se nel giorno è programmato un dato macro cinese alle 01:30 o 02:00 UTC"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Dati dal 2020",
+          "Giorni feriali con Londra e New York aperte"
+        ],
+        "events": [
+          {
+            "name": "Asta SHAU AM",
+            "rule": "Ogni giorno di contrattazione SGE; inizio 10:15 Asia/Shanghai = 02:15 UTC; finestra convenzionale 02:15-02:25 UTC convertita nell'ora del server MT5."
+          },
+          {
+            "name": "Asta SHAU PM",
+            "rule": "Ogni giorno di contrattazione SGE; inizio 15:00 Asia/Shanghai = 07:00 UTC (dalle regole del novembre 2019; prima 14:15 = 06:15 UTC); finestra convenzionale 07:00-07:10 UTC."
+          },
+          {
+            "name": "Giorno di controllo SGE chiusa",
+            "rule": "Giorno da lunedì a venerdì indicato come chiusura negli annunci SGE, con mercati di Londra e New York aperti; stesse finestre UTC."
+          }
+        ],
+        "horizon": "2020 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni feriali di chiusura della SGE",
+          "Finestre precedenti dello stesso giorno"
+        ],
+        "datasets": [
+          "Storico M1/tick del broker",
+          "Annunci SGE sulle chiusure",
+          "Calendario macro cinese"
+        ],
+        "expected_behavior": "vol_ratio_pm e vol_ratio_am più alti nei giorni con asta; effetto atteso piccolo o nullo per l'asta AM.",
+        "metrics": [
+          "Differenza media dei rapporti tra gruppi",
+          "Test di Mann-Whitney",
+          "Profilo minuto per minuto"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Giorni di chiusura della SGE",
+              "kind": "calendar",
+              "source": "Annunci SGE sulle festività cinesi",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di XAUUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Il rendimento di XAUUSD nella sessione asiatica è più alto quando la SGE è aperta",
+      "description": "Il rendimento medio di XAUUSD tra le 00:00 e le 07:00 UTC (08:00-15:00 di Pechino, dalla vigilia della sessione diurna SGE fino all'asta PM) è più alto nei giorni con SGE aperta che nei giorni feriali di chiusura della SGE per festività cinesi.",
+      "rationale": "La tesi CBS (S11) documenta, su futures COMEX 2001-2018, un apprezzamento medio nelle ore orientali e ipotizza che dipenda in parte dalle grandi importazioni di oro dei paesi orientali. Se la causa è la domanda fisica cinese che passa dalla SGE (S7), l'apprezzamento dovrebbe ridursi o sparire quando la SGE è chiusa. Se invece resta uguale, la causa è altrove (ad esempio Tokyo, che secondo la stessa tesi muove i prezzi più di Shanghai, o flussi globali).",
+      "activation_conditions": "Giorni feriali con mercati internazionali aperti; analisi separata per periodi con premio locale alto e basso.",
+      "independent_variables": [
+        "Dummy SGE aperta",
+        "Rendimento di XAUUSD della sessione americana precedente (controllo per la persistenza)",
+        "Variazione di USDCNH nella stessa finestra (se disponibile presso il broker)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio di XAUUSD tra 00:00 e 07:00 UTC.",
+      "market": "XAUUSD",
+      "time_window": "00:00-07:00 UTC",
+      "expected_effect": "Rendimento medio più alto nei giorni con SGE aperta; differenza nulla se l'andamento asiatico non dipende dalla Cina.",
+      "null_hypothesis": "Il rendimento medio 00:00-07:00 UTC è uguale nei giorni con SGE aperta e nei giorni di chiusura per festività cinesi.",
+      "control_group": "Giorni feriali di chiusura della SGE con Londra e New York aperte; in aggiunta, la finestra 07:00-14:00 UTC degli stessi giorni.",
+      "confounders": [
+        "Tendenza di fondo del prezzo dell'oro (usare rendimenti in eccesso rispetto alla media giornaliera)",
+        "Sessione di Tokyo e flussi giapponesi",
+        "Notizie geopolitiche nel fine settimana che si riflettono il lunedì asiatico",
+        "Stagionalità: le festività cinesi cadono in poche settimane dell'anno (fine gennaio-febbraio, inizio ottobre)"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra giorni con SGE aperta e chiusa",
+        "Rendimento asiatico positivo anche nei giorni di chiusura, segno che l'effetto non dipende dalla SGE",
+        "Effetto presente solo in uno o due anni"
+      ],
+      "test_plan": {
+        "instruments": [
+          "XAUUSD"
+        ],
+        "timeframe": "M1 aggregato in finestre",
+        "datasets": [
+          "Storico M1 di XAUUSD del broker MT5",
+          "Calendario delle chiusure SGE",
+          "USDCNH M1 se disponibile presso il broker"
+        ],
+        "conditions": [
+          "Finestra definita in UTC e convertita nell'ora del server MT5",
+          "Escludere i lunedì in un test di robustezza"
+        ],
+        "horizon": "Massimo storico M1 disponibile; almeno 5 anni per avere abbastanza giorni di chiusura",
+        "metrics": [
+          "Rendimento medio in punti base e t-stat robusta",
+          "Differenza tra gruppi",
+          "Quota di giorni positivi",
+          "Rendimento netto dello spread medio misurato"
+        ],
+        "sample_size": "Circa 240 giorni con SGE aperta l'anno; giorni feriali di chiusura alcune decine l'anno: con 5 anni si avranno poche centinaia di giorni di controllo, raggruppati in poche settimane (autocorrelazione da considerare).",
+        "baseline_comparison": "Rendimento medio delle finestre 07:00-14:00 e 14:00-21:00 UTC; rendimento asiatico negli anni precedenti, se disponibile.",
+        "robustness": [
+          "Rendimenti in eccesso rispetto alla media della giornata",
+          "Escludere settimane con eventi di banca centrale",
+          "Sotto-periodi 2020-2023 e 2024-2026",
+          "Finestra alternativa 01:00-07:00 UTC (sessione diurna SGE)"
+        ],
+        "bias_controls": [
+          "Finestra fissata prima del test",
+          "Calendario chiusure da fonte ufficiale",
+          "Errori standard raggruppati per settimana",
+          "Verifica fuori campione sugli ultimi anni"
+        ],
+        "costs_impact": "La tesi CBS riporta un apprezzamento annualizzato delle ore orientali (S11) che, convertito approssimativamente su base giornaliera, corrisponde a pochi punti base per giorno: lo stesso ordine di grandezza di spread e commissioni di un CFD, con spread dei metalli che nelle ore asiatiche possono essere più ampi. Mantenere la posizione oltre il cambio di giornata del broker comporta lo swap. Confrontare l'effetto stimato con il costo di andata e ritorno misurato sul proprio conto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "sge_open",
+            "role": "independent",
+            "definition": "1 se la SGE è aperta nel giorno, 0 se è un giorno feriale di chiusura per festività cinese"
+          },
+          {
+            "name": "r_asia",
+            "role": "dependent",
+            "definition": "log(mid 07:00 UTC / mid 00:00 UTC) di XAUUSD"
+          },
+          {
+            "name": "r_prev_us",
+            "role": "control",
+            "definition": "log(mid 21:00 UTC / mid 14:00 UTC) del giorno precedente"
+          },
+          {
+            "name": "monday",
+            "role": "filter",
+            "definition": "1 se il giorno è lunedì"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Giorni feriali con Londra e New York aperte"
+        ],
+        "events": [
+          {
+            "name": "Sessione asiatica con SGE aperta",
+            "rule": "Ogni giorno da lunedì a venerdì di contrattazione SGE; finestra 00:00-07:00 UTC convertita nell'ora del server MT5."
+          },
+          {
+            "name": "Sessione asiatica con SGE chiusa",
+            "rule": "Giorno feriale indicato come chiusura negli annunci SGE, con Londra e New York aperte; stessa finestra."
+          }
+        ],
+        "horizon": "Massimo storico disponibile",
+        "control_groups": [
+          "Giorni di chiusura della SGE",
+          "Finestre 07:00-14:00 e 14:00-21:00 UTC"
+        ],
+        "datasets": [
+          "Storico M1 del broker",
+          "Annunci SGE sulle chiusure"
+        ],
+        "expected_behavior": "r_asia medio più alto con sge_open = 1; differenza nulla se l'andamento asiatico non dipende dalla Cina.",
+        "metrics": [
+          "Rendimento medio e t-stat",
+          "Differenza tra gruppi",
+          "Rendimento netto dello spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Giorni di chiusura della SGE",
+              "kind": "calendar",
+              "source": "Annunci SGE sulle festività cinesi",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di XAUUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Un premio di Shanghai alto rispetto alla sua media precede rendimenti di XAUUSD più alti nei giorni successivi",
+      "description": "Quando il premio di Shanghai, calcolato al momento dell'asta PM, è sopra la sua media mobile di 60 giorni di più di una deviazione standard, il rendimento di XAUUSD dalle 07:30 UTC del giorno stesso alle 07:30 UTC dei 5 giorni successivi è in media più alto che quando il premio è sotto la media di più di una deviazione standard.",
+      "rationale": "Il premio misura la domanda locale rispetto all'offerta (S6) ed è un incentivo alle importazioni (S7); Metals Focus trova un effetto positivo, modesto ma significativo, dei premi passati sul prezzo internazionale e rendimenti medi più alti dopo i giorni di premio elevato (S8). Gli studi sulla price discovery (S9, S10) indicano però che il legame potrebbe essere debole.",
+      "activation_conditions": "Giorni con asta SHAU PM e prezzo USDCNH disponibile alle 07:00 UTC.",
+      "independent_variables": [
+        "Premio z: (SHAU PM in yuan/grammo x 31,1035 / USDCNH alle 07:00 UTC - XAUUSD alle 07:00 UTC), standardizzato sulla media e deviazione standard dei 60 giorni precedenti",
+        "Variazione di USDCNH nei 5 giorni precedenti"
+      ],
+      "dependent_variable": "Rendimento logaritmico di XAUUSD da 07:30 UTC del giorno t a 07:30 UTC del giorno t+5 (lavorativi).",
+      "market": "XAUUSD",
+      "time_window": "Da 07:30 UTC del giorno dell'asta a 5 giorni lavorativi dopo",
+      "expected_effect": "Rendimento medio più alto dopo premi alti che dopo premi bassi; effetto atteso modesto.",
+      "null_hypothesis": "Il rendimento a 5 giorni non differisce tra giorni con premio alto e giorni con premio basso rispetto alla media mobile.",
+      "control_group": "Giorni con premio vicino alla media (z tra -1 e +1).",
+      "confounders": [
+        "Andamento del dollaro (il premio in dollari dipende dal cambio)",
+        "Annunci di acquisto della banca centrale cinese",
+        "Cambi nelle quote di importazione non osservabili",
+        "Stagionalità della domanda cinese (Capodanno lunare, Festa nazionale)"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra premi alti e bassi",
+        "Effetto che sparisce controllando per il dollaro",
+        "Segno opposto a quello atteso fuori campione"
+      ],
+      "test_plan": {
+        "instruments": [
+          "XAUUSD"
+        ],
+        "timeframe": "M1 per i prezzi alle 07:00 e 07:30 UTC; orizzonte giornaliero",
+        "datasets": [
+          "Storico SHAU PM dal sito SGE (Data > Shanghai Gold Benchmark Price)",
+          "XAUUSD e USDCNH M1 del broker MT5",
+          "Serie del premio pubblicata dal WGC come confronto"
+        ],
+        "conditions": [
+          "Premio calcolato con prezzi simultanei alle 07:00 UTC, non con il LBMA Gold Price AM delle 10:30 di Londra usato dal WGC",
+          "Ingresso convenzionale alle 07:30 UTC per essere sicuri che il prezzo d'asta sia pubblicato",
+          "Media e deviazione standard calcolate solo con dati precedenti"
+        ],
+        "horizon": "2020 - oggi (asta PM alle 15:00 di Pechino); in un test secondario dal 2016 con orario 14:15",
+        "metrics": [
+          "Rendimento medio per terzili o per soglie di z",
+          "Regressione del rendimento a 5 giorni su z con errori robusti a sovrapposizione",
+          "Hit rate del segno"
+        ],
+        "sample_size": "Circa 240 osservazioni l'anno; i giorni con |z| > 1 sono una minoranza e i rendimenti a 5 giorni si sovrappongono: il numero di osservazioni indipendenti è molto più basso.",
+        "baseline_comparison": "Rendimento medio a 5 giorni di XAUUSD su tutti i giorni del campione.",
+        "robustness": [
+          "Orizzonti 1, 10 e 20 giorni",
+          "Finestra della media mobile 20 e 120 giorni",
+          "Premio in punti percentuali invece che in dollari",
+          "Escludere il 2023 (premio record)"
+        ],
+        "bias_controls": [
+          "Nessun dato successivo alle 07:30 UTC del giorno t nelle variabili indipendenti",
+          "Parametri (60 giorni, soglia 1) fissati prima del test",
+          "Verifica fuori campione"
+        ],
+        "costs_impact": "Effetto atteso modesto su un orizzonte di più giorni: lo spread pesa meno che nei test intraday, ma mantenere la posizione comporta lo swap giornaliero del broker, che va sottratto. L'effetto documentato da Metals Focus si misura in dollari su orizzonti di 10 giorni o un mese e riguarda dati 2005-2015: un effetto attuale non è documentato."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "premium_z",
+            "role": "independent",
+            "definition": "Premio SHAU PM convertito in dollari l'oncia con USDCNH alle 07:00 UTC meno XAUUSD alle 07:00 UTC, standardizzato sui 60 giorni precedenti"
+          },
+          {
+            "name": "r_5d",
+            "role": "dependent",
+            "definition": "log(mid t+5 alle 07:30 UTC / mid t alle 07:30 UTC) di XAUUSD"
+          },
+          {
+            "name": "usd_5d",
+            "role": "control",
+            "definition": "Variazione percentuale di USDCNH nei 5 giorni precedenti"
+          }
+        ],
+        "timeframe": "D1 con prezzi M1",
+        "conditions": [
+          "Giorni con asta SHAU PM",
+          "Dati dal 2020"
+        ],
+        "events": [
+          {
+            "name": "Rilevazione del premio dopo l'asta SHAU PM",
+            "rule": "Ogni giorno di contrattazione SGE alle 07:30 UTC, dopo l'inizio dell'asta PM delle 15:00 Asia/Shanghai; il prezzo SHAU PM si prende dal sito SGE."
+          }
+        ],
+        "horizon": "2020 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni con premio vicino alla media",
+          "Rendimento medio non condizionato"
+        ],
+        "datasets": [
+          "Storico SHAU PM (SGE)",
+          "XAUUSD e USDCNH M1 del broker"
+        ],
+        "expected_behavior": "r_5d medio più alto per premium_z > 1 che per premium_z < -1; effetto modesto.",
+        "metrics": [
+          "Rendimento medio per gruppi",
+          "Coefficiente di regressione e t-stat robusta",
+          "Rendimento netto di spread e swap"
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Giorni di chiusura della SGE",
+              "kind": "calendar",
+              "source": "Annunci SGE sulle festività cinesi",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi di XAUUSD e USDCNH (USDCNH non in tutti i broker)",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Prezzo SHAU PM del giorno",
+              "kind": "free",
+              "source": "Sito SGE (Shanghai Gold Benchmark Price)",
+              "timing": "giornaliero, dopo l’asta delle 15:00 di Pechino",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi bid/ask M1 e tick di XAUUSD",
+        "sources": "Storico del broker MT5",
+        "cost": "free",
+        "granularity": "M1 o tick",
+        "history_depth": "Lo storico M1 dei broker spesso copre pochi anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il CFD segue il prezzo spot internazionale in dollari, non il prezzo d'asta SHAU in yuan; il numero di tick dipende dal feed del broker; nelle ore asiatiche il feed può essere meno denso."
+      },
+      {
+        "data": "Prezzi SHAU AM e PM storici",
+        "sources": "Sito SGE (Data > Shanghai Gold Benchmark Price), distributori di dati autorizzati",
+        "cost": "mixed",
+        "granularity": "Due valori al giorno",
+        "history_depth": "Dal 19 aprile 2016",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Da scaricare o trascrivere dal sito SGE; non contiene l'orario di fine asta; orario PM cambiato da 14:15 a 15:00 in data non documentata."
+      },
+      {
+        "data": "Cambio USDCNH",
+        "sources": "Broker MT5 (non tutti lo offrono), fonti pubbliche",
+        "cost": "mixed",
+        "granularity": "M1",
+        "history_depth": "Variabile secondo il broker",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Lo yuan offshore (CNH) può differire dal cambio onshore usato dal WGC; serve solo come approssimazione per convertire il prezzo SHAU."
+      },
+      {
+        "data": "Calendario dei giorni di chiusura della SGE",
+        "sources": "Annunci SGE sulle festività (sito en.sge.com.cn e versione cinese)",
+        "cost": "free",
+        "granularity": "Per data",
+        "history_depth": "Da ricostruire anno per anno",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Va costruito a mano o dedotto dai giorni senza prezzo SHAU; necessario per il gruppo di controllo di H1 e H2."
+      },
+      {
+        "data": "Serie del premio Shanghai-Londra del WGC",
+        "sources": "World Gold Council, Goldhub",
+        "cost": "free",
+        "granularity": "Giornaliera, pubblicata periodicamente",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Usa il LBMA Gold Price AM delle 10:30 di Londra, rilevato ore dopo l'asta SHAU PM: utile come confronto, non per test intraday. Condizioni di accesso non verificate."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "I futures di New York guidano la price discovery in tutti i fusi orari e le notizie cinesi hanno impatto trascurabile (S9).",
+      "Evidenze di un mercato dell'oro cinese molto scollegato dagli altri, citate da Jin e coautori (S10).",
+      "Secondo la tesi CBS l'apertura di Shanghai muove i prezzi meno di quella di Tokyo (S11)."
+    ],
+    "data_limits": [
+      "Nessuno studio trovato sull'effetto delle aste SHAU su XAUUSD.",
+      "L'ultima versione inglese delle regole letta è del novembre 2019; modifiche successive non verificate.",
+      "Prezzi SHAU e calendario delle chiusure SGE non sono disponibili su MT5 e vanno raccolti a mano.",
+      "Evidenze empiriche vecchie (2005-2016, 2012-2013, 2001-2018) o solo in abstract.",
+      "Il CFD XAUUSD segue il prezzo internazionale in dollari del feed del broker, non il prezzo d'asta SHAU in yuan; nelle ore asiatiche gli spread dei metalli possono allargarsi e il feed essere meno denso."
+    ],
+    "assumptions": [
+      "Che parte dello squilibrio d'asta venga coperta dalle banche sul mercato internazionale.",
+      "Che i giorni di chiusura della SGE siano un controllo valido nonostante la liquidità asiatica ridotta.",
+      "Che USDCNH approssimi in modo sufficiente il cambio usato per confrontare i prezzi.",
+      "Che le regole della propria prop firm (orari consentiti, operatività attorno alle notizie, limiti di perdita giornaliera, swap e mantenimento overnight) permettano di operare nelle finestre testate: variano da firm a firm e vanno verificate."
+    ],
+    "competing_mechanisms": [
+      "Fixing di Tokyo e flussi giapponesi nella stessa fascia oraria (ricerca 21).",
+      "Dati macro cinesi e fixing dello yuan tra 01:15 e 02:00 UTC.",
+      "Inizio dell'attività europea e asta LBMA delle 10:30 di Londra (ricerca 18).",
+      "Annunci di acquisto della banca centrale cinese e cambi delle quote di importazione."
+    ],
+    "decay_risk": "Medio-alto. Le aste sono trasparenti e regolate; i rapporti tra Shanghai e Londra cambiano con le politiche sulle importazioni, con l'apertura del mercato cinese agli operatori esteri e con la composizione della domanda (nel 2025-2026 l'investimento ha superato la gioielleria secondo il WGC). Un andamento asiatico documentato su dati fino al 2018 potrebbe non valere più.",
+    "backtest_useless_if": [
+      "Si usano dati dell'asta PM precedenti al cambio di orario senza separarli.",
+      "La conversione tra UTC e ora del server MT5 è sbagliata (Pechino non cambia ora, il server del broker spesso sì).",
+      "Lo spread di XAUUSD nelle ore asiatiche non viene misurato dai dati reali del proprio conto.",
+      "La SGE cambia orari o regole dell'asta con un annuncio non verificato."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 4,
+      "rationale": "Obblighi documentati per i Fixing Members (prezzo di riferimento, squilibrio residuo) e prezzo pomeridiano come prezzo di regolamento SHAU; nessun obbligo che generi flussi su XAUUSD."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Due aste in ogni giorno di contrattazione SGE, con orario fisso in UTC; nessuna asta nelle festività cinesi."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Prezzo di riferimento del più grande mercato fisico, ma SHAU è una piccola parte degli scambi di oro della SGE (639,55 tonnellate su 62.900 nel 2025) e il legame con il prezzo in dollari è indiretto."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Inizio fisso alle 02:15 e 07:00 UTC senza ora legale; fine variabile e orario PM cambiato dal 2016 al 2019."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "Nessuna base documentata sul segno degli squilibri d'asta; il legame del premio con i prezzi successivi è modesto e misurato su dati fino al 2016."
+    },
+    "evidence_quality": {
+      "score": 5,
+      "rationale": "Regole primarie SGE (2019) e dati WGC aggiornati; evidenze empiriche datate, solo in abstract, un commento di settore e una tesi non sottoposta a revisione."
+    },
+    "data_availability": {
+      "score": 5,
+      "rationale": "XAUUSD M1 su MT5; prezzi SHAU, calendario delle chiusure SGE e talvolta USDCNH vanno raccolti fuori da MT5."
+    },
+    "automatability": {
+      "score": 6,
+      "rationale": "Eventi in UTC con regola semplice; serve un calendario esterno delle chiusure SGE e la serie SHAU per il premio."
+    }
+  },
+  "scientific_status": "documented"
+}

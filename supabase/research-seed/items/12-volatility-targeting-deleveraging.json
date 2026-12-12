@@ -351,7 +351,27 @@
           "Coefficiente di dlev in regressione con r_rod",
           "Intervalli bootstrap",
           "p-value corretti per test multipli"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 e M1 di US500 e USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "La regola di esposizione si calcola dalle chiusure giornaliere."
+        }
       }
     },
     {
@@ -498,7 +518,27 @@
           "Differenze medie evento-controllo per attività",
           "Quota di eventi con entrambi i rendimenti negativi",
           "Intervalli bootstrap"
-        ]
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Prezzi D1 di US500 e GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi giornalieri del Treasury a 10 anni e del Bund",
+              "kind": "free",
+              "source": "CFD obbligazionari del broker se ci sono, altrimenti FRED e Bundesbank (rendimenti)",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": "Con CFD obbligazionari nel broker diventa «solo MT5»."
+        }
       }
     }
   ],

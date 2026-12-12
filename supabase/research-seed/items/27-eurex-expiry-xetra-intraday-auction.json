@@ -1,0 +1,915 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo di regolamento finale dei derivati Eurex su indici europei nelle finestre di metà giornata del terzo venerdì: asta intraday di Xetra delle 13:00 per il DAX e media 11:50–12:00 per l'EURO STOXX 50. È distinto dalla revisione del DAX implementata alla chiusura del terzo venerdì (ricerca 04, flussi dei replicanti alle 17:30) e dal pinning delle opzioni USA alla chiusura (ricerca 09): qui conta come si forma il prezzo di regolamento, non la composizione dell'indice né la vicinanza agli strike."
+  },
+  "title": "Scadenze Eurex del terzo venerdì: il DAX si regola all'asta Xetra delle 13:00, l'EURO STOXX 50 sulla media 11:50–12:00 (GER40 ed EU50)",
+  "subtitle": "Regole di regolamento di futures e opzioni su DAX ed EURO STOXX 50, asta di metà giornata allungata a 5 minuti nei giorni di scadenza, evidenze storiche sugli effetti di scadenza e test proposti sui CFD",
+  "summary": "Il terzo venerdì del mese le opzioni Eurex sul DAX (e a marzo, giugno, settembre e dicembre anche i futures) si regolano sul valore del DAX calcolato con i prezzi dell'asta intraday di Xetra che inizia alle 13:00, mentre futures e opzioni sull'EURO STOXX 50 si regolano sulla media dei valori dell'indice fra le 11:50 e le 12:00. Le regole sono documentate da fonti primarie aggiornate, ma le evidenze sul comportamento dei prezzi in queste finestre sono vecchie o indirette: le ipotesi proposte misurano su GER40 ed EU50 se volatilità e inversioni si concentrano davvero in quei minuti.",
+  "executive_summary": "Secondo le specifiche dei contratti Eurex lette a dicembre 2026, i futures sul DAX (FDAX, con i Mini e Micro) scadono il terzo venerdì di marzo, giugno, settembre e dicembre (o il giorno di borsa precedente se il venerdì è festivo); il contratto in scadenza smette di essere negoziato all'inizio dell'asta intraday di Xetra delle 13:00 CET e il prezzo di regolamento finale è il valore del DAX calcolato con i prezzi d'asta dei titoli componenti [S1]. Le opzioni sul DAX (ODAX) hanno scadenze settimanali, mensili e trimestrali e la pagina Eurex indica per loro la stessa asta delle 13:00, mentre le ODAP (End-of-Day) usano la chiusura delle 17:30 [S2]. L'asta intraday si tiene ogni giorno, ma nei giorni di regolamento Eurex quella dei titoli DAX dura 5 minuti invece di 2, con fine casuale [S5][S6]. Per i futures questa regola vale dalla scadenza del 19 marzo 1999 [S7]. Per l'EURO STOXX 50 il futures trimestrale (FESX) chiude alle 12:00 dell'ultimo giorno e si regola sulla media dei valori dell'indice calcolati fra 11:50 e 12:00 CET [S3]; le opzioni OESX (settimanali, mensili, trimestrali e di fine mese) usano la stessa media [S4].\n\nLe evidenze sul comportamento dei prezzi sono datate o indirette. Gli studi tedeschi del 1996, su regole precedenti al 1999 (futures regolati all'apertura, opzioni in una finestra di 10 minuti o alla chiusura), trovano volume e volatilità concentrati proprio nel momento del regolamento e inversioni di prezzo più forti quando il futures scade all'apertura [S8][S9]. Uno studio del 2020 su sette indici europei documenta volumi più alti nei giorni di scadenza di futures e opzioni [S10]. A Hong Kong, dove il regolamento usa una media dell'indice ogni cinque minuti, gli scambi si addensano attorno agli istanti di rilevazione ma senza squilibri sistematici degli ordini né inversioni [S11]: un indizio che la media (come per l'EURO STOXX 50) diluisce l'impatto sul prezzo rispetto a un'asta singola (come per il DAX). Dal 28 agosto 2023 Eurex offre opzioni sull'EURO STOXX 50 in scadenza ogni giorno lavorativo [S12], quindi il terzo venerdì è meno «unico» di un tempo. Nessuna fonte letta misura l'asta delle 13:00 o la finestra 11:50–12:00 su dati recenti.\n\nPer chi opera con CFD su MT5: GER40 ed EU50 sono spesso prezzati dal futures, e il contratto in scadenza smette di quotare alle 13:00 (DAX) o alle 12:00 (EURO STOXX 50); di solito il CFD è già passato al contratto successivo, quindi il regolamento avviene sull'indice cash e il CFD lo riflette solo indirettamente. Le finestre sono 13:00 ora di Francoforte (12:00 UTC nei terzi venerdì di gennaio, febbraio, marzo, novembre e dicembre; 11:00 UTC da aprile a ottobre) e 11:50–12:00 (10:50–11:00 UTC oppure 09:50–10:00 UTC); l'ora del server MT5 dipende dal broker. Le ipotesi confrontano la stessa finestra nei giorni di scadenza e negli altri giorni (H1 GER40, H2 EU50) e cercano inversioni dopo l'asta nei venerdì trimestrali (H3). I punteggi indicano priorità di approfondimento, non redditività.",
+  "canonical_en": "On the third Friday of the expiry month Eurex cash-settles expiring DAX futures and options at the DAX value computed from Xetra intraday auction prices (auction starting 13:00 CET, extended to 5 minutes on settlement days) and EURO STOXX 50 futures and options at the average of index values calculated between 11:50 and 12:00 CET, so hedgers and cash-futures arbitrageurs unwind expiring positions in those midday windows.",
+  "keywords": [
+    "scadenza Eurex",
+    "Xetra intraday auction",
+    "DAX final settlement",
+    "EURO STOXX 50 settlement 11:50-12:00",
+    "terzo venerdì",
+    "GER40",
+    "EU50",
+    "expiration day effect"
+  ],
+  "classification": {
+    "primary_mechanism": "derivatives_expiration",
+    "mechanisms": [
+      "derivatives_expiration",
+      "market_microstructure",
+      "derivatives_hedging"
+    ],
+    "participants": [
+      "options_dealers",
+      "market_makers",
+      "hedge_funds",
+      "investment_banks"
+    ],
+    "markets": [
+      "equity_indices",
+      "derivatives",
+      "equities"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Detentori di futures e opzioni Eurex su DAX ed EURO STOXX 50 in scadenza, in particolare chi copre le opzioni in delta (market maker, dealer) e chi detiene arbitraggi fra paniere di azioni e futures (banche, desk proprietari, fondi); Eurex come borsa che fissa il prezzo di regolamento; Deutsche Börse Xetra come mercato in cui si forma l'asta intraday dei titoli DAX.",
+    "obligation_or_incentive": "Obbligo contrattuale: le posizioni in scadenza sono regolate in contanti al prezzo fissato da Eurex, cioè al valore del DAX calcolato con i prezzi dell'asta Xetra delle 13:00 [S1][S2] o alla media dell'EURO STOXX 50 fra 11:50 e 12:00 [S3][S4]. Nessuno è obbligato a negoziare in quelle finestre: chi ha un paniere di azioni coperto con futures in scadenza ha però l'incentivo a chiudere il paniere nell'asta (DAX) o distribuendo gli ordini nei 10 minuti della media (EURO STOXX 50), per ottenere lo stesso prezzo del regolamento (inferenza).",
+    "why_it_exists": "Un indice non si può consegnare fisicamente, quindi serve un prezzo di regolamento di riferimento. Per il DAX Eurex usa i prezzi d'asta dei titoli componenti [S1], dal marzo 1999 nell'asta intraday di Xetra delle 13:00 [S7]; per l'EURO STOXX 50 una media di 10 minuti [S3]. Le aste concentrano la liquidità di un titolo in un momento preciso [S5]; nei giorni di regolamento Eurex quella dei titoli DAX è allungata a 5 minuti [S5][S6].",
+    "activation_conditions": "Terzo venerdì del mese di scadenza, oppure il giorno di borsa precedente se il venerdì non è giorno di borsa [S1][S3]. Mesi trimestrali (marzo, giugno, settembre, dicembre): scadono futures e opzioni su DAX ed EURO STOXX 50 [S1][S3]. Altri mesi: scadono solo le opzioni mensili [S2][S4]. Esistono inoltre scadenze settimanali e, per le OESX, di fine mese [S2][S4], e dal 2023 opzioni sull'EURO STOXX 50 per ogni giorno lavorativo [S12]: anche gli altri giorni hanno piccoli regolamenti nelle stesse finestre.",
+    "timing": "DAX: asta intraday Xetra dalle 13:00 CET; nei giorni di regolamento Eurex dura almeno 5 minuti (2 nei giorni normali) con fine casuale [S5][S6]; il futures in scadenza smette di quotare all'inizio dell'asta [S1]. EURO STOXX 50: media dei valori dell'indice fra 11:50 e 12:00 CET, chiusura della negoziazione del futures in scadenza alle 12:00 [S3]. Eurex scrive gli orari in CET: si assume che sia l'ora locale di Francoforte (CEST in estate). In UTC: terzi venerdì di gennaio, febbraio, marzo, novembre e dicembre 13:00 = 12:00 UTC e 11:50–12:00 = 10:50–11:00 UTC; da aprile a ottobre 13:00 = 11:00 UTC e 11:50–12:00 = 09:50–10:00 UTC. L'ora del server MT5 dipende dal broker.",
+    "exposure_to_adjust": "Panieri di azioni usati come copertura di futures o di opzioni in scadenza; coperture in delta delle opzioni vicine allo strike; posizioni in futures da rinnovare sul contratto successivo (roll), che però avviene di solito nei giorni precedenti.",
+    "market_pressure": "Ordini concentrati nell'asta delle 13:00 sui titoli DAX e negli scambi fra 11:50 e 12:00 sui titoli dell'EURO STOXX 50. La direzione dipende dal saldo netto delle posizioni in scadenza, che non è osservabile con dati pubblici gratuiti: a livello di indice non si attende una direzione (inferenza). La letteratura storica tedesca trova concentrazione di volume e volatilità nel momento del regolamento [S8][S9]; con il regolamento sulla media a Hong Kong lo squilibrio degli ordini non risulta sistematico [S11].",
+    "capital_involved": "Non documentato: le fonti lette non riportano open interest né valore nozionale in scadenza per FDAX, ODAX, FESX e OESX. Il volume più alto nei giorni di scadenza è documentato per sette indici europei [S10] senza cifre nell'abstract letto.",
+    "opposing_flows": "Market maker e fornitori di liquidità nell'asta; arbitraggisti che sfruttano gli squilibri pubblicati durante l'asta; ordini dei replicanti e dei ribilanciamenti di indice che però si concentrano alla chiusura delle 17:30, non a metà giornata; opzioni End-of-Day (ODAP, OEXP) che spostano parte del regolamento alla chiusura [S2][S4].",
+    "statements": [
+      {
+        "text": "I futures sul DAX (FDAX, Mini e Micro) scadono il terzo venerdì dei mesi trimestrali; la negoziazione del contratto in scadenza termina all'inizio dell'asta intraday di Xetra delle 13:00 CET.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il prezzo di regolamento finale dei futures sul DAX è fissato da Eurex in base al valore del DAX calcolato con i prezzi d'asta Xetra dei titoli componenti; l'asta intraday inizia alle 13:00 CET.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Le opzioni sul DAX hanno scadenze settimanali, mensili e trimestrali e si regolano sull'asta intraday delle 13:00 CET; le DAX End-of-Day Options (ODAP) si regolano invece sui prezzi dell'asta di chiusura delle 17:30 CET.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Nei giorni di regolamento Eurex l'asta intraday dei titoli DAX dura 5 minuti invece di 2; le aste hanno una fine casuale e gli orari indicati sono i più anticipati possibili.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nei giorni di regolamento Eurex anche l'interruzione per ordini al meglio (Market Order Interruption) dei titoli DAX è estesa a 5 minuti; la negoziazione continua si svolge fra le aste programmate.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Il regolamento dei futures su DAX sui prezzi dell'asta intraday Xetra delle 13:00 CET si applica dalla scadenza del 19 marzo 1999 (circolare Eurex 21/99).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "I futures sull'EURO STOXX 50 (FESX) scadono il terzo venerdì dei mesi trimestrali, la negoziazione del contratto in scadenza termina alle 12:00 CET e il prezzo finale è la media dei valori dell'indice calcolati fra 11:50 e 12:00 CET.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Le opzioni sull'EURO STOXX 50 (OESX) si regolano sulla stessa media 11:50–12:00 CET; oltre alla scadenza del terzo venerdì esistono scadenze settimanali e di fine mese, mentre le OEXP si regolano sulla chiusura delle 17:30.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Dal 28 agosto 2023 Eurex offre opzioni sull'EURO STOXX 50 in scadenza ogni giorno lavorativo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S12"
+      },
+      {
+        "text": "Con le regole tedesche precedenti al 1999 il volume dei giorni di scadenza trimestrale si concentrava all'apertura, la volatilità cresceva nei 10 minuti di regolamento delle opzioni sul DAX e le inversioni di prezzo erano significativamente più alte quando il futures scadeva all'apertura.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Su dati 1991-1993 le scadenze dei futures sul DAX aumentavano la volatilità all'apertura e quelle delle opzioni alla chiusura, con un effetto più che doppio rispetto ai futures.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Su sette indici azionari europei il volume è più alto nei giorni di scadenza di futures e opzioni, effetto che spiega anche il maggior volume del venerdì.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S10"
+      },
+      {
+        "text": "A Hong Kong, con regolamento sulla media dell'indice rilevata ogni cinque minuti, gli scambi si intensificano vicino agli istanti di rilevazione ma non si trovano squilibri sistematici degli ordini né inversioni di prezzo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S11"
+      },
+      {
+        "text": "Chi detiene un paniere di azioni coperto con futures in scadenza tende a chiuderlo nell'asta delle 13:00 (DAX) o distribuendo gli ordini fra 11:50 e 12:00 (EURO STOXX 50), per allinearsi al prezzo di regolamento.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Nei terzi venerdì la volatilità del GER40 attorno all'asta delle 13:00 è più alta che nella stessa finestra degli altri venerdì, e lo è di più nei mesi trimestrali.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le pagine Eurex e i documenti Xetra concordano su orari e regole: asta intraday delle 13:00 per DAX, allungata a 5 minuti nei giorni di regolamento; media 11:50–12:00 per l'EURO STOXX 50; terzo venerdì come giorno di scadenza [S1][S2][S3][S4][S5][S6].",
+      "Gli studi storici tedeschi trovano volume e volatilità concentrati nel momento in cui si forma il prezzo di regolamento, qualunque esso fosse (apertura, chiusura, finestra di 10 minuti) [S8][S9]; lo studio europeo del 2020 conferma volumi più alti nei giorni di scadenza [S10]."
+    ],
+    "conflicting_behaviors": [
+      "Schlag (1996) trova volatilità invariata attorno alla scadenza dei futures, ma più alta nella finestra di regolamento delle opzioni e inversioni più forti quando il futures scade all'apertura [S8]: gli effetti dipendono dal tipo di regolamento.",
+      "Con regolamento sulla media (Hong Kong) il volume si addensa senza squilibri né inversioni [S11]: per l'EURO STOXX 50, regolato su una media di 10 minuti, l'impatto sul prezzo potrebbe essere minore che per il DAX, regolato su un'asta singola.",
+      "Le scadenze giornaliere e settimanali (in particolare le opzioni sull'EURO STOXX 50 in scadenza ogni giorno dal 2023 [S12]) distribuiscono il regolamento su più date e riducono il contrasto fra terzo venerdì e altri giorni."
+    ],
+    "notes": "Situazione a dicembre 2026: le pagine Eurex dei contratti (S1–S4) non riportano una data di pubblicazione e sono state lette online a dicembre 2026; i parametri di negoziazione Xetra (S6) sono quelli «as of December 1st, 2025»; l'impaginazione della tabella oraria del PDF è confusa, per questo gli orari sono presi dalle pagine Eurex e dalla pagina delle aste (S5). Le evidenze accademiche lette sono abstract: due studi del 1996 su regole precedenti al marzo 1999 (S8, S9), uno studio del 2020 sui volumi giornalieri (S10), uno studio su Hong Kong del 2007 (S11). Una tesi di laurea sull'EURO STOXX 50 (2000-2009) e lo studio di Karolyi sono citati altrove ma non sono stati letti (non scaricabili) e quindi non sono usati. Le condizioni di clearing Eurex con i dettagli del calcolo (titoli senza prezzo d'asta, numero di valori nella media) non sono state lette."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.eurex.com/ex-en/markets/idx/dax/DAX-Futures-139902",
+      "publisher": "Eurex (gruppo Deutsche Börse)",
+      "title": "DAX® Futures – Contract Specifications",
+      "published": "",
+      "version": "",
+      "section": "Contract months; Last trading day and final settlement day; Final settlement price",
+      "excerpt": "Close of trading in the maturing futures on the last trading day is at the beginning of the Xetra® intraday auction starting at 13:00 CET.",
+      "relevance": "Fonte primaria: scadenza trimestrale del terzo venerdì, fine negoziazione all'inizio dell'asta delle 13:00, prezzo finale dai prezzi d'asta Xetra dei componenti (anche per Mini e Micro DAX).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.eurex.com/ex-en/markets/idx/dax/DAX-Options-70044",
+      "publisher": "Eurex (gruppo Deutsche Börse)",
+      "title": "DAX® Options – Contract Specifications",
+      "published": "",
+      "version": "",
+      "section": "Term; Last trading day and final settlement day; Final settlement price",
+      "excerpt": "The intraday auction starts at 13:00 CET, for ODAP it is based on the closing auction price of the respective index constituents at 17:30 CET.",
+      "relevance": "Scadenze settimanali, mensili e trimestrali delle opzioni sul DAX e loro regolamento sull'asta delle 13:00; eccezione delle ODAP regolate alla chiusura.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.eurex.com/ex-en/markets/idx/stx/euro-stoxx-50-derivatives/products/EURO-STOXX-50-Index-Futures-160088",
+      "publisher": "Eurex (gruppo Deutsche Börse)",
+      "title": "EURO STOXX 50® Index Futures – Contract Specifications",
+      "published": "",
+      "version": "",
+      "section": "Last trading day and final settlement day; Final settlement price",
+      "excerpt": "is based on the average of the respective STOXX® Index values calculated between 11:50 and 12:00 CET.",
+      "relevance": "Fonte primaria per il futures FESX: terzo venerdì trimestrale, fine negoziazione alle 12:00, prezzo finale come media 11:50–12:00.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.eurex.com/ex-en/markets/idx/stx/euro-stoxx-50-derivatives/products/EURO-STOXX-50-Index-Options-46548",
+      "publisher": "Eurex (gruppo Deutsche Börse)",
+      "title": "EURO STOXX 50® Index Options – Contract Specifications",
+      "published": "",
+      "version": "",
+      "section": "Term; Last trading day and final settlement day; Final settlement price",
+      "excerpt": "In addition, last trading day for equity index options with weekly expiration cycle is the Friday of the respective expiration week, for equity index options with a month-end expiration the last exchange day of the month.",
+      "relevance": "Le OESX usano la stessa media 11:50–12:00 e hanno scadenze settimanali e di fine mese oltre al terzo venerdì; le OEXP si regolano alla chiusura.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://cashmarket.deutsche-boerse.com/cash-en/trading/Xetra/continuous-trading-with-auctions/auctionschedule",
+      "publisher": "Deutsche Börse (Xetra)",
+      "title": "Auction Schedule – Continuous Trading with Auctions",
+      "published": "",
+      "version": "",
+      "section": "Auction Schedule",
+      "excerpt": "On Eurex settlement days the intraday auction for DAX stocks has a duration of 5 instead of 2 minutes.",
+      "relevance": "Documenta che l'asta intraday dei titoli DAX esiste ogni giorno e si allunga nei giorni di regolamento Eurex; le aste hanno fine casuale.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://cashmarket.deutsche-boerse.com/resource/blob/250890/43c50e657b0ff5fb58132fbf6e063517/data/trading-parameters-xetra.pdf",
+      "publisher": "Deutsche Börse (Xetra)",
+      "title": "Trading Parameter «Deutsche Börse Xetra» MIC: XETR",
+      "published": "",
+      "version": "as of December 1st, 2025",
+      "section": "Note 2) e 3) della tabella Trading Times",
+      "excerpt": "On Eurex Settlement Days, Intraday Auction Call Phase will last a minimum of 5 minutes for DAX instruments including preferred shares, Market Order Interruption (Minutes) will be extended to 5 minutes for DAX instruments excluding preferred shares.",
+      "relevance": "Conferma l'allungamento della fase d'asta e della Market Order Interruption nei giorni di regolamento Eurex; precisa che la negoziazione continua si svolge fra le aste programmate.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.eurex.com/resource/blob/255962/73d96f05f2d95e65b1a0ec57c05e2e09/data/cf0211999e.pdf.pdf",
+      "publisher": "Eurex Deutschland",
+      "title": "Eurex circular 21/99 – Information on the first application of the modified settlement procedure for DAX and MDAX Futures on 19th March 1999",
+      "published": "17th March 1999",
+      "version": "circular 21/99",
+      "section": "pp. 1-2",
+      "excerpt": "The above-mentioned intra-day auction on the electronic trading system of the Frankfurt Stock Exchange (Xetra) begins for the DAX securities at 13.00h CET and for the MDAX securities at 13.05h CET, both with the start of the call phase.",
+      "relevance": "Data dell'introduzione del regolamento sull'asta intraday Xetra: separa il regime attuale (dal marzo 1999) da quello studiato dagli articoli del 1996.",
+      "role": "context"
+    },
+    {
+      "ref": "S8",
+      "url": "https://ideas.repec.org/a/bla/eufman/v2y1996i1p69-95.html",
+      "publisher": "Christian Schlag – IDEAS/RePEc (abstract di European Financial Management)",
+      "title": "Expiration day effects of stock index derivatives in Germany",
+      "published": "1996",
+      "version": "European Financial Management, vol. 2(1), pp. 69-95",
+      "section": "Abstract",
+      "excerpt": "Return reversals as the measure for the economic costs of contract expirations are significantly higher when a futures contract expires at the open.",
+      "relevance": "Evidenza storica tedesca: volume concentrato al momento del regolamento, volatilità più alta nella finestra di regolamento delle opzioni, inversioni più forti con scadenza all'apertura. Regole diverse da quelle attuali.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S9",
+      "url": "https://elibrary.duncker-humblot.com/article/69033/intraday-volatilitat-und-expiration-day-effekte-am-deutschen-aktienmarkt",
+      "publisher": "Klaus Röder, Günter Bamberg – Duncker & Humblot (Kredit und Kapital)",
+      "title": "Intraday-Volatilität und Expiration-Day-Effekte am deutschen Aktienmarkt",
+      "published": "1996",
+      "version": "Kredit und Kapital, vol. 29(2), pp. 244-276",
+      "section": "Abstract (Summary)",
+      "excerpt": "The expiration dates of the DAX futures result in increased volatility at the opening of trading.",
+      "relevance": "Dati 1991-1993: la volatilità intraday sale nel momento in cui si forma il prezzo di regolamento (apertura per i futures, chiusura per le opzioni).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S10",
+      "url": "https://ideas.repec.org/a/spr/empeco/v58y2020i4d10.1007_s00181-019-01627-2.html",
+      "publisher": "Bogdan Batrinca, Christian W. Hesse, Philip C. Treleaven – IDEAS/RePEc (abstract di Empirical Economics)",
+      "title": "Expiration day effects on European trading volumes",
+      "published": "2020",
+      "version": "Empirical Economics, vol. 58(4), pp. 1603-1638",
+      "section": "Abstract",
+      "excerpt": "We report a clear futures and options expiration day effect, which accounts for the Friday effect in terms of larger trading volumes.",
+      "relevance": "Evidenza recente su sette indici europei: volumi più alti nei giorni di scadenza; riguarda volumi giornalieri, non la finestra intraday né i prezzi.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S11",
+      "url": "https://www.aof.org.hk/uploads/publication/196/ub_full_0_2_143_hkimr-no1_bw.pdf",
+      "publisher": "Joseph K.W. Fung, Haynes H.M. Yung – Hong Kong Institute for Monetary Research",
+      "title": "Expiration-Day Effects – An Asian Twist",
+      "published": "January 2007",
+      "version": "HKIMR Working Paper No.1/2007",
+      "section": "Abstract",
+      "excerpt": "Significant order imbalance and price reversal patterns are not found.",
+      "relevance": "Con regolamento sulla media dell'indice gli scambi si addensano agli istanti di rilevazione senza squilibri né inversioni: utile per confrontare la media EURO STOXX 50 con l'asta singola del DAX.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S12",
+      "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2023/html/ecb.fsrbox202311_02~0cf2c71d00.en.html",
+      "publisher": "Banca centrale europea (Andrzej Sowiński)",
+      "title": "The risks from hidden leverage in short-term equity options",
+      "published": "November 2023",
+      "version": "Financial Stability Review, November 2023 (box)",
+      "section": "Testo del box",
+      "excerpt": "on 28 August 2023 EUREX expanded the offer of weekly options on the EURO STOXX 50 to also cover every business day.",
+      "relevance": "Documenta le scadenze giornaliere delle opzioni sull'EURO STOXX 50: confondente e possibile causa di diluizione dell'effetto del terzo venerdì.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "GER40 attorno all'asta Xetra delle 13:00: volatilità anomala nei venerdì di scadenza",
+      "description": "Nei terzi venerdì (scadenza mensile delle opzioni sul DAX; nei mesi trimestrali anche dei futures) la volatilità realizzata M1 e l'escursione del GER40 nella finestra 12:55–13:15 ora di Francoforte sono più alte che nella stessa finestra degli altri giorni, e più alte nei mesi trimestrali che negli altri mesi.",
+      "rationale": "Il prezzo di regolamento di futures e opzioni sul DAX si forma nell'asta intraday di Xetra che inizia alle 13:00 [S1][S2]; nei giorni di regolamento l'asta dura almeno 5 minuti invece di 2 [S5][S6]. Gli studi tedeschi sul regime precedente trovano la volatilità concentrata nel momento del regolamento [S8][S9]. L'asta delle 13:00 esiste ogni giorno [S5], quindi gli altri giorni sono un controllo naturale: stessa ora, stesso meccanismo, senza scadenza mensile.",
+      "activation_conditions": "Terzo venerdì di ogni mese, o il giorno di borsa precedente se il venerdì non è giorno di borsa [S1][S2]; sottogruppo trimestrale: marzo, giugno, settembre, dicembre.",
+      "independent_variables": [
+        "Dummy terzo venerdì (scadenza mensile)",
+        "Dummy mese trimestrale",
+        "Volatilità realizzata del GER40 nella mattina (09:00–12:30) dello stesso giorno"
+      ],
+      "dependent_variable": "Volatilità realizzata M1 del GER40 fra 12:55 e 13:15 ora di Francoforte, divisa per la mediana della stessa misura nei 20 venerdì precedenti senza scadenza mensile",
+      "market": "GER40 (CFD sul DAX)",
+      "time_window": "12:55–13:15 ora di Francoforte: 11:55–12:15 UTC nei terzi venerdì di gennaio, febbraio, marzo, novembre e dicembre; 10:55–11:15 UTC da aprile a ottobre. Convertire nell'ora del server MT5 del broker per ogni data.",
+      "expected_effect": "Rapporto evento/controllo maggiore di 1, più alto nei mesi trimestrali; nessuna direzione attesa. L'ampiezza non è documentata da fonti recenti.",
+      "null_hypothesis": "La volatilità del GER40 nella finestra 12:55–13:15 ha la stessa distribuzione nei terzi venerdì e negli altri venerdì (e non differisce fra terzi venerdì trimestrali e mensili).",
+      "control_group": "Altri venerdì a seduta completa (avvertenza: anche in quei venerdì scadono opzioni settimanali sul DAX [S2]); giovedì precedenti ai terzi venerdì; finestra placebo 11:55–12:15 dello stesso giorno.",
+      "confounders": [
+        "Scadenze settimanali delle opzioni sul DAX regolate anch'esse a metà giornata [S2]",
+        "Roll del CFD dal futures in scadenza al successivo nei giorni precedenti",
+        "Notizie macro europee in mattinata; nel terzo venerdì di marzo i dati USA delle 8:30 ET cadono alle 13:30 ora di Francoforte (USA già in ora legale, Europa non ancora)",
+        "Sedute ridotte prima delle festività",
+        "Effetto generale del venerdì sui volumi [S10]"
+      ],
+      "invalidation": [
+        "Rapporto evento/controllo non superiore a 1 in un test di permutazione",
+        "Nessuna differenza fra mesi trimestrali e mensili",
+        "Effetto uguale nella finestra placebo 11:55–12:15",
+        "Effetto dovuto a pochi eventi anomali"
+      ],
+      "test_plan": {
+        "instruments": [
+          "GER40"
+        ],
+        "timeframe": "M1 (tick per gli spread)",
+        "datasets": [
+          "Storico M1 e tick del GER40 dal broker MT5",
+          "Calendario Eurex delle scadenze e dei giorni festivi",
+          "Calendario di negoziazione Xetra"
+        ],
+        "conditions": [
+          "Orari convertiti per ogni data dall'ora di Francoforte all'ora del server, con l'ora legale europea",
+          "Verificare se il CFD segue il futures o l'indice cash: se nei giorni normali il prezzo resta fermo durante l'asta delle 13:00, il CFD segue l'indice cash e la misura dell'asta va trattata a parte",
+          "Annotare le date di roll del CFD e escludere le finestre con barre mancanti",
+          "Escludere le sedute ridotte"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile; la regola dell'asta delle 13:00 vale dal 1999 [S7], ma la durata dell'asta e i parametri Xetra possono essere cambiati nel tempo: verificare sulle versioni storiche",
+        "metrics": [
+          "Volatilità realizzata 12:55–13:15",
+          "Rapporto evento/controllo",
+          "Escursione massima in multipli dello spread medio della finestra",
+          "p-value da test di permutazione",
+          "Differenza trimestrali contro mensili"
+        ],
+        "sample_size": "12 terzi venerdì l'anno, di cui 4 trimestrali: con 5 anni di M1 circa 60 eventi (20 trimestrali) contro circa 200 venerdì di controllo. Campione piccolo per i trimestrali: usare test non parametrici e intervalli bootstrap.",
+        "baseline_comparison": "Distribuzione della stessa misura negli altri venerdì e nei giorni lavorativi normali alla stessa ora.",
+        "robustness": [
+          "Finestre 12:58–13:08 e 12:50–13:20",
+          "Solo mesi trimestrali",
+          "Esclusione di marzo (sfasamento dell'ora legale USA)",
+          "Secondo broker con fonte di prezzo diversa",
+          "Misure robuste (escursione, mediana)"
+        ],
+        "bias_controls": [
+          "Eventi datati solo con la regola del terzo venerdì e il calendario Eurex",
+          "Finestre fissate prima di guardare i dati",
+          "Correzione per test multipli se si provano più finestre",
+          "Nessuna esclusione di eventi in base ai risultati"
+        ],
+        "costs_impact": "Ipotesi sulla volatilità, non segnale operativo. L'ampiezza dell'effetto non è documentata: un eventuale uso pratico richiederebbe che l'escursione anomala mediana nella finestra superi con margine il costo di un round trip del CFD (spread più commissione del proprio conto), misurato con i tick MT5 proprio fra 12:55 e 13:15, dove lo spread può allargarsi. Swap irrilevanti per posizioni intraday."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "monthly_expiry",
+            "role": "independent",
+            "definition": "1 nel terzo venerdì del mese (o giorno di borsa precedente se festivo), 0 negli altri venerdì"
+          },
+          {
+            "name": "quarterly_month",
+            "role": "independent",
+            "definition": "1 se il mese è marzo, giugno, settembre o dicembre"
+          },
+          {
+            "name": "rv_auction_ger40",
+            "role": "dependent",
+            "definition": "Radice della somma dei quadrati dei rendimenti logaritmici M1 del GER40 fra 12:55 e 13:15 ora di Francoforte"
+          },
+          {
+            "name": "rv_morning",
+            "role": "control",
+            "definition": "Stessa misura fra 09:00 e 12:30 ora di Francoforte dello stesso giorno"
+          },
+          {
+            "name": "full_session",
+            "role": "filter",
+            "definition": "1 se la seduta Xetra è completa e la finestra non ha barre mancanti"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Seduta Xetra completa",
+          "Orari convertiti con l'ora legale europea",
+          "Nessun roll del CFD nella giornata"
+        ],
+        "events": [
+          {
+            "name": "Scadenza mensile Eurex su DAX",
+            "rule": "Terzo venerdì di ogni mese; se non è giorno di borsa, il giorno di borsa precedente. Finestra 12:55–13:15 ora di Francoforte."
+          },
+          {
+            "name": "Scadenza trimestrale (futures e opzioni)",
+            "rule": "Terzo venerdì di marzo, giugno, settembre e dicembre con la stessa regola sui festivi."
+          },
+          {
+            "name": "Venerdì di controllo",
+            "rule": "Tutti gli altri venerdì con seduta Xetra completa; stessa finestra."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": [
+          "Altri venerdì",
+          "Giovedì precedenti",
+          "Finestra placebo 11:55–12:15"
+        ],
+        "datasets": [
+          "MT5 M1 e tick GER40",
+          "Calendario Eurex"
+        ],
+        "expected_behavior": "Volatilità della finestra dell'asta più alta nei terzi venerdì, soprattutto trimestrali; nessuna direzione.",
+        "metrics": [
+          "Rapporto RV evento/controllo",
+          "p-value di permutazione",
+          "Escursione in multipli dello spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Terzi venerdì del mese + calendario Xetra/Eurex",
+              "kind": "calendar",
+              "source": "Regola di calendario + Eurex",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date di cambio contratto del CFD",
+              "kind": "calendar",
+              "source": "Broker (specifiche del simbolo)",
+              "timing": "mensile o trimestrale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Attenzione al cambio di contratto del CFD nei venerdì trimestrali."
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "EU50 nella finestra della media 11:50–12:00: più attività ma impatto sul prezzo minore che sul GER40?",
+      "description": "Nei terzi venerdì il tick volume e la volatilità realizzata dell'EU50 fra 11:45 e 12:05 ora di Francoforte sono più alti che negli altri venerdì, ma l'aumento relativo di volatilità è minore di quello del GER40 attorno all'asta delle 13:00 nello stesso giorno, e dopo le 12:00 non c'è un'inversione superiore al normale.",
+      "rationale": "Il futures FESX e le opzioni OESX si regolano sulla media dei valori dell'indice fra 11:50 e 12:00 [S3][S4]: chi chiude un paniere ha l'incentivo a distribuire gli ordini nei 10 minuti. A Hong Kong, con regolamento sulla media, gli scambi si addensano agli istanti di rilevazione senza squilibri né inversioni [S11]. Il confronto con il GER40 (asta singola, H1) verifica se la media diluisce l'impatto sul prezzo.",
+      "activation_conditions": "Terzo venerdì di ogni mese (scadenza mensile delle OESX), con sottogruppo trimestrale per i futures FESX [S3][S4].",
+      "independent_variables": [
+        "Dummy terzo venerdì",
+        "Dummy mese trimestrale",
+        "Tipo di regolamento (media EU50 contro asta GER40) nel confronto congiunto"
+      ],
+      "dependent_variable": "Volatilità realizzata M1 e tick volume dell'EU50 fra 11:45 e 12:05 ora di Francoforte, normalizzati sulla mediana dei 20 venerdì precedenti senza scadenza mensile; rendimento 12:00–12:30 in funzione del rendimento 11:30–11:50",
+      "market": "EU50 (CFD sull'EURO STOXX 50), con GER40 come confronto",
+      "time_window": "11:45–12:05 ora di Francoforte: 10:45–11:05 UTC nei terzi venerdì di gennaio, febbraio, marzo, novembre e dicembre; 09:45–10:05 UTC da aprile a ottobre.",
+      "expected_effect": "Tick volume e volatilità più alti nei terzi venerdì; rapporto evento/controllo dell'EU50 minore di quello del GER40 in H1; nessuna inversione anomala dopo le 12:00. Nessuna direzione attesa.",
+      "null_hypothesis": "Volatilità e tick volume dell'EU50 nella finestra 11:45–12:05 hanno la stessa distribuzione nei terzi venerdì e negli altri venerdì, e il rapporto evento/controllo non differisce da quello del GER40 alle 13:00.",
+      "control_group": "Altri venerdì a seduta completa (avvertenza: le OESX scadono anche negli altri venerdì e, dal 2023, in ogni giorno lavorativo [S4][S12]); finestra placebo 10:45–11:05.",
+      "confounders": [
+        "Scadenze giornaliere e settimanali delle OESX regolate sulla stessa media [S4][S12]",
+        "Notizie macro europee della mattina",
+        "Tick volume del CFD che dipende dal broker e non è il volume di borsa",
+        "Roll del CFD sul futures successivo"
+      ],
+      "invalidation": [
+        "Nessuna differenza fra terzi venerdì e controlli",
+        "Rapporto evento/controllo dell'EU50 uguale o maggiore di quello del GER40",
+        "Inversione dopo le 12:00 significativamente più forte nei terzi venerdì (contraddirebbe l'idea che la media diluisce l'impatto)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EU50",
+          "GER40"
+        ],
+        "timeframe": "M1 (tick per spread e tick volume)",
+        "datasets": [
+          "Storico M1 e tick di EU50 e GER40 dal broker MT5",
+          "Calendario Eurex delle scadenze"
+        ],
+        "conditions": [
+          "Stesso broker per i due strumenti",
+          "Orari convertiti per ogni data con l'ora legale europea",
+          "Periodi separati prima e dopo il 28 agosto 2023 (scadenze giornaliere OESX)"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "metrics": [
+          "Rapporto RV evento/controllo EU50",
+          "Rapporto tick volume evento/controllo",
+          "Differenza dei rapporti EU50 contro GER40 con intervallo bootstrap",
+          "Coefficiente di inversione: regressione del rendimento 12:00–12:30 sul rendimento 11:30–11:50 con interazione per il terzo venerdì"
+        ],
+        "sample_size": "Circa 60 terzi venerdì in 5 anni (20 trimestrali) contro circa 200 venerdì di controllo; il confronto prima/dopo agosto 2023 riduce ulteriormente i gruppi.",
+        "baseline_comparison": "Stessa finestra negli altri venerdì e giorni lavorativi; finestra 12:55–13:15 del GER40 nello stesso giorno.",
+        "robustness": [
+          "Finestre 11:50–12:00 e 11:40–12:10",
+          "Solo mesi trimestrali",
+          "Secondo broker",
+          "Esclusione dei giorni con dati macro europei rilevanti in mattinata"
+        ],
+        "bias_controls": [
+          "Finestre e regressione fissate prima del test",
+          "Eventi datati solo con il calendario",
+          "Riportare tutte le varianti provate"
+        ],
+        "costs_impact": "Test descrittivo. Nessuna ampiezza di prezzo è documentata per la finestra 11:50–12:00; se l'effetto è diluito dalla media, è probabile che resti sotto il costo di un round trip del CFD EU50 (spread più commissione del proprio conto, da misurare con i tick MT5 nella finestra). Swap irrilevanti intraday."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EU50",
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "monthly_expiry",
+            "role": "independent",
+            "definition": "1 nel terzo venerdì del mese (o giorno di borsa precedente se festivo), 0 negli altri venerdì"
+          },
+          {
+            "name": "rv_avg_window_eu50",
+            "role": "dependent",
+            "definition": "Volatilità realizzata M1 dell'EU50 fra 11:45 e 12:05 ora di Francoforte"
+          },
+          {
+            "name": "tickvol_ratio_eu50",
+            "role": "dependent",
+            "definition": "Tick volume EU50 11:45–12:05 diviso per la mediana dei 20 venerdì precedenti senza scadenza"
+          },
+          {
+            "name": "ret_pre",
+            "role": "control",
+            "definition": "Rendimento logaritmico EU50 fra 11:30 e 11:50"
+          },
+          {
+            "name": "ret_post",
+            "role": "dependent",
+            "definition": "Rendimento logaritmico EU50 fra 12:00 e 12:30"
+          },
+          {
+            "name": "daily_oesx_era",
+            "role": "filter",
+            "definition": "1 per date dal 28 agosto 2023 in poi"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Seduta completa",
+          "Orari convertiti con l'ora legale europea"
+        ],
+        "events": [
+          {
+            "name": "Scadenza mensile Eurex su EURO STOXX 50",
+            "rule": "Terzo venerdì di ogni mese; se non è giorno di borsa, il giorno di borsa precedente. Finestra 11:45–12:05 ora di Francoforte."
+          },
+          {
+            "name": "Venerdì di controllo",
+            "rule": "Tutti gli altri venerdì con seduta completa; stessa finestra."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": [
+          "Altri venerdì",
+          "Finestra placebo 10:45–11:05",
+          "GER40 alle 13:00 nello stesso giorno"
+        ],
+        "datasets": [
+          "MT5 M1 e tick EU50 e GER40",
+          "Calendario Eurex"
+        ],
+        "expected_behavior": "Più tick volume e volatilità nella finestra della media nei terzi venerdì, ma aumento relativo minore che per il GER40 e nessuna inversione anomala dopo le 12:00.",
+        "metrics": [
+          "Rapporto RV e tick volume evento/controllo",
+          "Differenza dei rapporti EU50-GER40",
+          "Coefficiente di interazione nella regressione di inversione"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Terzi venerdì del mese + calendario Xetra/Eurex",
+              "kind": "calendar",
+              "source": "Regola di calendario + Eurex",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 e tick volume di EU50 e GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Inversione del GER40 dopo l'asta delle 13:00 nei venerdì trimestrali",
+      "description": "Nei terzi venerdì trimestrali il movimento del GER40 fra 12:30 e la fine dell'asta (13:06) tende a essere parzialmente invertito fra 13:06 e 13:29 più spesso e più intensamente che negli altri venerdì.",
+      "rationale": "Le inversioni di prezzo sono la misura classica del costo delle scadenze: Schlag le trova significativamente più forti quando il futures scade in un singolo momento (l'apertura, nel regime precedente) [S8]; con il regolamento sulla media non emergono [S11]. Il DAX si regola su un'asta singola [S1]: se gli ordini legati alla scadenza spostano il prezzo d'asta, il prezzo dovrebbe rientrare quando quegli ordini sono esauriti.",
+      "activation_conditions": "Terzo venerdì di marzo, giugno, settembre e dicembre (scadenza di futures e opzioni sul DAX), o giorno di borsa precedente se festivo [S1].",
+      "independent_variables": [
+        "Rendimento 12:30–13:06 (avvicinamento e asta)",
+        "Dummy terzo venerdì trimestrale",
+        "Interazione fra le due"
+      ],
+      "dependent_variable": "Rendimento logaritmico del GER40 fra 13:06 e 13:29 ora di Francoforte",
+      "market": "GER40",
+      "time_window": "12:30–13:29 ora di Francoforte (11:30–12:29 UTC a marzo e dicembre; 10:30–11:29 UTC a giugno e settembre). Il limite delle 13:29 evita i dati USA delle 8:30 ET, che nel terzo venerdì di marzo cadono alle 13:30 ora di Francoforte.",
+      "expected_effect": "Coefficiente di interazione negativo (inversione più forte nei venerdì trimestrali); nessuna direzione di fondo attesa.",
+      "null_hypothesis": "La relazione fra il rendimento 12:30–13:06 e quello 13:06–13:29 è la stessa nei venerdì trimestrali e negli altri venerdì.",
+      "control_group": "Altri venerdì a seduta completa; terzi venerdì non trimestrali (solo opzioni) come gruppo intermedio.",
+      "confounders": [
+        "Rumore normale di inversione su orizzonti di pochi minuti",
+        "Fine casuale dell'asta: la barra delle 13:06 può non coincidere con la pubblicazione del prezzo d'asta [S5]",
+        "Notizie nella finestra",
+        "CFD che segue il futures successivo e non l'indice cash"
+      ],
+      "invalidation": [
+        "Coefficiente di interazione non negativo o non significativo",
+        "Inversione di intensità simile nei terzi venerdì non trimestrali e negli altri venerdì",
+        "Risultato che dipende dalla scelta esatta dei minuti di inizio e fine"
+      ],
+      "test_plan": {
+        "instruments": [
+          "GER40"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 del GER40 dal broker MT5",
+          "Calendario Eurex"
+        ],
+        "conditions": [
+          "Solo sedute complete",
+          "Orari convertiti per data con l'ora legale europea",
+          "Verifica della fonte di prezzo del CFD (futures o cash) come in H1"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "metrics": [
+          "Coefficiente di interazione in una regressione con errori robusti",
+          "Quota di eventi con segni opposti pre/post",
+          "Intervallo bootstrap del coefficiente"
+        ],
+        "sample_size": "4 eventi trimestrali l'anno: con 5 anni circa 20 eventi; test esplorativo a bassa potenza, da allargare con storici più lunghi o con un secondo broker.",
+        "baseline_comparison": "Stessa regressione sugli altri venerdì e sui giorni lavorativi normali (asta intraday di 2 minuti).",
+        "robustness": [
+          "Fine asta a 13:05 e 13:08",
+          "Finestra post 13:06–13:20",
+          "Uso di rendimenti normalizzati per la volatilità della mattina"
+        ],
+        "bias_controls": [
+          "Finestre fissate prima del test",
+          "Nessuna ottimizzazione dei minuti sui risultati",
+          "Riportare tutte le varianti provate"
+        ],
+        "costs_impact": "Ipotesi di ricerca, non segnale operativo. Un'inversione utile in pratica dovrebbe superare il costo di un round trip del CFD GER40 misurato fra 13:00 e 13:30 (spread più commissione del proprio conto): con venti eventi la stima resterebbe comunque troppo incerta per conclusioni operative."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "ret_pre",
+            "role": "independent",
+            "definition": "Rendimento logaritmico GER40 fra 12:30 e 13:06 ora di Francoforte"
+          },
+          {
+            "name": "quarterly_expiry",
+            "role": "independent",
+            "definition": "1 nel terzo venerdì di marzo, giugno, settembre, dicembre (o giorno di borsa precedente se festivo)"
+          },
+          {
+            "name": "ret_post",
+            "role": "dependent",
+            "definition": "Rendimento logaritmico GER40 fra 13:06 e 13:29 ora di Francoforte"
+          },
+          {
+            "name": "rv_morning",
+            "role": "control",
+            "definition": "Volatilità realizzata M1 fra 09:00 e 12:30"
+          },
+          {
+            "name": "full_session",
+            "role": "filter",
+            "definition": "1 se seduta completa e nessuna barra mancante"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Seduta completa",
+          "Orari convertiti con l'ora legale europea"
+        ],
+        "events": [
+          {
+            "name": "Scadenza trimestrale Eurex su DAX",
+            "rule": "Terzo venerdì di marzo, giugno, settembre e dicembre; se non è giorno di borsa, il giorno di borsa precedente."
+          },
+          {
+            "name": "Venerdì di controllo",
+            "rule": "Tutti gli altri venerdì a seduta completa."
+          }
+        ],
+        "horizon": "12:30–13:29 ora di Francoforte del giorno evento",
+        "control_groups": [
+          "Altri venerdì",
+          "Terzi venerdì non trimestrali"
+        ],
+        "datasets": [
+          "MT5 M1 GER40",
+          "Calendario Eurex"
+        ],
+        "expected_behavior": "Interazione negativa: dopo l'asta il GER40 rientra di più nei venerdì trimestrali.",
+        "metrics": [
+          "Coefficiente di interazione",
+          "Quota di inversioni",
+          "Intervallo bootstrap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Terzi venerdì del mese + calendario Xetra/Eurex",
+              "kind": "calendar",
+              "source": "Regola di calendario + Eurex",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date di cambio contratto del CFD",
+              "kind": "calendar",
+              "source": "Broker (specifiche del simbolo)",
+              "timing": "mensile o trimestrale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Attenzione al cambio di contratto del CFD nei venerdì trimestrali."
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi M1 e tick di GER40 ed EU50",
+        "sources": "Server MT5 del broker",
+        "cost": "free",
+        "granularity": "M1 e tick",
+        "history_depth": "Variabile per broker, spesso pochi anni (i tick spesso meno)",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il CFD può seguire il futures (con roll prima della scadenza) o l'indice cash; il tick volume non è il volume di borsa; l'ora del server va convertita per data."
+      },
+      {
+        "data": "Calendario delle scadenze Eurex e dei giorni festivi",
+        "sources": "Specifiche dei contratti e calendario di negoziazione Eurex; calendario Xetra",
+        "cost": "free",
+        "granularity": "Date",
+        "history_depth": "Completa",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Serve la regola del giorno di borsa precedente se il terzo venerdì è festivo."
+      },
+      {
+        "data": "Prezzi di regolamento finale di FDAX, ODAX, FESX e OESX",
+        "sources": "Sito Eurex (statistiche e prezzi di regolamento: sezione non letta in dettaglio)",
+        "cost": "unknown",
+        "granularity": "Un valore per scadenza",
+        "history_depth": "Da verificare",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Utile per confrontare il prezzo del CFD con il prezzo di regolamento; non è sul server MT5."
+      },
+      {
+        "data": "Prezzi e volumi dell'asta intraday Xetra per titolo DAX",
+        "sources": "Dati di mercato Deutsche Börse (servizi a pagamento)",
+        "cost": "paid",
+        "granularity": "Per asta e per titolo",
+        "history_depth": "Pluriennale presso il fornitore",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Necessari per misurare davvero lo squilibrio dell'asta; senza questi dati il test resta sul prezzo del CFD."
+      },
+      {
+        "data": "Open interest dei contratti in scadenza",
+        "sources": "Statistiche Eurex (in parte pubbliche)",
+        "cost": "mixed",
+        "granularity": "Giornaliera per serie",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Serve a pesare gli eventi per dimensione della scadenza; non documentato nelle fonti lette."
+      },
+      {
+        "data": "Valori intraday dell'indice cash DAX ed EURO STOXX 50",
+        "sources": "Fornitori di dati di indice (STOXX, Deutsche Börse) o broker che li quotano",
+        "cost": "mixed",
+        "granularity": "Secondi o M1",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Servono a capire se il CFD segue il cash o il futures e a stimare la base."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Con regolamento sulla media non si trovano squilibri né inversioni [S11]: per l'EU50 l'effetto potrebbe essere nullo sul prezzo.",
+      "Schlag trova volatilità invariata attorno alla scadenza dei futures nel regime precedente [S8]."
+    ],
+    "data_limits": [
+      "Le evidenze accademiche lette sono abstract e riguardano regole precedenti al 1999 o volumi giornalieri; nessuno studio letto misura l'asta delle 13:00 o la finestra 11:50–12:00 su dati recenti.",
+      "Open interest in scadenza e dati d'asta per titolo non disponibili gratis.",
+      "Storico M1 dei broker spesso di pochi anni: pochi eventi trimestrali."
+    ],
+    "assumptions": [
+      "Che gli orari Eurex in CET siano ora locale di Francoforte (CEST in estate).",
+      "Che il prezzo del CFD rifletta in tempo reale l'indice cash o il futures successivo senza ritardi rilevanti.",
+      "Che la durata di 5 minuti dell'asta valga per le scadenze del terzo venerdì (le fonti non precisano se vale anche per le scadenze settimanali)."
+    ],
+    "competing_mechanisms": [
+      "Scadenze settimanali e giornaliere delle opzioni [S2][S4][S12]",
+      "Roll dei futures e dei CFD nei giorni precedenti la scadenza",
+      "Notizie macro della mattina e dati USA",
+      "Effetto generale del venerdì sui volumi [S10]",
+      "Ribilanciamenti di indice del terzo venerdì, che però si concentrano alla chiusura (ricerca 04)"
+    ],
+    "decay_risk": "Le scadenze giornaliere e settimanali distribuiscono il regolamento su molte date e l'asta allungata a 5 minuti serve proprio a concentrare la liquidità [S5][S6]: l'eventuale anomalia del terzo venerdì può essersi ridotta. Rischi specifici per chi opera in prop firm: lo spread del CFD può allargarsi nelle finestre d'asta; se il CFD segue il cash, durante l'asta il prezzo può restare fermo e poi saltare; regole su news, durata minima e orari variano da firm a firm.",
+    "backtest_useless_if": [
+      "Non si sa se il CFD segue il futures o l'indice cash e quando fa il roll",
+      "Gli orari non sono convertiti correttamente nell'ora del server con l'ora legale europea",
+      "Lo storico copre troppo pochi venerdì trimestrali",
+      "Si scelgono finestre o minuti dopo aver guardato i risultati"
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 6,
+      "rationale": "Il regolamento all'asta delle 13:00 e sulla media 11:50–12:00 è contrattuale [S1][S3]; la negoziazione in quelle finestre da parte di chi copre è un incentivo, non un obbligo."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Scadenza mensile delle opzioni e trimestrale dei futures, sempre il terzo venerdì [S1][S2][S3][S4]."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Volumi più alti nei giorni di scadenza documentati per gli indici europei [S10], ma open interest e valore in scadenza non documentati nelle fonti lette."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Data e ora sono fissate dalle regole: asta dalle 13:00 con durata minima nota, media fra 11:50 e 12:00 [S1][S3][S5]; incerta solo la fine casuale dell'asta."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "La direzione dipende dal saldo netto delle posizioni in scadenza, non osservabile con dati gratuiti; nessuna fonte indica una direzione sistematica."
+    },
+    "evidence_quality": {
+      "score": 5,
+      "rationale": "Regole documentate da fonti primarie aggiornate; evidenze empiriche limitate ad abstract, a regimi precedenti al 1999 e a volumi giornalieri."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "GER40 ed EU50 sono diffusi su MT5 e il calendario è pubblico; dati d'asta e open interest dettagliati sono a pagamento o parziali."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Eventi definiti da una regola di calendario semplice e finestre orarie fisse; serve solo la gestione dell'ora legale e del roll del CFD."
+    }
+  },
+  "scientific_status": "documented"
+}

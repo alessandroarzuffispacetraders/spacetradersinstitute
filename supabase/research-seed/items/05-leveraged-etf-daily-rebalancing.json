@@ -371,7 +371,41 @@
           "Differenza ultima ora meno controllo",
           "Rendimento medio per quintile",
           "Quota di segni concordi"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date e ora dei comunicati FOMC",
+              "kind": "calendar",
+              "source": "federalreserve.gov o calendario economico di MT5",
+              "timing": "annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500, USTEC, US30, GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Patrimonio e leva dei principali ETF a leva",
+              "kind": "free",
+              "source": "Siti degli emittenti (es. ProShares)",
+              "timing": "giornaliero, dato del giorno prima",
+              "optional": true
+            }
+          ],
+          "note": "La versione base usa solo il movimento del giorno; il patrimonio degli ETF serve per la versione completa."
+        }
       }
     },
     {
@@ -496,7 +530,41 @@
           "Coefficiente per gruppo",
           "Differenza fra gruppi",
           "Rendimento medio condizionato"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M5 di US500 e USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Patrimonio e leva dei principali ETF a leva",
+              "kind": "free",
+              "source": "Siti degli emittenti (es. ProShares)",
+              "timing": "giornaliero, dato del giorno prima",
+              "optional": true
+            }
+          ],
+          "note": "La versione base usa solo il movimento del giorno; il patrimonio degli ETF serve per la versione completa."
+        }
       }
     }
   ],

@@ -12,13 +12,35 @@
   "summary": "Gestori di fondi comuni e hedge fund, valutati e confrontati sulla performance di fine trimestre e tenuti a pubblicare i portafogli a date trimestrali, hanno un incentivo a spingere al rialzo i prezzi di chiusura dei titoli già in portafoglio nell'ultimo giorno del periodo. Gli studi trovano rialzi concentrati negli ultimi minuti e un rientro il giorno successivo, ma anche un netto calo del fenomeno a livello di singolo fondo dopo il 2001.",
   "executive_summary": "Il quadro regolamentare USA crea date di riferimento trimestrali: i gestori istituzionali sopra la soglia di legge depositano il Form 13F entro 45 giorni dalla fine di ogni trimestre, e i fondi registrati inviano i report mensili Form N-PORT entro 60 giorni dalla fine di ogni trimestre fiscale. Queste date si sommano a classifiche e flussi di raccolta legati alla performance di periodo. Carhart, Kaniel, Musto e Reed (Journal of Finance 2002, dati 1985-1997) mostrano che i gestori gonfiano i prezzi di fine trimestre con acquisti dell'ultimo minuto su titoli già detenuti: l'inflazione va da circa 0,5% l'anno per i fondi large cap a oltre 2% per i fondi small cap, è più forte a fine anno, quasi assente a fine dei mesi che non chiudono un trimestre, e coincide con un'impennata di scambi e prezzi negli ultimi minuti. Ben-David, Franzoni, Landier e Moussawi (WP 2011) trovano un comportamento simile negli hedge fund: per i titoli con maggiore partecipazione degli hedge fund circa +30 punti base nell'ultimo giorno e circa -25 punti base il giorno dopo, con gran parte del rialzo negli ultimi minuti.\n\nL'evidenza di attenuazione è importante: la tesi di dottorato di Duong (2008) documenta un aumento del pumping nel 1997-2001 e un netto calo dopo il 2001, attribuito ad attenzione accademica e mediatica, attivismo degli investitori e azioni di enforcement della SEC; Wang (2017) osserva che dopo il 2002 il pumping a livello di singolo fondo cala ma emerge a livello di famiglia di fondi, cioè il comportamento si sposta invece di sparire. Il regime di pubblicazione dei portafogli è inoltre in movimento: un emendamento del 2024 al Form N-PORT è stato rinviato al 17 novembre 2027 e a febbraio 2026 la SEC ha proposto di riportare la pubblicazione da mensile a trimestrale (esito non verificato a dicembre 2026).\n\nPer SpaceQuant l'effetto, se ancora presente, è di microstruttura: va cercato negli ultimi 15 minuti dell'ultimo giorno di borsa del trimestre e nel rientro all'apertura successiva, soprattutto sulle small cap. Gli indici large cap diluiscono l'effetto e i costi dei CFD in quelle finestre possono superarlo; le ipotesi sono quindi test di esistenza e di attenuazione, non strategie.",
   "canonical_en": "Fund managers evaluated and ranked on quarter-end performance, and required to report holdings as of quarter-end, have an incentive to buy stocks they already hold in the final minutes of the last trading day of the quarter, inflating closing prices that partially reverse the next day.",
-  "keywords": ["window dressing", "portfolio pumping", "leaning for the tape", "fine trimestre", "marking the close", "Form 13F", "Form N-PORT", "small cap"],
+  "keywords": [
+    "window dressing",
+    "portfolio pumping",
+    "leaning for the tape",
+    "fine trimestre",
+    "marking the close",
+    "Form 13F",
+    "Form N-PORT",
+    "small cap"
+  ],
   "classification": {
     "primary_mechanism": "market_microstructure",
-    "mechanisms": ["market_microstructure", "execution_benchmarking"],
-    "participants": ["asset_managers", "hedge_funds"],
-    "markets": ["equities", "equity_indices"],
-    "constraints": ["regulatory", "economic", "discretionary"],
+    "mechanisms": [
+      "market_microstructure",
+      "execution_benchmarking"
+    ],
+    "participants": [
+      "asset_managers",
+      "hedge_funds"
+    ],
+    "markets": [
+      "equities",
+      "equity_indices"
+    ],
+    "constraints": [
+      "regulatory",
+      "economic",
+      "discretionary"
+    ],
     "frequency": "quarterly"
   },
   "mechanism": {
@@ -32,15 +54,60 @@
     "capital_involved": "Non documentato nelle fonti lette (gli studi misurano l'effetto sui prezzi, non il controvalore degli acquisti).",
     "opposing_flows": "Ribilanciamenti di fine trimestre dei portafogli bilanciati (vendite di azioni dopo trimestri forti), market maker e arbitraggisti che vendono nell'asta di chiusura, sorveglianza delle borse e della SEC sulle manipolazioni della chiusura.",
     "statements": [
-      {"text": "I gestori istituzionali sopra la soglia di legge devono depositare il Form 13F entro 45 giorni dalla fine di ciascun trimestre.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "I fondi registrati depositano i report mensili Form N-PORT di ciascun trimestre fiscale entro 60 giorni dalla fine del trimestre; un emendamento pubblicato nel 2024 è stato rinviato al 17 novembre 2027 (fondi maggiori) e al 18 maggio 2028.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Carhart et al. documentano un'inflazione dei prezzi di fine trimestre dovuta ad acquisti dell'ultimo minuto su titoli già detenuti, più forte per i fondi small cap e quasi assente a fine dei mesi che non chiudono un trimestre.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Ben-David et al. (WP 2011) riportano per i titoli più posseduti dagli hedge fund circa +30 punti base nell'ultimo giorno del periodo e circa -25 punti base il giorno dopo, con gran parte del rialzo negli ultimi minuti.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Duong (2008) documenta un aumento del pumping nel 1997-2001 e un netto calo dopo il 2001, attribuito ad attenzione accademica e mediatica, attivismo e enforcement SEC.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "Wang (2017) osserva che dopo il 2002 il pumping a livello di singolo fondo cala mentre aumenta quello a livello di famiglia di fondi.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S6"},
-      {"text": "A febbraio 2026 la SEC ha proposto emendamenti al Form N-PORT che riporterebbero la pubblicazione dei report da mensile a trimestrale.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S7"},
-      {"text": "Poiché l'effetto è concentrato su titoli meno liquidi e su fondi specifici, su un indice large cap come US500 la traccia attesa è piccola; su un indice small cap dovrebbe essere più visibile.", "nature": "osservato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "Se l'attenuazione dopo il 2001 è persistente, il rialzo degli ultimi minuti di fine trimestre su US500/US2000 nel periodo coperto dai CFD dovrebbe essere vicino a zero.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+      {
+        "text": "I gestori istituzionali sopra la soglia di legge devono depositare il Form 13F entro 45 giorni dalla fine di ciascun trimestre.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "I fondi registrati depositano i report mensili Form N-PORT di ciascun trimestre fiscale entro 60 giorni dalla fine del trimestre; un emendamento pubblicato nel 2024 è stato rinviato al 17 novembre 2027 (fondi maggiori) e al 18 maggio 2028.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Carhart et al. documentano un'inflazione dei prezzi di fine trimestre dovuta ad acquisti dell'ultimo minuto su titoli già detenuti, più forte per i fondi small cap e quasi assente a fine dei mesi che non chiudono un trimestre.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Ben-David et al. (WP 2011) riportano per i titoli più posseduti dagli hedge fund circa +30 punti base nell'ultimo giorno del periodo e circa -25 punti base il giorno dopo, con gran parte del rialzo negli ultimi minuti.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Duong (2008) documenta un aumento del pumping nel 1997-2001 e un netto calo dopo il 2001, attribuito ad attenzione accademica e mediatica, attivismo e enforcement SEC.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Wang (2017) osserva che dopo il 2002 il pumping a livello di singolo fondo cala mentre aumenta quello a livello di famiglia di fondi.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "A febbraio 2026 la SEC ha proposto emendamenti al Form N-PORT che riporterebbero la pubblicazione dei report da mensile a trimestrale.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Poiché l'effetto è concentrato su titoli meno liquidi e su fondi specifici, su un indice large cap come US500 la traccia attesa è piccola; su un indice small cap dovrebbe essere più visibile.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Se l'attenuazione dopo il 2001 è persistente, il rialzo degli ultimi minuti di fine trimestre su US500/US2000 nel periodo coperto dai CFD dovrebbe essere vicino a zero.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -149,48 +216,157 @@
       "description": "Sull'ultimo giorno di borsa NYSE di marzo, giugno, settembre e dicembre, il rendimento di US500 (e di US2000 se disponibile) tra le 15:45 e le 16:00 ET dovrebbe essere superiore a quello della stessa finestra negli altri ultimi giorni del mese e nei giorni ordinari; il rendimento dalle 16:00 ET alle 10:00 ET del giorno di borsa successivo dovrebbe essere inferiore (rientro).",
       "rationale": "Carhart et al. e Ben-David et al. collocano gli acquisti di pumping negli ultimi minuti dell'ultimo giorno del periodo, con rientro il giorno dopo; il prezzo di chiusura è quello che entra nel NAV.",
       "activation_conditions": "Ultimo giorno di borsa del trimestre con chiusura regolare alle 16:00 ET.",
-      "independent_variables": ["Dummy ultimo giorno del trimestre", "Dummy ultimo giorno di fine anno (dicembre)", "Rendimento del trimestre fino alle 15:45 (performance di periodo)"],
+      "independent_variables": [
+        "Dummy ultimo giorno del trimestre",
+        "Dummy ultimo giorno di fine anno (dicembre)",
+        "Rendimento del trimestre fino alle 15:45 (performance di periodo)"
+      ],
       "dependent_variable": "Rendimento 15:45-16:00 ET dell'ultimo giorno (R_close) e rendimento 16:00 ET → 10:00 ET del giorno successivo (R_rev).",
       "market": "US500, US2000 (se offerto dal broker), USTEC",
       "time_window": "Ultimi 15 minuti della sessione regolare dell'ultimo giorno del trimestre e prima mezz'ora del giorno successivo",
       "expected_effect": "R_close medio più alto nei fine trimestre che negli altri fine mese; R_rev medio negativo; differenza più marcata a fine anno.",
       "null_hypothesis": "R_close e R_rev nei fine trimestre hanno la stessa distribuzione delle stesse finestre negli altri fine mese.",
       "control_group": "Ultimo giorno di borsa dei mesi che non chiudono un trimestre; giorno di borsa precedente l'ultimo del trimestre; giorni ordinari della stessa settimana.",
-      "confounders": ["Sbilanci degli ordini MOC legati a ribilanciamenti di indici azionari", "Ribilanciamento di fine trimestre dei portafogli bilanciati (pressione opposta)", "Flussi di liquidità di fine mese", "Scadenze di derivati su indici a fine trimestre", "Notizie macro o societarie nella stessa giornata", "Differenze tra prezzo del CFD (spesso basato su futures) e asta di chiusura del cash"],
-      "invalidation": ["R_close nei fine trimestre non superiore a quello degli altri fine mese", "Nessun rientro (R_rev non negativo)", "Effetto presente con la stessa intensità in tutti i fine mese"],
+      "confounders": [
+        "Sbilanci degli ordini MOC legati a ribilanciamenti di indici azionari",
+        "Ribilanciamento di fine trimestre dei portafogli bilanciati (pressione opposta)",
+        "Flussi di liquidità di fine mese",
+        "Scadenze di derivati su indici a fine trimestre",
+        "Notizie macro o societarie nella stessa giornata",
+        "Differenze tra prezzo del CFD (spesso basato su futures) e asta di chiusura del cash"
+      ],
+      "invalidation": [
+        "R_close nei fine trimestre non superiore a quello degli altri fine mese",
+        "Nessun rientro (R_rev non negativo)",
+        "Effetto presente con la stessa intensità in tutti i fine mese"
+      ],
       "test_plan": {
-        "instruments": ["US500", "US2000", "USTEC"],
+        "instruments": [
+          "US500",
+          "US2000",
+          "USTEC"
+        ],
         "timeframe": "M1 (aggregato a finestre di 15 e 30 minuti)",
-        "datasets": ["Storico M1 del broker MT5", "Dati intraday degli indici o dei futures da fornitori a pagamento per estendere la storia", "Calendario NYSE con giornate a orario ridotto"],
-        "conditions": ["Conversione dell'orario del server MT5 in ET con gestione dell'ora legale USA ed europea", "Esclusione delle chiusure anticipate", "Uso del prezzo mid o bid coerente per tutto il campione"],
+        "datasets": [
+          "Storico M1 del broker MT5",
+          "Dati intraday degli indici o dei futures da fornitori a pagamento per estendere la storia",
+          "Calendario NYSE con giornate a orario ridotto"
+        ],
+        "conditions": [
+          "Conversione dell'orario del server MT5 in ET con gestione dell'ora legale USA ed europea",
+          "Esclusione delle chiusure anticipate",
+          "Uso del prezzo mid o bid coerente per tutto il campione"
+        ],
         "horizon": "Tutta la storia M1 disponibile (spesso pochi anni presso il broker); con dati esterni almeno 10-15 anni",
-        "metrics": ["R_close e R_rev medi e mediani", "Differenza fine trimestre - altri fine mese con test di permutazione", "Quota di trimestri con R_close positivo"],
+        "metrics": [
+          "R_close e R_rev medi e mediani",
+          "Differenza fine trimestre - altri fine mese con test di permutazione",
+          "Quota di trimestri con R_close positivo"
+        ],
         "sample_size": "4 eventi l'anno: con 5 anni di M1 solo 20 trimestri, con 15 anni circa 60; potenza statistica bassa, i risultati vanno letti come indicativi.",
         "baseline_comparison": "Distribuzione delle stesse finestre su tutti i giorni di borsa e sugli altri fine mese.",
-        "robustness": ["Finestre 5, 10, 15, 30 minuti dichiarate prima", "Esclusione di dicembre", "Esclusione dei trimestri con eventi macro il giorno di chiusura"],
-        "bias_controls": ["Finestre fissate a priori dagli studi (ultimi minuti), non ottimizzate", "Nessun uso di dati dopo le 16:00 nel calcolo di R_close", "Correzione per test multipli tra strumenti e finestre"],
+        "robustness": [
+          "Finestre 5, 10, 15, 30 minuti dichiarate prima",
+          "Esclusione di dicembre",
+          "Esclusione dei trimestri con eventi macro il giorno di chiusura"
+        ],
+        "bias_controls": [
+          "Finestre fissate a priori dagli studi (ultimi minuti), non ottimizzate",
+          "Nessun uso di dati dopo le 16:00 nel calcolo di R_close",
+          "Correzione per test multipli tra strumenti e finestre"
+        ],
         "costs_impact": "Effetto atteso piccolo sugli indici; nelle finestre attorno alla chiusura cash gli spread dei CFD possono allargarsi e alcuni broker hanno pause o liquidità ridotta attorno alla chiusura dei futures: i costi possono superare l'effetto lordo."
       },
       "spacequant_spec": {
-        "markets": ["US500", "US2000", "USTEC"],
+        "markets": [
+          "US500",
+          "US2000",
+          "USTEC"
+        ],
         "variables": [
-          {"name": "quarter_end_day", "role": "independent", "definition": "1 se il giorno è l'ultimo giorno di apertura NYSE di marzo, giugno, settembre o dicembre."},
-          {"name": "r_close_15", "role": "dependent", "definition": "Rendimento dal prezzo delle 15:45 ET al prezzo delle 16:00 ET dello stesso giorno."},
-          {"name": "r_reversal", "role": "dependent", "definition": "Rendimento dal prezzo delle 16:00 ET del giorno evento al prezzo delle 10:00 ET del giorno di borsa successivo."},
-          {"name": "month_end_day", "role": "control", "definition": "1 se il giorno è l'ultimo giorno di apertura NYSE di un mese che non chiude un trimestre."},
-          {"name": "early_close", "role": "filter", "definition": "Esclude i giorni con chiusura anticipata della NYSE."}
+          {
+            "name": "quarter_end_day",
+            "role": "independent",
+            "definition": "1 se il giorno è l'ultimo giorno di apertura NYSE di marzo, giugno, settembre o dicembre."
+          },
+          {
+            "name": "r_close_15",
+            "role": "dependent",
+            "definition": "Rendimento dal prezzo delle 15:45 ET al prezzo delle 16:00 ET dello stesso giorno."
+          },
+          {
+            "name": "r_reversal",
+            "role": "dependent",
+            "definition": "Rendimento dal prezzo delle 16:00 ET del giorno evento al prezzo delle 10:00 ET del giorno di borsa successivo."
+          },
+          {
+            "name": "month_end_day",
+            "role": "control",
+            "definition": "1 se il giorno è l'ultimo giorno di apertura NYSE di un mese che non chiude un trimestre."
+          },
+          {
+            "name": "early_close",
+            "role": "filter",
+            "definition": "Esclude i giorni con chiusura anticipata della NYSE."
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Orari convertiti in ET con gestione dell'ora legale", "Chiusure anticipate escluse"],
+        "conditions": [
+          "Orari convertiti in ET con gestione dell'ora legale",
+          "Chiusure anticipate escluse"
+        ],
         "events": [
-          {"name": "Ultimo giorno di borsa del trimestre", "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."},
-          {"name": "Ultimo giorno di borsa di mese non trimestrale", "rule": "Ultimo giorno di apertura NYSE di gennaio, febbraio, aprile, maggio, luglio, agosto, ottobre, novembre."}
+          {
+            "name": "Ultimo giorno di borsa del trimestre",
+            "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."
+          },
+          {
+            "name": "Ultimo giorno di borsa di mese non trimestrale",
+            "rule": "Ultimo giorno di apertura NYSE di gennaio, febbraio, aprile, maggio, luglio, agosto, ottobre, novembre."
+          }
         ],
         "horizon": "Tutta la storia M1 disponibile",
-        "control_groups": ["Ultimi giorni dei mesi non trimestrali", "Giorno precedente l'ultimo del trimestre"],
-        "datasets": ["Storico M1 broker MT5", "Dati intraday esterni a pagamento"],
+        "control_groups": [
+          "Ultimi giorni dei mesi non trimestrali",
+          "Giorno precedente l'ultimo del trimestre"
+        ],
+        "datasets": [
+          "Storico M1 broker MT5",
+          "Dati intraday esterni a pagamento"
+        ],
         "expected_behavior": "Rialzo negli ultimi 15 minuti dei fine trimestre superiore agli altri fine mese, seguito da rientro all'apertura successiva; effetto atteso piccolo o nullo se l'attenuazione post-2001 è persistente.",
-        "metrics": ["R_close e R_rev medi", "Test di permutazione", "Quota di eventi positivi"]
+        "metrics": [
+          "R_close e R_rev medi",
+          "Test di permutazione",
+          "Quota di eventi positivi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500 e USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US2000",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": true
+            }
+          ],
+          "note": ""
+        }
       }
     },
     {
@@ -199,47 +375,133 @@
       "description": "Se il pumping riguarda soprattutto titoli meno liquidi, lo scarto tra la «blip» di fine trimestre (rendimento dell'ultimo giorno meno rendimento del giorno successivo) dell'indice small cap e quella dell'indice large cap dovrebbe essere positivo nei fine trimestre e vicino a zero negli altri fine mese.",
       "rationale": "Carhart et al. riportano un'inflazione dei prezzi di fine trimestre di oltre 2% annuo per i fondi small cap contro circa 0,5% per i fondi large cap.",
       "activation_conditions": "Ultimo giorno di borsa del trimestre e giorno successivo.",
-      "independent_variables": ["Dummy fine trimestre", "Differenza di capitalizzazione tra indici (small vs large)"],
+      "independent_variables": [
+        "Dummy fine trimestre",
+        "Differenza di capitalizzazione tra indici (small vs large)"
+      ],
       "dependent_variable": "Blip_small - Blip_large, con Blip = rendimento close-to-close dell'ultimo giorno meno rendimento close-to-close del giorno successivo.",
       "market": "US2000 vs US500 (in alternativa indici cash Russell 2000 e S&P 500 su dati giornalieri)",
       "time_window": "Ultimo giorno del trimestre e giorno successivo",
       "expected_effect": "Differenza di blip positiva nei fine trimestre, più ampia a fine anno, assente negli altri fine mese.",
       "null_hypothesis": "La differenza di blip small-large nei fine trimestre non è diversa da quella degli altri fine mese.",
       "control_group": "Stessa differenza negli altri fine mese e in coppie di giorni consecutivi scelte a caso.",
-      "confounders": ["Ricostituzioni e ribilanciamenti degli indici small cap (date da verificare sul calendario del provider)", "Tax-loss selling e effetto gennaio a fine anno", "Differenze di liquidità e orari tra CFD sugli indici"],
-      "invalidation": ["Differenza non positiva nei fine trimestre", "Effetto interamente concentrato nel solo fine anno e spiegabile con effetti fiscali di gennaio"],
+      "confounders": [
+        "Ricostituzioni e ribilanciamenti degli indici small cap (date da verificare sul calendario del provider)",
+        "Tax-loss selling e effetto gennaio a fine anno",
+        "Differenze di liquidità e orari tra CFD sugli indici"
+      ],
+      "invalidation": [
+        "Differenza non positiva nei fine trimestre",
+        "Effetto interamente concentrato nel solo fine anno e spiegabile con effetti fiscali di gennaio"
+      ],
       "test_plan": {
-        "instruments": ["US2000", "US500"],
+        "instruments": [
+          "US2000",
+          "US500"
+        ],
         "timeframe": "D1",
-        "datasets": ["Storico D1 broker MT5", "Serie giornaliere Russell 2000 e S&P 500 da fonti esterne"],
-        "conditions": ["Chiusure allineate alle 16:00 ET", "Esclusione dei giorni a orario ridotto"],
+        "datasets": [
+          "Storico D1 broker MT5",
+          "Serie giornaliere Russell 2000 e S&P 500 da fonti esterne"
+        ],
+        "conditions": [
+          "Chiusure allineate alle 16:00 ET",
+          "Esclusione dei giorni a orario ridotto"
+        ],
         "horizon": "Massima storia disponibile (indici cash dagli anni '90 per confronto con H3)",
-        "metrics": ["Differenza media delle blip", "Test di permutazione su fine trimestre vs altri fine mese", "Analisi separata di dicembre"],
+        "metrics": [
+          "Differenza media delle blip",
+          "Test di permutazione su fine trimestre vs altri fine mese",
+          "Analisi separata di dicembre"
+        ],
         "sample_size": "4 eventi l'anno; con dati dal 1990 circa 147 fine trimestre a settembre 2026.",
         "baseline_comparison": "Distribuzione della differenza di blip su tutti i fine mese e su giorni casuali.",
-        "robustness": ["Esclusione di dicembre e dei mesi con ricostituzioni di indici small cap (da calendario del provider)", "Sottoperiodi"],
-        "bias_controls": ["Definizione della blip presa da Ben-David et al., non ottimizzata", "Nessun dato successivo all'evento nella costruzione delle variabili"],
+        "robustness": [
+          "Esclusione di dicembre e dei mesi con ricostituzioni di indici small cap (da calendario del provider)",
+          "Sottoperiodi"
+        ],
+        "bias_controls": [
+          "Definizione della blip presa da Ben-David et al., non ottimizzata",
+          "Nessun dato successivo all'evento nella costruzione delle variabili"
+        ],
         "costs_impact": "Test di esistenza su due giorni: spread più ampi su US2000 rispetto a US500 e swap overnight vanno considerati se si traduce in simulazione operativa."
       },
       "spacequant_spec": {
-        "markets": ["US2000", "US500"],
+        "markets": [
+          "US2000",
+          "US500"
+        ],
         "variables": [
-          {"name": "blip_small", "role": "dependent", "definition": "Rendimento close-to-close di US2000 nell'ultimo giorno del trimestre meno quello del giorno di borsa successivo."},
-          {"name": "blip_large", "role": "control", "definition": "Stessa misura per US500."},
-          {"name": "quarter_end_day", "role": "independent", "definition": "1 se il giorno è l'ultimo giorno di apertura NYSE di marzo, giugno, settembre o dicembre."},
-          {"name": "december_flag", "role": "filter", "definition": "1 se il fine trimestre è dicembre (analisi separata)."}
+          {
+            "name": "blip_small",
+            "role": "dependent",
+            "definition": "Rendimento close-to-close di US2000 nell'ultimo giorno del trimestre meno quello del giorno di borsa successivo."
+          },
+          {
+            "name": "blip_large",
+            "role": "control",
+            "definition": "Stessa misura per US500."
+          },
+          {
+            "name": "quarter_end_day",
+            "role": "independent",
+            "definition": "1 se il giorno è l'ultimo giorno di apertura NYSE di marzo, giugno, settembre o dicembre."
+          },
+          {
+            "name": "december_flag",
+            "role": "filter",
+            "definition": "1 se il fine trimestre è dicembre (analisi separata)."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Chiusure alle 16:00 ET", "Giorni a orario ridotto esclusi"],
+        "conditions": [
+          "Chiusure alle 16:00 ET",
+          "Giorni a orario ridotto esclusi"
+        ],
         "events": [
-          {"name": "Ultimo giorno di borsa del trimestre", "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."},
-          {"name": "Primo giorno di borsa del trimestre successivo", "rule": "Primo giorno di apertura NYSE di aprile, luglio, ottobre e gennaio."}
+          {
+            "name": "Ultimo giorno di borsa del trimestre",
+            "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."
+          },
+          {
+            "name": "Primo giorno di borsa del trimestre successivo",
+            "rule": "Primo giorno di apertura NYSE di aprile, luglio, ottobre e gennaio."
+          }
         ],
         "horizon": "Massima storia D1 disponibile",
-        "control_groups": ["Altri fine mese", "Coppie di giorni casuali"],
-        "datasets": ["Storico D1 broker MT5", "Serie giornaliere esterne Russell 2000 e S&P 500"],
+        "control_groups": [
+          "Altri fine mese",
+          "Coppie di giorni casuali"
+        ],
+        "datasets": [
+          "Storico D1 broker MT5",
+          "Serie giornaliere esterne Russell 2000 e S&P 500"
+        ],
         "expected_behavior": "Blip più ampia per le small cap nei fine trimestre, non negli altri fine mese.",
-        "metrics": ["Differenza media blip_small - blip_large", "Test di permutazione"]
+        "metrics": [
+          "Differenza media blip_small - blip_large",
+          "Test di permutazione"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di US2000 e US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "US2000 non è in tutte le prop."
+        }
       }
     },
     {
@@ -248,74 +510,234 @@
       "description": "Su dati giornalieri degli indici S&P 500 e Russell 2000, la blip di fine trimestre (al netto di quella degli altri fine mese) dovrebbe essere significativamente più alta nel 1990-2001 che nel 2002-2013 e nel 2014-2026, coerentemente con il calo del pumping documentato da Duong (2008).",
       "rationale": "Attenzione accademica e mediatica ed enforcement SEC dopo il 2001 avrebbero ridotto il pumping dei singoli fondi; un'attenuazione visibile anche sugli indici rafforzerebbe il legame tra regolazione e anomalia, mentre un effetto stabile suggerirebbe altri meccanismi.",
       "activation_conditions": "Ultimo giorno di borsa del trimestre e giorno successivo, per sottoperiodo.",
-      "independent_variables": ["Sottoperiodo (1990-2001, 2002-2013, 2014-2026)", "Dummy fine trimestre"],
+      "independent_variables": [
+        "Sottoperiodo (1990-2001, 2002-2013, 2014-2026)",
+        "Dummy fine trimestre"
+      ],
       "dependent_variable": "Blip di fine trimestre meno blip media degli altri fine mese dello stesso anno.",
       "market": "Indici S&P 500 e Russell 2000 (dati giornalieri esterni); US500 e US2000 per il periodo coperto dai CFD",
       "time_window": "Ultimo giorno del trimestre e giorno successivo",
       "expected_effect": "Blip netta positiva nel 1990-2001 e significativamente più bassa nei periodi successivi.",
       "null_hypothesis": "La blip netta di fine trimestre è uguale nei tre sottoperiodi.",
       "control_group": "Blip degli altri fine mese nello stesso sottoperiodo.",
-      "confounders": ["Cambi di microstruttura (decimalizzazione, crescita del trading elettronico e delle aste di chiusura)", "Crescita della gestione passiva", "Diversa volatilità tra sottoperiodi"],
-      "invalidation": ["Nessuna blip netta nemmeno nel 1990-2001 sugli indici (effetto non visibile a livello di indice)", "Blip netta più alta dopo il 2001"],
+      "confounders": [
+        "Cambi di microstruttura (decimalizzazione, crescita del trading elettronico e delle aste di chiusura)",
+        "Crescita della gestione passiva",
+        "Diversa volatilità tra sottoperiodi"
+      ],
+      "invalidation": [
+        "Nessuna blip netta nemmeno nel 1990-2001 sugli indici (effetto non visibile a livello di indice)",
+        "Blip netta più alta dopo il 2001"
+      ],
       "test_plan": {
-        "instruments": ["US500", "US2000"],
+        "instruments": [
+          "US500",
+          "US2000"
+        ],
         "timeframe": "D1",
-        "datasets": ["Serie giornaliere S&P 500 e Russell 2000 da fonti esterne", "Storico D1 broker per il periodo recente"],
-        "conditions": ["Confini dei sottoperiodi fissati prima del test", "Stessa definizione di blip in tutti i periodi"],
+        "datasets": [
+          "Serie giornaliere S&P 500 e Russell 2000 da fonti esterne",
+          "Storico D1 broker per il periodo recente"
+        ],
+        "conditions": [
+          "Confini dei sottoperiodi fissati prima del test",
+          "Stessa definizione di blip in tutti i periodi"
+        ],
         "horizon": "1990 - 2026",
-        "metrics": ["Blip netta media per sottoperiodo", "Test di differenza tra sottoperiodi (bootstrap)", "Volatilità per sottoperiodo"],
+        "metrics": [
+          "Blip netta media per sottoperiodo",
+          "Test di differenza tra sottoperiodi (bootstrap)",
+          "Volatilità per sottoperiodo"
+        ],
         "sample_size": "Circa 48 fine trimestre per sottoperiodo di 12 anni: le differenze devono essere grandi per risultare distinguibili.",
         "baseline_comparison": "Blip degli altri fine mese nello stesso periodo e blip su giorni casuali.",
-        "robustness": ["Confini alternativi (2002 vs 2003)", "Esclusione di dicembre", "Rendimenti normalizzati per volatilità"],
-        "bias_controls": ["Sottoperiodi scelti in base alla data documentata (2001), non ai dati", "Nessuna ricerca del punto di rottura ottimale"],
+        "robustness": [
+          "Confini alternativi (2002 vs 2003)",
+          "Esclusione di dicembre",
+          "Rendimenti normalizzati per volatilità"
+        ],
+        "bias_controls": [
+          "Sottoperiodi scelti in base alla data documentata (2001), non ai dati",
+          "Nessuna ricerca del punto di rottura ottimale"
+        ],
         "costs_impact": "Test storico descrittivo: i costi rilevano solo se si traduce in simulazione operativa, nel qual caso valgono le considerazioni di H1 e H2."
       },
       "spacequant_spec": {
-        "markets": ["US500", "US2000"],
+        "markets": [
+          "US500",
+          "US2000"
+        ],
         "variables": [
-          {"name": "net_blip", "role": "dependent", "definition": "Blip dell'ultimo giorno del trimestre (rendimento ultimo giorno meno rendimento giorno successivo) meno blip media degli altri fine mese dello stesso anno."},
-          {"name": "subperiod", "role": "independent", "definition": "1990-2001, 2002-2013, 2014-2026."},
-          {"name": "volatility_20d", "role": "control", "definition": "Deviazione standard dei rendimenti giornalieri dei 20 giorni precedenti l'evento."}
+          {
+            "name": "net_blip",
+            "role": "dependent",
+            "definition": "Blip dell'ultimo giorno del trimestre (rendimento ultimo giorno meno rendimento giorno successivo) meno blip media degli altri fine mese dello stesso anno."
+          },
+          {
+            "name": "subperiod",
+            "role": "independent",
+            "definition": "1990-2001, 2002-2013, 2014-2026."
+          },
+          {
+            "name": "volatility_20d",
+            "role": "control",
+            "definition": "Deviazione standard dei rendimenti giornalieri dei 20 giorni precedenti l'evento."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Confini dei sottoperiodi fissati a priori"],
+        "conditions": [
+          "Confini dei sottoperiodi fissati a priori"
+        ],
         "events": [
-          {"name": "Ultimo giorno di borsa del trimestre", "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."},
-          {"name": "Ultimo giorno di borsa di mese non trimestrale", "rule": "Ultimo giorno di apertura NYSE degli altri otto mesi."}
+          {
+            "name": "Ultimo giorno di borsa del trimestre",
+            "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."
+          },
+          {
+            "name": "Ultimo giorno di borsa di mese non trimestrale",
+            "rule": "Ultimo giorno di apertura NYSE degli altri otto mesi."
+          }
         ],
         "horizon": "1990-2026",
-        "control_groups": ["Altri fine mese"],
-        "datasets": ["Serie giornaliere esterne S&P 500 e Russell 2000", "Storico D1 broker"],
+        "control_groups": [
+          "Altri fine mese"
+        ],
+        "datasets": [
+          "Serie giornaliere esterne S&P 500 e Russell 2000",
+          "Storico D1 broker"
+        ],
         "expected_behavior": "Blip netta positiva prima del 2002 e più bassa o nulla dopo.",
-        "metrics": ["Blip netta media per sottoperiodo", "Bootstrap delle differenze"]
+        "metrics": [
+          "Blip netta media per sottoperiodo",
+          "Bootstrap delle differenze"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di US500 e US2000",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "È una verifica storica (l’effetto si è attenuato?), non una regola operativa."
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi M1 di US500, US2000, USTEC attorno alla chiusura cash", "sources": "Storico M1 del broker MT5; dati intraday di futures o indici da fornitori a pagamento", "cost": "mixed", "granularity": "M1", "history_depth": "Broker: spesso pochi anni; fornitori a pagamento: decenni", "spacequant_usable": "partial", "mt5_live": "yes", "limitations": "Pochi fine trimestre nello storico M1 del broker; il CFD può non riflettere l'asta di chiusura del cash."},
-      {"data": "Prezzi giornalieri degli indici S&P 500 e Russell 2000", "sources": "Fornitori gratuiti di serie storiche degli indici", "cost": "free", "granularity": "D1", "history_depth": "Decenni", "spacequant_usable": "yes", "mt5_live": "partial", "limitations": "Non permettono di isolare gli ultimi minuti."},
-      {"data": "Calendario NYSE con giornate a orario ridotto", "sources": "Sito NYSE", "cost": "free", "granularity": "giornaliera", "history_depth": "Ricostruibile", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Gestire l'ora legale tra server del broker e New York."},
-      {"data": "Partecipazioni trimestrali dei gestori (13F) e dei fondi (N-PORT)", "sources": "SEC EDGAR (gratuito, con limiti di accesso automatico)", "cost": "free", "granularity": "trimestrale", "history_depth": "Pluriennale", "spacequant_usable": "no", "mt5_live": "no", "limitations": "Utile solo per analisi a livello di singolo titolo, fuori dall'ambito dei CFD su indici."}
+      {
+        "data": "Prezzi M1 di US500, US2000, USTEC attorno alla chiusura cash",
+        "sources": "Storico M1 del broker MT5; dati intraday di futures o indici da fornitori a pagamento",
+        "cost": "mixed",
+        "granularity": "M1",
+        "history_depth": "Broker: spesso pochi anni; fornitori a pagamento: decenni",
+        "spacequant_usable": "partial",
+        "mt5_live": "yes",
+        "limitations": "Pochi fine trimestre nello storico M1 del broker; il CFD può non riflettere l'asta di chiusura del cash."
+      },
+      {
+        "data": "Prezzi giornalieri degli indici S&P 500 e Russell 2000",
+        "sources": "Fornitori gratuiti di serie storiche degli indici",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Decenni",
+        "spacequant_usable": "yes",
+        "mt5_live": "partial",
+        "limitations": "Non permettono di isolare gli ultimi minuti."
+      },
+      {
+        "data": "Calendario NYSE con giornate a orario ridotto",
+        "sources": "Sito NYSE",
+        "cost": "free",
+        "granularity": "giornaliera",
+        "history_depth": "Ricostruibile",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Gestire l'ora legale tra server del broker e New York."
+      },
+      {
+        "data": "Partecipazioni trimestrali dei gestori (13F) e dei fondi (N-PORT)",
+        "sources": "SEC EDGAR (gratuito, con limiti di accesso automatico)",
+        "cost": "free",
+        "granularity": "trimestrale",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Utile solo per analisi a livello di singolo titolo, fuori dall'ambito dei CFD su indici."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["Netto calo del pumping dei fondi comuni dopo il 2001 (Duong 2008).", "Spostamento del comportamento a livello di famiglia di fondi (Wang 2017), difficile da osservare sugli indici."],
-    "data_limits": ["Storico M1 dei CFD limitato a pochi anni e quindi a pochi fine trimestre", "Prezzi CFD fuori dall'asta di chiusura cash", "Nessuno studio letto sul periodo 2015-2026"],
-    "assumptions": ["L'effetto sui singoli titoli lascia una traccia misurabile sugli indici, soprattutto small cap", "Gli ultimi 15 minuti catturano la parte principale del pumping"],
-    "competing_mechanisms": ["Ribilanciamenti di indici azionari e sbilanci MOC", "Ribilanciamento di fine trimestre dei portafogli bilanciati (direzione opposta)", "Flussi di liquidità di fine mese", "Effetti fiscali e di inizio anno a dicembre/gennaio"],
+    "contrary_evidence": [
+      "Netto calo del pumping dei fondi comuni dopo il 2001 (Duong 2008).",
+      "Spostamento del comportamento a livello di famiglia di fondi (Wang 2017), difficile da osservare sugli indici."
+    ],
+    "data_limits": [
+      "Storico M1 dei CFD limitato a pochi anni e quindi a pochi fine trimestre",
+      "Prezzi CFD fuori dall'asta di chiusura cash",
+      "Nessuno studio letto sul periodo 2015-2026"
+    ],
+    "assumptions": [
+      "L'effetto sui singoli titoli lascia una traccia misurabile sugli indici, soprattutto small cap",
+      "Gli ultimi 15 minuti catturano la parte principale del pumping"
+    ],
+    "competing_mechanisms": [
+      "Ribilanciamenti di indici azionari e sbilanci MOC",
+      "Ribilanciamento di fine trimestre dei portafogli bilanciati (direzione opposta)",
+      "Flussi di liquidità di fine mese",
+      "Effetti fiscali e di inizio anno a dicembre/gennaio"
+    ],
     "decay_risk": "Alto: le fonti lette documentano già un netto calo dopo il 2001; maggiore sorveglianza delle aste di chiusura e possibili cambi nella frequenza di pubblicazione dei portafogli (Form N-PORT) possono ridurre o spostare ulteriormente l'incentivo.",
-    "backtest_useless_if": ["Lo storico M1 copre meno di 20 fine trimestre", "Il broker non quota in modo affidabile attorno alle 16:00 ET", "Gli spread nelle finestre di chiusura superano l'effetto atteso"]
+    "backtest_useless_if": [
+      "Lo storico M1 copre meno di 20 fine trimestre",
+      "Il broker non quota in modo affidabile attorno alle 16:00 ET",
+      "Gli spread nelle finestre di chiusura superano l'effetto atteso"
+    ]
   },
   "scores": {
-    "obligation": {"score": 3, "rationale": "Solo le date di pubblicazione sono obbligatorie; il pumping è un incentivo e, se fatto per alterare i prezzi, una pratica sanzionabile."},
-    "recurrence": {"score": 7, "rationale": "Quattro eventi l'anno a date certe."},
-    "economic_relevance": {"score": 4, "rationale": "Effetto documentato su singoli titoli e fondi; a livello di indice large cap atteso piccolo e in calo dopo il 2001."},
-    "timing_predictability": {"score": 9, "rationale": "Finestra precisa: ultimi minuti dell'ultimo giorno di borsa del trimestre e giorno successivo."},
-    "direction_predictability": {"score": 5, "rationale": "Direzione attesa chiara (rialzo e rientro), ma l'attenuazione documentata rende incerto il segno netto oggi."},
-    "evidence_quality": {"score": 6, "rationale": "Studi solidi ma datati (dati fino a circa il 2010) e una tesi che documenta l'attenuazione; nessuna evidenza letta sul periodo recente."},
-    "data_availability": {"score": 5, "rationale": "Dati giornalieri gratuiti e profondi; dati M1 attorno alla chiusura limitati o a pagamento."},
-    "automatability": {"score": 6, "rationale": "Eventi deterministici, ma serve gestione accurata di fusi orari, chiusure anticipate e qualità dei prezzi in chiusura."}
+    "obligation": {
+      "score": 3,
+      "rationale": "Solo le date di pubblicazione sono obbligatorie; il pumping è un incentivo e, se fatto per alterare i prezzi, una pratica sanzionabile."
+    },
+    "recurrence": {
+      "score": 7,
+      "rationale": "Quattro eventi l'anno a date certe."
+    },
+    "economic_relevance": {
+      "score": 4,
+      "rationale": "Effetto documentato su singoli titoli e fondi; a livello di indice large cap atteso piccolo e in calo dopo il 2001."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Finestra precisa: ultimi minuti dell'ultimo giorno di borsa del trimestre e giorno successivo."
+    },
+    "direction_predictability": {
+      "score": 5,
+      "rationale": "Direzione attesa chiara (rialzo e rientro), ma l'attenuazione documentata rende incerto il segno netto oggi."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Studi solidi ma datati (dati fino a circa il 2010) e una tesi che documenta l'attenuazione; nessuna evidenza letta sul periodo recente."
+    },
+    "data_availability": {
+      "score": 5,
+      "rationale": "Dati giornalieri gratuiti e profondi; dati M1 attorno alla chiusura limitati o a pagamento."
+    },
+    "automatability": {
+      "score": 6,
+      "rationale": "Eventi deterministici, ma serve gestione accurata di fusi orari, chiusure anticipate e qualità dei prezzi in chiusura."
+    }
   },
   "scientific_status": "hypothesis"
 }

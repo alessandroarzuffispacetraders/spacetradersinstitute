@@ -12,13 +12,37 @@
   "summary": "Gli indici Russell US vengono ricostruiti con dati fissati al rank day (ultimo giorno lavorativo di aprile e di ottobre) e la nuova composizione entra in vigore dopo la chiusura del quarto venerdì di giugno e, dal 2026, del secondo venerdì di dicembre. La ricerca separa ciò che è documentato (calendario, regole, volumi record nel giorno di efficacia) da ciò che resta da testare sui CFD di indice: volatilità della finestra di chiusura e possibili inversioni, senza una direzione attesa affidabile.",
   "executive_summary": "Secondo la metodologia Russell US Equity Indexes (v7.4, novembre 2026) la ricostituzione avviene il quarto venerdì di giugno e il secondo venerdì di dicembre; il rank day, giorno in cui si fissano idoneità e capitalizzazioni alla chiusura, è l'ultimo giorno lavorativo di aprile (per giugno) e di ottobre (per dicembre). Le liste preliminari escono cinque settimane (giugno) o quattro settimane (dicembre) prima, seguono due settimane di query period e un periodo di lock down; le modifiche si applicano dopo la chiusura del giorno di implementazione e valgono dall'apertura del lunedì. Dal 1989 al 2025 la ricostituzione era solo annuale (giugno): quella dell'11 dicembre 2026 è la prima di dicembre da oltre tre decenni e completa il ritorno al calendario semestrale.\n\nLe fonti documentano bene il calendario e la dimensione dell'evento: nel giorno di efficacia del 27 giugno 2025 FTSE Russell riporta controvalori record di 102,5 miliardi di dollari scambiati sul Nasdaq e 114,7 miliardi sul NYSE, e 2,5 miliardi di azioni nel Nasdaq closing cross. La stessa FTSE Russell sostiene però che l'impatto di breve periodo sui prezzi dei costituenti non segue in modo affidabile lo schema «aggiunte su, cancellazioni giù», perché il lungo preavviso consente di posizionarsi prima. Lo studio di Chang, Hong e Liskovich (NBER, campione 1996-2012, con il vecchio calendario annuale) trova invece effetti di prezzo significativi in giugno sia per le aggiunte sia per le cancellazioni dal Russell 2000 vicino alla soglia del 1000° titolo, a livello di singola azione.\n\nNessuna fonte letta documenta un effetto a livello di indice (Russell 2000 o CFD US2000): per un fondo che replica un indice la ricostituzione è una riallocazione autofinanziata, quindi la direzione netta non è determinata. Le ipotesi proposte riguardano la volatilità della finestra di chiusura del giorno di ricostituzione (H1) e una possibile inversione dello spread US2000–US500 dopo la chiusura (H2). Il campione è piccolo (un evento all'anno fino al 2025, più dicembre 2026) e lo storico M1 dei broker è limitato: i test servono soprattutto a escludere effetti grandi. I punteggi indicano la priorità di approfondimento, non la redditività.",
   "canonical_en": "Passive funds tracking the FTSE Russell US indexes (Russell 1000/2000/3000) rebalance to the reconstituted membership, ranked on the last business day of April or October, at the close of the fourth Friday of June and, from 2026, the second Friday of December, concentrating trades in US closing auctions.",
-  "keywords": ["Russell reconstitution", "rank day", "Russell 2000", "closing auction", "index funds", "US2000", "ribilanciamento semestrale", "FTSE Russell"],
+  "keywords": [
+    "Russell reconstitution",
+    "rank day",
+    "Russell 2000",
+    "closing auction",
+    "index funds",
+    "US2000",
+    "ribilanciamento semestrale",
+    "FTSE Russell"
+  ],
   "classification": {
     "primary_mechanism": "institutional_rebalancing",
-    "mechanisms": ["institutional_rebalancing", "market_microstructure", "execution_benchmarking"],
-    "participants": ["index_funds", "asset_managers", "market_makers", "hedge_funds"],
-    "markets": ["equity_indices", "equities"],
-    "constraints": ["contractual", "operational"],
+    "mechanisms": [
+      "institutional_rebalancing",
+      "market_microstructure",
+      "execution_benchmarking"
+    ],
+    "participants": [
+      "index_funds",
+      "asset_managers",
+      "market_makers",
+      "hedge_funds"
+    ],
+    "markets": [
+      "equity_indices",
+      "equities"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
     "frequency": "event_driven"
   },
   "mechanism": {
@@ -32,17 +56,72 @@
     "capital_involved": "Circa 12,2 trilioni di dollari sono «benchmarked» agli indici Russell US (dato al 30 giugno 2025, comprende anche gestioni attive, esclusi futures e opzioni) [S1]; la quota passiva che deve negoziare alla ricostituzione non è documentata. Nel giorno di efficacia del 27 giugno 2025 sono stati scambiati controvalori record di 102,5 miliardi di dollari sul Nasdaq e 114,7 miliardi sul NYSE (volumi totali di mercato, non solo legati alla ricostituzione) e 2,5 miliardi di azioni nel Nasdaq closing cross [S4]. Turnover e controvalore attesi per dicembre 2026: non documentati.",
     "opposing_flows": "Desk e hedge fund che si posizionano in anticipo dal rank day e forniscono liquidità in chiusura; gestori attivi che usano la ricostituzione come occasione di liquidità; replicanti di indici di dimensione diversa (Russell 1000 e Russell 2000) che negoziano in direzione opposta sui titoli in migrazione; arbitraggi fra futures su indici Russell e paniere azionario.",
     "statements": [
-      {"text": "FTSE Russell ricostituisce gli indici Russell US il quarto venerdì di giugno e il secondo venerdì di dicembre.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Il rank day è l'ultimo giorno lavorativo di aprile per la ricostituzione di giugno e l'ultimo di ottobre per quella di dicembre; le capitalizzazioni sono calcolate alla chiusura.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Le modifiche si applicano dopo la chiusura del giorno di implementazione e diventano effettive all'apertura del lunedì successivo.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "La ricostituzione di dicembre 2026 ha effetto dopo la chiusura dei mercati azionari USA dell'11 dicembre 2026 ed è la prima di dicembre da oltre tre decenni.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Il passaggio alla frequenza semestrale dal 2026, con seconda data il secondo venerdì di dicembre, è stato confermato da FTSE Russell dopo un parallel run nel novembre 2025.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Nel giorno di efficacia della ricostituzione 2025 sono stati scambiati controvalori record di 102,5 miliardi di dollari sul Nasdaq e 114,7 miliardi sul NYSE.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Secondo FTSE Russell l'impatto di breve periodo della ricostituzione sui prezzi dei costituenti non ha seguito in modo affidabile lo schema aggiunte in rialzo e cancellazioni in ribasso, e talvolta nel giorno di efficacia i prezzi si muovono in direzione opposta.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Chang, Hong e Liskovich (campione 1996-2012) trovano rendimenti più alti in giugno per i titoli appena entrati nel Russell 2000 vicino alla soglia del 1000° titolo, un effetto anche per le cancellazioni e nessuna inversione significativa nei mesi successivi.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "I fondi passivi tendono a concentrare l'esecuzione nell'asta di chiusura del giorno di implementazione per minimizzare il tracking error.", "nature": "incentivato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "A livello di indice (Russell 2000 e CFD US2000) la ricostituzione non implica una direzione netta prevedibile, perché acquisti e vendite dei replicanti si compensano in buona parte.", "nature": "osservato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "La volatilità della finestra di chiusura di US2000 nei giorni di ricostituzione è superiore a quella dei venerdì di controllo.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+      {
+        "text": "FTSE Russell ricostituisce gli indici Russell US il quarto venerdì di giugno e il secondo venerdì di dicembre.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il rank day è l'ultimo giorno lavorativo di aprile per la ricostituzione di giugno e l'ultimo di ottobre per quella di dicembre; le capitalizzazioni sono calcolate alla chiusura.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Le modifiche si applicano dopo la chiusura del giorno di implementazione e diventano effettive all'apertura del lunedì successivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "La ricostituzione di dicembre 2026 ha effetto dopo la chiusura dei mercati azionari USA dell'11 dicembre 2026 ed è la prima di dicembre da oltre tre decenni.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il passaggio alla frequenza semestrale dal 2026, con seconda data il secondo venerdì di dicembre, è stato confermato da FTSE Russell dopo un parallel run nel novembre 2025.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nel giorno di efficacia della ricostituzione 2025 sono stati scambiati controvalori record di 102,5 miliardi di dollari sul Nasdaq e 114,7 miliardi sul NYSE.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Secondo FTSE Russell l'impatto di breve periodo della ricostituzione sui prezzi dei costituenti non ha seguito in modo affidabile lo schema aggiunte in rialzo e cancellazioni in ribasso, e talvolta nel giorno di efficacia i prezzi si muovono in direzione opposta.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Chang, Hong e Liskovich (campione 1996-2012) trovano rendimenti più alti in giugno per i titoli appena entrati nel Russell 2000 vicino alla soglia del 1000° titolo, un effetto anche per le cancellazioni e nessuna inversione significativa nei mesi successivi.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "I fondi passivi tendono a concentrare l'esecuzione nell'asta di chiusura del giorno di implementazione per minimizzare il tracking error.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "A livello di indice (Russell 2000 e CFD US2000) la ricostituzione non implica una direzione netta prevedibile, perché acquisti e vendite dei replicanti si compensano in buona parte.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "La volatilità della finestra di chiusura di US2000 nei giorni di ricostituzione è superiore a quella dei venerdì di controllo.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -58,12 +137,78 @@
     "notes": "Nessuna fonte letta documenta un effetto a livello di indice (Russell 2000 o CFD US2000): le evidenze riguardano singoli titoli. La ricostituzione dell'11 dicembre 2026 è il primo evento di dicembre del nuovo regime, quindi non esiste storico per la data di dicembre. Le cifre sui volumi del 2025 sono volumi totali di mercato nel giorno di efficacia, non flussi attribuibili solo alla ricostituzione."
   },
   "sources": [
-    {"ref": "S1", "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/russell-us-indexes-construction-and-methodology.pdf", "publisher": "FTSE Russell (LSEG)", "title": "Russell US Equity Indexes – Construction and Methodology", "published": "November 2026", "version": "v7.4", "section": "4.2 Reconstitution; 5.11 Deadline for inclusion; Appendix E", "excerpt": "Reconstitution occurs on the fourth Friday in June and the second Friday in December.", "relevance": "Fonte primaria in vigore: date di ricostituzione, rank day, liste preliminari, query period, lock down, implementazione dopo la chiusura e dato sugli asset benchmarked.", "role": "supporting"},
-    {"ref": "S2", "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule", "publisher": "FTSE Russell (LSEG)", "title": "FTSE Russell announces December 2026 Russell US Indexes Reconstitution schedule", "published": "September 01, 2026", "version": "", "section": "", "excerpt": "Friday 11 December – Reconstitution changes take effect after the close of US equity markets.", "relevance": "Calendario ufficiale della prima ricostituzione di dicembre del nuovo regime semestrale (rank day, liste, lock down, efficacia).", "role": "supporting"},
-    {"ref": "S3", "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/announcement/russell-us-indexes-move-to-semi-annual-reconstitution.pdf", "publisher": "FTSE Russell (LSEG), C. Yoshimoto", "title": "Russell US Indexes – Moving to a semi-annual index reconstitution frequency (Updated December 2025)", "published": "December 17, 2025", "version": "Updated December 2025", "section": "Summary of changes", "excerpt": "starting in 2026, the semi-annual reconstitution of the Russell US Indexes will take effect after the close of the second Friday in December (rank day on the last business day in October)", "relevance": "Documenta la decisione di passare da annuale a semestrale, le motivazioni e la scelta della data di dicembre.", "role": "context"},
-    {"ref": "S4", "url": "https://www.lseg.com/en/insights/ftse-russell/more-key-facts-ahead-of-the-2026-russell-us-indexes-reconstitution", "publisher": "FTSE Russell (LSEG)", "title": "More key facts ahead of the 2026 Russell US indexes reconstitution", "published": "April 29, 2026", "version": "", "section": "2. How big a deal is recon day?", "excerpt": "So, by the time the actual recon day arrives, any index impact is typically already priced into the stocks.", "relevance": "Volumi record del giorno di efficacia 2025 e posizione dell'amministratore dell'indice secondo cui la pressione di prezzo nel giorno di ricostituzione non è affidabile.", "role": "contrary"},
-    {"ref": "S5", "url": "https://www.nber.org/papers/w19290.pdf", "publisher": "Yen-cheng Chang, Harrison Hong, Inessa Liskovich – NBER", "title": "Regression Discontinuity and the Price Effects of Stock Market Indexing (NBER Working Paper 19290)", "published": "August 2013, Revised October 2013", "version": "Working Paper 19290", "section": "Abstract; Introduction", "excerpt": "Stocks ranked just below 1000 are in the Russell 2000. The indices are value-weighted so these stocks receive index buying whereas those just above 1000 have close to none.", "relevance": "Evidenza accademica, con disegno di regressione discontinua, di effetti di prezzo e di volume legati all'appartenenza al Russell 2000 (singoli titoli, calendario annuale storico).", "role": "supporting"},
-    {"ref": "S6", "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/research/four-decades-russell-reconstitution.pdf", "publisher": "FTSE Russell (LSEG)", "title": "Four Decades of Russell US Indexes Reconstitution", "published": "May 2024", "version": "", "section": "Cronologia delle modifiche metodologiche", "excerpt": "2013 – If reconstitution date falls on June 29 or 30, then move to the previous Friday", "relevance": "Storia delle regole di data (2004, 2007, 2013) e del rank day (2017, 2023): necessaria per datare correttamente gli eventi passati nel backtest.", "role": "context"}
+    {
+      "ref": "S1",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/russell-us-indexes-construction-and-methodology.pdf",
+      "publisher": "FTSE Russell (LSEG)",
+      "title": "Russell US Equity Indexes – Construction and Methodology",
+      "published": "November 2026",
+      "version": "v7.4",
+      "section": "4.2 Reconstitution; 5.11 Deadline for inclusion; Appendix E",
+      "excerpt": "Reconstitution occurs on the fourth Friday in June and the second Friday in December.",
+      "relevance": "Fonte primaria in vigore: date di ricostituzione, rank day, liste preliminari, query period, lock down, implementazione dopo la chiusura e dato sugli asset benchmarked.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule",
+      "publisher": "FTSE Russell (LSEG)",
+      "title": "FTSE Russell announces December 2026 Russell US Indexes Reconstitution schedule",
+      "published": "September 01, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Friday 11 December – Reconstitution changes take effect after the close of US equity markets.",
+      "relevance": "Calendario ufficiale della prima ricostituzione di dicembre del nuovo regime semestrale (rank day, liste, lock down, efficacia).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/announcement/russell-us-indexes-move-to-semi-annual-reconstitution.pdf",
+      "publisher": "FTSE Russell (LSEG), C. Yoshimoto",
+      "title": "Russell US Indexes – Moving to a semi-annual index reconstitution frequency (Updated December 2025)",
+      "published": "December 17, 2025",
+      "version": "Updated December 2025",
+      "section": "Summary of changes",
+      "excerpt": "starting in 2026, the semi-annual reconstitution of the Russell US Indexes will take effect after the close of the second Friday in December (rank day on the last business day in October)",
+      "relevance": "Documenta la decisione di passare da annuale a semestrale, le motivazioni e la scelta della data di dicembre.",
+      "role": "context"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.lseg.com/en/insights/ftse-russell/more-key-facts-ahead-of-the-2026-russell-us-indexes-reconstitution",
+      "publisher": "FTSE Russell (LSEG)",
+      "title": "More key facts ahead of the 2026 Russell US indexes reconstitution",
+      "published": "April 29, 2026",
+      "version": "",
+      "section": "2. How big a deal is recon day?",
+      "excerpt": "So, by the time the actual recon day arrives, any index impact is typically already priced into the stocks.",
+      "relevance": "Volumi record del giorno di efficacia 2025 e posizione dell'amministratore dell'indice secondo cui la pressione di prezzo nel giorno di ricostituzione non è affidabile.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.nber.org/papers/w19290.pdf",
+      "publisher": "Yen-cheng Chang, Harrison Hong, Inessa Liskovich – NBER",
+      "title": "Regression Discontinuity and the Price Effects of Stock Market Indexing (NBER Working Paper 19290)",
+      "published": "August 2013, Revised October 2013",
+      "version": "Working Paper 19290",
+      "section": "Abstract; Introduction",
+      "excerpt": "Stocks ranked just below 1000 are in the Russell 2000. The indices are value-weighted so these stocks receive index buying whereas those just above 1000 have close to none.",
+      "relevance": "Evidenza accademica, con disegno di regressione discontinua, di effetti di prezzo e di volume legati all'appartenenza al Russell 2000 (singoli titoli, calendario annuale storico).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/research/four-decades-russell-reconstitution.pdf",
+      "publisher": "FTSE Russell (LSEG)",
+      "title": "Four Decades of Russell US Indexes Reconstitution",
+      "published": "May 2024",
+      "version": "",
+      "section": "Cronologia delle modifiche metodologiche",
+      "excerpt": "2013 – If reconstitution date falls on June 29 or 30, then move to the previous Friday",
+      "relevance": "Storia delle regole di data (2004, 2007, 2013) e del rank day (2017, 2023): necessaria per datare correttamente gli eventi passati nel backtest.",
+      "role": "context"
+    }
   ],
   "hypotheses": [
     {
@@ -72,48 +217,160 @@
       "description": "Nel giorno di implementazione della ricostituzione Russell la volatilità realizzata del CFD US2000 negli ultimi 30 minuti della sessione cash USA (15:30–16:00 ET) e nei 15 minuti successivi è più alta che nei venerdì di controllo, e più alta in proporzione rispetto a US500.",
       "rationale": "Volumi record e concentrazione degli scambi nelle aste di chiusura [S4] possono generare squilibri temporanei sui titoli a piccola capitalizzazione, che pesano sul Russell 2000 molto più che sull'S&P 500. Se l'effetto esiste dovrebbe vedersi come volatilità ed escursione nella finestra di chiusura, non necessariamente come direzione, dato che la riallocazione dei replicanti è in gran parte autofinanziata.",
       "activation_conditions": "Solo giorni di implementazione ufficiali (quarto venerdì di giugno; secondo venerdì di dicembre dal 2026) con sessione cash USA completa.",
-      "independent_variables": ["Dummy giorno di ricostituzione Russell", "Mese dell'evento (giugno o dicembre)"],
+      "independent_variables": [
+        "Dummy giorno di ricostituzione Russell",
+        "Mese dell'evento (giugno o dicembre)"
+      ],
       "dependent_variable": "Volatilità realizzata (somma dei quadrati dei rendimenti log M1) di US2000 nella finestra 15:30–16:15 ET, divisa per la mediana della stessa misura nei venerdì di controllo; misura secondaria: lo stesso rapporto di US2000 diviso quello di US500.",
       "market": "US2000 (CFD sul Russell 2000), con US500 come confronto",
       "time_window": "15:30–16:15 ET del giorno di ricostituzione, convertito nell'ora server del broker tenendo conto dell'ora legale",
       "expected_effect": "Rapporto evento/controllo maggiore di 1 per US2000 e maggiore che per US500; nessuna direzione di prezzo attesa.",
       "null_hypothesis": "La distribuzione della volatilità realizzata di US2000 nella finestra 15:30–16:15 ET nei giorni di ricostituzione non differisce da quella dei venerdì di controllo, né in assoluto né in rapporto a US500.",
       "control_group": "Altri venerdì con sessione completa dello stesso anno, esclusi i terzi venerdì di marzo, giugno, settembre e dicembre (scadenze trimestrali e ribilanciamenti di altri indici), i giorni adiacenti a festività USA e le giornate con FOMC; in alternativa i quattro venerdì precedenti e successivi a ogni evento.",
-      "confounders": ["Fine trimestre e window dressing a fine giugno e fine dicembre", "Scadenze trimestrali di futures e opzioni (terzo venerdì) una settimana prima della ricostituzione di giugno e una settimana dopo quella di dicembre", "Notizie macro o di politica monetaria nello stesso giorno", "Ribilanciamenti di altri indici o di fondi bilanciati", "Allargamento degli spread del CFD attorno alle 16:00 ET e qualità dei dati del broker", "Differenza fra CFD basato sul future e indice cash"],
-      "invalidation": ["Rapporto mediano evento/controllo non superiore a 1 o test di permutazione non significativo al 5%", "Effetto della stessa intensità su US500 (indizio di un effetto generico di fine settimana o fine trimestre)", "Effetto concentrato in uno o due anni soltanto", "Effetto che scompare con i dati di un secondo broker"],
+      "confounders": [
+        "Fine trimestre e window dressing a fine giugno e fine dicembre",
+        "Scadenze trimestrali di futures e opzioni (terzo venerdì) una settimana prima della ricostituzione di giugno e una settimana dopo quella di dicembre",
+        "Notizie macro o di politica monetaria nello stesso giorno",
+        "Ribilanciamenti di altri indici o di fondi bilanciati",
+        "Allargamento degli spread del CFD attorno alle 16:00 ET e qualità dei dati del broker",
+        "Differenza fra CFD basato sul future e indice cash"
+      ],
+      "invalidation": [
+        "Rapporto mediano evento/controllo non superiore a 1 o test di permutazione non significativo al 5%",
+        "Effetto della stessa intensità su US500 (indizio di un effetto generico di fine settimana o fine trimestre)",
+        "Effetto concentrato in uno o due anni soltanto",
+        "Effetto che scompare con i dati di un secondo broker"
+      ],
       "test_plan": {
-        "instruments": ["US2000", "US500"],
+        "instruments": [
+          "US2000",
+          "US500"
+        ],
         "timeframe": "M1, aggregato anche in finestre di 5 e 15 minuti",
-        "datasets": ["Storico M1 del broker MT5 per US2000 e US500", "Calendario di ricostituzione dalla metodologia e dai comunicati FTSE Russell", "Calendario delle festività e delle chiusure anticipate dei mercati USA"],
-        "conditions": ["Solo giorni con sessione cash completa", "Orari ET convertiti nell'ora server del broker data per data (le ore legali USA ed europea non coincidono per alcune settimane in primavera e autunno)", "Esclusione delle finestre con barre mancanti o spread anomali"],
+        "datasets": [
+          "Storico M1 del broker MT5 per US2000 e US500",
+          "Calendario di ricostituzione dalla metodologia e dai comunicati FTSE Russell",
+          "Calendario delle festività e delle chiusure anticipate dei mercati USA"
+        ],
+        "conditions": [
+          "Solo giorni con sessione cash completa",
+          "Orari ET convertiti nell'ora server del broker data per data (le ore legali USA ed europea non coincidono per alcune settimane in primavera e autunno)",
+          "Esclusione delle finestre con barre mancanti o spread anomali"
+        ],
         "horizon": "Tutto lo storico M1 disponibile, idealmente dal 2013 (regola del quarto venerdì di giugno) al 2026",
-        "metrics": ["Volatilità realizzata 15:30–16:15 ET", "Rapporto evento/controllo", "Escursione high-low della finestra in punti indice e in multipli dello spread medio", "Tick volume relativo (solo indicativo: non è volume reale)", "p-value da test di permutazione"],
+        "metrics": [
+          "Volatilità realizzata 15:30–16:15 ET",
+          "Rapporto evento/controllo",
+          "Escursione high-low della finestra in punti indice e in multipli dello spread medio",
+          "Tick volume relativo (solo indicativo: non è volume reale)",
+          "p-value da test di permutazione"
+        ],
         "sample_size": "Un evento all'anno fino al 2025 (giugno) più dicembre 2026: con dieci anni di dati M1 circa 11 eventi contro centinaia di venerdì di controllo. Potenza statistica bassa: il test può escludere effetti grandi, non stimare effetti piccoli.",
         "baseline_comparison": "Distribuzione della stessa misura negli altri venerdì e stesso rapporto calcolato su US500.",
-        "robustness": ["Finestre alternative: 15:50–16:00, 15:00–16:00 e 16:00–16:15 ET", "Esclusione del 2020", "Secondo broker o seconda fonte di dati", "Misure robuste (mediana, escursione) al posto della varianza"],
-        "bias_controls": ["Date degli eventi fissate ex ante con la regola di calendario, senza guardare i prezzi", "Finestre e metriche definite prima del test e non ottimizzate sui risultati", "Nessuna informazione successiva (liste finali, performance) usata per selezionare gli eventi", "Correzione per test multipli se si provano più finestre o più misure"],
+        "robustness": [
+          "Finestre alternative: 15:50–16:00, 15:00–16:00 e 16:00–16:15 ET",
+          "Esclusione del 2020",
+          "Secondo broker o seconda fonte di dati",
+          "Misure robuste (mediana, escursione) al posto della varianza"
+        ],
+        "bias_controls": [
+          "Date degli eventi fissate ex ante con la regola di calendario, senza guardare i prezzi",
+          "Finestre e metriche definite prima del test e non ottimizzate sui risultati",
+          "Nessuna informazione successiva (liste finali, performance) usata per selezionare gli eventi",
+          "Correzione per test multipli se si provano più finestre o più misure"
+        ],
         "costs_impact": "L'ipotesi riguarda la volatilità, non un segnale operativo. Attorno alle 16:00 ET gli spread dei CFD su US2000 possono allargarsi: ogni escursione va espressa in multipli dello spread medio della finestra. Swap irrilevanti per un orizzonte intraday."
       },
       "spacequant_spec": {
-        "markets": ["US2000", "US500"],
+        "markets": [
+          "US2000",
+          "US500"
+        ],
         "variables": [
-          {"name": "recon_day", "role": "independent", "definition": "1 nel giorno di implementazione della ricostituzione Russell, 0 negli altri venerdì"},
-          {"name": "rv_close_us2000", "role": "dependent", "definition": "Somma dei quadrati dei rendimenti log M1 di US2000 fra 15:30 e 16:15 ET"},
-          {"name": "rv_ratio_us2000_us500", "role": "dependent", "definition": "rv_close_us2000 diviso la stessa misura calcolata su US500"},
-          {"name": "rv_prev20", "role": "control", "definition": "Mediana della volatilità realizzata della stessa finestra nei 20 venerdì precedenti l'evento"},
-          {"name": "full_session", "role": "filter", "definition": "1 se la sessione cash USA è completa (nessuna chiusura anticipata)"}
+          {
+            "name": "recon_day",
+            "role": "independent",
+            "definition": "1 nel giorno di implementazione della ricostituzione Russell, 0 negli altri venerdì"
+          },
+          {
+            "name": "rv_close_us2000",
+            "role": "dependent",
+            "definition": "Somma dei quadrati dei rendimenti log M1 di US2000 fra 15:30 e 16:15 ET"
+          },
+          {
+            "name": "rv_ratio_us2000_us500",
+            "role": "dependent",
+            "definition": "rv_close_us2000 diviso la stessa misura calcolata su US500"
+          },
+          {
+            "name": "rv_prev20",
+            "role": "control",
+            "definition": "Mediana della volatilità realizzata della stessa finestra nei 20 venerdì precedenti l'evento"
+          },
+          {
+            "name": "full_session",
+            "role": "filter",
+            "definition": "1 se la sessione cash USA è completa (nessuna chiusura anticipata)"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Sessione cash USA completa", "Nessuna barra mancante nella finestra 15:30–16:15 ET"],
+        "conditions": [
+          "Sessione cash USA completa",
+          "Nessuna barra mancante nella finestra 15:30–16:15 ET"
+        ],
         "events": [
-          {"name": "Ricostituzione Russell di giugno", "rule": "Quarto venerdì di giugno (dal 2013 coincide con l'ultimo venerdì di giugno, oppure con il venerdì precedente se l'ultimo cade il 29 o 30); verificare ogni anno con il calendario pubblicato da FTSE Russell. Finestra 15:30–16:15 ET."},
-          {"name": "Ricostituzione Russell di dicembre", "rule": "Secondo venerdì di dicembre, a partire dal 2026 (prima occorrenza: 11 dicembre 2026); verificare con il comunicato annuale di FTSE Russell. Finestra 15:30–16:15 ET."}
+          {
+            "name": "Ricostituzione Russell di giugno",
+            "rule": "Quarto venerdì di giugno (dal 2013 coincide con l'ultimo venerdì di giugno, oppure con il venerdì precedente se l'ultimo cade il 29 o 30); verificare ogni anno con il calendario pubblicato da FTSE Russell. Finestra 15:30–16:15 ET."
+          },
+          {
+            "name": "Ricostituzione Russell di dicembre",
+            "rule": "Secondo venerdì di dicembre, a partire dal 2026 (prima occorrenza: 11 dicembre 2026); verificare con il comunicato annuale di FTSE Russell. Finestra 15:30–16:15 ET."
+          }
         ],
         "horizon": "Dal 2013 a oggi, limitato dalla profondità M1 del broker",
-        "control_groups": ["Altri venerdì con sessione completa, esclusi i terzi venerdì di marzo, giugno, settembre e dicembre e i giorni adiacenti a festività", "Stessa finestra calcolata su US500"],
-        "datasets": ["MT5 M1 US2000", "MT5 M1 US500", "Calendario FTSE Russell"],
+        "control_groups": [
+          "Altri venerdì con sessione completa, esclusi i terzi venerdì di marzo, giugno, settembre e dicembre e i giorni adiacenti a festività",
+          "Stessa finestra calcolata su US500"
+        ],
+        "datasets": [
+          "MT5 M1 US2000",
+          "MT5 M1 US500",
+          "Calendario FTSE Russell"
+        ],
         "expected_behavior": "Volatilità della finestra di chiusura più alta nei giorni di ricostituzione e più marcata su US2000 che su US500; nessuna direzione di prezzo attesa.",
-        "metrics": ["Rapporto RV evento/controllo", "p-value del test di permutazione", "Escursione in multipli dello spread"]
+        "metrics": [
+          "Rapporto RV evento/controllo",
+          "p-value del test di permutazione",
+          "Escursione in multipli dello spread"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date di ricostituzione Russell",
+              "kind": "calendar",
+              "source": "FTSE Russell (calendario annuale)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US2000 e US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "US2000 non è in tutte le prop."
+        }
       }
     },
     {
@@ -122,76 +379,263 @@
       "description": "Il rendimento relativo di US2000 rispetto a US500 nell'ultima ora della sessione cash del giorno di ricostituzione tende a invertirsi fra la chiusura e la mattina della sessione successiva (lunedì), più di quanto accada nei venerdì di controllo.",
       "rationale": "Se gli ordini dei replicanti in chiusura spostano temporaneamente i prezzi dei titoli coinvolti, parte dello spostamento potrebbe rientrare quando il flusso si esaurisce. Le evidenze sono contrastanti: FTSE Russell segnala che talvolta nel giorno di efficacia le aggiunte scendono e le cancellazioni salgono per eccesso di posizionamento anticipato [S4], mentre lo studio su dati 1996-2012 non trova inversioni significative nei mesi successivi a livello di singolo titolo [S5]. L'ipotesi è esplorativa e a livello di indice non è documentata.",
       "activation_conditions": "Giorni di implementazione ufficiali con sessione completa, seguiti da una sessione regolare il lunedì.",
-      "independent_variables": ["Rendimento log di US2000 meno US500 fra 15:00 e 16:00 ET del giorno evento (R_close)", "Dummy giorno di ricostituzione"],
+      "independent_variables": [
+        "Rendimento log di US2000 meno US500 fra 15:00 e 16:00 ET del giorno evento (R_close)",
+        "Dummy giorno di ricostituzione"
+      ],
       "dependent_variable": "Rendimento log di US2000 meno US500 dalle 16:00 ET del venerdì alle 11:00 ET della sessione successiva (R_post)",
       "market": "Spread US2000–US500 (due CFD di indice)",
       "time_window": "Dalle 15:00 ET del giorno di ricostituzione alle 11:00 ET della sessione successiva",
       "expected_effect": "Pendenza negativa della relazione fra R_close e R_post nei giorni di ricostituzione, più negativa di quella stimata sui venerdì di controllo.",
       "null_hypothesis": "La pendenza della regressione di R_post su R_close nei giorni di ricostituzione è uguale a quella stimata sui venerdì di controllo.",
       "control_group": "Venerdì di controllo definiti come in H1, con le stesse misure sul periodo venerdì 15:00 ET – lunedì 11:00 ET.",
-      "confounders": ["Notizie del fine settimana", "Gap di apertura del lunedì e liquidità ridotta dei CFD fuori dalla sessione cash", "Fine trimestre (giugno) e periodo festivo (dicembre)", "Numero molto ridotto di eventi"],
-      "invalidation": ["Pendenza nei giorni evento non diversa da quella di controllo", "Segno della pendenza instabile fra sottoperiodi", "Risultato non replicabile con i dati di un secondo broker"],
+      "confounders": [
+        "Notizie del fine settimana",
+        "Gap di apertura del lunedì e liquidità ridotta dei CFD fuori dalla sessione cash",
+        "Fine trimestre (giugno) e periodo festivo (dicembre)",
+        "Numero molto ridotto di eventi"
+      ],
+      "invalidation": [
+        "Pendenza nei giorni evento non diversa da quella di controllo",
+        "Segno della pendenza instabile fra sottoperiodi",
+        "Risultato non replicabile con i dati di un secondo broker"
+      ],
       "test_plan": {
-        "instruments": ["US2000", "US500"],
+        "instruments": [
+          "US2000",
+          "US500"
+        ],
         "timeframe": "M1 per i prezzi agli orari esatti",
-        "datasets": ["Storico M1 del broker MT5 per US2000 e US500", "Calendario FTSE Russell"],
-        "conditions": ["Prezzi presi sull'ultima barra M1 completa prima di ciascun orario", "Stessi orari e stesse regole per eventi e controlli", "Esclusione dei lunedì festivi o con sessione ridotta"],
+        "datasets": [
+          "Storico M1 del broker MT5 per US2000 e US500",
+          "Calendario FTSE Russell"
+        ],
+        "conditions": [
+          "Prezzi presi sull'ultima barra M1 completa prima di ciascun orario",
+          "Stessi orari e stesse regole per eventi e controlli",
+          "Esclusione dei lunedì festivi o con sessione ridotta"
+        ],
         "horizon": "Tutto lo storico M1 disponibile, idealmente dal 2013",
-        "metrics": ["Pendenza di R_post su R_close", "Differenza di pendenza evento meno controllo con intervallo bootstrap", "Quota di eventi con inversione di segno"],
+        "metrics": [
+          "Pendenza di R_post su R_close",
+          "Differenza di pendenza evento meno controllo con intervallo bootstrap",
+          "Quota di eventi con inversione di segno"
+        ],
         "sample_size": "Meno di 15 eventi sugli storici M1 tipici: il risultato è solo descrittivo finché il regime semestrale non avrà accumulato altri eventi.",
         "baseline_comparison": "Stessa regressione su tutti i venerdì di controllo.",
-        "robustness": ["Orizzonti alternativi: lunedì 10:00 e 12:00 ET", "Finestra di formazione alternativa: 15:30–16:00 ET", "Solo eventi di giugno vs tutti"],
-        "bias_controls": ["Date fissate dalla regola di calendario", "Orari definiti prima del test", "Nessun uso dei rendimenti successivi per scegliere gli eventi", "Dichiarare tutte le varianti provate"],
+        "robustness": [
+          "Orizzonti alternativi: lunedì 10:00 e 12:00 ET",
+          "Finestra di formazione alternativa: 15:30–16:00 ET",
+          "Solo eventi di giugno vs tutti"
+        ],
+        "bias_controls": [
+          "Date fissate dalla regola di calendario",
+          "Orari definiti prima del test",
+          "Nessun uso dei rendimenti successivi per scegliere gli eventi",
+          "Dichiarare tutte le varianti provate"
+        ],
         "costs_impact": "Il confronto richiede due CFD: vanno sottratti due spread per ogni lato e lo swap del fine settimana, le cui regole di addebito variano da broker a broker. Con escursioni piccole i costi possono annullare qualunque effetto."
       },
       "spacequant_spec": {
-        "markets": ["US2000", "US500"],
+        "markets": [
+          "US2000",
+          "US500"
+        ],
         "variables": [
-          {"name": "r_close_spread", "role": "independent", "definition": "Rendimento log US2000 meno US500 fra 15:00 e 16:00 ET del giorno evento o di controllo"},
-          {"name": "r_post_spread", "role": "dependent", "definition": "Rendimento log US2000 meno US500 dalle 16:00 ET del venerdì alle 11:00 ET della sessione successiva"},
-          {"name": "recon_day", "role": "independent", "definition": "1 nel giorno di implementazione della ricostituzione Russell"},
-          {"name": "regular_monday", "role": "filter", "definition": "1 se la sessione successiva è regolare e completa"}
+          {
+            "name": "r_close_spread",
+            "role": "independent",
+            "definition": "Rendimento log US2000 meno US500 fra 15:00 e 16:00 ET del giorno evento o di controllo"
+          },
+          {
+            "name": "r_post_spread",
+            "role": "dependent",
+            "definition": "Rendimento log US2000 meno US500 dalle 16:00 ET del venerdì alle 11:00 ET della sessione successiva"
+          },
+          {
+            "name": "recon_day",
+            "role": "independent",
+            "definition": "1 nel giorno di implementazione della ricostituzione Russell"
+          },
+          {
+            "name": "regular_monday",
+            "role": "filter",
+            "definition": "1 se la sessione successiva è regolare e completa"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Sessione completa il giorno evento e il successivo"],
+        "conditions": [
+          "Sessione completa il giorno evento e il successivo"
+        ],
         "events": [
-          {"name": "Ricostituzione Russell di giugno", "rule": "Quarto venerdì di giugno (dal 2013); verificare con il calendario FTSE Russell."},
-          {"name": "Ricostituzione Russell di dicembre", "rule": "Secondo venerdì di dicembre dal 2026; verificare con il comunicato FTSE Russell."}
+          {
+            "name": "Ricostituzione Russell di giugno",
+            "rule": "Quarto venerdì di giugno (dal 2013); verificare con il calendario FTSE Russell."
+          },
+          {
+            "name": "Ricostituzione Russell di dicembre",
+            "rule": "Secondo venerdì di dicembre dal 2026; verificare con il comunicato FTSE Russell."
+          }
         ],
         "horizon": "Dal 2013 a oggi, limitato dalla profondità M1 del broker",
-        "control_groups": ["Venerdì di controllo come in H1"],
-        "datasets": ["MT5 M1 US2000", "MT5 M1 US500", "Calendario FTSE Russell"],
+        "control_groups": [
+          "Venerdì di controllo come in H1"
+        ],
+        "datasets": [
+          "MT5 M1 US2000",
+          "MT5 M1 US500",
+          "Calendario FTSE Russell"
+        ],
         "expected_behavior": "Relazione negativa fra R_close e R_post più forte nei giorni di ricostituzione; ipotesi esplorativa con evidenze contrastanti.",
-        "metrics": ["Pendenza evento vs controllo", "Intervallo bootstrap", "Quota di inversioni"]
+        "metrics": [
+          "Pendenza evento vs controllo",
+          "Intervallo bootstrap",
+          "Quota di inversioni"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date di ricostituzione Russell",
+              "kind": "calendar",
+              "source": "FTSE Russell (calendario annuale)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US2000 e US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "US2000 non è in tutte le prop."
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi M1 di US2000 e US500", "sources": "Storico del broker scaricabile dal terminale MT5; fornitori alternativi di dati intraday da valutare", "cost": "mixed", "granularity": "M1", "history_depth": "Variabile per broker: spesso pochi anni di M1, raramente più di un decennio", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Il CFD può replicare il future o l'indice cash; orari del server e ora legale da normalizzare; spread storici spesso non salvati."},
-      {"data": "Calendario delle ricostituzioni (giugno e dicembre) e storia delle regole di data", "sources": "Metodologia Russell US (Appendix E), comunicati di calendario FTSE Russell, documento Four Decades of Russell US Indexes Reconstitution", "cost": "free", "granularity": "Date degli eventi", "history_depth": "Giugno dal 1989; dicembre dal 2026", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Le regole di data sono cambiate nel 2004, 2007 e 2013: verificare ogni anno storico."},
-      {"data": "Liste di aggiunte, cancellazioni e migrazioni con pesi pro forma", "sources": "Liste preliminari e aggiornamenti pubblici sul sito FTSE Russell; file pro forma completi riservati agli abbonati", "cost": "mixed", "granularity": "Per evento e per titolo", "history_depth": "Liste pubbliche recenti; archivi completi a pagamento", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Senza pesi e flottanti non si stima il controvalore che i replicanti devono negoziare."},
-      {"data": "Volumi delle aste di chiusura (Nasdaq closing cross, NYSE closing auction)", "sources": "Statistiche e comunicati degli exchange (in parte pubblici), dati di mercato a pagamento", "cost": "mixed", "granularity": "Giornaliera per evento", "history_depth": "Variabile", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Il tick volume dei CFD non misura i volumi reali delle aste."},
-      {"data": "Spread storici del CFD nella finestra di chiusura", "sources": "Dati tick del broker o registrazione propria in tempo reale", "cost": "free", "granularity": "Tick o M1 con spread", "history_depth": "Spesso solo dal momento in cui si inizia a registrare", "spacequant_usable": "partial", "mt5_live": "yes", "limitations": "Necessari per esprimere le escursioni in multipli dei costi reali."}
+      {
+        "data": "Prezzi M1 di US2000 e US500",
+        "sources": "Storico del broker scaricabile dal terminale MT5; fornitori alternativi di dati intraday da valutare",
+        "cost": "mixed",
+        "granularity": "M1",
+        "history_depth": "Variabile per broker: spesso pochi anni di M1, raramente più di un decennio",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il CFD può replicare il future o l'indice cash; orari del server e ora legale da normalizzare; spread storici spesso non salvati."
+      },
+      {
+        "data": "Calendario delle ricostituzioni (giugno e dicembre) e storia delle regole di data",
+        "sources": "Metodologia Russell US (Appendix E), comunicati di calendario FTSE Russell, documento Four Decades of Russell US Indexes Reconstitution",
+        "cost": "free",
+        "granularity": "Date degli eventi",
+        "history_depth": "Giugno dal 1989; dicembre dal 2026",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le regole di data sono cambiate nel 2004, 2007 e 2013: verificare ogni anno storico."
+      },
+      {
+        "data": "Liste di aggiunte, cancellazioni e migrazioni con pesi pro forma",
+        "sources": "Liste preliminari e aggiornamenti pubblici sul sito FTSE Russell; file pro forma completi riservati agli abbonati",
+        "cost": "mixed",
+        "granularity": "Per evento e per titolo",
+        "history_depth": "Liste pubbliche recenti; archivi completi a pagamento",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Senza pesi e flottanti non si stima il controvalore che i replicanti devono negoziare."
+      },
+      {
+        "data": "Volumi delle aste di chiusura (Nasdaq closing cross, NYSE closing auction)",
+        "sources": "Statistiche e comunicati degli exchange (in parte pubblici), dati di mercato a pagamento",
+        "cost": "mixed",
+        "granularity": "Giornaliera per evento",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Il tick volume dei CFD non misura i volumi reali delle aste."
+      },
+      {
+        "data": "Spread storici del CFD nella finestra di chiusura",
+        "sources": "Dati tick del broker o registrazione propria in tempo reale",
+        "cost": "free",
+        "granularity": "Tick o M1 con spread",
+        "history_depth": "Spesso solo dal momento in cui si inizia a registrare",
+        "spacequant_usable": "partial",
+        "mt5_live": "yes",
+        "limitations": "Necessari per esprimere le escursioni in multipli dei costi reali."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["FTSE Russell afferma che l'impatto di breve periodo sui prezzi dei costituenti non segue in modo affidabile la direzione attesa e che l'effetto è spesso già nei prezzi prima del giorno di efficacia [S4].", "Le evidenze accademiche lette riguardano singoli titoli e il calendario annuale storico, non il prezzo dell'indice [S5]."],
-    "data_limits": ["Un solo evento all'anno fino al 2025 e un solo evento di dicembre (2026): campione molto piccolo.", "Storico M1 dei broker limitato e non uniforme fra broker.", "Il tick volume dei CFD non misura i volumi reali delle aste di chiusura."],
-    "assumptions": ["Che il CFD US2000 rifletta in tempo reale i prezzi formati alla chiusura cash, anche se spesso è basato sul future.", "Che la concentrazione degli scambi in chiusura lasci un'impronta misurabile sull'indice e non solo sui singoli titoli."],
-    "competing_mechanisms": ["Ribilanciamenti di fine trimestre di fondi bilanciati e pensione", "Scadenze trimestrali di derivati e ribilanciamenti S&P e Nasdaq-100 del terzo venerdì", "Window dressing di fine semestre e di fine anno", "Liquidità ridotta del periodo festivo di dicembre"],
+    "contrary_evidence": [
+      "FTSE Russell afferma che l'impatto di breve periodo sui prezzi dei costituenti non segue in modo affidabile la direzione attesa e che l'effetto è spesso già nei prezzi prima del giorno di efficacia [S4].",
+      "Le evidenze accademiche lette riguardano singoli titoli e il calendario annuale storico, non il prezzo dell'indice [S5]."
+    ],
+    "data_limits": [
+      "Un solo evento all'anno fino al 2025 e un solo evento di dicembre (2026): campione molto piccolo.",
+      "Storico M1 dei broker limitato e non uniforme fra broker.",
+      "Il tick volume dei CFD non misura i volumi reali delle aste di chiusura."
+    ],
+    "assumptions": [
+      "Che il CFD US2000 rifletta in tempo reale i prezzi formati alla chiusura cash, anche se spesso è basato sul future.",
+      "Che la concentrazione degli scambi in chiusura lasci un'impronta misurabile sull'indice e non solo sui singoli titoli."
+    ],
+    "competing_mechanisms": [
+      "Ribilanciamenti di fine trimestre di fondi bilanciati e pensione",
+      "Scadenze trimestrali di derivati e ribilanciamenti S&P e Nasdaq-100 del terzo venerdì",
+      "Window dressing di fine semestre e di fine anno",
+      "Liquidità ridotta del periodo festivo di dicembre"
+    ],
     "decay_risk": "Il passaggio a due ricostituzioni l'anno riduce la dimensione di ciascuna; la crescente efficienza delle aste di chiusura e il posizionamento anticipato tendono a ridurre gli effetti. Dal 2026 cambia il regime: lo storico di giugno potrebbe non rappresentare gli eventi futuri.",
-    "backtest_useless_if": ["Lo storico M1 del broker copre meno di cinque eventi", "Il CFD US2000 del broker non è quotato o ha buchi attorno alle 16:00 ET", "Gli eventi vengono datati a posteriori guardando i prezzi invece che con la regola di calendario"]
+    "backtest_useless_if": [
+      "Lo storico M1 del broker copre meno di cinque eventi",
+      "Il CFD US2000 del broker non è quotato o ha buchi attorno alle 16:00 ET",
+      "Gli eventi vengono datati a posteriori guardando i prezzi invece che con la regola di calendario"
+    ]
   },
   "scores": {
-    "obligation": {"score": 7, "rationale": "Calendario e regole sono fissati dalla metodologia ufficiale [S1][S2]; per i fondi passivi l'esecuzione in chiusura è un forte incentivo di mandato, non un obbligo normativo documentato."},
-    "recurrence": {"score": 6, "rationale": "Due eventi l'anno dal 2026 (giugno e dicembre); fino al 2025 uno solo."},
-    "economic_relevance": {"score": 7, "rationale": "Circa 12,2 trilioni di dollari benchmarked e volumi record nel giorno di efficacia 2025 [S1][S4]; la quota di flussi passivi e l'effetto sull'indice restano non documentati."},
-    "timing_predictability": {"score": 9, "rationale": "Date deterministiche e pubblicate con mesi di anticipo; orario di esecuzione concentrato sulla chiusura."},
-    "direction_predictability": {"score": 2, "rationale": "A livello di indice la riallocazione è in gran parte autofinanziata e le fonti sono discordi sulla direzione anche a livello di titolo [S4][S5]."},
-    "evidence_quality": {"score": 6, "rationale": "Regole documentate da fonti primarie aggiornate; evidenza accademica solida ma su singoli titoli e su un regime di calendario superato; nessuna evidenza a livello di indice."},
-    "data_availability": {"score": 5, "rationale": "US2000 e US500 sono comuni su MT5, ma lo storico M1 è breve e gli eventi sono pochi; liste e pesi completi sono a pagamento."},
-    "automatability": {"score": 7, "rationale": "Eventi databili con regola fissa e finestre orarie definite; servono solo conversione dell'ora server e filtro delle sessioni ridotte."}
+    "obligation": {
+      "score": 7,
+      "rationale": "Calendario e regole sono fissati dalla metodologia ufficiale [S1][S2]; per i fondi passivi l'esecuzione in chiusura è un forte incentivo di mandato, non un obbligo normativo documentato."
+    },
+    "recurrence": {
+      "score": 6,
+      "rationale": "Due eventi l'anno dal 2026 (giugno e dicembre); fino al 2025 uno solo."
+    },
+    "economic_relevance": {
+      "score": 7,
+      "rationale": "Circa 12,2 trilioni di dollari benchmarked e volumi record nel giorno di efficacia 2025 [S1][S4]; la quota di flussi passivi e l'effetto sull'indice restano non documentati."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Date deterministiche e pubblicate con mesi di anticipo; orario di esecuzione concentrato sulla chiusura."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "A livello di indice la riallocazione è in gran parte autofinanziata e le fonti sono discordi sulla direzione anche a livello di titolo [S4][S5]."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Regole documentate da fonti primarie aggiornate; evidenza accademica solida ma su singoli titoli e su un regime di calendario superato; nessuna evidenza a livello di indice."
+    },
+    "data_availability": {
+      "score": 5,
+      "rationale": "US2000 e US500 sono comuni su MT5, ma lo storico M1 è breve e gli eventi sono pochi; liste e pesi completi sono a pagamento."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi databili con regola fissa e finestre orarie definite; servono solo conversione dell'ora server e filtro delle sessioni ridotte."
+    }
   },
   "scientific_status": "documented"
 }

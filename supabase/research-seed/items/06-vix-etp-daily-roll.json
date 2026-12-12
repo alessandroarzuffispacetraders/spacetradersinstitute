@@ -338,7 +338,27 @@
           "Coefficiente e t-stat robusti",
           "R² incrementale",
           "Media di dS per decile di R_t"
-        ]
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Prezzi di settlement dei futures VIX",
+              "kind": "free",
+              "source": "Cboe (storico gratuito)",
+              "timing": "giornaliero",
+              "optional": false
+            },
+            {
+              "name": "Posizioni giornaliere degli ETP sul VIX",
+              "kind": "free",
+              "source": "Siti degli emittenti",
+              "timing": "giornaliero, dato del giorno prima",
+              "optional": false
+            }
+          ],
+          "note": "Si tradano i futures VIX: non disponibili in prop."
+        }
       }
     },
     {
@@ -458,7 +478,34 @@
           "Residuo medio per finestra",
           "Differenza TWAP meno controllo",
           "Quota di segni negativi"
-        ]
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Prezzi M1 del CFD VIX",
+              "kind": "mt5",
+              "source": "Solo alcuni broker",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Posizioni giornaliere degli ETP sul VIX",
+              "kind": "free",
+              "source": "Siti degli emittenti",
+              "timing": "giornaliero, dato del giorno prima",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Serve un CFD sul VIX: quasi nessuna prop lo offre."
+        }
       }
     },
     {
@@ -565,7 +612,41 @@
         "metrics": [
           "Differenza media",
           "Coefficiente di Need_1530"
-        ]
+        ],
+        "live": {
+          "level": "paid_data",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Posizioni giornaliere degli ETP sul VIX",
+              "kind": "free",
+              "source": "Siti degli emittenti",
+              "timing": "giornaliero, dato del giorno prima",
+              "optional": false
+            },
+            {
+              "name": "Prezzi intraday dei futures VIX alle 15:30 ET",
+              "kind": "paid",
+              "source": "Cboe / fornitori di dati",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Per stimare il fabbisogno degli ETP alle 15:30 servono i futures VIX in tempo reale."
+        }
       }
     }
   ],

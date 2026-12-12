@@ -85,6 +85,32 @@ TOP_KEYS = ['decision', 'discard_reason', 'relation', 'title', 'subtitle', 'summ
             'data_requirements', 'limitations', 'scores', 'scientific_status']
 
 
+LIVE_LEVELS = ('mt5', 'free_data', 'paid_data', 'not_tradable')
+LIVE_KINDS = ('calendar', 'mt5', 'free', 'paid')
+
+
+def check_live(lv) -> list[str]:
+    """spacequant_spec.live: cosa serve per far girare l'ipotesi in live su MT5."""
+    if not isinstance(lv, dict):
+        return ['manca spacequant_spec.live (cosa serve per farla girare in live)']
+    errs = []
+    if lv.get('level') not in LIVE_LEVELS:
+        errs.append(f'live.level non valido: {lv.get("level")}')
+    inputs = lv.get('inputs') or []
+    if not inputs:
+        errs.append('live.inputs vuoto: elenca calendari e dati che servono in live')
+    for x in inputs:
+        if not str(x.get('name') or '').strip() or not str(x.get('source') or '').strip():
+            errs.append('live.inputs: ogni voce vuole name e source')
+        if x.get('kind') not in LIVE_KINDS:
+            errs.append(f'live.inputs: kind non valido {x.get("kind")}')
+    need = [x.get('kind') for x in inputs if not x.get('optional')]
+    derived = 'paid_data' if 'paid' in need else 'free_data' if 'free' in need else 'mt5'
+    if lv.get('level') in ('mt5', 'free_data', 'paid_data') and lv['level'] != derived:
+        errs.append(f'live.level è {lv["level"]} ma gli input obbligatori indicano {derived}')
+    return errs
+
+
 def check_item(key: str, a: dict) -> tuple[list[str], list[str], dict]:
     errors: list[str] = []
     warns: list[str] = []
@@ -134,6 +160,7 @@ def check_item(key: str, a: dict) -> tuple[list[str], list[str], dict]:
         for v in sq.get('variables') or []:
             if v.get('role') not in ('independent', 'dependent', 'control', 'filter'):
                 errors.append(f'ipotesi {h.get("code")}: ruolo variabile non valido {v.get("role")}')
+        errors.extend(f'ipotesi {h.get("code")}: {e}' for e in check_live(sq.get('live')))
 
     # Fonti: ogni URL scaricato davvero, ogni estratto ritrovato nel testo.
     refs = set()

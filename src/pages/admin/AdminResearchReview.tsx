@@ -8,8 +8,9 @@ import ChangeCard from '../../components/research/ChangeCard'
 import {
   useAdminArticles, useArticle, useMarketChanges, useTaxonomy, updateArticle, updateMarketChange, updateHypothesis,
   addResult, setArticleTags, invokeEngine, formatDate, scheduleArticle, formatSlot, DIMENSIONS, DIMENSION_LABELS, SCIENTIFIC_LABELS,
-  HYPOTHESIS_LABELS, RELATION_LABELS, type AdminArticle, type EditorialStatus, type ScientificStatus,
-  type Hypothesis, type ArticleTag, type HypothesisStatus,
+  HYPOTHESIS_LABELS, RELATION_LABELS, LIVE_LEVELS, LIVE_LABELS, LIVE_HINTS, LIVE_COLORS, liveOf, articleLiveLevels,
+  type AdminArticle, type EditorialStatus, type ScientificStatus,
+  type Hypothesis, type ArticleTag, type HypothesisStatus, type LiveLevel,
 } from '../../lib/research'
 
 type Filter = 'pending' | 'scheduled' | 'published' | 'archived'
@@ -24,10 +25,14 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
   const [filter, setFilter] = useState<Filter>(focusArticleId ? 'published' : 'pending')
   const { articles, loading, reload } = useAdminArticles(FILTER_STATUSES[filter])
   const { changes, reload: reloadChanges } = useMarketChanges(filter === 'pending' ? ['review', 'draft', 'approved'] : filter === 'published' ? ['published'] : filter === 'scheduled' ? [] : ['archived', 'discarded'])
+  // Filtro «Live»: ricerche con almeno un'ipotesi a quel livello.
+  const [live, setLive] = useState<LiveLevel | 'all'>('all')
+  const liveCount = (l: LiveLevel) => articles.filter(a => articleLiveLevels(a).includes(l)).length
+  const shown = live === 'all' ? articles : articles.filter(a => articleLiveLevels(a).includes(live))
   // In calendario: in ordine di uscita.
   const list = filter === 'scheduled'
-    ? [...articles].sort((a, b) => (a.scheduled_for ?? '').localeCompare(b.scheduled_for ?? ''))
-    : articles
+    ? [...shown].sort((a, b) => (a.scheduled_for ?? '').localeCompare(b.scheduled_for ?? ''))
+    : shown
   const [openId, setOpenId] = useState<string | null>(focusArticleId)
 
   useEffect(() => { if (focusArticleId) setOpenId(focusArticleId) }, [focusArticleId])
@@ -46,6 +51,16 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
         <Chip active={filter === 'published'} onClick={() => setFilter('published')}>Pubblicate</Chip>
         <Chip active={filter === 'archived'} onClick={() => setFilter('archived')}>Archiviate e scartate</Chip>
       </div>
+      <div className="flex gap-1.5 flex-wrap items-center">
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em] mr-1" style={{ color: 'var(--ist-text-dim)' }}>In live</span>
+        <Chip active={live === 'all'} onClick={() => setLive('all')}>Tutte</Chip>
+        {LIVE_LEVELS.map(l => (
+          <Chip key={l} active={live === l} onClick={() => setLive(l)}>{LIVE_LABELS[l]} · {liveCount(l)}</Chip>
+        ))}
+      </div>
+      {live !== 'all' && (
+        <Notice>{LIVE_HINTS[live]} Sono elencate le ricerche con almeno un’ipotesi a questo livello.</Notice>
+      )}
 
       {filter === 'pending' && (
         <Notice>
@@ -81,6 +96,26 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
           ))}
         </div>
       )}
+    </div>
+  )
+}
+
+// Per ogni livello live, le ipotesi che ci rientrano (es. «Solo MT5 + calendario: H1, H2»).
+function LiveLine({ a }: { a: AdminArticle }) {
+  const byLevel = new Map<LiveLevel, string[]>()
+  for (const h of a.research_hypotheses ?? []) {
+    const l = liveOf(h.live)?.level
+    if (l) byLevel.set(l, [...(byLevel.get(l) ?? []), h.code])
+  }
+  if (!byLevel.size) return null
+  return (
+    <div className="mt-2 flex flex-wrap gap-1.5">
+      {LIVE_LEVELS.filter(l => byLevel.has(l)).map(l => (
+        <span key={l} className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+          style={{ color: LIVE_COLORS[l], background: `${LIVE_COLORS[l]}1F`, border: `1px solid ${LIVE_COLORS[l]}40` }}>
+          {LIVE_LABELS[l]}: {byLevel.get(l)!.sort().join(', ')}
+        </span>
+      ))}
     </div>
   )
 }
@@ -150,6 +185,7 @@ function ArticleRow({ a, open, onToggle, onChanged }: { a: AdminArticle; open: b
             <p className="mt-1 text-[11px]" style={{ color: '#E8C46A' }}>Non pubblicabile in automatico: {q.blocked_auto_publish!.join('; ')}</p>
           )}
           {(q.score_notes?.length ?? 0) > 0 && <p className="mt-1 text-[11px]" style={{ color: 'var(--ist-text-dim)' }}>{q.score_notes!.join(' ')}</p>}
+          <LiveLine a={a} />
           {a.editorial_status === 'approved' && (
             <p className="mt-2 text-[12px] font-semibold inline-flex items-center gap-1.5" style={{ color: '#7CBBD0' }}>
               <CalendarClock size={13} /> {a.scheduled_for ? `Esce ${formatSlot(a.scheduled_for)}` : 'Approvata, senza data di uscita'}

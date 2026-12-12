@@ -1,0 +1,840 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo bancario e regolamentare (misure di bilancio a data fissa per G-SIB e leverage ratio) che agisce sul finanziamento in dollari tramite repo e FX swap; diverso dal window dressing azionario dei gestori (ricerca 15), dai bisogni di liquidità dei fondi pensione al cambio mese (ricerca 14) e dalle coperture al fix WMR (ricerca 17). I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Fine trimestre e fine anno: vincoli di bilancio delle banche, FX swap e costo del dollaro",
+  "subtitle": "Le banche comprimono repo e FX swap alle date in cui i regolatori fotografano i bilanci (indicatori G-SIB al 31 dicembre, leverage ratio di fine trimestre per le banche dell'area euro): effetti documentati sul costo del dollaro e sulla liquidità spot, nessun effetto documentato sulla direzione di USDJPY ed EURUSD",
+  "summary": "Alcune regole bancarie misurano i bilanci a date fisse, gli indicatori G-SIB al 31 dicembre e, per le banche dell'area euro, il leverage ratio a fine trimestre: per migliorare queste fotografie le banche riducono repo e attività in FX swap, e il costo del dollaro ottenuto tramite swap sale proprio per le scadenze che attraversano quelle date. Gli studi documentano anche spread più ampi sullo spot dollaro/yen a fine trimestre (dati 2010-2017), ma nessuna fonte letta documenta un effetto sistematico sulla direzione del cambio: le ipotesi direzionali su USDJPY ed EURUSD sono sperimentali.",
+  "executive_summary": "Dopo la crisi del 2008 le regole di Basilea III hanno dato un prezzo allo spazio di bilancio delle banche, e alcune grandezze vengono misurate solo in date precise. Negli Stati Uniti il sovrapprezzo di capitale delle banche di importanza sistemica globale (G-SIB) si calcola sugli indicatori al 31 dicembre dell'anno precedente; la Fed ha proposto il 27 marzo 2026 di passare a medie annue di valori giornalieri o mensili (esito non documentato nelle fonti lette) e il Comitato di Basilea ha deciso il 16 ottobre 2026 che gli indicatori G-SIB andranno segnalati come medie annue entro il 1° gennaio 2030. Le banche dell'area euro calcolano il leverage ratio (capitale diviso per l'esposizione totale, senza ponderazione per il rischio) sulle posizioni di fine trimestre, mentre banche USA e UK usano medie giornaliere. L'incentivo è comprimere le grandezze misurate proprio in quelle date: è il cosiddetto window dressing delle banche, diverso da quello dei gestori azionari della ricerca 15.\n\nLe conseguenze sui mercati del dollaro sono documentate da BIS, Fed e studi presentati alla BCE. Le deviazioni dalla parità coperta dei tassi (CIP, il «basis»: quanto costa in più ottenere dollari scambiando un'altra valuta con un FX swap rispetto a prenderli a prestito direttamente) aumentano a fine trimestre per i contratti che attraversano la data di segnalazione, con un salto dal 2015, quando il leverage ratio europeo è passato al valore puntuale di fine trimestre. Alle fine trimestre ordinarie le banche dell'area euro sostituiscono i repo in dollari con FX swap, che pesano solo per l'1% sul leverage ratio, pagando un basis più alto; a fine anno, quando gli FX swap contano pienamente negli indicatori G-SIB, la sostituzione si inverte in parte e i dealer G-SIB riducono le quotazioni di FX swap. Krohn e Sushko (BIS) documentano che questo ritiro peggiora anche la liquidità spot: spread denaro-lettera più ampi e volatili su dollaro/yen a fine trimestre dal 2014 (campione fino a maggio 2017), meno su euro/dollaro. Nell'area euro i repo calano del 25% nei giorni prima della fine dell'anno.\n\nPer chi opera con CFD in prop firm l'implicazione meglio documentata riguarda i costi: spread più ampi su USDJPY attorno alle fine trimestre e alla fine dell'anno (H1). Un effetto sulla direzione dello spot non è documentato da nessuna fonte letta e la teoria lascia il segno incerto, perché un FX swap non crea esposizione spot netta: H2 (dollaro nelle ultime settimane dell'anno e inversione a gennaio) e H3 (fine settembre, quando gli swap a tre mesi iniziano a coprire la fine dell'anno) sono test sperimentali che devono poter dare esito nullo. Il regime ha una scadenza nota: dal 2030 le medie annue G-SIB dovrebbero ridurre la componente di fine anno.",
+  "canonical_en": "Banks subject to point-in-time regulatory snapshots (G-SIB surcharge indicators measured at December 31, and quarter-end leverage ratios for euro-area banks) shrink repo and FX swap intermediation around quarter-ends and especially year-end, raising the cost of synthetic dollar funding (more negative cross-currency basis) and widening FX spot bid-ask spreads.",
+  "keywords": [
+    "fine anno",
+    "fine trimestre",
+    "G-SIB",
+    "leverage ratio",
+    "FX swap",
+    "cross-currency basis",
+    "USDJPY",
+    "EURUSD"
+  ],
+  "classification": {
+    "primary_mechanism": "capital_constraints",
+    "mechanisms": [
+      "capital_constraints",
+      "liquidity_inventory",
+      "market_microstructure"
+    ],
+    "participants": [
+      "commercial_banks",
+      "investment_banks",
+      "market_makers"
+    ],
+    "markets": [
+      "forex",
+      "interest_rates"
+    ],
+    "constraints": [
+      "regulatory",
+      "economic"
+    ],
+    "frequency": "quarterly"
+  },
+  "mechanism": {
+    "operator": "Banche di importanza sistemica globale (G-SIB) e grandi dealer che intermediano dollari con repo e FX swap; banche non statunitensi, in particolare dell'area euro, che finanziano attivi in dollari; dealer statunitensi e dealer più piccoli che forniscono liquidità quando i grandi si ritirano.",
+    "obligation_or_incentive": "Obblighi regolamentari di misura, non di negoziazione. (1) Sovrapprezzo di capitale G-SIB: negli Stati Uniti i punteggi usano gli indicatori al 31 dicembre dell'anno precedente (S1); gli FX swap pesano sull'indicatore di complessità e a fine anno contano pienamente (S5, S6). (2) Leverage ratio: le banche dell'area euro lo segnalano sui valori di fine trimestre, mentre banche USA e UK usano medie dei valori giornalieri (S3, S5). L'incentivo è ridurre le grandezze misurate in quelle date per ottenere un sovrapprezzo più basso o un rapporto di leva migliore.",
+    "why_it_exists": "Basilea III ha dato un prezzo allo spazio di bilancio; misurare alcune grandezze solo a date fisse crea l'incentivo a comprimerle proprio in quelle date. I regolatori lo considerano un problema: il Comitato di Basilea ha definito il window dressing inaccettabile e passerà a valori medi annui entro il 1° gennaio 2030 (S2); la Fed ha proposto nel 2026 medie giornaliere o mensili per gli indicatori oggi misurati al 31 dicembre (S1).",
+    "activation_conditions": "Ultimi giorni lavorativi di marzo, giugno, settembre e dicembre; più forte a fine anno, quando si sommano leverage ratio di fine trimestre e indicatori G-SIB. Più marcato quando la liquidità in dollari è scarsa (per i repo la Fed indica come fattori riserve bancarie e uso dello strumento ON RRP in calo e forte emissione di titoli di Stato: S3) e per lo yen, tra le valute con il basis più negativo (S4, S6).",
+    "timing": "Data di riferimento: ultimo giorno del trimestre (31 dicembre per i G-SIB). La pressione compare prima: gli swap a una settimana o a un mese diventano più cari quando la scadenza attraversa la data di segnalazione (S4); nei repo dell'area euro la riduzione inizia 6-7 giorni prima della fine dell'anno e 2-3 giorni prima delle altre fine trimestre, e il ritorno ai volumi normali richiede più di 10 e 7 giorni (S8); nel 2018 il basis a tre mesi è sceso già a fine settembre (S7). Le posizioni FX passano al giorno successivo alle 17:00 di New York e lo spot si regola due giorni lavorativi dopo la negoziazione (S5): le 17:00 di New York sono le 22:00 UTC con l'ora solare USA (fine dicembre) e le 21:00 UTC con l'ora legale (fine marzo, giugno, settembre). L'ora del server MT5 dipende dal broker.",
+    "exposure_to_adjust": "Repo in dollari, attivi e passivi verso altri intermediari, portafogli di derivati OTC compreso il nozionale degli FX swap, crediti e debiti transfrontalieri; per le banche dell'area euro l'esposizione totale del leverage ratio, in cui i repo entrano per intero e gli FX swap solo per l'1% del nozionale (S5).",
+    "market_pressure": "Documentata: costo del dollaro tramite FX swap più alto (basis più negativo) per le scadenze che attraversano le date di segnalazione (S4, S5, S7); ritiro dei dealer G-SIB dalle quotazioni di FX swap e spread spot più ampi e volatili su dollaro/yen (S6); calo dei repo e salti dei tassi repo (S3, S7, S8). Non documentata nelle fonti lette: una pressione sistematica sulla direzione dello spot. Un FX swap combina un acquisto a pronti e una vendita a termine della stessa valuta, quindi non crea di per sé esposizione spot netta: un effetto direzionale richiederebbe operatori che sostituiscono lo swap con acquisti a pronti non coperti o dealer che gestiscono l'inventario sullo spot.",
+    "capital_involved": "Parzialmente documentato: le consistenze di repo delle banche dell'area euro che partecipano all'esercizio G-SIB sono calate a fine anno fino al 25%, cioè fino a 325 miliardi di euro (dati dal 2015, S8). Volumi di FX swap legati al window dressing: non documentati in modo aggregato nelle fonti lette.",
+    "opposing_flows": "Dealer non G-SIB che aumentano le quotazioni di FX swap quando i G-SIB si ritirano, ma a spread più ampi (S6); dealer statunitensi che offrono dollari tramite swap e ne beneficiano (S5); operatori che si finanziano in anticipo spostando la pressione prima della data (S7); banche centrali i cui programmi di prestito titoli hanno attenuato le tensioni di fine anno nell'area euro (S7).",
+    "statements": [
+      {
+        "text": "Negli Stati Uniti i punteggi G-SIB (metodo 1 e 2) usano il valore degli indicatori al 31 dicembre dell'anno precedente; la proposta della Fed pubblicata il 27 marzo 2026 li sostituirebbe con medie annue di valori giornalieri o mensili (commenti entro il 18 giugno 2026).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il 16 ottobre 2026 il Comitato di Basilea ha pubblicato le modifiche definitive: le banche dovranno segnalare gli indicatori G-SIB come medie dei valori dell'anno, non come valori di fine anno, entro il 1° gennaio 2030; la soglia di segnalazione sale da 200 a 350 miliardi di euro dal 2027.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo una FEDS Note del giugno 2025 le banche europee calcolano il leverage ratio sulle posizioni di fine trimestre, mentre negli Stati Uniti si usano medie trimestrali; la stessa nota osserva che il window dressing nei repo precede questa regola e compare anche a molti fine mese.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Dal gennaio 2015 la definizione europea del leverage ratio è passata dalla media dei fine mese del trimestre al valore puntuale di fine trimestre; da allora le anomalie del basis a fine trimestre sono più forti, e le deviazioni a una settimana e a un mese aumentano per i contratti che attraversano la data di segnalazione.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Gli FX swap sono fuori bilancio e solo l'1% del nozionale entra nel leverage ratio: alle fine trimestre diverse da dicembre le banche dell'area euro sostituiscono i repo in dollari con FX swap pagando un basis più alto; a fine anno, poiché gli FX swap contano pienamente negli indicatori G-SIB, la sostituzione si inverte in parte (i G-SIB dell'area euro aumentano la quota di finanziamento sintetico del 12% a fine trimestre e la riducono di quasi il 6% a fine anno).",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "I desk dei G-SIB riducono le quotazioni di FX swap a fine trimestre e fine anno perché gli FX swap pesano sull'indicatore di complessità G-SIB; dal 2014 la liquidità spot dollaro/yen peggiora a fine trimestre, con spread denaro-lettera più ampi e più volatili, mentre euro/dollaro è meno colpito (campione febbraio 2010-maggio 2017).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Nel 2018 il basis a tre mesi è sceso bruscamente già a fine settembre per il finanziamento anticipato delle posizioni in dollari e per le quotazioni alte dei dealer che gestivano l'inventario di fine anno; il 31 dicembre 2018 il tasso repo sui Treasury è salito di 260 punti base.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Nell'area euro i volumi di repo calano del 25% nei giorni prima della fine dell'anno e del 12,5% prima delle altre fine trimestre.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Su dati giornalieri dal 2007 al 2015 un apprezzamento del dollaro si associa a un basis più negativo; la relazione è generale, non specifica delle date di fine periodo, e gli autori leggono il dollaro come indicatore del prezzo ombra della leva bancaria.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Secondo la Fed (giugno 2025) gli effetti di fine trimestre o fine mese sui tassi repo potrebbero crescere se l'emissione di titoli di Stato aumenta e riserve e ON RRP continuano a calare.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Se lo spazio di bilancio costa di più a fine periodo e il dollaro riflette quel costo, lo spot dollaro potrebbe rafforzarsi nei giorni di massima pressione e indebolirsi dopo la data; ma poiché l'FX swap non crea esposizione spot netta il segno atteso resta incerto.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sui CFD MT5 l'effetto più probabile e misurabile riguarda i costi (spread più ampi e volatili su USDJPY a fine trimestre e fine anno) più che la direzione: è da verificare con i dati del broker.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Fonti regolamentari (Fed, Comitato di Basilea) e studi di banche centrali (BIS, Fed, BCE) concordano che le misure a data fissa inducono le banche a comprimere i bilanci a fine anno e a fine trimestre (S1, S2, S3, S8).",
+      "Gli studi concordano su un costo del dollaro tramite FX swap più alto per le scadenze che attraversano le date di segnalazione, con effetti più marcati dal 2014-2015 (S4, S5, S6, S7).",
+      "Tra le coppie studiate lo yen mostra effetti di liquidità più forti dell'euro (S6) ed è tra le valute con il basis più negativo (S4)."
+    ],
+    "conflicting_behaviors": [
+      "Il ruolo degli FX swap si inverte: alle fine trimestre ordinarie le banche dell'area euro li usano al posto dei repo, a fine anno (indicatori G-SIB) i G-SIB li riducono (S5, S6).",
+      "Nel 2018 la pressione sul basis è arrivata prima (fine settembre) ed è stata meno intensa che in passato, ma più lunga (S7): il comportamento anticipatorio sposta l'effetto nel tempo.",
+      "La FEDS Note del 2025 osserva che il window dressing nei repo precede il leverage ratio e compare anche a molti fine mese: le cause regolamentari sono più d'una (S3)."
+    ],
+    "notes": "Le regole di misura sono documentate da fonti primarie aggiornate al 2026 (proposta Fed di marzo 2026, decisione del Comitato di Basilea di ottobre 2026). Le evidenze su FX swap e liquidità spot sono più datate (Du, Tepper e Verdelhan fino al 2016, Krohn e Sushko fino a maggio 2017, BIS sul 2018, Kloks, Mattille e Ranaldo con serie che arrivano almeno a marzo 2022); non è stata trovata evidenza recente sulla liquidità spot. Nessuna fonte letta documenta un effetto sistematico di fine trimestre o fine anno sulla direzione di USDJPY o EURUSD: H2 e H3 sono sperimentali. Non è documentato nelle fonti lette se la proposta USA sia stata approvata, né se l'UE abbia cambiato dopo giugno 2025 il calcolo di fine trimestre del leverage ratio. Le fonti sui livelli del basis (Bloomberg, CME) non sono state usate perché non leggibili dal controllo automatico."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-03-27/pdf/2026-05961.pdf",
+      "publisher": "Board of Governors of the Federal Reserve System - Federal Register, Vol. 91, No. 59",
+      "title": "Regulatory Capital Rule (Regulation Q): Risk-Based Capital Surcharges for Global Systemically Important Bank Holding Companies; Systemic Risk Report (FR Y-15)",
+      "published": "Friday, March 27, 2026",
+      "version": "Notice of proposed rulemaking, Docket No. 1889, RIN 7100-AH22",
+      "section": "Summary; sezione sulla misura degli indicatori a media annua",
+      "excerpt": "A firm’s method 1 and 2 score calculations use as inputs the value of these indicators as of December 31 of the previous calendar year.",
+      "relevance": "Fonte primaria della regola USA in vigore (indicatori G-SIB al 31 dicembre) e della proposta di passare a medie annue per ridurre gli effetti delle variazioni temporanee attorno alle date di misura.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.bis.org/media-releases/20261016-basel-committee-finalises-measures-address-window-dressing-g-sib-framework-and-consults-g-sib",
+      "publisher": "Bank for International Settlements - Basel Committee on Banking Supervision",
+      "title": "Basel Committee finalises measures to address window-dressing in the G-SIB framework and consults on G-SIB methodology review",
+      "published": "16 October 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Banks will be required to report and disclose indicators used to calculate G-SIB scores based on average values over the reporting year, rather than year-end values, by January 2030.",
+      "relevance": "Decisione internazionale più recente: il passaggio a medie annue entro il 1° gennaio 2030 fissa una data oltre la quale la componente G-SIB di fine anno dovrebbe ridursi.",
+      "role": "context"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html",
+      "publisher": "Board of Governors of the Federal Reserve System - Erik Bostrom, David Bowman, Amy Rose, Andy Xia (FEDS Notes)",
+      "title": "What Happens on Quarter-Ends in the Repo Market",
+      "published": "June 06, 2025",
+      "version": "",
+      "section": "",
+      "excerpt": "European banks calculate their SLR ratios based on positions at the end of each quarter rather than on quarterly averages as in the U.S.",
+      "relevance": "Conferma recente della misura di fine trimestre del leverage ratio delle banche europee e del calo dei repo delle banche estere a fine trimestre, con la possibilità che gli effetti crescano con riserve più scarse.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.haas.berkeley.edu/wp-content/uploads/Du_Tepper_Verdelhan_Nov12_2016_Manuscript.pdf",
+      "publisher": "Wenxin Du, Alexander Tepper, Adrien Verdelhan (versione ospitata da UC Berkeley Haas)",
+      "title": "Deviations from Covered Interest Rate Parity",
+      "published": "November 2016",
+      "version": "working paper (prima bozza novembre 2015)",
+      "section": "Abstract; Section 5.1 Quarter-End Dynamics",
+      "excerpt": "The quarter-end anomalies become more exacerbated since January 2015, which coincides with the change in the leverage ratio calculation method for European banks.",
+      "relevance": "Studio di riferimento sulle deviazioni dalla CIP: documenta l'effetto di fine trimestre sulle scadenze che attraversano la data di segnalazione e il legame con il cambio di calcolo del leverage ratio europeo nel 2015.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://ecb.europa.eu/press/conferences/shared/pdf/20241107_money_markets/Ranaldo_paper.pdf",
+      "publisher": "Pēteris Kloks, Edouard Mattille, Angelo Ranaldo (paper presentato alla ECB Money Market Conference 2024)",
+      "title": "Hunting for Dollars",
+      "published": "September 26, 2024",
+      "version": "working paper",
+      "section": "Introduction; Section 2; Section 4.3.3 Year-ends",
+      "excerpt": "FX swaps are off-balance sheet instruments, and thus only 1% of their positions count towards the LR calculation.",
+      "relevance": "Spiega con dati granulari la sostituzione repo-FX swap delle banche dell'area euro a fine trimestre, il diverso trattamento a fine anno (indicatori G-SIB), le convenzioni di regolamento spot e di rollover alle 17:00 di New York.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.bis.org/publications/working-paper-836-fx-spot-and-swap-market-liquidity-spillovers.pdf",
+      "publisher": "Bank for International Settlements - Ingomar Krohn, Vladyslav Sushko",
+      "title": "FX spot and swap market liquidity spillovers",
+      "published": "November 2017 (revised June 2021)",
+      "version": "BIS Working Papers No 836",
+      "section": "Introduction; Section 4.1",
+      "excerpt": "spot market liquidity in JPY/USD has also began exhibiting significant deteriorations at quarter-ends in the latter half of our sample, as indicated by wider level and volatility of bid-ask spreads in spot.",
+      "relevance": "Unica fonte letta con un effetto documentato sul mercato spot: il ritiro dei dealer G-SIB dagli FX swap a fine trimestre e fine anno peggiora la liquidità spot di JPY/USD (meno di EUR/USD). Base diretta di H1.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1903t.htm",
+      "publisher": "Bank for International Settlements - BIS Quarterly Review (riquadro)",
+      "title": "Financial markets remain vulnerable to year-end stress",
+      "published": "05 March 2019",
+      "version": "Estratto dalle pagine 8-9 del BIS Quarterly Review, March 2019",
+      "section": "",
+      "excerpt": "This reflected a combination of investor demand from prefunding of US dollar positions and high price quotes by dealers in order to manage year-end inventory balances.",
+      "relevance": "Descrive l'episodio di fine 2018: picchi storici del costo del dollaro contro euro e yen a fine anno, anticipo della pressione a fine settembre, salto del tasso repo il 31 dicembre e ruolo delle banche centrali. Base di H3.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.ecb.europa.eu/pub/financial-stability/macroprudential-bulletin/html/ecb.mpbu202312_01~4f26aa86a4.en.html",
+      "publisher": "European Central Bank - Pär Torstensson, Peter Welz (Macroprudential Bulletin 23)",
+      "title": "Policy options to address window dressing in the G-SIB framework",
+      "published": "December 2023",
+      "version": "",
+      "section": "Section 2",
+      "excerpt": "In the days preceding year-end, repo volumes decline by 25% while at quarter-end reductions of 12.5% are seen.",
+      "relevance": "Quantifica il calo dei repo delle banche dell'area euro a fine anno e fine trimestre e i giorni di inizio e di rientro della contrazione, usati per definire le finestre degli eventi.",
+      "role": "context"
+    },
+    {
+      "ref": "S9",
+      "url": "https://www.bis.org/publications/working-paper-592-dollar-bank-leverage-and-deviation-covered-interest-parity.pdf",
+      "publisher": "Bank for International Settlements - Stefan Avdjiev, Wenxin Du, Catherine Koch, Hyun Song Shin",
+      "title": "The dollar, bank leverage and the deviation from covered interest parity",
+      "published": "Revised July 2017",
+      "version": "BIS Working Papers No 592",
+      "section": "Section 3.2 The dollar spot rate and the cross-currency basis",
+      "excerpt": "a dollar appreciation is associated with a more negative cross-currency basis, and, hence, greater CIP deviations",
+      "relevance": "Unico legame documentato tra spot del dollaro e basis (dati giornalieri 2007-2015): non riguarda le date di fine periodo, ma motiva le ipotesi direzionali sperimentali H2 e H3.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Spread più ampi su USDJPY (e meno su EURUSD) a fine trimestre e soprattutto a fine anno",
+      "description": "Nelle finestre di fine trimestre, e ancora di più in quella di fine anno, lo spread denaro-lettera dei CFD su USDJPY è più ampio e più volatile che nelle stesse finestre degli altri fine mese, a parità di ora del giorno e di volatilità; l'effetto è minore su EURUSD e assente su una coppia senza dollaro (EURGBP).",
+      "rationale": "Krohn e Sushko (S6) documentano su quotazioni interbancarie 2010-2017 che il ritiro dei dealer G-SIB dagli FX swap a fine trimestre peggiora la liquidità spot dollaro/yen, meno quella euro/dollaro. I prezzi dei CFD derivano dai fornitori di liquidità del broker, quindi l'effetto potrebbe trasferirsi allo spread pagato dal trader. È il risultato più utile per chi opera in prop: un costo prevedibile nel calendario.",
+      "activation_conditions": "Finestra di fine trimestre (marzo, giugno, settembre): ultimi 3 giorni lavorativi e primi 2 del trimestre successivo. Finestra di fine anno: ultimi 7 giorni lavorativi di dicembre e primi 3 di gennaio. Le ampiezze sono ispirate ai tempi documentati per i repo (S8) e vanno fissate prima del test.",
+      "independent_variables": [
+        "Dummy finestra di fine trimestre",
+        "Dummy finestra di fine anno",
+        "Ora del giorno (UTC)",
+        "Volatilità realizzata dell'ora"
+      ],
+      "dependent_variable": "Spread medio e deviazione standard dello spread per ora (in pip e in punti base del prezzo medio), ricostruiti dai tick bid/ask del broker.",
+      "market": "USDJPY, EURUSD; controllo EURGBP",
+      "time_window": "Finestre di fine trimestre e di fine anno definite sopra, analizzate ora per ora",
+      "expected_effect": "Spread più ampio e più volatile nelle finestre di fine trimestre e soprattutto di fine anno, più marcato su USDJPY che su EURUSD (come in S6), assente o minore su EURGBP. La dimensione attesa sui CFD non è documentata.",
+      "null_hypothesis": "A parità di ora del giorno e di volatilità, lo spread medio nelle finestre di fine trimestre e di fine anno è uguale a quello delle stesse finestre negli altri fine mese.",
+      "control_group": "Stesse finestre (ultimi 3 giorni lavorativi e primi 2 del mese successivo) negli otto fine mese che non chiudono un trimestre; EURGBP nelle stesse ore come coppia senza dollaro.",
+      "confounders": [
+        "Festività di fine anno con liquidità ridotta indipendente dalle regole bancarie",
+        "Cambio di giorno alle 17:00 di New York con spread allargati ogni giorno (vedi ricerca sul rollover delle 17:00)",
+        "Dati macro e riunioni di banche centrali nella finestra (Fed e Banca del Giappone a dicembre)",
+        "Possibile effetto della chiusura dell'anno fiscale giapponese a fine marzo (da verificare)",
+        "Politica di spread del broker nei periodi festivi"
+      ],
+      "invalidation": [
+        "Nessuna differenza nelle finestre di fine trimestre rispetto agli altri fine mese",
+        "Differenza di fine anno uguale anche su EURGBP (solo effetto festività)",
+        "Effetto presente solo nell'ora del rollover delle 17:00 di New York",
+        "Effetto uguale su USDJPY ed EURUSD e su coppie senza dollaro"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USDJPY",
+          "EURUSD",
+          "EURGBP"
+        ],
+        "timeframe": "Tick bid/ask aggregati per ora (M1 come alternativa)",
+        "datasets": [
+          "Storico tick bid/ask del broker MT5 o registrazione propria degli spread in tempo reale",
+          "Calendario delle festività di USA, Regno Unito, area euro e Giappone"
+        ],
+        "conditions": [
+          "Ricostruire lo spread dai tick bid/ask: il campo spread delle barre MT5 non è necessariamente lo spread medio della barra",
+          "Confrontare le stesse ore UTC tra finestre evento e controllo",
+          "Escludere l'ora attorno alle 17:00 di New York in una specifica separata",
+          "Datare le finestre con il calendario dei giorni lavorativi FX"
+        ],
+        "horizon": "Tutti gli anni disponibili nello storico tick del broker, idealmente dal 2018",
+        "metrics": [
+          "Spread medio e mediano per ora",
+          "Rapporto spread finestra evento / controllo",
+          "Deviazione standard dello spread",
+          "Quota di ore con spread oltre il 95° percentile del controllo"
+        ],
+        "sample_size": "3 fine trimestre e 1 fine anno l'anno contro 8 fine mese di controllo: con 5 anni di tick circa 15 fine trimestre e 5 fine anno. Le ore osservate sono molte, ma gli eventi indipendenti pochi: gli errori standard vanno raggruppati per evento.",
+        "baseline_comparison": "Spread medio per ora del giorno in tutti i giorni ordinari e nelle finestre degli altri fine mese.",
+        "robustness": [
+          "Fine anno esaminato separatamente dalle altre fine trimestre",
+          "Esclusione dei giorni festivi in USA, Regno Unito e Giappone",
+          "Confronto tra sessione asiatica, europea e americana",
+          "Confronto tra due broker o due tipi di conto se disponibili"
+        ],
+        "bias_controls": [
+          "Finestre e coppie fissate prima del test",
+          "Nessuna selezione a posteriori delle ore con l'effetto più forte senza correzione per test multipli",
+          "Errori standard raggruppati per evento"
+        ],
+        "costs_impact": "Qui l'effetto è il costo stesso: se confermato, aprire o chiudere posizioni nelle finestre di fine periodo costa di più. Va misurato in pip sui propri dati e confrontato con lo spread normale della stessa ora; lo swap applicato dal broker attorno alle date di fine periodo va registrato a parte, perché le fonti lette non documentano come i tassi di fine periodo si riflettano sugli swap dei CFD."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USDJPY",
+          "EURUSD",
+          "EURGBP"
+        ],
+        "variables": [
+          {
+            "name": "spread_hour",
+            "role": "dependent",
+            "definition": "Media oraria di (ask - bid) dai tick, in punti base del prezzo medio"
+          },
+          {
+            "name": "spread_vol_hour",
+            "role": "dependent",
+            "definition": "Deviazione standard oraria di (ask - bid) dai tick"
+          },
+          {
+            "name": "is_quarter_end_window",
+            "role": "independent",
+            "definition": "1 nelle finestre di fine marzo, giugno e settembre, altrimenti 0"
+          },
+          {
+            "name": "is_year_end_window",
+            "role": "independent",
+            "definition": "1 nella finestra di fine dicembre e inizio gennaio, altrimenti 0"
+          },
+          {
+            "name": "hour_utc",
+            "role": "control",
+            "definition": "Ora del giorno in UTC"
+          },
+          {
+            "name": "holiday",
+            "role": "filter",
+            "definition": "1 se il giorno è festivo in USA, Regno Unito o Giappone"
+          }
+        ],
+        "timeframe": "H1 da tick",
+        "conditions": [
+          "Spread ricostruito dai tick",
+          "Stesse ore UTC tra evento e controllo"
+        ],
+        "events": [
+          {
+            "name": "Finestra di fine trimestre",
+            "rule": "Ultimi 3 giorni lavorativi FX (lunedì-venerdì, esclusi 25 dicembre e 1 gennaio) di marzo, giugno e settembre e primi 2 giorni lavorativi del mese successivo; giorno di trading definito da 17:00 a 17:00 America/New_York, convertito nell'ora del server MT5 data per data."
+          },
+          {
+            "name": "Finestra di fine anno",
+            "rule": "Ultimi 7 giorni lavorativi FX di dicembre e primi 3 giorni lavorativi FX di gennaio, stessa convenzione oraria."
+          },
+          {
+            "name": "Finestre di controllo",
+            "rule": "Ultimi 3 giorni lavorativi e primi 2 del mese successivo per gennaio, febbraio, aprile, maggio, luglio, agosto, ottobre e novembre."
+          }
+        ],
+        "horizon": "Tutto lo storico tick disponibile",
+        "control_groups": [
+          "Finestre degli altri fine mese",
+          "EURGBP nelle stesse ore"
+        ],
+        "datasets": [
+          "Tick bid/ask del broker MT5",
+          "Calendario festività"
+        ],
+        "expected_behavior": "Spread più ampio e volatile su USDJPY nelle finestre di fine trimestre e fine anno, meno su EURUSD, nessun effetto specifico su EURGBP salvo le festività.",
+        "metrics": [
+          "Rapporto spread evento / controllo",
+          "Differenza in pip",
+          "Quota di ore con spread estremi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Festività FX (USA, Regno Unito, Giappone)",
+              "kind": "calendar",
+              "source": "Calendari ufficiali",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Tick bid/ask di USDJPY, EURUSD, EURGBP",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Dollaro spot nelle ultime due settimane dell'anno e inversione a inizio gennaio (effetto non documentato)",
+      "description": "Il dollaro si rafforza contro yen ed euro (USDJPY sale, EURUSD scende) negli ultimi 7 giorni lavorativi dell'anno più che nelle stesse finestre degli altri fine mese, e il movimento si inverte nei primi 3 giorni lavorativi di gennaio.",
+      "rationale": "Ipotesi sperimentale: nessuna fonte letta documenta un effetto di fine anno sulla direzione dello spot. Si parte da fatti documentati: a fine anno le banche riducono l'intermediazione in dollari (S5, S6, S8), il costo del dollaro tramite swap sale (S4, S7) e su dati giornalieri un dollaro più forte si accompagna a un basis più negativo (S9). Ma la relazione di S9 è generale e la causalità può andare nel verso opposto, e un FX swap non crea esposizione spot netta: il test deve poter dare esito nullo o di segno opposto.",
+      "activation_conditions": "Ultimi 7 giorni lavorativi FX di dicembre per la fase di rafforzamento; primi 3 giorni lavorativi di gennaio per l'inversione.",
+      "independent_variables": [
+        "Dummy finestra di fine anno",
+        "Dummy finestra di inizio anno",
+        "Rendimento del dollaro nel mese precedente (controllo di momentum)",
+        "Differenziale dei tassi a due anni (controllo, se disponibile)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio del dollaro (USDJPY; EURUSD con segno invertito) tra le chiusure delle 17:00 di New York che delimitano ciascuna finestra.",
+      "market": "USDJPY, EURUSD",
+      "time_window": "Dalla chiusura delle 17:00 New York dell'ottavo ultimo giorno lavorativo di dicembre alla chiusura dell'ultimo; poi fino alla chiusura del terzo giorno lavorativo di gennaio (22:00 UTC con l'ora solare USA)",
+      "expected_effect": "Non documentato. Ipotesi: rendimento del dollaro positivo nella finestra di fine anno e negativo in quella di inizio gennaio, più ampio che nelle finestre di controllo. Per avere interesse operativo l'effetto medio dovrebbe superare spread, commissioni e swap di circa 9-10 notti misurati sul proprio conto.",
+      "null_hypothesis": "Il rendimento medio del dollaro nella finestra di fine anno (e in quella di inizio gennaio) è uguale a quello delle stesse finestre negli altri fine mese.",
+      "control_group": "Stesse finestre (ultimi 7 giorni lavorativi e primi 3 del mese successivo) negli altri 11 fine mese di ogni anno; distribuzione dei rendimenti di finestre di 7 giorni lavorativi estratte a caso nell'anno.",
+      "confounders": [
+        "Riunioni di dicembre della Fed e della Banca del Giappone",
+        "Stagionalità del dollaro dovuta a flussi di imprese e gestori non legati ai bilanci bancari",
+        "Liquidità ridotta per le festività",
+        "Tendenze di lungo periodo del dollaro e del differenziale dei tassi",
+        "Interventi delle autorità giapponesi sul cambio"
+      ],
+      "invalidation": [
+        "Rendimento medio non diverso dalle finestre di controllo",
+        "Segno instabile tra sotto-periodi (prima e dopo il 2015)",
+        "Effetto dovuto a uno o due anni estremi",
+        "Effetto inferiore ai costi totali compreso lo swap di più notti"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USDJPY",
+          "EURUSD"
+        ],
+        "timeframe": "D1 con chiusura alle 17:00 di New York; H1 per la robustezza",
+        "datasets": [
+          "Storico D1/H1 del broker MT5",
+          "Serie giornaliere lunghe di cambi da fonti pubbliche gratuite (ad esempio cambi di riferimento delle banche centrali) per gli anni non coperti dal broker"
+        ],
+        "conditions": [
+          "Giorni lavorativi FX definiti con la convenzione 17:00-17:00 New York",
+          "Variabili di controllo note prima dell'inizio della finestra",
+          "Stesse regole di datazione per eventi e controlli"
+        ],
+        "horizon": "Dal 2010 se i dati lo consentono, con divisione 2010-2014 / 2015-2026 (cambio del leverage ratio europeo, S4; primi effetti G-SIB dal 2014, S6)",
+        "metrics": [
+          "Rendimento medio e mediano del dollaro per finestra",
+          "Differenza dalle finestre di controllo con test non parametrico",
+          "Quota di anni con il segno previsto",
+          "Rendimento netto di spread, commissioni e swap"
+        ],
+        "sample_size": "Un evento l'anno: circa 16 fine anno dal 2010 al 2025 più il 2026. Campione molto piccolo: il risultato va letto con intervalli di confidenza ampi e insieme alle fine trimestre come confronto.",
+        "baseline_comparison": "Finestre equivalenti negli altri fine mese e finestre casuali di pari lunghezza.",
+        "robustness": [
+          "Finestre di 5 e 10 giorni lavorativi",
+          "Esclusione degli anni con riunione FOMC o BoJ nella finestra",
+          "Stessa analisi sulle fine trimestre di marzo, giugno e settembre",
+          "Confronto con EURJPY come coppia senza dollaro"
+        ],
+        "bias_controls": [
+          "Lunghezze delle finestre fissate prima del test",
+          "Correzione per test multipli (due coppie, più finestre)",
+          "Nessun uso dei prezzi della finestra per scegliere gli anni da includere"
+        ],
+        "costs_impact": "Posizione di più giorni: spread di entrata e uscita, commissione e swap per circa 9-10 notti (incluse notti di weekend e festive secondo le regole del broker). Lo swap di USDJPY dipende dal differenziale dei tassi e dal verso della posizione e va preso dal proprio conto. Le regole delle prop firm sul mantenimento delle posizioni nel weekend e nelle festività variano e possono rendere la finestra non praticabile."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USDJPY",
+          "EURUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_usd_yearend",
+            "role": "dependent",
+            "definition": "log(chiusura 17:00 NY dell'ultimo giorno lavorativo di dicembre / chiusura 17:00 NY dell'ottavo ultimo), per il dollaro contro la valuta estera"
+          },
+          {
+            "name": "r_usd_january",
+            "role": "dependent",
+            "definition": "log(chiusura del terzo giorno lavorativo di gennaio / chiusura dell'ultimo giorno lavorativo di dicembre), per il dollaro"
+          },
+          {
+            "name": "is_year_end",
+            "role": "independent",
+            "definition": "1 per le finestre di dicembre-gennaio, 0 per le finestre di controllo degli altri mesi"
+          },
+          {
+            "name": "usd_mom_1m",
+            "role": "control",
+            "definition": "Rendimento del dollaro nei 21 giorni lavorativi precedenti l'inizio della finestra"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Chiusure giornaliere alle 17:00 America/New_York",
+          "Giorni lavorativi FX"
+        ],
+        "events": [
+          {
+            "name": "Finestra di fine anno",
+            "rule": "Dalla chiusura delle 17:00 America/New_York dell'ottavo ultimo giorno lavorativo FX di dicembre (esclusi 25 dicembre e 1 gennaio) alla chiusura dell'ultimo giorno lavorativo FX di dicembre, convertite nell'ora del server MT5."
+          },
+          {
+            "name": "Finestra di inizio gennaio",
+            "rule": "Dalla chiusura dell'ultimo giorno lavorativo FX di dicembre alla chiusura del terzo giorno lavorativo FX di gennaio."
+          }
+        ],
+        "horizon": "2010 - ultimo dato disponibile",
+        "control_groups": [
+          "Stesse finestre negli altri 11 fine mese",
+          "Finestre casuali di pari lunghezza"
+        ],
+        "datasets": [
+          "Storico D1 del broker MT5",
+          "Serie giornaliere pubbliche dei cambi"
+        ],
+        "expected_behavior": "Esito aperto: rafforzamento del dollaro a fine anno e inversione a gennaio se l'ipotesi è vera; nessuna differenza dalle finestre di controllo se lo spot non risente dei vincoli di bilancio.",
+        "metrics": [
+          "Rendimento medio per finestra",
+          "Differenza dai controlli",
+          "Quota di anni con il segno previsto",
+          "Rendimento netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Festività FX (USA, Regno Unito, Giappone)",
+              "kind": "calendar",
+              "source": "Calendari ufficiali",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di USDJPY ed EURUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Un solo evento l’anno: campione piccolo."
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Fine settembre, quando gli swap a tre mesi iniziano a coprire la fine dell'anno (effetto spot non documentato)",
+      "description": "Nei giorni attorno all'ultimo giorno lavorativo di settembre il dollaro si rafforza contro yen ed euro più che attorno alle fine trimestre di marzo e giugno, perché gli swap a tre mesi iniziano a scavalcare il 31 dicembre e chi deve finanziarsi in dollari anticipa la copertura del fine anno.",
+      "rationale": "Ipotesi sperimentale costruita su fatti documentati: nel 2018 il basis a tre mesi è sceso bruscamente già a fine settembre per il finanziamento anticipato delle posizioni in dollari (S7), e il basis sale per i contratti che attraversano le date di segnalazione (S4). Nessuna fonte letta documenta un effetto di fine settembre sullo spot: l'eventuale effetto spot passa per gli stessi canali incerti di H2.",
+      "activation_conditions": "Ultimi 5 giorni lavorativi FX di settembre e primi 5 di ottobre.",
+      "independent_variables": [
+        "Dummy finestra di fine settembre",
+        "Dummy finestre di fine marzo e fine giugno (confronto)",
+        "Rendimento del dollaro nel mese precedente"
+      ],
+      "dependent_variable": "Rendimento logaritmico del dollaro (USDJPY; EURUSD con segno invertito) tra le chiusure delle 17:00 di New York che delimitano la finestra.",
+      "market": "USDJPY, EURUSD",
+      "time_window": "Dalla chiusura delle 17:00 New York del sesto ultimo giorno lavorativo di settembre alla chiusura del quinto giorno lavorativo di ottobre (21:00 UTC con l'ora legale USA)",
+      "expected_effect": "Non documentato. Ipotesi: rendimento del dollaro nella finestra di fine settembre superiore a quello delle finestre di fine marzo e fine giugno.",
+      "null_hypothesis": "Il rendimento medio del dollaro nella finestra di fine settembre è uguale a quello delle finestre equivalenti di fine marzo, fine giugno e degli altri fine mese.",
+      "control_group": "Finestre equivalenti di fine marzo e fine giugno (fine trimestre senza attraversamento della fine dell'anno da parte degli swap a tre mesi) e degli altri fine mese.",
+      "confounders": [
+        "Riunione FOMC di settembre",
+        "Fine del primo semestre dell'anno fiscale giapponese a fine settembre (da verificare)",
+        "Stagionalità generale del dollaro",
+        "Dati macro di inizio ottobre (occupazione USA)"
+      ],
+      "invalidation": [
+        "Nessuna differenza dalle finestre di fine marzo e fine giugno",
+        "Effetto di segno opposto o instabile tra anni",
+        "Effetto inferiore ai costi del CFD comprese le notti di swap"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USDJPY",
+          "EURUSD"
+        ],
+        "timeframe": "D1 con chiusura alle 17:00 di New York",
+        "datasets": [
+          "Storico D1 del broker MT5",
+          "Serie giornaliere lunghe dei cambi da fonti pubbliche gratuite"
+        ],
+        "conditions": [
+          "Stessa convenzione di datazione di H2",
+          "Variabili di controllo note prima dell'inizio della finestra"
+        ],
+        "horizon": "Dal 2010 se i dati lo consentono, con divisione prima e dopo il 2015",
+        "metrics": [
+          "Rendimento medio del dollaro per finestra",
+          "Differenza tra fine settembre e fine marzo-giugno",
+          "Quota di anni con il segno previsto",
+          "Rendimento netto dei costi"
+        ],
+        "sample_size": "Un evento l'anno (circa 16 dal 2010), con 2 finestre di confronto l'anno: campione piccolo, risultati solo indicativi.",
+        "baseline_comparison": "Finestre equivalenti di fine marzo, fine giugno e degli altri fine mese.",
+        "robustness": [
+          "Finestre di 3 e 7 giorni per lato",
+          "Esclusione degli anni con riunione FOMC nella finestra",
+          "Analisi separata 2010-2014 e 2015-2026"
+        ],
+        "bias_controls": [
+          "Finestre fissate prima del test",
+          "Correzione per test multipli",
+          "H3 valutata solo come conferma o smentita di H2, non come regola autonoma scelta a posteriori"
+        ],
+        "costs_impact": "Posizione di circa 10 giorni lavorativi: spread, commissione e swap per circa 14 notti, più eventuali restrizioni della prop firm sul weekend. Un effetto di pochi decimi di punto percentuale sarebbe in buona parte assorbito dai costi: va confrontato con i costi reali del proprio conto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USDJPY",
+          "EURUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_usd_sep_turn",
+            "role": "dependent",
+            "definition": "log(chiusura 17:00 NY del quinto giorno lavorativo di ottobre / chiusura del sesto ultimo giorno lavorativo di settembre), per il dollaro"
+          },
+          {
+            "name": "is_sep_window",
+            "role": "independent",
+            "definition": "1 per la finestra di fine settembre, 0 per le finestre equivalenti degli altri mesi"
+          },
+          {
+            "name": "is_q_end_other",
+            "role": "control",
+            "definition": "1 per le finestre di fine marzo e fine giugno"
+          },
+          {
+            "name": "fomc_in_window",
+            "role": "filter",
+            "definition": "1 se un annuncio FOMC cade nella finestra"
+          }
+        ],
+        "timeframe": "D1",
+        "conditions": [
+          "Chiusure alle 17:00 America/New_York",
+          "Giorni lavorativi FX"
+        ],
+        "events": [
+          {
+            "name": "Finestra di fine settembre",
+            "rule": "Dalla chiusura delle 17:00 America/New_York del sesto ultimo giorno lavorativo FX di settembre alla chiusura del quinto giorno lavorativo FX di ottobre, convertite nell'ora del server MT5."
+          },
+          {
+            "name": "Finestre di confronto",
+            "rule": "Stessa regola applicata a fine marzo-inizio aprile e fine giugno-inizio luglio."
+          }
+        ],
+        "horizon": "2010 - ultimo dato disponibile",
+        "control_groups": [
+          "Finestre di fine marzo e fine giugno",
+          "Finestre degli altri fine mese"
+        ],
+        "datasets": [
+          "Storico D1 del broker MT5",
+          "Serie giornaliere pubbliche dei cambi"
+        ],
+        "expected_behavior": "Esito aperto: dollaro più forte a fine settembre che nelle fine trimestre di marzo e giugno se il finanziamento anticipato del fine anno passa anche dallo spot; nessuna differenza altrimenti.",
+        "metrics": [
+          "Rendimento medio per finestra",
+          "Differenza dai confronti",
+          "Rendimento netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Festività FX (USA, Regno Unito, Giappone)",
+              "kind": "calendar",
+              "source": "Calendari ufficiali",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date e ora dei comunicati FOMC",
+              "kind": "calendar",
+              "source": "federalreserve.gov o calendario economico di MT5",
+              "timing": "annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di USDJPY ed EURUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Un solo evento l’anno: campione piccolo."
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Tick bid/ask di USDJPY, EURUSD, EURGBP",
+        "sources": "Storico tick del broker MT5 o registrazione propria in tempo reale",
+        "cost": "free",
+        "granularity": "Tick",
+        "history_depth": "Spesso pochi mesi o pochi anni secondo il broker: per H1 conviene iniziare subito a registrare gli spread",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Gli spread del CFD dipendono dal broker e dal tipo di conto e non coincidono con quelli interbancari di S6; il campo spread delle barre MT5 non è necessariamente lo spread medio."
+      },
+      {
+        "data": "Prezzi D1/H1 di USDJPY ed EURUSD dal 2010",
+        "sources": "Storico del broker MT5; serie giornaliere pubbliche di cambi delle banche centrali",
+        "cost": "free",
+        "granularity": "D1-H1",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le serie pubbliche hanno orari di rilevazione diversi dalle 17:00 di New York: usarle solo per gli anni non coperti dal broker e con datazione coerente."
+      },
+      {
+        "data": "Cross-currency basis e punti swap FX (1 settimana, 1 mese, 3 mesi)",
+        "sources": "Terminali professionali (Bloomberg, Refinitiv) o dati CLS a pagamento",
+        "cost": "paid",
+        "granularity": "Giornaliera o intraday",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Non disponibili in MT5; gli swap overnight del broker non sono un sostituto del basis. Servirebbero per verificare direttamente il legame tra pressione di finanziamento e spot."
+      },
+      {
+        "data": "Calendario delle date di fine periodo e delle festività FX",
+        "sources": "Calendari ufficiali delle festività; regole di datazione di questa ricerca",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Tutto il periodo",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Va costruito a mano tenendo conto di festività di più paesi."
+      },
+      {
+        "data": "Tassi repo USA giornalieri (ad esempio SOFR) come indicatore della tensione di fine periodo",
+        "sources": "Pubblicazioni gratuite della Federal Reserve Bank of New York",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Dal 2018",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Misura la tensione nei repo in dollari, non nel basis FX; utile come variabile di condizionamento ex post, non disponibile in MT5."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Nessuna fonte letta documenta un effetto direzionale sullo spot a fine trimestre o a fine anno.",
+      "Nel 2018 la pressione sul basis è stata anticipata e attenuata da operatori e banche centrali (S7): gli effetti si spostano nel tempo e possono ridursi.",
+      "Il window dressing nei repo ha più cause e compare anche a molti fine mese (S3): un effetto di fine trimestre può non essere specifico del leverage ratio.",
+      "A fine anno gli FX swap perdono attrattiva rispetto ai repo (S5): i canali di fine trimestre e di fine anno possono agire in direzioni diverse."
+    ],
+    "data_limits": [
+      "Basis e punti swap non disponibili in MT5.",
+      "Storico tick dei broker spesso breve; gli spread dei CFD non coincidono con quelli interbancari studiati in S6.",
+      "Un solo fine anno per anno: campioni piccoli per H2 e H3.",
+      "Evidenza sulla liquidità spot ferma a maggio 2017."
+    ],
+    "assumptions": [
+      "Che lo spread dei CFD rifletta la liquidità dei fornitori interbancari del broker.",
+      "Che le regole di misura restino quelle attuali fino al 2030 (G-SIB) e che il leverage ratio europeo resti misurato a fine trimestre.",
+      "Che le regole della propria prop firm consentano di tenere posizioni nei giorni festivi e nel weekend: variano da firma a firma e vanno verificate, insieme a eventuali limiti di operatività nei periodi di bassa liquidità."
+    ],
+    "competing_mechanisms": [
+      "Liquidità ridotta per le festività di fine anno.",
+      "Stagionalità del dollaro legata a flussi di imprese e gestori.",
+      "Rollover delle 17:00 di New York con spread allargati ogni giorno.",
+      "Fix di fine mese WMR (ricerca 17) e fix di Tokyo.",
+      "Riunioni di dicembre e settembre di Fed e Banca del Giappone."
+    ],
+    "decay_risk": "Medio-alto, con una data nota: il Comitato di Basilea passerà gli indicatori G-SIB a medie annue entro il 1° gennaio 2030 (S2) e la Fed ha proposto lo stesso nel 2026 (S1, esito non documentato nelle fonti lette); se anche il leverage ratio europeo passasse a medie, la componente di fine trimestre si ridurrebbe. In senso opposto, riserve bancarie in calo potrebbero amplificare gli effetti di fine periodo (S3).",
+    "backtest_useless_if": [
+      "Gli spread vengono presi dal campo spread delle barre invece che ricostruiti dai tick.",
+      "Le ore non vengono convertite in America/New_York e UTC tenendo conto dell'ora legale.",
+      "Il test non separa l'effetto di fine anno da quello delle festività.",
+      "Le regole di misura cambiano (dal 2030) e il test mescola regimi diversi senza separarli."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 6,
+      "rationale": "Le regole di misura a data fissa (31 dicembre per i G-SIB USA, fine trimestre per il leverage ratio delle banche dell'area euro) sono documentate da fonti primarie; la riduzione dell'intermediazione è un incentivo, non un obbligo."
+    },
+    "recurrence": {
+      "score": 7,
+      "rationale": "Quattro date l'anno, di cui la fine dell'anno più intensa; regime destinato a cambiare entro il 2030."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Repo e FX swap sono mercati molto grandi e le contrazioni documentate sono ampie (fino a 325 miliardi di euro di repo nell'area euro), ma l'impatto sui prezzi spot dei CFD non è quantificato."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Date fissate dal calendario; la pressione però si sposta nel tempo (finanziamento anticipato, scadenze che attraversano la data)."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "Nessuna evidenza letta sulla direzione dello spot e segno teoricamente incerto; documentato solo l'effetto sulla liquidità."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Fonti primarie aggiornate al 2026 per le regole e studi di BIS, Fed e BCE sui mercati di finanziamento; evidenza sulla liquidità spot ferma al 2017 e nessuna sulla direzione."
+    },
+    "data_availability": {
+      "score": 5,
+      "rationale": "Prezzi e tick FX disponibili in MT5 ma con storico spesso breve; basis e punti swap solo a pagamento."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi deterministici e variabili calcolabili; serve ricostruire gli spread dai tick e gestire festività e ora legale."
+    }
+  },
+  "scientific_status": "documented"
+}

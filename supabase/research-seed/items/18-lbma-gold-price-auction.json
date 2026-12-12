@@ -376,7 +376,34 @@
           "Differenza media di vol_ratio tra gruppi",
           "Test non parametrico sulle mediane",
           "Posizione del picco intraday"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario festività IBA dell’oro",
+              "kind": "calendar",
+              "source": "ICE Benchmark Administration (Gold Holiday Calendar)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di XAUUSD e XAGUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     },
     {
@@ -499,7 +526,41 @@
           "Rendimento medio e t-stat",
           "Quota di movimenti ampi al ribasso",
           "Rendimento netto dello spread"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario festività IBA dell’oro",
+              "kind": "calendar",
+              "source": "ICE Benchmark Administration (Gold Holiday Calendar)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario festività IBA dell’argento",
+              "kind": "calendar",
+              "source": "ICE Benchmark Administration (Silver Holiday Calendar)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di XAUUSD e XAGUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     }
   ],

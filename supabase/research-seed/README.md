@@ -102,6 +102,12 @@ Lo schema completo, con la descrizione di ogni campo, è `articleSchema` in
   copiato identico dal testo scaricato, oppure `""`), `relevance`, `role`
   (supporting/contrary/context). Almeno 2 fonti leggibili.
 - `hypotheses`: 1-3 ipotesi falsificabili, con `test_plan` e `spacequant_spec`.
+- `hypotheses[].spacequant_spec.live` (obbligatorio): cosa serve per far girare
+  l'ipotesi **in live su MT5**, non per verificarla. `level`: `mt5` (solo dati del
+  broker e calendari), `free_data` (serve un dato esterno gratuito), `paid_data`
+  (serve un dato a pagamento), `not_tradable` (lo strumento non si trada in prop).
+  `inputs`: voci `{name, kind: calendar|mt5|free|paid, source, timing, optional}`;
+  il livello deve coincidere con gli input non facoltativi. `note`: avvertenza breve.
 - `data_requirements`, `limitations`, `scores` (8 punteggi 0-10 con motivazione),
   `scientific_status` (`documented` se l'obbligo è documentato da fonti primarie
   lette, altrimenti `hypothesis`).

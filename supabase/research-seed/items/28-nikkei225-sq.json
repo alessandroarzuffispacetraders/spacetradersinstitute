@@ -1,0 +1,938 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo di regolamento dei derivati sul Nikkei 225 all'Osaka Exchange: la Special Quotation (SQ) si calcola dai prezzi d'apertura dei 225 componenti nel giorno di SQ (secondo venerdì), quindi il regolamento avviene all'apertura del mercato cash di Tokyo e non alla chiusura. È distinto dal pinning delle opzioni USA alla chiusura (09), dalle finestre di metà giornata Eurex (27) e dal fixing valutario di Tokyo (21), che riguarda il cambio USD/JPY e non gli indici azionari."
+  },
+  "title": "SQ del Nikkei 225: futures e opzioni si regolano sui prezzi d'apertura del secondo venerdì (JPN225 all'apertura di Tokyo)",
+  "subtitle": "Special Quotation calcolata dai prezzi d'apertura dei 225 componenti, indice ponderato per prezzo, smontaggio degli arbitraggi all'apertura delle 9:00 JST: cosa è documentato e come testarlo su JPN225",
+  "summary": "Futures (trimestrali) e opzioni (mensili) sul Nikkei 225 si regolano sulla Special Quotation, calcolata dai prezzi d'apertura di ciascuno dei 225 titoli nel giorno di SQ, di norma il secondo venerdì del mese; l'Osaka Exchange scrive che gli arbitraggi su larga scala vengono smontati usando proprio lo SQ. I dati del gruppo JPX mostrano gli scambi concentrati nei primi 30 minuti dei giorni di SQ trimestrale e un operatore documenta un caso in cui lo SQ è uscito l'1,9% sopra il futures: le ipotesi proposte verificano se e quanto questo si vede sul CFD JPN225.",
+  "executive_summary": "Secondo le specifiche dell'Osaka Exchange (OSE, gruppo JPX), i futures sul Nikkei 225 hanno scadenze trimestrali e le opzioni anche mensili; l'ultimo giorno di negoziazione è il giorno lavorativo che precede il secondo venerdì del mese di scadenza e il giorno di SQ è il giorno lavorativo successivo [S1][S2]. Il prezzo di regolamento è la Special Quotation (SQ), calcolata dai prezzi d'apertura di ciascun titolo del Nikkei 225 nel giorno di SQ [S1]. Le mini opzioni hanno anche scadenze ogni venerdì e ogni mercoledì, regolate allo stesso modo [S3]. Il piano di emergenza di OSE e JSCC (revisione del 13 aprile 2026) scrive che gli arbitraggi fra indice e azioni vengono aggiustati su larga scala usando lo SQ calcolato sui prezzi d'apertura [S4]; nella risposta alla consultazione del 30 novembre 2026 OSE difende il metodo SQ (un suo abbandono va «valutato con attenzione») e valuta un cambiamento solo per le mini opzioni, mantenendo comunque lo SQ con la revisione prevista verso aprile 2027 [S8]. Il Nikkei 225 è un indice ponderato per prezzo (prezzi corretti per un fattore, divisi per un divisore), con un limite di peso per singolo titolo pari al 10% nelle revisioni da ottobre 2024 [S5]: pochi titoli pesano molto. La Borsa di Tokyo apre alle 9:00 JST [S9], cioè alle 00:00 UTC tutto l'anno (in Giappone non c'è ora legale).\n\nCosa è documentato sul comportamento: un'analisi del gruppo JPX (J-Quants, settembre 2026) su 15 giorni di SQ fra giugno 2025 e settembre 2026 trova un aumento del controvalore giornaliero di circa 1,1 volte, in parte dovuto al venerdì, ma nei 5 SQ trimestrali la quota degli scambi nei primi 30 minuti sale a circa il 31% contro il 21% dei venerdì di confronto, e alcune aperture slittano di qualche minuto [S6]. Optiver, market maker con interesse diretto nel tema, documenta che il 12 gennaio 2024 lo SQ delle opzioni è uscito 680 punti (oltre l'1,9%) sopra il futures, con circa 66.000 contratti coinvolti, e sostiene che l'apertura di Tokyo sia poco liquida (circa il 4% degli scambi giornalieri) [S7]. Evidenze accademiche dirette sul Giappone non sono state lette; studi su altri mercati indicano inversioni più forti quando il regolamento avviene all'apertura (Germania, anni '90) [S12] e possibili manipolazioni quando titoli di peso elevato hanno pochi scambi (Finlandia) [S13].\n\nPer chi opera con CFD: il futures in scadenza smette di quotare il giorno prima [S1], quindi un JPN225 basato sul futures è già sul contratto successivo e lo SQ, che è un numero calcolato sui prezzi cash d'apertura, può discostarsi dal prezzo del CFD senza che il CFD si muova altrettanto (nel caso di gennaio 2024 il futures era rimasto entro lo 0,2% dall'indice per tutta la settimana [S7]). Le ipotesi misurano la volatilità del JPN225 attorno alle 9:00 JST nei giorni di SQ (H1), le inversioni dopo l'apertura (H2) e la distanza fra SQ e livello implicito nel CFD, usando come controllo gli SQ settimanali delle mini opzioni (H3). I punteggi indicano priorità di approfondimento, non redditività.",
+  "canonical_en": "Osaka Exchange cash-settles expiring Nikkei 225 futures (quarterly) and options (monthly, plus weekly mini options) at the Special Quotation computed from the opening prices of each Nikkei 225 constituent on the SQ day, normally the second Friday, so index arbitrageurs unwind cash baskets in the Tokyo opening auction at 9:00 JST (00:00 UTC).",
+  "keywords": [
+    "Special Quotation",
+    "SQ",
+    "Nikkei 225",
+    "JPN225",
+    "Osaka Exchange",
+    "major SQ",
+    "index arbitrage",
+    "Tokyo open"
+  ],
+  "classification": {
+    "primary_mechanism": "derivatives_expiration",
+    "mechanisms": [
+      "derivatives_expiration",
+      "market_microstructure",
+      "derivatives_hedging"
+    ],
+    "participants": [
+      "investment_banks",
+      "hedge_funds",
+      "market_makers",
+      "options_dealers"
+    ],
+    "markets": [
+      "equity_indices",
+      "derivatives",
+      "equities"
+    ],
+    "constraints": [
+      "contractual",
+      "operational"
+    ],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Detentori di futures e opzioni sul Nikkei 225 in scadenza all'OSE, in particolare gli arbitraggisti che hanno un paniere di azioni coperto con futures (banche e intermediari che li segnalano nel rapporto giornaliero sull'arbitraggio della Borsa di Tokyo [S11]) e i market maker che coprono le opzioni; OSE e JSCC come borsa e cassa di compensazione che fissano lo SQ.",
+    "obligation_or_incentive": "Obbligo contrattuale: le posizioni in scadenza sono regolate allo SQ, calcolato dai prezzi d'apertura dei componenti nel giorno di SQ [S1][S2][S3]. L'incentivo: chi ha un arbitraggio (azioni contro futures) vende o ricompra il paniere all'apertura del giorno di SQ per ottenere esattamente i prezzi usati nel regolamento; OSE scrive che gli arbitraggi su larga scala vengono aggiustati usando lo SQ [S4].",
+    "why_it_exists": "Il metodo SQ è stato adottato in Giappone poco dopo l'introduzione dei futures e delle opzioni su indici, ispirandosi a quello USA, ed è in uso da circa 40 anni; secondo OSE favorisce l'arbitraggio fra cash e derivati e quindi l'efficienza dei due mercati [S8]. Le critiche: l'apertura di Tokyo è poco liquida e l'indice ponderato per prezzo dà molto peso a pochi titoli [S7]; operatori come Susquehanna, Optiver e FIA chiedono un regolamento sulla chiusura [S8].",
+    "activation_conditions": "Giorno di SQ = giorno lavorativo successivo all'ultimo giorno di negoziazione, che è il giorno lavorativo precedente il secondo venerdì del mese di scadenza (regola specifica se il secondo venerdì è festivo) [S1][S2]. SQ «maggiore» nei mesi trimestrali (marzo, giugno, settembre, dicembre), quando scadono futures e opzioni [S1][S6]; SQ «minore» negli altri mesi (solo opzioni) [S2][S6]. Ogni venerdì e ogni mercoledì scadono anche le mini opzioni, sempre allo SQ [S3].",
+    "timing": "L'ultima negoziazione dei contratti in scadenza avviene il giorno prima dello SQ [S1]; secondo Optiver le opzioni non sono negoziabili nella sessione notturna che precede la scadenza [S7]. Lo SQ si forma con le aperture dei titoli alla Borsa di Tokyo, che apre alle 9:00 JST con ordini accettati dalle 8:00 [S9]: 9:00 JST = 00:00 UTC tutto l'anno. Un titolo che apre in ritardo entra con il suo primo prezzo eseguito della giornata; se non scambia mai, si usano le quotazioni speciali o altri prezzi previsti [S4]; nei dati J-Quants alcune aperture slittano di qualche minuto (barre delle 9:03) [S6]. JPX pubblica lo SQ dopo le 15:45 del giorno di SQ [S10]: il valore di dicembre 2026 (11 dicembre) è 57.478,81. L'ora del server MT5 dipende dal broker.",
+    "exposure_to_adjust": "Panieri di azioni legati ad arbitraggi su futures e opzioni in scadenza (vendita dei titoli per gli arbitraggi in acquisto sul cash, riacquisto per quelli in vendita); coperture delta delle opzioni in scadenza.",
+    "market_pressure": "Ordini concentrati nell'asta d'apertura dei titoli del Nikkei 225: nei 5 SQ trimestrali osservati la barra delle 9:00 vale in mediana l'11,8% del controvalore giornaliero contro il 4,0% dei venerdì di confronto [S6]. La direzione dipende dal saldo delle posizioni di arbitraggio (in acquisto o in vendita sul cash), non da una regola: a livello di indice non si attende una direzione fissa (inferenza). Con indice ponderato per prezzo, squilibri su pochi titoli di prezzo alto pesano molto sullo SQ [S5][S7].",
+    "capital_involved": "Non documentato in modo aggregato in yen nelle fonti lette. Optiver riporta per la scadenza del 12 gennaio 2024 circa 66.000 contratti di opzione coinvolti dalla differenza fra SQ e futures, con guadagni o perdite lordi per 285 milioni di dollari [S7]. La Borsa di Tokyo pubblica ogni giorno un rapporto sulle posizioni cash legate all'arbitraggio su indici, con due giorni di ritardo [S11].",
+    "opposing_flows": "Market maker e investitori che forniscono liquidità all'apertura; arbitraggisti che rinnovano le posizioni sul contratto successivo invece di smontarle; ordini ordinari d'apertura legati alle notizie della notte (USA ed Europa); opzioni settimanali e mini opzioni che distribuiscono gli SQ su più giorni [S3].",
+    "statements": [
+      {
+        "text": "I futures sul Nikkei 225 hanno scadenze trimestrali; l'ultimo giorno di negoziazione è il giorno lavorativo che precede il secondo venerdì del mese di scadenza e il giorno di SQ è il giorno lavorativo successivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il prezzo di regolamento finale di futures e opzioni sul Nikkei 225 è la Special Quotation, calcolata sui prezzi d'apertura di ciascun titolo del Nikkei 225 nel giorno successivo all'ultimo giorno di negoziazione.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Le opzioni sul Nikkei 225 hanno scadenze mensili (le 8 più vicine) oltre a quelle trimestrali, con la stessa regola sull'ultimo giorno di negoziazione e lo stesso regolamento allo SQ.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Le mini opzioni sul Nikkei 225 hanno contratti in scadenza ogni venerdì e ogni mercoledì, regolati allo SQ.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Secondo OSE e JSCC gli arbitraggi su larga scala fra indice e azioni vengono aggiustati usando lo SQ calcolato sui prezzi d'apertura; se un titolo non ha prezzi eseguiti nel giorno di SQ si usano la quotazione speciale finale o altri prezzi previsti dal piano.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il Nikkei 225 è un indice ponderato per prezzo corretto: somma dei prezzi moltiplicati per un fattore di aggiustamento, divisa per un divisore; il limite di peso per titolo è del 10% nelle revisioni da ottobre 2024; l'apertura dell'indice è calcolata 5 secondi dopo le 9:00.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nel calcolo in tempo reale l'indice usa in ordine di priorità quotazioni speciali, prezzi eseguiti e prezzo base: all'apertura un titolo non ancora scambiato entra con la sua quotazione speciale, mentre lo SQ usa il primo prezzo eseguito; per questo valore d'apertura dell'indice e SQ possono differire.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Fra giugno 2025 e settembre 2026 il controvalore dei 5 giorni di SQ trimestrale si è concentrato all'apertura: 30,8% del giorno fra 9:00 e 9:29 contro 21,1% dei venerdì precedenti, e 11,8% nella sola barra delle 9:00 contro 4,0%; il controvalore giornaliero è salito solo di circa 1,1 volte, in parte per effetto del venerdì.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Il 12 gennaio 2024 lo SQ delle opzioni sul Nikkei 225 è uscito 680 punti (oltre l'1,9%) sopra il futures, mentre il futures di marzo non si era mai allontanato più dello 0,2% dall'indice in quella settimana; circa 66.000 contratti coinvolti.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Secondo Optiver all'apertura della Borsa di Tokyo si scambia in media solo il 4% del controvalore giornaliero e Fast Retailing pesava circa il 12% dell'indice con il 2% della capitalizzazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Il 30 novembre 2026 OSE ha difeso il metodo SQ, motivandolo con il funzionamento dell'arbitraggio, e ha dichiarato di voler valutare un cambiamento solo per le mini opzioni, mantenendo lo SQ nella revisione prevista verso aprile 2027.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Con regole tedesche degli anni '90 le inversioni di prezzo erano significativamente più alte quando il futures scadeva all'apertura.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S12"
+      },
+      {
+        "text": "Su dati finlandesi 1995-1999 indizi di manipolazione alla scadenza emergono soprattutto quando ci sono titoli con peso elevato nell'indice ma pochi scambi.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S13"
+      },
+      {
+        "text": "Un CFD JPN225 basato sul futures è già sul contratto successivo nel giorno di SQ, quindi la distanza fra SQ e futures non si traduce necessariamente in un movimento del CFD.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Nei giorni di SQ trimestrale la volatilità del JPN225 fra 8:55 e 9:30 JST è più alta che negli altri venerdì.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti JPX concordano sul meccanismo: SQ dai prezzi d'apertura dei componenti nel giorno successivo all'ultima negoziazione, cioè di norma il secondo venerdì [S1][S2][S3][S4]; OSE lega esplicitamente lo SQ allo smontaggio degli arbitraggi [S4][S8].",
+      "I dati del gruppo JPX e l'analisi di Optiver indicano entrambi un'apertura di Tokyo normalmente sottile (circa 4% del controvalore) che nei giorni di SQ trimestrale diventa molto più affollata [S6][S7]."
+    ],
+    "conflicting_behaviors": [
+      "OSE difende lo SQ perché favorisce l'arbitraggio e l'efficienza [S8]; Optiver e altri operatori lo ritengono inaffidabile e chiedono il regolamento sulla chiusura [S7][S8]. Optiver è parte interessata.",
+      "Il caso di gennaio 2024 mostra uno SQ lontano dal futures mentre il futures restava vicino all'indice [S7]: la distorsione può restare nel numero di regolamento senza trasmettersi al futures (e quindi al CFD).",
+      "Gli studi su altri mercati non sono univoci: inversioni più forti con regolamento all'apertura in Germania [S12], manipolazione rara e legata a condizioni particolari in Finlandia [S13]."
+    ],
+    "notes": "Situazione a dicembre 2026: specifiche JPX lette online (pagina futures aggiornata il 4 novembre 2024, opzioni il 16 febbraio 2026, mini opzioni il 1° giugno 2026), piano di emergenza rivisto il 13 aprile 2026, guida del Nikkei 225 GB-101-E-20261001 (ottobre 2026), risposta di OSE del 30 novembre 2026. L'analisi J-Quants copre solo 15 SQ (5 trimestrali), riguarda il controvalore di tutti i titoli quotati (4.648, ETF e REIT compresi) e non i prezzi, e precisa che i dati non mostrano chi negozia. L'articolo di Optiver non riporta una data di pubblicazione: il caso descritto è del gennaio 2024 e il peso di Fast Retailing citato è precedente al limite del 10%. Lo studio di Karolyi (1996) sulle scadenze in Giappone è citato da altri lavori con descrizioni discordanti e non è stato letto: non è usato."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.jpx.co.jp/english/derivatives/products/domestic/225futures/01.html",
+      "publisher": "Japan Exchange Group – Osaka Exchange",
+      "title": "Contract Specifications | Nikkei 225 Futures",
+      "published": "",
+      "version": "Update: Nov. 04, 2024",
+      "section": "Contract Months; Last Trading Day; SQ Day; Final Settlement Price; Trading Hours",
+      "excerpt": "SQ calculation is based on the total opening prices of each component stock of Nikkei 225 on the business day following the last trading day.",
+      "relevance": "Fonte primaria: scadenze trimestrali, ultimo giorno di negoziazione, giorno di SQ e calcolo dello SQ dai prezzi d'apertura.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.jpx.co.jp/english/derivatives/products/domestic/225options/01.html",
+      "publisher": "Japan Exchange Group – Osaka Exchange",
+      "title": "Contract Specifications | Nikkei 225 Options",
+      "published": "",
+      "version": "Update: Feb. 16, 2026",
+      "section": "Contract Months; Last Trading Day; Final Settlement Price",
+      "excerpt": "The business day preceding the second Friday of each expiration month (When the second Friday is a non-business day, it shall be the preceding business day.).",
+      "relevance": "Scadenze mensili e trimestrali delle opzioni e stessa regola di regolamento allo SQ.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.jpx.co.jp/english/derivatives/products/domestic/225mini-options/01.html",
+      "publisher": "Japan Exchange Group – Osaka Exchange",
+      "title": "Contract Specifications | Nikkei 225 mini Options",
+      "published": "",
+      "version": "Update: Jun. 01, 2026",
+      "section": "Last Trading Day; SQ Day; Final Settlement Price",
+      "excerpt": "[Friday Expiry Contracts] The business day preceding each Friday. [Wednesday Expiry Contracts] The business day preceding each Wednesday.",
+      "relevance": "Esistono SQ ogni venerdì e ogni mercoledì per le mini opzioni: confondente e gruppo di controllo naturale per i test.",
+      "role": "context"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.jpx.co.jp/jscc/en/company/rkra7f00000001kl-att/ContingencyPlanforSpecialQuotationsandFinalSettlementPricesforFuturesandOptionsContracts_20260413.pdf",
+      "publisher": "Osaka Exchange, Tokyo Commodity Exchange, Japan Securities Clearing Corporation",
+      "title": "Contingency Plan for Special Quotations and Final Settlement Prices for Futures and Options Contracts (Reference Translation)",
+      "published": "Revised on April 13, 2026",
+      "version": "Established on July 16, 2002; revised April 13, 2026",
+      "section": "I. Basic Policy, 1. Index Futures and Options; tabella delle misure e appendice",
+      "excerpt": "Adjustment of arbitrage positions on a large scale is conducted using the SQ that is calculated based on the opening price of the component stocks of the relevant underlying index.",
+      "relevance": "Documento ufficiale che collega lo SQ allo smontaggio degli arbitraggi e definisce quali prezzi si usano quando un titolo non scambia.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://indexes.nikkei.co.jp/en/nkave/archives/file/nikkei_stock_average_guidebook_en.pdf",
+      "publisher": "Nikkei Inc.",
+      "title": "Nikkei Stock Average Index Guidebook",
+      "published": "October 1, 2026",
+      "version": "GB-101-E-20261001",
+      "section": "3: Calculation method; (1) Selection of the prices; (3) Capping ratio; calculation intervals",
+      "excerpt": "Weight cap threshold was 12% upon introduction at the periodic review of October 2022. It was reduced to 11% at the periodic review in October 2023 and has been 10% for periodic reviews since October 2024.",
+      "relevance": "Metodologia ufficiale: indice ponderato per prezzo con fattori di aggiustamento e divisore, limite di peso, priorità dei prezzi nel calcolo in tempo reale, apertura calcolata alle 9:00:05.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://jpx-jquants.com/en/guides/sq-day-turnover",
+      "publisher": "JPX Market Innovation & Research (J-Quants)",
+      "title": "SQの日、売買代金は本当に膨らむのか — 15回のSQ日を全銘柄の日足で確かめる",
+      "published": "2026-09-10 (aggiornato 2026-09-25)",
+      "version": "",
+      "section": "実測①②③; データから言えること・言えないこと",
+      "excerpt": "分足で見ると、偏っているのは寄り付き30分（通常21%→メジャーSQ日31%）。",
+      "relevance": "Dati recenti del gruppo JPX: nei giorni di SQ trimestrale il controvalore si concentra nei primi 30 minuti; aumento giornaliero modesto; aperture a volte in ritardo di qualche minuto.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.optiver.com/insights/how-japans-settlement-price-methodology-impacts-option-expiry/",
+      "publisher": "Optiver (Corporate Strategy APAC)",
+      "title": "How Japan's settlement price methodology impacts option expiry",
+      "published": "",
+      "version": "",
+      "section": "January 2024 case study; analisi dell'apertura e della ponderazione per prezzo",
+      "excerpt": "On this particular expiry date, the Large Nikkei 225 Index Option printed 680 points, or more than 1.9%, above the future.",
+      "relevance": "Analisi di un market maker (parte interessata): apertura poco liquida, peso dei titoli di prezzo alto, caso di gennaio 2024 con SQ lontano dal futures.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.jpx.co.jp/english/rules-participants/public-comment/detail/d8/vk0khi000000x8cw-att/vk0khi000002xb5u.pdf",
+      "publisher": "Osaka Exchange, Inc.",
+      "title": "Summary of Public Comments on «Revisions to the Method of Setting the Contract Months of Nikkei 225 mini Options» and Responses from OSE",
+      "published": "November 30, 2026",
+      "version": "",
+      "section": "Commenti 3, 4 e 5 e risposte di OSE",
+      "excerpt": "The SQ method allows the trading of cash stocks corresponding to arbitrage positions up to and through the closing auction session, which makes it easier to unwind the positions on expiry.",
+      "relevance": "Posizione ufficiale più recente: OSE mantiene lo SQ, lo giustifica con l'arbitraggio e valuta un cambiamento solo per le mini opzioni; riporta le critiche di Susquehanna, Optiver e FIA.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S9",
+      "url": "https://www.jpx.co.jp/english/equities/trading/domestic/01.html",
+      "publisher": "Japan Exchange Group – Tokyo Stock Exchange",
+      "title": "Trading Hours | Trading Rules of Domestic Stocks",
+      "published": "",
+      "version": "Update: Nov. 04, 2024",
+      "section": "Trading Hours",
+      "excerpt": "Morning session is from 9:00 am to 11:30 am, while afternoon session is from 12:30 pm to 3:30 pm.",
+      "relevance": "Orari della Borsa di Tokyo: l'apertura delle 9:00 JST è il momento in cui si forma lo SQ.",
+      "role": "context"
+    },
+    {
+      "ref": "S10",
+      "url": "https://www.jpx.co.jp/english/markets/derivatives/special-quotation/",
+      "publisher": "Japan Exchange Group",
+      "title": "Final Settlement Prices | Derivatives",
+      "published": "",
+      "version": "Update: Dec. 11, 2026",
+      "section": "Final Settlement Prices; Historical Data",
+      "excerpt": "In principle, the Final Settlement Price for each product is updated after 15:45 on the day following the last trading day with exceptions for products listed below.",
+      "relevance": "Fonte gratuita dei valori SQ (Nikkei 225 dell'11 dicembre 2026: 57.478,81) e degli storici, comprese mini opzioni e opzioni settimanali.",
+      "role": "context"
+    },
+    {
+      "ref": "S11",
+      "url": "https://www.jpx.co.jp/english/markets/statistics-equities/program/index.html",
+      "publisher": "Japan Exchange Group – Tokyo Stock Exchange",
+      "title": "Arbitrage Trading | Program/Arbitrage Trading",
+      "published": "",
+      "version": "Update: Dec. 11, 2026",
+      "section": "Arbitrage Trading (Daily) – Daily Index Arbitrage Report",
+      "excerpt": "Updated at approximately 4:00 p.m. on business days (data from 2 days before available).",
+      "relevance": "Fonte gratuita delle posizioni cash legate all'arbitraggio su indici, utile per stimare l'entità degli smontaggi attesi allo SQ.",
+      "role": "context"
+    },
+    {
+      "ref": "S12",
+      "url": "https://ideas.repec.org/a/bla/eufman/v2y1996i1p69-95.html",
+      "publisher": "Christian Schlag – IDEAS/RePEc (abstract di European Financial Management)",
+      "title": "Expiration day effects of stock index derivatives in Germany",
+      "published": "1996",
+      "version": "European Financial Management, vol. 2(1), pp. 69-95",
+      "section": "Abstract",
+      "excerpt": "Return reversals as the measure for the economic costs of contract expirations are significantly higher when a futures contract expires at the open.",
+      "relevance": "Analogo storico di un regolamento all'apertura: inversioni di prezzo più forti. Mercato e periodo diversi dal Giappone attuale.",
+      "role": "context"
+    },
+    {
+      "ref": "S13",
+      "url": "https://helda.helsinki.fi/server/api/core/bitstreams/e4ecfb90-236e-4370-8845-d3eb2bbd213d/content",
+      "publisher": "Karl Felixson – Swedish School of Economics and Business Administration (Helsinki)",
+      "title": "The Expiration Day Effect of Index Options and Index Futures on the Underlying Shares",
+      "published": "September 2002",
+      "version": "Working Papers 473",
+      "section": "Abstract",
+      "excerpt": "b) there exists shares with high index weight but fairly low trading volume.",
+      "relevance": "Indica la condizione (titoli di peso elevato e poco scambiati) in cui la scadenza è più esposta a distorsioni, rilevante per un indice ponderato per prezzo; il risultato generale è di assenza di manipolazione su larga scala.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "JPN225 all'apertura di Tokyo nei giorni di SQ: volatilità e tick volume anomali, più forti negli SQ trimestrali",
+      "description": "Nei giorni di SQ la volatilità realizzata M1 e il tick volume del JPN225 fra 8:55 e 9:30 JST sono più alti che nella stessa finestra del venerdì precedente e degli altri venerdì; l'effetto è più forte negli SQ trimestrali (futures e opzioni) che in quelli mensili (solo opzioni).",
+      "rationale": "Lo SQ si forma con i prezzi d'apertura dei componenti [S1] e OSE scrive che gli arbitraggi su larga scala vengono smontati usando lo SQ [S4]; i dati J-Quants mostrano che nei giorni di SQ trimestrale la quota di controvalore della prima mezz'ora sale da circa il 21% al 31% [S6]. Resta da verificare se questa concentrazione di scambi cash si vede anche nel prezzo del CFD, che di solito segue il futures.",
+      "activation_conditions": "Giorno di SQ: di norma il secondo venerdì del mese, o il giorno lavorativo precedente se festivo [S1][S2][S6]; datare gli eventi con le date di determinazione pubblicate da JPX [S10].",
+      "independent_variables": [
+        "Dummy giorno di SQ",
+        "Dummy SQ trimestrale (marzo, giugno, settembre, dicembre)",
+        "Rendimento del JPN225 nella notte (dalle 15:30 JST del giorno prima alle 8:55 JST)"
+      ],
+      "dependent_variable": "Volatilità realizzata M1 del JPN225 fra 8:55 e 9:30 JST divisa per la mediana della stessa misura nei 20 venerdì precedenti senza SQ mensile; rapporto analogo per il tick volume",
+      "market": "JPN225 (CFD sul Nikkei 225)",
+      "time_window": "8:55–9:30 JST = 23:55 UTC del giovedì – 00:30 UTC del venerdì, tutto l'anno (in Giappone non c'è ora legale); convertire nell'ora del server MT5, che può cambiare con l'ora legale del broker.",
+      "expected_effect": "Rapporto evento/controllo maggiore di 1, più alto negli SQ trimestrali; nessuna direzione attesa. Documentata solo la concentrazione degli scambi cash [S6], non l'ampiezza dei movimenti di prezzo.",
+      "null_hypothesis": "Volatilità e tick volume del JPN225 fra 8:55 e 9:30 JST hanno la stessa distribuzione nei giorni di SQ e negli altri venerdì, senza differenza fra SQ trimestrali e mensili.",
+      "control_group": "Venerdì precedente a ogni SQ (come nell'analisi J-Quants [S6]) e tutti gli altri venerdì; avvertenza: ogni venerdì scadono anche mini opzioni allo SQ [S3], quindi il controllo misura un evento piccolo, non l'assenza di evento.",
+      "confounders": [
+        "SQ settimanali delle mini opzioni ogni venerdì e mercoledì [S3]",
+        "Notizie della notte e chiusura di Wall Street",
+        "Roll del CFD dal futures in scadenza al successivo nei giorni precedenti lo SQ",
+        "Dati macro giapponesi delle 8:30 o 8:50 JST",
+        "Ritardi di apertura dei titoli che spostano parte dell'effetto dopo le 9:00 [S6]"
+      ],
+      "invalidation": [
+        "Rapporto evento/controllo non superiore a 1 in un test di permutazione",
+        "Nessuna differenza fra SQ trimestrali e mensili",
+        "Effetto di pari intensità nel venerdì precedente"
+      ],
+      "test_plan": {
+        "instruments": [
+          "JPN225"
+        ],
+        "timeframe": "M1 (tick per spread e tick volume)",
+        "datasets": [
+          "Storico M1 e tick del JPN225 dal broker MT5",
+          "Date di SQ storiche dalla pagina JPX dei prezzi di regolamento [S10]",
+          "Calendario delle festività giapponesi"
+        ],
+        "conditions": [
+          "Conversione JST → ora del server per ogni data",
+          "Identificare su quale contratto (o sul cash) è prezzato il CFD e le date di roll",
+          "Escludere le finestre con barre mancanti"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile; analisi separata per il periodo con chiusura della Borsa di Tokyo alle 15:30 (pagina degli orari aggiornata al 4 novembre 2024 [S9]; data di introduzione da verificare)",
+        "metrics": [
+          "Rapporto RV evento/controllo",
+          "Rapporto tick volume evento/controllo",
+          "Differenza trimestrali contro mensili",
+          "p-value da test di permutazione"
+        ],
+        "sample_size": "12 SQ l'anno (4 trimestrali): con 5 anni circa 60 eventi (20 trimestrali) contro circa 60 venerdì precedenti e circa 200 venerdì in totale. Campione piccolo per i trimestrali.",
+        "baseline_comparison": "Stessa finestra nel venerdì precedente e negli altri venerdì; finestra placebo 10:00–10:35 JST dello stesso giorno.",
+        "robustness": [
+          "Finestre 8:58–9:10 e 9:00–10:00 JST",
+          "Esclusione dei giorni con dati macro giapponesi rilevanti",
+          "Secondo broker",
+          "Misure robuste (escursione, mediana)"
+        ],
+        "bias_controls": [
+          "Eventi datati con le date ufficiali JPX, non con i prezzi",
+          "Finestre fissate prima del test",
+          "Correzione per test multipli",
+          "Nessuna esclusione di eventi in base ai risultati"
+        ],
+        "costs_impact": "Ipotesi sulla volatilità, non segnale operativo. Nessuna ampiezza di prezzo è documentata per il JPN225: un uso pratico richiederebbe che l'escursione anomala mediana fra 8:55 e 9:30 JST superi con margine il costo di un round trip del CFD (spread più commissione del proprio conto), misurato con i tick MT5 proprio all'apertura di Tokyo, quando lo spread può allargarsi. Swap irrilevanti intraday."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "JPN225"
+        ],
+        "variables": [
+          {
+            "name": "sq_day",
+            "role": "independent",
+            "definition": "1 nel giorno di SQ mensile (data di determinazione JPX del Nikkei 225), 0 negli altri venerdì"
+          },
+          {
+            "name": "major_sq",
+            "role": "independent",
+            "definition": "1 se il giorno di SQ cade in marzo, giugno, settembre o dicembre"
+          },
+          {
+            "name": "rv_open_jpn225",
+            "role": "dependent",
+            "definition": "Radice della somma dei quadrati dei rendimenti logaritmici M1 del JPN225 fra 8:55 e 9:30 JST"
+          },
+          {
+            "name": "tickvol_ratio",
+            "role": "dependent",
+            "definition": "Tick volume 8:55–9:30 JST diviso per la mediana dei 20 venerdì precedenti senza SQ mensile"
+          },
+          {
+            "name": "overnight_ret",
+            "role": "control",
+            "definition": "Rendimento logaritmico del JPN225 dalle 15:30 JST del giorno prima alle 8:55 JST"
+          },
+          {
+            "name": "complete_window",
+            "role": "filter",
+            "definition": "1 se la finestra non ha barre mancanti e non c'è roll del CFD nel giorno"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Giorno di borsa a Tokyo",
+          "Orari convertiti da JST all'ora del server per data"
+        ],
+        "events": [
+          {
+            "name": "SQ mensile del Nikkei 225",
+            "rule": "Secondo venerdì del mese; se festivo, il giorno lavorativo precedente; verificare con la data di determinazione pubblicata da JPX. Finestra 8:55–9:30 JST."
+          },
+          {
+            "name": "SQ trimestrale",
+            "rule": "SQ mensile di marzo, giugno, settembre e dicembre."
+          },
+          {
+            "name": "Venerdì di controllo",
+            "rule": "Venerdì precedente a ogni SQ e tutti gli altri venerdì di borsa; stessa finestra."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": [
+          "Venerdì precedente",
+          "Altri venerdì",
+          "Finestra placebo 10:00–10:35 JST"
+        ],
+        "datasets": [
+          "MT5 M1 e tick JPN225",
+          "Date SQ JPX"
+        ],
+        "expected_behavior": "Volatilità e tick volume più alti attorno all'apertura nei giorni di SQ, soprattutto trimestrali; nessuna direzione.",
+        "metrics": [
+          "Rapporto RV evento/controllo",
+          "Rapporto tick volume",
+          "p-value di permutazione"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date SQ del Nikkei 225",
+              "kind": "calendar",
+              "source": "JPX / Osaka Exchange (calendario annuale)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date di cambio contratto del CFD",
+              "kind": "calendar",
+              "source": "Broker (specifiche del simbolo)",
+              "timing": "mensile o trimestrale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 e tick volume di JPN225",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Inversione del JPN225 dopo l'apertura nei giorni di SQ trimestrale",
+      "description": "Nei giorni di SQ trimestrale il movimento del JPN225 fra 8:55 e 9:10 JST tende a essere parzialmente invertito fra 9:10 e 10:30 JST più che negli altri venerdì.",
+      "rationale": "Se gli ordini di smontaggio degli arbitraggi spostano i prezzi d'apertura [S4][S6] e l'apertura di Tokyo è poco liquida [S7], i prezzi dovrebbero rientrare quando quegli ordini sono esauriti. Con regolamento all'apertura le inversioni risultano più forti in Germania negli anni '90 [S12]. Il limite delle 9:10 tiene conto delle aperture in ritardo di alcuni titoli [S6].",
+      "activation_conditions": "Giorno di SQ di marzo, giugno, settembre e dicembre (data di determinazione JPX).",
+      "independent_variables": [
+        "Rendimento 8:55–9:10 JST",
+        "Dummy SQ trimestrale",
+        "Interazione fra le due",
+        "Rendimento della notte come controllo"
+      ],
+      "dependent_variable": "Rendimento logaritmico del JPN225 fra 9:10 e 10:30 JST",
+      "market": "JPN225",
+      "time_window": "8:55–10:30 JST = 23:55 UTC del giovedì – 01:30 UTC del venerdì.",
+      "expected_effect": "Coefficiente di interazione negativo (inversione più forte nei giorni di SQ trimestrale); nessuna direzione di fondo.",
+      "null_hypothesis": "La relazione fra il rendimento 8:55–9:10 e quello 9:10–10:30 JST è la stessa nei giorni di SQ trimestrale e negli altri venerdì.",
+      "control_group": "Altri venerdì di borsa; SQ mensili non trimestrali come gruppo intermedio.",
+      "confounders": [
+        "Inversione normale dopo i movimenti d'apertura in tutti i giorni",
+        "Notizie della mattina in Asia",
+        "Roll del CFD",
+        "CFD che segue il futures successivo e non l'indice cash"
+      ],
+      "invalidation": [
+        "Coefficiente di interazione non negativo o non significativo",
+        "Inversione di pari intensità negli SQ mensili e negli altri venerdì",
+        "Risultato sensibile alla scelta dei minuti"
+      ],
+      "test_plan": {
+        "instruments": [
+          "JPN225"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 del JPN225 dal broker MT5",
+          "Date di SQ JPX [S10]"
+        ],
+        "conditions": [
+          "Conversione JST → ora del server per data",
+          "Esclusione dei giorni con roll del CFD"
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "metrics": [
+          "Coefficiente di interazione in regressione con errori robusti",
+          "Quota di eventi con segni opposti",
+          "Intervallo bootstrap"
+        ],
+        "sample_size": "4 SQ trimestrali l'anno: con 5 anni circa 20 eventi; test esplorativo a bassa potenza.",
+        "baseline_comparison": "Stessa regressione su tutti gli altri venerdì e giorni di borsa.",
+        "robustness": [
+          "Fine finestra d'apertura a 9:05 e 9:15",
+          "Finestra post 9:10–11:30 JST",
+          "Rendimenti normalizzati per la volatilità dei 20 giorni precedenti"
+        ],
+        "bias_controls": [
+          "Finestre fissate prima del test",
+          "Nessuna ottimizzazione dei minuti sui risultati",
+          "Riportare tutte le varianti"
+        ],
+        "costs_impact": "Ipotesi di ricerca, non segnale operativo. L'inversione dovrebbe superare il costo di un round trip del CFD JPN225 misurato all'apertura di Tokyo (spread più commissione del proprio conto); con circa 20 eventi la stima resta troppo incerta per un uso operativo."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "JPN225"
+        ],
+        "variables": [
+          {
+            "name": "ret_open",
+            "role": "independent",
+            "definition": "Rendimento logaritmico JPN225 fra 8:55 e 9:10 JST"
+          },
+          {
+            "name": "major_sq",
+            "role": "independent",
+            "definition": "1 nel giorno di SQ di marzo, giugno, settembre e dicembre"
+          },
+          {
+            "name": "ret_post",
+            "role": "dependent",
+            "definition": "Rendimento logaritmico JPN225 fra 9:10 e 10:30 JST"
+          },
+          {
+            "name": "overnight_ret",
+            "role": "control",
+            "definition": "Rendimento dalle 15:30 JST del giorno prima alle 8:55 JST"
+          },
+          {
+            "name": "no_roll_day",
+            "role": "filter",
+            "definition": "1 se il CFD non cambia contratto nel giorno"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Giorno di borsa a Tokyo",
+          "Orari convertiti per data"
+        ],
+        "events": [
+          {
+            "name": "SQ trimestrale del Nikkei 225",
+            "rule": "Secondo venerdì di marzo, giugno, settembre e dicembre (o giorno lavorativo precedente se festivo), verificato con le date JPX."
+          },
+          {
+            "name": "Venerdì di controllo",
+            "rule": "Tutti gli altri venerdì di borsa."
+          }
+        ],
+        "horizon": "8:55–10:30 JST del giorno evento",
+        "control_groups": [
+          "Altri venerdì",
+          "SQ mensili non trimestrali"
+        ],
+        "datasets": [
+          "MT5 M1 JPN225",
+          "Date SQ JPX"
+        ],
+        "expected_behavior": "Interazione negativa: dopo l'apertura il JPN225 rientra di più nei giorni di SQ trimestrale.",
+        "metrics": [
+          "Coefficiente di interazione",
+          "Quota di inversioni",
+          "Intervallo bootstrap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date SQ del Nikkei 225",
+              "kind": "calendar",
+              "source": "JPX / Osaka Exchange (calendario annuale)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date di cambio contratto del CFD",
+              "kind": "calendar",
+              "source": "Broker (specifiche del simbolo)",
+              "timing": "mensile o trimestrale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di JPN225",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Distanza fra SQ e livello implicito nel JPN225: più ampia negli SQ mensili e trimestrali che negli SQ settimanali delle mini opzioni",
+      "description": "La differenza percentuale fra lo SQ pubblicato da JPX e il livello del Nikkei 225 implicito nel prezzo del JPN225 all'apertura è in valore assoluto più grande nei giorni di SQ mensile (e ancor più trimestrale) che negli altri venerdì, in cui esiste solo lo SQ delle mini opzioni; e il CFD nelle ore successive non si muove verso lo SQ.",
+      "rationale": "Lo SQ si calcola sempre allo stesso modo [S1][S3], ma solo nei giorni di SQ mensile e trimestrale scadono le posizioni grandi e si smontano gli arbitraggi [S4]. Se gli ordini legati alla scadenza distorcono i prezzi d'apertura, la distanza fra SQ e livello di mercato dovrebbe crescere con la dimensione della scadenza; il caso del gennaio 2024 mostra una distanza dell'1,9% dal futures, che invece era rimasto vicino all'indice [S7]. Il test usa dati gratuiti JPX [S10] e prezzi MT5.",
+      "activation_conditions": "Ogni venerdì con uno SQ pubblicato da JPX: mensile o trimestrale per il Nikkei 225, settimanale per le mini opzioni [S3][S10].",
+      "independent_variables": [
+        "Tipo di SQ (settimanale mini, mensile, trimestrale)",
+        "Rendimento della notte del JPN225",
+        "Volatilità dei 20 giorni precedenti"
+      ],
+      "dependent_variable": "D = ln(SQ) − ln(livello implicito), con livello implicito = media del JPN225 fra 9:00 e 9:15 JST moltiplicata per il rapporto fra chiusura ufficiale del Nikkei 225 e prezzo del JPN225 alle 15:30 JST del giorno prima; |D| come misura principale",
+      "market": "JPN225",
+      "time_window": "9:00–9:15 JST per il livello implicito; 9:15–11:30 JST per verificare se il CFD si muove verso lo SQ.",
+      "expected_effect": "|D| mediano più alto negli SQ trimestrali, poi mensili, poi settimanali; nessuna relazione positiva fra D e il rendimento del CFD fra 9:15 e 11:30 JST (la distanza resta nel numero di regolamento).",
+      "null_hypothesis": "La distribuzione di |D| è la stessa per SQ trimestrali, mensili e settimanali.",
+      "control_group": "Venerdì con solo lo SQ settimanale delle mini opzioni (stesso calcolo, scadenza più piccola) [S3].",
+      "confounders": [
+        "Errore nella stima della base fra CFD e indice cash (dividendi, roll del CFD fra il giovedì e il venerdì)",
+        "Notizie della notte",
+        "Date di stacco dei dividendi giapponesi, concentrate in alcuni mesi",
+        "Differenze di orario e di fonte di prezzo del CFD"
+      ],
+      "invalidation": [
+        "Nessuna differenza di |D| fra tipi di SQ",
+        "|D| più grande negli SQ settimanali",
+        "Correlazione positiva e stabile fra D e il rendimento successivo del CFD (vorrebbe dire che lo SQ anticipa il mercato, non che lo distorce)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "JPN225"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Storico M1 del JPN225 dal broker MT5",
+          "SQ storici del Nikkei 225 e delle mini opzioni dalla pagina JPX [S10]",
+          "Chiusure ufficiali giornaliere del Nikkei 225"
+        ],
+        "conditions": [
+          "Escludere i giorni in cui il CFD cambia contratto fra le 15:30 del giorno prima e le 9:15",
+          "Usare la stessa definizione di livello implicito per tutti i tipi di SQ",
+          "Verificare che gli storici JPX delle mini opzioni siano completi per il periodo"
+        ],
+        "horizon": "Dalla disponibilità degli SQ settimanali delle mini opzioni (da verificare sugli storici JPX) a oggi",
+        "metrics": [
+          "|D| mediano per tipo di SQ",
+          "Test di Kruskal-Wallis fra gruppi",
+          "Regressione del rendimento 9:15–11:30 JST su D",
+          "Quota di eventi con |D| maggiore del costo di un round trip del CFD"
+        ],
+        "sample_size": "Circa 52 venerdì l'anno: 4 SQ trimestrali, 8 mensili e circa 40 solo settimanali; con 3 anni circa 12, 24 e 120 osservazioni.",
+        "baseline_comparison": "Distribuzione di |D| negli SQ settimanali delle mini opzioni.",
+        "robustness": [
+          "Livello implicito su 9:00–9:05 e 9:00–9:30",
+          "Base stimata con il prezzo delle 15:45 JST",
+          "Esclusione dei mesi con stacco dei dividendi rilevante",
+          "Secondo broker"
+        ],
+        "bias_controls": [
+          "Formula di D fissata prima del test",
+          "Eventi presi dalle date JPX",
+          "Nessuna esclusione di eventi in base al valore di D"
+        ],
+        "costs_impact": "Test descrittivo: misura se e quanto lo SQ si stacca dal prezzo negoziabile. Lo SQ non è un prezzo a cui un CFD si possa eseguire; se il CFD non converge verso lo SQ, la distanza non è sfruttabile con il CFD. Confrontare comunque |D| e i movimenti successivi con il costo di un round trip del CFD misurato all'apertura di Tokyo."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "JPN225"
+        ],
+        "variables": [
+          {
+            "name": "sq_type",
+            "role": "independent",
+            "definition": "0 = solo SQ settimanale delle mini opzioni, 1 = SQ mensile, 2 = SQ trimestrale"
+          },
+          {
+            "name": "abs_d",
+            "role": "dependent",
+            "definition": "|ln(SQ) − ln(media JPN225 9:00–9:15 JST × chiusura Nikkei 225 del giorno prima / JPN225 alle 15:30 JST del giorno prima)|"
+          },
+          {
+            "name": "ret_after",
+            "role": "dependent",
+            "definition": "Rendimento logaritmico JPN225 fra 9:15 e 11:30 JST"
+          },
+          {
+            "name": "overnight_ret",
+            "role": "control",
+            "definition": "Rendimento JPN225 dalle 15:30 JST del giorno prima alle 8:55 JST"
+          },
+          {
+            "name": "no_roll",
+            "role": "filter",
+            "definition": "1 se il CFD non cambia contratto fra le 15:30 del giorno prima e le 9:15"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "SQ pubblicato da JPX per la data",
+          "Nessun roll del CFD nella finestra"
+        ],
+        "events": [
+          {
+            "name": "SQ trimestrale",
+            "rule": "Data di determinazione JPX del Nikkei 225 in marzo, giugno, settembre, dicembre."
+          },
+          {
+            "name": "SQ mensile",
+            "rule": "Data di determinazione JPX del Nikkei 225 negli altri mesi."
+          },
+          {
+            "name": "SQ settimanale mini opzioni",
+            "rule": "Venerdì con SQ delle mini opzioni pubblicato da JPX e senza SQ mensile del Nikkei 225."
+          }
+        ],
+        "horizon": "9:00–11:30 JST del giorno evento",
+        "control_groups": [
+          "SQ settimanali delle mini opzioni"
+        ],
+        "datasets": [
+          "MT5 M1 JPN225",
+          "SQ storici JPX",
+          "Chiusure ufficiali Nikkei 225"
+        ],
+        "expected_behavior": "|D| crescente con la dimensione della scadenza; nessun movimento sistematico del CFD verso lo SQ dopo l'apertura.",
+        "metrics": [
+          "|D| mediano per gruppo",
+          "Kruskal-Wallis",
+          "Beta di ret_after su D"
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Date SQ del Nikkei 225",
+              "kind": "calendar",
+              "source": "JPX / Osaka Exchange (calendario annuale)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di JPN225",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Valore SQ del Nikkei 225",
+              "kind": "free",
+              "source": "JPX (Final Settlement Prices)",
+              "timing": "il giorno di SQ, in mattinata",
+              "optional": false
+            },
+            {
+              "name": "Chiusura ufficiale del Nikkei 225 del giorno prima",
+              "kind": "free",
+              "source": "Nikkei Inc. (sito gratuito)",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi M1 e tick del JPN225",
+        "sources": "Server MT5 del broker",
+        "cost": "free",
+        "granularity": "M1 e tick",
+        "history_depth": "Variabile per broker, spesso pochi anni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Il CFD può seguire un futures (OSE o altre borse) con roll prima della scadenza, oppure l'indice cash: va verificato; il tick volume non è il volume di borsa."
+      },
+      {
+        "data": "Valori SQ storici del Nikkei 225 e delle mini opzioni",
+        "sources": "Pagina JPX Final Settlement Prices e relativi storici [S10]",
+        "cost": "free",
+        "granularity": "Un valore per giorno di SQ",
+        "history_depth": "Storici pubblicati da JPX (profondità da verificare)",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Pubblicati dopo le 15:45 JST del giorno di SQ: utilizzabili solo a posteriori."
+      },
+      {
+        "data": "Chiusure e aperture ufficiali giornaliere del Nikkei 225",
+        "sources": "Nikkei Inc. e fornitori pubblici di dati di fine giornata",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Decenni",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Servono a stimare la base fra CFD e indice cash."
+      },
+      {
+        "data": "Prezzi e orari d'apertura dei componenti e barre minuto del mercato cash",
+        "sources": "J-Quants (piano Premium e componente aggiuntiva per i dati al minuto [S6]) o altri fornitori",
+        "cost": "paid",
+        "granularity": "Giornaliera per titolo; M1",
+        "history_depth": "Dati al minuto per circa due anni secondo J-Quants",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Necessari per vedere quali titoli aprono in ritardo e quanto pesano nello SQ."
+      },
+      {
+        "data": "Posizioni cash legate all'arbitraggio su indici",
+        "sources": "Rapporto giornaliero della Borsa di Tokyo [S11]",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Archivio sul sito JPX (profondità da verificare)",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Dati con due giorni di ritardo, in migliaia di azioni e non in yen."
+      },
+      {
+        "data": "Calendario dei giorni di SQ e delle festività giapponesi",
+        "sources": "JPX",
+        "cost": "free",
+        "granularity": "Date",
+        "history_depth": "Completa",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Usare le date di determinazione pubblicate da JPX per gestire i festivi."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "OSE sostiene che lo SQ favorisca l'arbitraggio e l'efficienza dei mercati [S8].",
+      "Nel caso di gennaio 2024 il futures è rimasto vicino all'indice mentre lo SQ se ne allontanava [S7]: l'effetto può non arrivare al CFD.",
+      "Manipolazione su larga scala non trovata in Finlandia, salvo condizioni particolari [S13]."
+    ],
+    "data_limits": [
+      "Nessuno studio accademico sul Giappone letto direttamente; l'evidenza recente è un'analisi di 15 SQ (5 trimestrali) sui volumi, non sui prezzi [S6], e un caso singolo documentato da una parte interessata [S7].",
+      "Dati d'apertura dei singoli titoli a pagamento.",
+      "Storico M1 dei broker spesso breve: pochi SQ trimestrali."
+    ],
+    "assumptions": [
+      "Che il CFD JPN225 rifletta un futures o l'indice senza ritardi rilevanti all'apertura di Tokyo.",
+      "Che la base fra CFD e indice cash cambi poco fra le 15:30 del giorno prima e l'apertura (falso nei giorni di roll o di stacco dei dividendi).",
+      "Che le date di SQ pubblicate da JPX coincidano con il secondo venerdì salvo festivi."
+    ],
+    "competing_mechanisms": [
+      "SQ settimanali delle mini opzioni [S3]",
+      "Notizie della notte e movimenti di Wall Street",
+      "Ribilanciamenti del Nikkei 225 e altri flussi di indice",
+      "Fixing valutario di Tokyo e flussi su USD/JPY nella stessa mattina (ricerca 21)"
+    ],
+    "decay_risk": "OSE valuta un regolamento diverso per le mini opzioni e mantiene lo SQ almeno con la revisione prevista verso aprile 2027 [S8]: un cambiamento futuro potrebbe ridurre gli SQ settimanali usati come controllo. Optiver segnala il calo dei volumi delle opzioni sul Nikkei 225 [S7], che può ridurre il peso della scadenza. Rischi per chi opera in prop firm: spread più larghi all'apertura di Tokyo, CFD prezzato su un contratto diverso da quello in scadenza, orari del server da convertire, regole su news e orari che variano da firm a firm.",
+    "backtest_useless_if": [
+      "Non si sa su quale contratto o indice è prezzato il CFD e quando fa il roll",
+      "Gli orari JST non sono convertiti correttamente nell'ora del server",
+      "Lo storico copre troppo pochi SQ trimestrali",
+      "Si usano date di SQ calcolate a mano senza verificare i festivi"
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 7,
+      "rationale": "Il regolamento allo SQ sui prezzi d'apertura è contrattuale [S1][S2] e OSE lega lo SQ allo smontaggio degli arbitraggi [S4]; la scelta di negoziare all'apertura resta un incentivo."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "SQ mensile per le opzioni, trimestrale per i futures, più SQ settimanali delle mini opzioni [S1][S2][S3]."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Concentrazione degli scambi all'apertura documentata [S6] e un caso da 285 milioni di dollari lordi [S7]; capitale in arbitraggio non quantificato in yen nelle fonti lette."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Data e ora sono note (secondo venerdì, apertura delle 9:00 JST), ma le aperture in ritardo di alcuni titoli allungano la finestra [S4][S6]."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "La direzione dipende dal saldo delle posizioni di arbitraggio, pubblicato solo con ritardo e in azioni [S11]; nessuna fonte indica una direzione sistematica."
+    },
+    "evidence_quality": {
+      "score": 5,
+      "rationale": "Regole da fonti primarie aggiornate al 2026; evidenze empiriche recenti ma brevi (15 SQ) o di parte (Optiver); nessuno studio accademico sul Giappone letto."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "JPN225 diffuso su MT5, SQ e rapporti di arbitraggio gratuiti su JPX; dati d'apertura per titolo a pagamento."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Eventi datati con le date JPX e finestre fisse in JST senza ora legale; serve solo gestire roll del CFD e ora del server."
+    }
+  },
+  "scientific_status": "documented"
+}

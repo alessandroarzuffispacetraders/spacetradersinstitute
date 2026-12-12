@@ -1,0 +1,917 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Meccanismo quotidiano dell'asta di chiusura USA (NYSE e Nasdaq Closing Cross): orari limite degli ordini MOC/LOC e pubblicazione degli squilibri dalle 15:50 ET. È distinto dal ribilanciamento degli ETF a leva (05), che riguarda un operatore specifico e l'ultima ora; dal ribilanciamento trimestrale dell'S&P 500 (20) e dalla ricostituzione Russell (01), che sono eventi di calendario; dal pinning alle scadenze (09). Qui l'oggetto è il funzionamento dell'asta in sé e l'informazione sugli squilibri, ogni giorno."
+  },
+  "title": "Asta di chiusura USA (NYSE e Nasdaq): squilibri pubblicati dalle 15:50 ET e prezzo di chiusura",
+  "subtitle": "Ogni giorno fondi indicizzati ed ETF eseguono al prezzo di chiusura: orari limite degli ordini, informazioni sugli squilibri e cosa dicono gli studi su pressione negli ultimi 10 minuti e inversione dopo la chiusura",
+  "summary": "Ogni giorno le aste di chiusura del NYSE e del Nasdaq fissano alle 16:00 ET il prezzo ufficiale delle azioni USA: gli ordini MOC/LOC hanno orari limite fra le 15:50 e le 15:58 ET e dalle 15:50 le borse pubblicano lo squilibrio fra acquisti e vendite. Gli studi trovano che gli squilibri muovono i prezzi e che lo scostamento del prezzo d'asta rientra dopo la chiusura, ma per l'indice nel suo complesso l'effetto medio è di circa un punto base e su CFD prezzati dai futures non è documentato.",
+  "executive_summary": "Ogni giorno di borsa il prezzo di chiusura ufficiale delle azioni USA si forma in un'asta alle 16:00 ET sulla borsa di quotazione: l'asta di chiusura del NYSE e il Closing Cross del Nasdaq. Chi vuole eseguire esattamente a quel prezzo usa ordini MOC (market-on-close: eseguiti al prezzo d'asta, qualunque sia) o LOC (limit-on-close: con un prezzo limite). Sul NYSE MOC e LOC si inseriscono, modificano o cancellano fino alle 15:50 ET; dopo si accettano solo ordini che compensano uno squilibrio significativo. Dalle 15:50 il NYSE pubblica ogni secondo lo squilibrio (imbalance: la quantità di ordini d'asta di un lato che non trova controparte) e un prezzo indicativo; i Closing D Order dei floor broker restano modificabili fino alle 15:59:50 e dal 12 agosto 2024 sono inclusi nell'informazione già dalle 15:50. Sul Nasdaq il Net Order Imbalance Indicator (NOII) parte alle 15:50 (ogni 10 secondi, ogni secondo dalle 15:55); i MOC vanno inviati entro le 15:55 e i LOC entro le 15:58. In UTC la finestra 15:50–16:00 ET corrisponde a 19:50–20:00 con l'ora legale USA e a 20:50–21:00 con l'ora solare.\n\nIl motivo di questa concentrazione è documentato: fondi indicizzati ed ETF calcolano il NAV con i prezzi di chiusura e ogni scostamento crea tracking error (State Street). La quota dell'asta sul volume è salita dal 3,11% del 2010 al 7,48% del 2018 (Bogousslavsky e Muravyev), al 9,44% del controvalore nel secondo trimestre 2024 (NYSE) e, secondo dati Instinet riportati da State Street, al 12,11% nell'ultimo anno e al 15,39% a dicembre 2025. Gli studi trovano che le informazioni sugli squilibri muovono i prezzi prima dell'asta (Goyal, Jegadeesh e Wu) e che il prezzo d'asta si discosta dal midquote delle 16:00 (la media fra denaro e lettera): in media 8,1 punti base per il singolo titolo, ma solo 0,93 punti base per il mercato nel suo complesso. Lo scostamento rientra per circa metà nei 20 minuti dopo la chiusura e in gran parte entro le 9:45 del giorno dopo (dati 2010–2018); il rendimento degli ultimi cinque minuti prima dell'asta invece si inverte solo per il 19%.\n\nPer chi opera con CFD su MT5 il punto critico è che US500, USTEC e US30 continuano a quotare dopo le 16:00 e spesso seguono i futures, non l'indice a pronti: il «salto» del prezzo d'asta, che riguarda i prezzi ufficiali di chiusura, può non comparire nel CFD. I dati sugli squilibri sono a pagamento e non arrivano su MT5. La ricerca propone due test con i soli prezzi MT5 (picco di volatilità nel minuto in cui parte la pubblicazione, e suo spostamento con i cambi di regola del 2018-2019 e del 2024; inversione dopo le 16:00 del movimento 15:50–16:00) e un test diretto che richiede i dati di squilibrio. Gli effetti documentati sono di pochi punti base e vanno confrontati con il costo reale di un'operazione sul proprio conto. Sono ipotesi da verificare, non segnali operativi.",
+  "canonical_en": "Every US trading day, index funds, ETFs and other close-benchmarked investors route market-on-close and limit-on-close orders to the NYSE closing auction and the Nasdaq Closing Cross before fixed cut-offs (NYSE 3:50 p.m. ET; Nasdaq MOC 3:55 and LOC 3:58 p.m. ET), while the exchanges publish order imbalance information from 3:50 p.m. ET until the 4:00 p.m. ET auction that sets the official closing price.",
+  "keywords": [
+    "asta di chiusura",
+    "MOC e LOC",
+    "squilibrio d'asta",
+    "Net Order Imbalance Indicator",
+    "Nasdaq Closing Cross",
+    "prezzo di chiusura",
+    "US500",
+    "USTEC"
+  ],
+  "classification": {
+    "primary_mechanism": "execution_benchmarking",
+    "mechanisms": [
+      "execution_benchmarking",
+      "market_microstructure",
+      "market_structure",
+      "liquidity_inventory"
+    ],
+    "participants": [
+      "index_funds",
+      "asset_managers",
+      "market_makers",
+      "options_dealers"
+    ],
+    "markets": [
+      "equity_indices",
+      "equities"
+    ],
+    "constraints": [
+      "regulatory",
+      "operational",
+      "economic"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Fondi indicizzati, ETF e altri investitori confrontati con il prezzo di chiusura (gestori passivi e attivi, desk di esecuzione), floor broker del NYSE per conto dei clienti, market maker e fornitori di liquidità che compensano gli squilibri. Le borse (NYSE e Nasdaq) fissano le regole dell'asta e pubblicano le informazioni sugli squilibri.",
+    "obligation_or_incentive": "Le regole di borsa sono vincolanti: orari limite per MOC e LOC (NYSE 15:50 ET; Nasdaq MOC 15:55, LOC 15:58, modifiche e cancellazioni prima delle 15:50) e pubblicazione delle informazioni di squilibrio dalle 15:50 ET (S1, S2, S5). Per i fondi indicizzati eseguire in asta è un incentivo forte, non un obbligo: il NAV si calcola con i prezzi di chiusura e ogni scostamento produce tracking error, cioè differenza dal rendimento dell'indice (S9). I prezzi d'asta servono anche a valutare fondi comuni, calcolare margini e regolamenti di derivati e il valore di ETF e indici (S6).",
+    "why_it_exists": "L'asta concentra in un unico prezzo la domanda di chi deve eseguire al prezzo ufficiale di chiusura. La pubblicazione degli squilibri serve ad attirare ordini di segno opposto prima dell'asta: il Nasdaq spiega che non garantisce gli ordini MOC e che la trasparenza incoraggia gli operatori a fornire la liquidità che compensa lo squilibrio (S5). Se questa liquidità è scarsa o costosa (commissioni d'asta su entrambi i lati, incertezza di esecuzione, rischio di tenere la posizione durante la notte), il prezzo d'asta si sposta nel verso dello squilibrio e poi rientra (S6).",
+    "activation_conditions": "Ogni giorno di negoziazione con chiusura regolare alle 16:00 ET. Volumi d'asta e scostamenti sono più grandi nei giorni di ribilanciamento degli indici, a fine mese e alle scadenze delle opzioni (S6): questi «giorni speciali» sono trattati in altre ricerche (01, 09, 14, 15, 20) e qui servono solo come confronto. Le regole d'asta per i giorni a chiusura anticipata non sono documentate nelle fonti lette: quei giorni vanno esclusi o verificati a parte.",
+    "timing": "Orari ET (America/New_York). NYSE: 15:50 cut-off di MOC e LOC e pubblicazione del flag di squilibrio significativo; dalle 15:50 alle 16:00 informazioni di squilibrio ogni secondo; Closing D Order modificabili fino alle 15:59:50; asta alle 16:00 (S1, S2, S4). Nasdaq: dalle 15:50 NOII ogni 10 secondi, dalle 15:55 ogni secondo con i prezzi indicativi; MOC entro le 15:55, LOC entro le 15:58; Closing Cross alle 16:00 (S5). In UTC: 19:50–20:00 con l'ora legale USA (dalla seconda domenica di marzo alla prima di novembre), 20:50–21:00 con l'ora solare. In ora italiana di norma 21:50–22:00; 20:50–21:00 nelle settimane in cui solo gli USA hanno già cambiato ora (dalla seconda all'ultima domenica di marzo e dall'ultima domenica di ottobre alla prima di novembre). L'ora del server MT5 dipende dal broker e va ricavata dai dati. Gli orari sono cambiati nel tempo: il NYSE pubblicava dalle 15:45 fino al 31 marzo 2019, il Nasdaq dalle 15:55 tra il 29 ottobre 2018 e il 14 aprile 2019 (S7).",
+    "exposure_to_adjust": "Posizioni azionarie dei fondi: acquisti e vendite dei componenti degli indici per sottoscrizioni, rimborsi e ribilanciamenti; coperture in delta che i market maker di opzioni chiudono alla chiusura dopo le scadenze (S6); inventario dei fornitori di liquidità che compensano lo squilibrio e lo tengono durante la notte.",
+    "market_pressure": "Uno squilibrio in acquisto (in vendita) spinge il prezzo indicativo e quello del mercato continuo verso l'alto (verso il basso) dopo le 15:50 (S7, S8) e può portare il prezzo d'asta oltre il midquote delle 16:00; lo scostamento rientra in parte subito dopo la chiusura e in gran parte entro la mattina dopo (S6). Per un indice gli squilibri dei singoli titoli in parte si compensano: lo scostamento aggregato medio è 0,93 punti base, contro 2,66 per i grandi titoli presi uno per uno (S6). Senza i dati di squilibrio la direzione non è nota in anticipo.",
+    "capital_involved": "Solo asta di chiusura NYSE: circa 44 miliardi di dollari abbinati al giorno, oltre 230 miliardi nei grandi giorni di ribilanciamento (S2, ottobre 2026). Tutte le aste di chiusura USA: 55,5 miliardi di dollari al giorno e 9,44% del controvalore scambiato nel secondo trimestre 2024 (S3). Quota sul volume giornaliero USA: 12,11% nell'ultimo anno e 15,39% a dicembre 2025 secondo dati Instinet (S9). Lo squilibrio netto aggregato, cioè la parte che genera pressione, non è documentato nelle fonti lette.",
+    "opposing_flows": "Ordini che compensano lo squilibrio: Closing Offset e ordini MOC/LOC sul lato opposto di uno squilibrio significativo al NYSE (S1, S4); Closing D Order dei floor broker, che possono interagire con entrambi i lati fino alle 15:59:50 (S2); ordini Imbalance-Only al Nasdaq (S5). Market maker e arbitraggisti che assorbono la pressione e rientrano dopo la chiusura o il giorno dopo. Gestori attivi che spostano le esecuzioni verso la chiusura proprio per la liquidità disponibile (S9).",
+    "statements": [
+      {
+        "text": "Al NYSE gli ordini MOC e LOC si possono inserire, modificare o cancellare fino alle 15:50 ET; dopo le 15:50 non si modificano né si cancellano, e se ne possono inserire solo sul lato opposto di uno squilibrio significativo fino alle 16:00.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Dalle 15:50 fino alla chiusura il NYSE diffonde ogni secondo, se cambiano, le informazioni sullo squilibrio: quantità abbinata, quantità non abbinata, squilibrio totale e prezzi indicativi.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Secondo il NYSE (ottobre 2026) la pubblicazione degli squilibri inizia alle 15:50:00 ET con aggiornamento ogni secondo; i Closing D Order, riservati ai floor broker, si possono inserire, modificare o cancellare fino alle 15:59:50 e valgono oltre il 55% del volume dell'asta di chiusura NYSE.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Fino al 9 agosto 2024 i Closing D Order entravano nelle informazioni di squilibrio NYSE dalle 15:55; dal 12 agosto 2024 vi entrano dalle 15:50. Dopo il cambio, secondo il NYSE, la variabilità degli squilibri vista prima alle 15:55 si è molto ridotta.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Dal 28 ottobre 2024 il flag di squilibrio significativo delle 15:50 usa soglie dinamiche: ad esempio squilibrio pari ad almeno il 30% della dimensione media di chiusura a 20 giorni per i titoli NYSE dell'S&P 500, con un controvalore di almeno 200.000 dollari.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il Nasdaq diffonde il Net Order Imbalance Indicator dalle 15:50 (ogni 10 secondi fino alle 15:55, poi ogni secondo); i MOC devono arrivare prima delle 15:55, i LOC prima delle 15:58; modifiche e cancellazioni sono ammesse prima delle 15:50. Il NOII è distribuito tramite TotalView ITCH, Nasdaq DataStore, Nasdaq Workstation e distributori di dati.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Fondi indicizzati ed ETF hanno un incentivo strutturale a eseguire nell'asta di chiusura perché il NAV ufficiale si calcola con i prezzi di chiusura e ogni scostamento genera tracking error.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Il volume dell'asta di chiusura è passato dal 3,11% del volume giornaliero in dollari nel 2010 al 7,48% nel 2018; la proprietà di ETF e fondi passivi, non quella dei fondi attivi, è fortemente associata al volume d'asta.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Nel secondo trimestre 2024 le aste di chiusura USA hanno abbinato 55,5 miliardi di dollari al giorno, pari al 9,44% del controvalore totale, entrambi massimi storici secondo il NYSE.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Il prezzo d'asta si discosta in media di 8,12 punti base dal midquote delle 16:00 (2,66 per i grandi titoli); aggregando i titoli per capitalizzazione lo scostamento medio è 0,93 punti base, con un massimo di 12 punti base l'11 agosto 2011. Per SPY e QQQ lo scostamento medio assoluto è 1,83 e 1,68 punti base (dati 2010–2018).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Lo scostamento del prezzo d'asta rientra: per i titoli con scambi dopo la chiusura circa metà in 20 minuti; nel complesso l'85% entro le 9:45 del giorno dopo (il 110% per i grandi titoli). Solo il 19% del rendimento degli ultimi cinque minuti prima dell'asta si inverte.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Le informazioni sugli squilibri (OI) muovono i prezzi dei titoli, con un certo ritardo nella reazione sia al NYSE sia al Nasdaq; nel periodo in cui il NYSE pubblicava dalle 15:45 i coefficienti d'impatto saltano alle 15:46.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Nei giorni ordinari la maggior parte dei grandi ordini d'asta inseriti negli ultimi 5 minuti muove il prezzo di riferimento NYSE di meno di uno spread medio del titolo; nei giorni di ribilanciamento l'impatto è maggiore.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "A livello di mercato l'ultima mezz'ora mostra momentum intraday (continuazione del movimento del giorno), mentre i singoli titoli mostrano inversione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S10"
+      },
+      {
+        "text": "Il prezzo ufficiale di chiusura di un indice a pronti incorpora i prezzi d'asta dei componenti; un CFD prezzato dai futures, che continuano a negoziare dopo le 16:00, non registra direttamente lo scostamento d'asta e ne vede solo l'eventuale riflesso prima delle 16:00.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Se gli squilibri aggregati creano pressione temporanea anche sull'indice, il movimento 15:50–16:00 ET dovrebbe invertirsi in parte dopo la chiusura cash e la mattina seguente.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "I documenti di borsa (NYSE 2024–2026, Nasdaq 2025) concordano sulla struttura: orari limite fra 15:50 e 15:58 ET, pubblicazione degli squilibri dalle 15:50 ET, asta alle 16:00 ET.",
+      "Studi accademici e note di settore concordano sulla crescita del peso dell'asta di chiusura e sul ruolo di fondi indicizzati ed ETF (S3, S6, S7, S9).",
+      "Gli squilibri pubblicati muovono i prezzi prima dell'asta (S7, S8) e lo scostamento del prezzo d'asta rientra dopo la chiusura (S6; S7 riprende il risultato)."
+    ],
+    "conflicting_behaviors": [
+      "Secondo il NYSE (S8) nei giorni ordinari i grandi ordini degli ultimi 5 minuti muovono il prezzo di meno di uno spread; Goyal, Jegadeesh e Wu (S7) stimano invece che un modello lineare sottostimi molto l'impatto in asta (2,35 contro 17,7 punti base per un ordine pari all'1% del volume medio giornaliero del titolo).",
+      "Bogousslavsky e Muravyev (S6) trovano che l'informazione sugli squilibri contribuisce alla formazione del prezzo per i titoli piccoli, ma solo debolmente per i grandi, che pesano di più negli indici.",
+      "A livello di mercato l'ultima mezz'ora mostra momentum, a livello di singolo titolo inversione (S10): il segno atteso per l'indice non è univoco.",
+      "Le note NYSE (S2, S3, S4, S8) sono materiale della borsa stessa, che ha interesse commerciale a presentare bene la propria asta; la nota State Street (S9) è una comunicazione di marketing."
+    ],
+    "notes": "Le evidenze sui prezzi riguardano singoli titoli ed ETF (SPY, QQQ), con dati 2010–2018 (S6) e 2012–2021 (S7). Nessuna fonte letta misura l'effetto su futures o CFD di S&P 500, Nasdaq-100 o Dow Jones nella finestra 15:50–16:00 ET: per gli strumenti delle prop firm l'effetto è non documentato e va misurato. Le regole sono cambiate più volte (2018, 2019, agosto e ottobre 2024): i test devono separare i periodi. Il paper di Hu e Murphy sull'accuratezza degli squilibri NYSE è citato in S6 ma non è stato letto (download non riuscito)."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse/NYSE_Opening_and_Closing_Auctions_Fact_Sheet.pdf",
+      "publisher": "NYSE (Intercontinental Exchange)",
+      "title": "NYSE opening and closing auctions",
+      "published": "",
+      "version": "Fact sheet © 2024 Intercontinental Exchange (6642)",
+      "section": "Closing order types; Closing timeline (pagina 2)",
+      "excerpt": "Informational imbalance publication is disseminated every 1 second if different from the previous publication",
+      "relevance": "Fonte primaria: orari limite di MOC e LOC (15:50 ET), regole dopo le 15:50, contenuto e frequenza della pubblicazione degli squilibri.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.nyse.com/research/insights/the-busiest-room-on-wall-street",
+      "publisher": "NYSE – Stefanos Bazinas (Head of Transactions Product Strategy)",
+      "title": "The busiest room on Wall Street – D Orders and parity: how the last trading floor in U.S. equities keeps winning flow",
+      "published": "Oct. 26, 2026",
+      "version": "",
+      "section": "1.1 The D Order edge",
+      "excerpt": "The NYSE begins publishing closing imbalance information for the Closing Auction at 3:50:00 p.m., updated every second, and Closing D Orders are included in that information in their discretionary price range.",
+      "relevance": "Conferma recente (ottobre 2026) delle regole in vigore: pubblicazione dalle 15:50, cut-off MOC/LOC, D Order fino alle 15:59:50; dimensione dell'asta NYSE (circa 44 miliardi di dollari al giorno).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://nyse.com/data-insights/nyse-closing-auction-price-discovery-opportunities-reach-new-highs",
+      "publisher": "NYSE – Stefanos Bazinas",
+      "title": "NYSE Closing Auction: price discovery opportunities reach new highs",
+      "published": "Aug. 29, 2024",
+      "version": "",
+      "section": "A story of consistent growth; More time leads to faster price discovery",
+      "excerpt": "In Q2 2024 closing auctions within the US equity markets matched $55.5bn per day and accounted for 9.44% of total notional value traded - both figures at record highs.",
+      "relevance": "Quota delle aste di chiusura sul controvalore USA (2024) e cambio di regola del 12 agosto 2024: Closing D Order inclusi negli squilibri dalle 15:50 invece che dalle 15:55.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.nyse.com/data-insights/the-nyse-significant-imbalance-enhanced-trading-opportunities-at-the-nyse-closing-auction",
+      "publisher": "NYSE – Glenda Castaneda-Dawkins, Stefanos Bazinas",
+      "title": "The NYSE Significant Imbalance: Enhanced trading opportunities at the NYSE Closing Auction",
+      "published": "Nov. 4, 2024",
+      "version": "",
+      "section": "New opportunities",
+      "excerpt": "Although MOC and LOC orders can normally only be submitted up until 3:50:00pm, the Significant Imbalance flag provides an opportunity for MOC and LOC order entry for an additional ten minutes until 4pm on the opposite side of the Significant Imbalance.",
+      "relevance": "Nuovo calcolo del flag di squilibrio significativo delle 15:50 dal 28 ottobre 2024 (soglie dinamiche) e regola degli ordini compensativi fino alle 16:00.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.nasdaqtrader.com/content/productsservices/trading/crosses/openclose_faqs.pdf",
+      "publisher": "Nasdaq (NasdaqTrader.com)",
+      "title": "The Nasdaq Opening and Closing Crosses – Frequently Asked Questions",
+      "published": "",
+      "version": "© Copyright 2025 (1608-25)",
+      "section": "Domanda 20 (Imbalance Information Dissemination)",
+      "excerpt": "Nasdaq begins disseminating Net Order Imbalance information at 9:25 a.m. for the Opening Cross and 3:50 p.m. for the Closing Cross.",
+      "relevance": "Fonte primaria sul Closing Cross: NOII dalle 15:50, frequenza degli aggiornamenti, orari limite di MOC (15:55) e LOC (15:58), canali di distribuzione dei dati.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://aeaweb.org/conference/2021/preliminary/paper/H9T4hef7",
+      "publisher": "Vincent Bogousslavsky (Boston College), Dmitriy Muravyev (Michigan State University) – paper nel programma AEA 2021",
+      "title": "Who Trades at the Close? Implications for Price Discovery, Liquidity, and Disagreement",
+      "published": "December 3, 2020",
+      "version": "Working paper (titolo precedente: «Should We Use Closing Prices?»)",
+      "section": "Abstract",
+      "excerpt": "The growth of indexing and ETFs shifts trading towards the close and distorts closing prices: they often deviate from closing quote midpoints, but the deviations revert by half shortly after the close and fully overnight.",
+      "relevance": "Studio principale: crescita del volume d'asta, legame con ETF e fondi passivi, scostamento del prezzo d'asta (anche aggregato e per SPY/QQQ) e sua inversione dopo la chiusura; dati TAQ 2010–2018.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://jfqa.org/wp-content/uploads/2026/01/25551_Price_Impact.pdf",
+      "publisher": "Amit Goyal (Università di Losanna, SFI), Narasimhan Jegadeesh (Emory University), Yanbin Wu (University of Florida)",
+      "title": "Price Impact in Closing Auctions, Opening Auctions, and Continuous Markets: A Benchmark for Cost of Trading on Anomalies",
+      "published": "December 2025",
+      "version": "File «PriceImpact_JFQA_final» pubblicato su jfqa.org",
+      "section": "",
+      "excerpt": "Observations (a) and (b) indicate that OI information leads to stock price movement.",
+      "relevance": "Quota dell'asta (circa 10% del volume), orari storici di prima pubblicazione degli squilibri NYSE e Nasdaq (2012–2021) e prova che l'informazione sugli squilibri muove i prezzi prima dell'asta.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S8",
+      "url": "https://nyse.com/data-insights/closing-auction-order-impact-size-opportunities-late-in-the-day",
+      "publisher": "NYSE – Steven W. Poser (Director of Research)",
+      "title": "Closing auction order impact – Size Opportunities Late in the Day",
+      "published": "Jan. 11, 2024",
+      "version": "",
+      "section": "Conclusion",
+      "excerpt": "On standard days, most large auction orders submitted in the last 5 minutes have less than 1X spread of impact on the market price.",
+      "relevance": "Misura dell'impatto degli ordini d'asta tardivi sul prezzo di riferimento usando i dati di squilibrio: piccolo nei giorni ordinari, maggiore nei giorni di ribilanciamento.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S9",
+      "url": "https://www.ssga.com/us/en/institutional/insights/how-passive-investing-reshaping-microstructure",
+      "publisher": "State Street Global Advisors (State Street Investment Management) – Elise Ryan",
+      "title": "Closing time: How passive investing is reshaping equity market microstructure",
+      "published": "January 23, 2026",
+      "version": "Marketing Communication (dati Instinet al 31 dicembre 2025)",
+      "section": "Correlation between the growth of indexing and MOC volume",
+      "excerpt": "Index funds and ETFs are structurally incentivized to execute trades at the closing auction because official net asset values (NAVs) are calculated using closing prices, and any deviation can result in tracking error.",
+      "relevance": "Incentivo dei fondi indicizzati a eseguire in chiusura e quota recente dell'asta sul volume USA (12,11% nell'ultimo anno, 15,39% a dicembre 2025).",
+      "role": "context"
+    },
+    {
+      "ref": "S10",
+      "url": "https://www3.nd.edu/~zda/EOD.pdf",
+      "publisher": "Guido Baltussen, Zhi Da, Amar Soebhag (Erasmus University Rotterdam, University of Notre Dame)",
+      "title": "End-of-Day Reversal",
+      "published": "September, 2026",
+      "version": "Working paper (pagina dell'autore)",
+      "section": "Introduzione, nota 3",
+      "excerpt": "We show that while stock markets display strong market intraday momentum at the end of the day, individual stocks display reversals.",
+      "relevance": "Meccanismi concorrenti nell'ultima mezz'ora: momentum intraday a livello di mercato e inversione a livello di singolo titolo, con pressione di prezzo che rientra il giorno dopo.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Picco di volatilità all'avvio della pubblicazione degli squilibri e suo spostamento con i cambi di regola",
+      "description": "Se le informazioni sugli squilibri d'asta portano notizie rilevanti anche per l'indice, la volatilità al minuto di US500, USTEC e US30 dovrebbe aumentare nel minuto in cui parte la pubblicazione (oggi 15:50 ET) rispetto ai minuti precedenti. La prova più forte è lo spostamento del picco: alle 15:45 ET finché il NYSE pubblicava da quell'ora (fino al 31 marzo 2019), alle 15:50 dopo. Inoltre il contributo del minuto 15:55 dovrebbe ridursi dopo il 12 agosto 2024, quando il NYSE ha anticipato alle 15:50 l'inclusione dei Closing D Order. Si usano solo prezzi MT5.",
+      "rationale": "Goyal, Jegadeesh e Wu (S7) mostrano salti dei coefficienti d'impatto al minuto successivo alla prima pubblicazione (15:46 quando il NYSE pubblicava dalle 15:45). Bogousslavsky e Muravyev (S6) trovano un aumento del contributo alla formazione del prezzo per i titoli NYSE quando inizia a pubblicare il NYSE e per quelli Nasdaq quando inizia il Nasdaq. Per un indice l'effetto dovrebbe essere più debole (squilibri che in parte si compensano, contributo piccolo per i grandi titoli), quindi il test è descrittivo: verifica se l'informazione d'asta arriva fino al CFD.",
+      "activation_conditions": "Tutti i giorni NYSE con chiusura regolare alle 16:00 ET; minuti fra 15:30 e 16:00 ET.",
+      "independent_variables": [
+        "Minuto della giornata (15:30–15:59 ET)",
+        "Regime: A) fino al 28/10/2018 NYSE 15:45, Nasdaq 15:50; B) 29/10/2018–31/3/2019 NYSE 15:45, Nasdaq 15:55; C) 15/4/2019–9/8/2024 entrambi 15:50, Closing D Order NYSE inclusi dalle 15:55; D) dal 12/8/2024 D Order inclusi dalle 15:50 (1/4–14/4/2019 misto: escluso)",
+        "Giorno speciale (fine mese, scadenza mensile delle opzioni, ribilanciamento di indici) come filtro"
+      ],
+      "dependent_variable": "VR_m: varianza del rendimento M1 nel minuto m divisa per la varianza media dei minuti 15:30–15:44 ET dello stesso giorno, calcolata sul prezzo medio fra bid e ask se disponibile",
+      "market": "US500, USTEC, US30 (CFD su MT5)",
+      "time_window": "15:30–16:00 ET (19:30–20:00 UTC con l'ora legale USA, 20:30–21:00 UTC con l'ora solare)",
+      "expected_effect": "VR più alto nel minuto di avvio della pubblicazione (15:45 nei regimi A e B per il NYSE, 15:50 dopo) che nei minuti adiacenti, con il picco che segue la data del cambio di regola. Ampiezza non documentata per i CFD.",
+      "null_hypothesis": "Il VR del minuto di avvio della pubblicazione non è diverso da quello dei minuti adiacenti e non cambia posizione quando cambia la regola.",
+      "control_group": "Minuti 15:30–15:44 ET dello stesso giorno; lo stesso minuto dell'orologio nei regimi in cui non era un orario di pubblicazione (es. 15:45 dopo il 1/4/2019); minuto placebo 14:50 ET per escludere un generico effetto «orario tondo».",
+      "confounders": [
+        "Ribilanciamento degli ETF a leva verso la chiusura (ricerca 05)",
+        "Coperture dei dealer di opzioni, anche a scadenza giornaliera (ricerca 10)",
+        "Notizie pubblicate a orari tondi",
+        "Aggiornamenti del feed di prezzo del broker e allargamenti dello spread che creano movimenti apparenti",
+        "Diversa frequenza dei giorni speciali fra i regimi"
+      ],
+      "invalidation": [
+        "Nessun picco al minuto di avvio in nessun regime",
+        "Il picco resta alle 15:50 anche quando la pubblicazione NYSE partiva alle 15:45",
+        "Picco di forza simile al minuto placebo 14:50 ET",
+        "Il picco compare solo nelle barre con spread anomalo"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "timeframe": "M1 (tick se disponibili)",
+        "datasets": [
+          "Storico M1 o tick del broker MT5, con spread",
+          "Date dei cambi di regola: S7 (2018-2019), S3 (12/8/2024), S4 (28/10/2024)",
+          "Calendario NYSE di festività e chiusure anticipate"
+        ],
+        "conditions": [
+          "Conversione da ET all'ora del server MT5 con i calendari dell'ora legale USA ed europeo (l'ora del server dipende dal broker)",
+          "Esclusione dei giorni a chiusura anticipata e dei giorni con barre mancanti fra 15:30 e 16:00 ET",
+          "Analisi separata dei giorni speciali"
+        ],
+        "horizon": "Tutto lo storico disponibile. Per lo spostamento 15:45→15:50 servono dati dal 2018; se il broker non li ha si testa solo il cambio del 12/8/2024 (regimi C e D)",
+        "metrics": [
+          "VR per minuto con intervalli bootstrap",
+          "Differenza VR(minuto di avvio) − VR(media dei minuti adiacenti) per regime",
+          "Differenza fra regimi (differenza nelle differenze)",
+          "Rendimento assoluto medio per minuto"
+        ],
+        "sample_size": "Circa 250 giorni di negoziazione l'anno. Il regime B dura circa 5 mesi (circa 100 giorni); il regime D, da agosto 2024 a dicembre 2026, circa 580 giorni.",
+        "baseline_comparison": "Profilo medio del VR minuto per minuto fra 15:00 e 16:00 ET nei giorni ordinari e statistiche identiche sul minuto placebo 14:50 ET.",
+        "robustness": [
+          "Prezzo bid contro prezzo medio bid/ask",
+          "Esclusione dei giorni FOMC e dei terzi venerdì",
+          "Sottoperiodi di alta e bassa volatilità",
+          "Intervalli di 30 secondi se sono disponibili i tick"
+        ],
+        "bias_controls": [
+          "Minuti di interesse e date dei regimi fissati in anticipo dalle fonti, non dai risultati",
+          "Correzione per test multipli (Holm) sui minuti analizzati",
+          "Stessa procedura per tutti e tre gli strumenti"
+        ],
+        "costs_impact": "Test descrittivo, non un'operazione: serve a capire se l'informazione d'asta arriva al CFD. Va comunque misurato lo spread in punti base (0,01%) del proprio conto fra 15:45 e 16:00 ET: se i movimenti al minuto sono dello stesso ordine dello spread, un eventuale picco non è sfruttabile."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "variables": [
+          {
+            "name": "VR_m",
+            "role": "dependent",
+            "definition": "Varianza del rendimento M1 del minuto m divisa per la varianza media dei minuti 15:30–15:44 ET dello stesso giorno"
+          },
+          {
+            "name": "minute_et",
+            "role": "independent",
+            "definition": "Minuto della giornata in ora di New York, 15:30–15:59"
+          },
+          {
+            "name": "regime",
+            "role": "independent",
+            "definition": "A fino al 28/10/2018; B 29/10/2018–31/3/2019; C 15/4/2019–9/8/2024; D dal 12/8/2024; periodo 1/4–14/4/2019 escluso"
+          },
+          {
+            "name": "special_day",
+            "role": "filter",
+            "definition": "1 a fine mese, nel terzo venerdì e nei giorni di ribilanciamento degli indici"
+          },
+          {
+            "name": "spread_bps_m",
+            "role": "control",
+            "definition": "Spread medio del minuto m in punti base del prezzo"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Sessione NYSE con chiusura alle 16:00 ET",
+          "Orari convertiti da ET all'ora del server con l'ora legale USA ed europea",
+          "Esclusione dei giorni con barre mancanti"
+        ],
+        "events": [
+          {
+            "name": "Avvio pubblicazione squilibri NYSE",
+            "rule": "Ogni giorno NYSE con chiusura alle 16:00 ET: minuto 15:45:00–15:45:59 ET fino al 31/3/2019; minuto 15:50:00–15:50:59 ET dal 1/4/2019 (S7)."
+          },
+          {
+            "name": "Avvio pubblicazione NOII Nasdaq",
+            "rule": "Minuto 15:50 ET fino al 28/10/2018; minuto 15:55 ET dal 29/10/2018 al 14/4/2019; minuto 15:50 ET dal 15/4/2019 (S7)."
+          },
+          {
+            "name": "Inclusione dei Closing D Order nelle informazioni NYSE",
+            "rule": "Minuto 15:55 ET fino al 9/8/2024; minuto 15:50 ET dal 12/8/2024 (S3)."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile",
+        "control_groups": [
+          "Minuti 15:30–15:44 ET",
+          "Minuto placebo 14:50 ET",
+          "Stesso minuto dell'orologio in regimi diversi"
+        ],
+        "datasets": [
+          "Storico M1/tick del broker MT5 con spread",
+          "Date dei cambi di regola (S3, S4, S7)",
+          "Calendario NYSE"
+        ],
+        "expected_behavior": "Se l'informazione sugli squilibri raggiunge il CFD, il VR ha un picco nel minuto di avvio della pubblicazione e il picco si sposta con le date dei cambi di regola. Se il CFD non ne risente, il profilo resta piatto o mostra solo l'aumento generico verso le 16:00.",
+        "metrics": [
+          "VR per minuto e regime",
+          "Differenza rispetto ai minuti adiacenti",
+          "Differenza nelle differenze fra regimi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Giorni speciali: fine mese, terzi venerdì, ribilanciamenti degli indici",
+              "kind": "calendar",
+              "source": "Regole di calendario + comunicati dei fornitori di indici",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 e spread di US500, USTEC, US30",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Il movimento 15:50–16:00 ET si inverte dopo la chiusura cash?",
+      "description": "Se gli squilibri d'asta creano una pressione temporanea anche sull'indice, il rendimento di US500, USTEC e US30 fra le 15:50 e le 16:00 ET dovrebbe essere in parte restituito dopo la chiusura cash: fra le 16:00 e le 16:30 ET (il CFD continua a quotare) e fino alle 09:45 ET della sessione successiva. Si usano solo prezzi MT5.",
+      "rationale": "Bogousslavsky e Muravyev (S6) trovano che lo scostamento del prezzo d'asta dal midquote delle 16:00 rientra per circa metà in 20 minuti e in gran parte entro le 9:45 del giorno dopo, segno di pressione di prezzo non informativa; ma solo il 19% del rendimento degli ultimi cinque minuti si inverte. Il CFD probabilmente non registra il salto d'asta, che riguarda i prezzi ufficiali, mentre registra il movimento prima delle 16:00: il test verifica se in quel movimento c'è una componente di pressione che si inverte. Il risultato nullo è plausibile.",
+      "activation_conditions": "Giorni NYSE con chiusura regolare alle 16:00 ET e sessione successiva regolare; condizione principale: |r_imb| nel quintile più alto, con soglie calcolate solo su dati passati.",
+      "independent_variables": [
+        "r_imb: rendimento del CFD dalle 15:50:00 alle 15:59:59 ET",
+        "r_pre: rendimento dalle 16:00 ET del giorno precedente alle 15:50 ET (controllo per la continuazione del giorno, cfr. ricerca 05)",
+        "special_day: fine mese, scadenza mensile delle opzioni, ribilanciamento di indici"
+      ],
+      "dependent_variable": "r_post: rendimento dalle 16:00 alle 16:30 ET; r_next: rendimento dalle 16:00 ET alle 09:45 ET della sessione successiva",
+      "market": "US500, USTEC, US30",
+      "time_window": "15:50–16:30 ET (19:50–20:30 UTC con l'ora legale USA, 20:50–21:30 UTC con l'ora solare) e dalle 16:00 ET alle 09:45 ET del giorno di negoziazione successivo",
+      "expected_effect": "Coefficiente negativo di r_post e di r_next su r_imb, più marcato nei giorni speciali, dove l'asta è più grande (S6). Un coefficiente vicino a zero sarebbe coerente con S6, secondo cui il movimento degli ultimi minuti è in gran parte definitivo.",
+      "null_hypothesis": "Il coefficiente di r_post (e di r_next) su r_imb è zero e non è diverso da quello stimato nelle finestre di controllo.",
+      "control_group": "Finestre di 10 minuti precedenti nello stesso giorno con i 30 minuti successivi (14:50–15:00 → 15:00–15:30 ET; 13:50–14:00 → 14:00–14:30 ET). Per r_next: il rendimento 14:50–15:00 ET messo in relazione con lo stesso r_next.",
+      "confounders": [
+        "Risultati societari pubblicati dopo le 16:00 ET (pesano soprattutto su USTEC)",
+        "Dati macro delle 8:30 e delle 10:00 ET del giorno dopo",
+        "Tendenza generale all'inversione overnight",
+        "Ribilanciamento degli ETF a leva nell'ultima ora (ricerca 05)",
+        "Momentum intraday di mercato nell'ultima mezz'ora (S10)",
+        "Allargamento dello spread del CFD dopo le 16:00 ET"
+      ],
+      "invalidation": [
+        "Coefficiente non negativo in tutti i sottoperiodi",
+        "Inversione della stessa forza nelle finestre di controllo",
+        "Effetto che scompare passando dal prezzo bid al prezzo medio bid/ask"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "timeframe": "M1 per gli intervalli; selezione dei giorni su base giornaliera",
+        "datasets": [
+          "Storico M1 del broker MT5 con spread",
+          "Calendario NYSE (festività e chiusure anticipate)",
+          "Calendario dei risultati societari (per filtrare USTEC)",
+          "Chiusure ufficiali giornaliere di S&P 500, Nasdaq-100 e Dow Jones (fonti gratuite) per il pre-test"
+        ],
+        "conditions": [
+          "Pre-test: confrontare il prezzo del CFD alle 16:00 ET con la chiusura ufficiale dell'indice per capire se il CFD segue il mercato a pronti o i futures (differenza di livello stabile = base dei futures)",
+          "Orari convertiti da ET all'ora del server con l'ora legale USA ed europea",
+          "Esclusione dei giorni prima di festività o di sessioni ridotte",
+          "Soglie dei quintili calcolate solo su dati passati"
+        ],
+        "horizon": "Massimo storico disponibile, idealmente 3-5 anni; separare prima e dopo il 12/8/2024",
+        "metrics": [
+          "Coefficiente di r_post e di r_next su r_imb con errori robusti (Newey-West)",
+          "Quota di inversione = −coefficiente",
+          "Differenza rispetto alle finestre di controllo",
+          "Rendimento medio di r_post condizionato al segno di r_imb nel quintile alto"
+        ],
+        "sample_size": "Circa 250 giorni l'anno; il quintile più alto di |r_imb| conta circa 50 giorni l'anno, circa 250 in 5 anni.",
+        "baseline_comparison": "La stessa regressione nelle finestre di controllo degli stessi giorni e una distribuzione di riferimento ottenuta rimescolando le date (bootstrap a blocchi).",
+        "robustness": [
+          "Finestra 15:55–16:00 ET come variabile indipendente",
+          "Fine di r_post alle 16:15 o alle 17:00 ET",
+          "Esclusione dei giorni FOMC e dei terzi venerdì",
+          "Giorni speciali e giorni ordinari separati",
+          "US500 contro USTEC (aste NYSE e Nasdaq con regole diverse)"
+        ],
+        "bias_controls": [
+          "Nessuna informazione successiva alle 16:00 usata per classificare il giorno",
+          "Finestre e varianti dichiarate in anticipo, con correzione per test multipli",
+          "Ultimo 30% del campione tenuto fuori come verifica"
+        ],
+        "costs_impact": "Le grandezze documentate sono piccole: scostamento aggregato medio del prezzo d'asta 0,93 punti base (2010–2018), scostamento medio assoluto di SPY 1,83 e di QQQ 1,68 punti base (S6). Un'operazione completa costa circa uno spread (misurato all'entrata e all'uscita) più la commissione del proprio conto: va espressa in punti base del prezzo e misurata proprio fra 15:50 e 16:30 ET dai dati MT5. Se questo costo supera qualche punto base, le grandezze documentate non bastano a coprirlo. Per r_next si aggiungono swap overnight e gap all'apertura."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "variables": [
+          {
+            "name": "r_imb",
+            "role": "independent",
+            "definition": "Rendimento dalle 15:50:00 alle 15:59:59 ET"
+          },
+          {
+            "name": "r_pre",
+            "role": "control",
+            "definition": "Rendimento dalle 16:00 ET del giorno precedente alle 15:50 ET"
+          },
+          {
+            "name": "r_post",
+            "role": "dependent",
+            "definition": "Rendimento dalle 16:00:00 alle 16:30:00 ET"
+          },
+          {
+            "name": "r_next",
+            "role": "dependent",
+            "definition": "Rendimento dalle 16:00 ET alle 09:45 ET del giorno di negoziazione NYSE successivo"
+          },
+          {
+            "name": "special_day",
+            "role": "filter",
+            "definition": "1 a fine mese, nel terzo venerdì e nei giorni di ribilanciamento degli indici"
+          },
+          {
+            "name": "spread_bps",
+            "role": "control",
+            "definition": "Spread medio fra 15:50 e 16:30 ET in punti base"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Sessione NYSE con chiusura alle 16:00 ET e sessione successiva regolare",
+          "Pre-test sulla fonte di prezzo del CFD (pronti o futures)",
+          "Orari convertiti da ET all'ora del server"
+        ],
+        "events": [
+          {
+            "name": "Finestra dello squilibrio d'asta",
+            "rule": "Ogni giorno NYSE con chiusura alle 16:00 ET: r_imb = prezzo alle 15:59:59 ET / prezzo alle 15:50:00 ET − 1; r_post dalle 16:00:00 alle 16:30:00 ET; r_next dalle 16:00:00 ET alle 09:45:00 ET del giorno di negoziazione NYSE successivo."
+          },
+          {
+            "name": "Giorno a squilibrio ampio",
+            "rule": "Giorno in cui |r_imb| supera l'80° percentile dei 250 giorni di negoziazione precedenti (calcolato senza dati futuri)."
+          }
+        ],
+        "horizon": "Tutto lo storico M1 disponibile (minimo 3 anni)",
+        "control_groups": [
+          "Finestre 14:50–15:00 → 15:00–15:30 ET e 13:50–14:00 → 14:00–14:30 ET",
+          "Giorni con |r_imb| nei quintili centrali"
+        ],
+        "datasets": [
+          "Storico M1 del broker MT5 con spread",
+          "Calendario NYSE",
+          "Chiusure ufficiali giornaliere degli indici"
+        ],
+        "expected_behavior": "Se esiste pressione temporanea legata all'asta, il coefficiente di r_post e r_next su r_imb è negativo e più forte che nelle finestre di controllo, soprattutto nei giorni speciali. Se il movimento degli ultimi minuti è informativo, il coefficiente è vicino a zero.",
+        "metrics": [
+          "Coefficiente e t-stat robusti",
+          "Quota di inversione",
+          "Differenza rispetto ai controlli",
+          "Rendimento medio condizionato"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Giorni speciali: fine mese, terzi venerdì, ribilanciamenti degli indici",
+              "kind": "calendar",
+              "source": "Regole di calendario + comunicati dei fornitori di indici",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 e spread di US500, USTEC, US30",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Squilibrio aggregato delle 15:50 ET (dati di borsa) e movimento dell'indice prima e dopo l'asta",
+      "description": "Con i dati di squilibrio di NYSE e Nasdaq si costruisce, per i componenti di S&P 500 e Nasdaq-100, uno squilibrio aggregato con segno alle 15:50:00 ET. Se gli squilibri esercitano pressione anche sull'indice, lo squilibrio aggregato dovrebbe avere lo stesso segno del rendimento 15:50–16:00 ET del CFD e segno opposto al rendimento dopo la chiusura. È il test diretto del meccanismo, ma richiede dati a pagamento.",
+      "rationale": "S7: l'informazione sugli squilibri muove i prezzi dei singoli titoli, con un certo ritardo. S8: nei giorni ordinari l'impatto dei grandi ordini tardivi è in genere inferiore a uno spread. S6: gli squilibri sono correlati fra titoli perché i fondi passivi scambiano panieri, quindi lo scostamento non si annulla del tutto nell'aggregato (0,93 punti base in media, più alto quando il VIX è alto).",
+      "activation_conditions": "Giorni NYSE con chiusura alle 16:00 ET e dati di squilibrio completi alle 15:50:00 ET.",
+      "independent_variables": [
+        "AggImb: somma sui componenti dell'indice dello squilibrio con segno alle 15:50:00 ET (quantità × prezzo di riferimento), ponderata per il peso nell'indice e divisa per il controvalore medio d'asta dei 20 giorni precedenti",
+        "N_sig: numero di componenti con flag di squilibrio significativo NYSE alle 15:50 (soglie cambiate il 28/10/2024, S4)",
+        "r_pre (controllo)"
+      ],
+      "dependent_variable": "r_imb (15:50–16:00 ET) del CFD; r_post (16:00–16:30 ET); r_next (16:00 ET → 09:45 ET del giorno dopo)",
+      "market": "US500 e USTEC; US30 con i componenti del Dow Jones",
+      "time_window": "Dalle 15:50:00 ET alle 09:45 ET del giorno di negoziazione successivo",
+      "expected_effect": "Relazione positiva fra AggImb e r_imb e negativa fra AggImb e r_next. Ampiezze attese piccole, nell'ordine dei pochi punti base documentati da S6.",
+      "null_hypothesis": "AggImb non ha alcuna relazione con r_imb né con r_post e r_next.",
+      "control_group": "AggImb rimescolato casualmente fra i giorni (test di permutazione); rendimento 15:40–15:50 ET, precedente alla pubblicazione, come diagnostica di informazione già nei prezzi.",
+      "confounders": [
+        "Giorni speciali con squilibri molto grandi (ribilanciamenti, scadenze, fine mese)",
+        "Movimento del giorno fino alle 15:50 (r_pre) correlato con gli squilibri",
+        "Copertura dei dealer di opzioni e ribilanciamento degli ETF a leva",
+        "Notizie fra 15:50 e 16:00 ET"
+      ],
+      "invalidation": [
+        "Nessuna relazione fra AggImb e r_imb anche nei giorni speciali",
+        "Relazione spiegata interamente da r_pre",
+        "Relazione presente con la stessa forza nel test di permutazione"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "timeframe": "Dati di squilibrio al secondo; prezzi CFD M1",
+        "datasets": [
+          "Dati di squilibrio NYSE (feed e prodotti storici NYSE, a pagamento; profondità dello storico da verificare)",
+          "Nasdaq NOII tramite TotalView ITCH o Nasdaq DataStore (a pagamento)",
+          "Composizione e pesi degli indici (fonti a pagamento o approssimazioni gratuite)",
+          "Storico M1 del broker MT5"
+        ],
+        "conditions": [
+          "Uso del primo messaggio di squilibrio con orario ≥ 15:50:00 ET (prima del 1/4/2019 il NYSE pubblicava dalle 15:45, S7)",
+          "Orari dei dati di borsa e del CFD allineati sullo stesso fuso",
+          "Esclusione dei giorni a chiusura anticipata"
+        ],
+        "horizon": "Dipende dallo storico acquistato; almeno 2-3 anni dopo il 12/8/2024 per avere un solo regime di regole",
+        "metrics": [
+          "Coefficiente di r_imb, r_post e r_next su AggImb",
+          "R² incrementale rispetto al solo r_pre",
+          "Rendimento medio per quintile di AggImb"
+        ],
+        "sample_size": "Circa 250 giorni l'anno; i quintili estremi di AggImb contano circa 50 giorni l'anno ciascuno.",
+        "baseline_comparison": "Modello con solo r_pre e test di permutazione di AggImb.",
+        "robustness": [
+          "AggImb misurato alle 15:55 invece che alle 15:50",
+          "Solo componenti NYSE oppure solo componenti Nasdaq",
+          "Esclusione dei giorni speciali"
+        ],
+        "bias_controls": [
+          "AggImb costruito solo con messaggi pubblicati fino all'istante di misura",
+          "Pesi dell'indice del giorno precedente",
+          "Periodo out-of-sample separato"
+        ],
+        "costs_impact": "Il segnale esiste solo dalle 15:50 e richiede feed in tempo reale a pagamento, non disponibili su MT5. L'effetto atteso sull'indice è di pochi punti base: va confrontato con il costo completo dell'operazione in punti base sul proprio conto nella stessa finestra, più il costo dei dati."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "variables": [
+          {
+            "name": "AggImb",
+            "role": "independent",
+            "definition": "Squilibrio aggregato con segno dei componenti alle 15:50:00 ET, ponderato per il peso nell'indice e normalizzato con il controvalore medio d'asta a 20 giorni"
+          },
+          {
+            "name": "N_sig",
+            "role": "independent",
+            "definition": "Numero di componenti con flag di squilibrio significativo NYSE alle 15:50"
+          },
+          {
+            "name": "r_pre",
+            "role": "control",
+            "definition": "Rendimento dalle 16:00 ET del giorno precedente alle 15:50 ET"
+          },
+          {
+            "name": "r_imb",
+            "role": "dependent",
+            "definition": "Rendimento 15:50:00–15:59:59 ET"
+          },
+          {
+            "name": "r_next",
+            "role": "dependent",
+            "definition": "Rendimento dalle 16:00 ET alle 09:45 ET del giorno successivo"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Dati di squilibrio completi alle 15:50:00 ET",
+          "Sessione con chiusura alle 16:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Pubblicazione degli squilibri delle 15:50",
+            "rule": "Ogni giorno NYSE con chiusura alle 16:00 ET: AggImb calcolato sul primo messaggio di squilibrio NYSE e NOII Nasdaq con orario ≥ 15:50:00 ET; r_imb, r_post e r_next misurati come in H2."
+          }
+        ],
+        "horizon": "Storico dei dati di squilibrio disponibile (minimo 2 anni)",
+        "control_groups": [
+          "AggImb permutato fra i giorni",
+          "Rendimento 15:40–15:50 ET"
+        ],
+        "datasets": [
+          "Dati di squilibrio NYSE e Nasdaq (a pagamento)",
+          "Pesi degli indici",
+          "Storico M1 del broker MT5"
+        ],
+        "expected_behavior": "Se lo squilibrio aggregato crea pressione sull'indice, AggImb ha lo stesso segno di r_imb e segno opposto a r_next; se gli squilibri si compensano fra titoli o vengono assorbiti, nessuna relazione.",
+        "metrics": [
+          "Coefficienti e t-stat robusti",
+          "R² incrementale",
+          "Rendimento medio per quintile"
+        ],
+        "live": {
+          "level": "paid_data",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500, USTEC, US30",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Squilibri d’asta NYSE e Nasdaq dalle 15:50 ET",
+              "kind": "paid",
+              "source": "Feed NYSE Order Imbalances / Nasdaq NOII (a pagamento)",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Gli squilibri in tempo reale sono a pagamento e non arrivano su MT5."
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi M1 o tick di US500, USTEC e US30 con spread",
+        "sources": "Storico del broker MT5; fornitori di dati intraday su futures e indici per allungare lo storico",
+        "cost": "mixed",
+        "granularity": "Tick o M1",
+        "history_depth": "Dipende dal broker, spesso pochi anni di M1",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "La fonte del prezzo (indice a pronti o futures) varia da broker a broker e non è dichiarata nei dati; le barre sono costruite di norma su un solo lato del prezzo (da verificare); spread variabile attorno alle 16:00 ET."
+      },
+      {
+        "data": "Squilibri d'asta NYSE e Net Order Imbalance Indicator Nasdaq",
+        "sources": "NYSE (feed degli squilibri e prodotti storici), Nasdaq TotalView ITCH, Nasdaq DataStore, distributori di dati (S5)",
+        "cost": "paid",
+        "granularity": "Ogni secondo dalle 15:50 al NYSE; ogni 10 secondi e poi ogni secondo dalle 15:55 al Nasdaq",
+        "history_depth": "Da verificare con il fornitore",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Costo e volume dei dati; servono la mappatura dei componenti e i pesi degli indici; le regole di pubblicazione sono cambiate nel 2018, 2019 e 2024."
+      },
+      {
+        "data": "Chiusure ufficiali giornaliere di S&P 500, Nasdaq-100 e Dow Jones",
+        "sources": "Siti dei fornitori di indici e portali finanziari gratuiti",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Serve al pre-test per capire se il CFD segue il mercato a pronti o i futures; va importato a parte."
+      },
+      {
+        "data": "Calendario NYSE (festività, chiusure anticipate) e date dei cambi di regola d'asta",
+        "sources": "NYSE; date dei cambi da S3, S4 e S7",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "yes",
+        "mt5_live": "partial",
+        "limitations": "Va mantenuto aggiornato a mano: nuove modifiche alle regole d'asta cambiano gli orari degli eventi."
+      },
+      {
+        "data": "Calendario dei giorni speciali (fine mese, scadenze mensili delle opzioni, ribilanciamenti di indici)",
+        "sources": "Calendari pubblici di borse e fornitori di indici",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "yes",
+        "mt5_live": "partial",
+        "limitations": "Serve a separare i giorni con aste molto grandi, già oggetto di altre ricerche."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Solo il 19% del rendimento degli ultimi cinque minuti prima dell'asta si inverte entro la mattina dopo (S6): il movimento pre-chiusura è in gran parte definitivo; ciò che si inverte è il salto del prezzo d'asta, che un CFD prezzato dai futures può non vedere.",
+      "A livello aggregato lo scostamento medio del prezzo d'asta è solo 0,93 punti base (S6, dati 2010–2018).",
+      "Nei giorni ordinari i grandi ordini tardivi muovono il prezzo di meno di uno spread (S8).",
+      "L'informazione sugli squilibri contribuisce poco alla formazione del prezzo dei grandi titoli (S6), che dominano gli indici.",
+      "A livello di mercato l'ultima mezz'ora mostra momentum, non inversione (S10)."
+    ],
+    "data_limits": [
+      "I dati di squilibrio sono a pagamento e non disponibili su MT5.",
+      "I CFD su indici continuano a quotare dopo le 16:00 ET e sono spesso prezzati dai futures: il prezzo ufficiale di chiusura, che contiene lo scostamento d'asta, può non coincidere con nessun prezzo del CFD.",
+      "Lo storico M1 dei broker spesso non copre il 2018-2019, necessario per il test più forte di H1.",
+      "Le evidenze accademiche usano dati 2010–2021 su singoli titoli; non esistono, fra le fonti lette, misure sull'indice nella finestra 15:50–16:00 ET."
+    ],
+    "assumptions": [
+      "Che la pressione degli squilibri aggregati si trasmetta ai futures e quindi ai CFD prima delle 16:00 attraverso l'arbitraggio fra futures e paniere di azioni.",
+      "Che gli orari del server MT5 siano precisi al minuto e convertibili correttamente in ET.",
+      "Che le regole d'asta lette (2024–2026) restino invariate nel periodo testato dopo agosto 2024."
+    ],
+    "competing_mechanisms": [
+      "Ribilanciamento degli ETF a leva nell'ultima ora (ricerca 05)",
+      "Copertura dei dealer di opzioni, anche a scadenza giornaliera (ricerca 10)",
+      "Momentum intraday di mercato nell'ultima mezz'ora (S10)",
+      "Strategie a volatilità target (ricerca 12)",
+      "Flussi di fine mese e fine trimestre (ricerche 14 e 15), ribilanciamenti degli indici (ricerche 01 e 20), scadenze delle opzioni (ricerca 09)",
+      "Notizie e comunicati pomeridiani (es. FOMC alle 14:00 ET)"
+    ],
+    "decay_risk": "Le regole cambiano spesso (2018, 2019, agosto e ottobre 2024) e ogni modifica va nel verso di più trasparenza: secondo il NYSE l'inclusione dei D Order dalle 15:50 ha ridotto la variabilità degli squilibri alle 15:55 (S3) e il nuovo flag ha ridotto lo slippage dei titoli segnalati (S4). Con più liquidità compensativa e più concorrenza fra fornitori di liquidità, gli scostamenti possono ridursi ancora; la crescita del peso dell'asta può invece aumentarli nei giorni di forte squilibrio.",
+    "backtest_useless_if": [
+      "Il CFD ha buchi o quotazioni rade fra 15:50 e 16:30 ET, oppure lo spread in quella finestra non viene misurato dai dati reali.",
+      "La conversione dell'ora del server è sbagliata (errore di un'ora nelle settimane in cui l'ora legale USA ed europea non coincidono).",
+      "Lo storico copre meno di 2 anni o non include i cambi di regola usati come esperimento.",
+      "Le regole della prop firm vietano o limitano operazioni di pochi minuti, posizioni tenute oltre la chiusura o durante la notte, o impongono tempi minimi di detenzione: le regole variano da firm a firm e vanno lette prima del test.",
+      "Lo spread del CFD attorno alla chiusura cash è dello stesso ordine degli effetti documentati (pochi punti base)."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 6,
+      "rationale": "Orari limite e pubblicazione degli squilibri sono regole di borsa vincolanti e documentate (S1, S2, S5); per i fondi indicizzati l'esecuzione in asta è un incentivo forte legato al calcolo del NAV (S9), non un obbligo."
+    },
+    "recurrence": {
+      "score": 10,
+      "rationale": "Avviene ogni giorno di negoziazione, sempre negli stessi orari."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Volumi enormi (circa 44 miliardi di dollari al giorno nella sola asta NYSE, 12-15% del volume USA), ma l'effetto di prezzo documentato a livello di mercato è di circa un punto base in media."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Orari fissati dalle regole di borsa (15:50, 15:55, 15:58, 16:00 ET); vanno solo gestiti i cambi di regola storici, le chiusure anticipate e la conversione oraria."
+    },
+    "direction_predictability": {
+      "score": 3,
+      "rationale": "La direzione dipende dallo squilibrio del giorno, noto solo dalle 15:50 e con dati a pagamento; con i soli prezzi MT5 si può testare solo un'inversione condizionata al movimento osservato."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Documenti di borsa aggiornati (2024–2026) e due studi accademici solidi, ma l'evidenza sui prezzi riguarda singoli titoli ed ETF con dati fino al 2021; nessuna misura diretta su futures o CFD di indici."
+    },
+    "data_availability": {
+      "score": 5,
+      "rationale": "I prezzi M1 dei CFD sono su MT5 (H1, H2), con storico spesso breve; i dati di squilibrio necessari per il test diretto (H3) sono a pagamento."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi definiti dall'orologio e dalle date dei cambi di regola, facili da codificare; servono la conversione oraria corretta e il calendario delle chiusure anticipate."
+    }
+  },
+  "scientific_status": "documented"
+}

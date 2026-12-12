@@ -13,6 +13,12 @@ export const SCORE_KEYS = [
 ] as const
 export type ScoreKey = typeof SCORE_KEYS[number]
 export const AI_SCIENTIFIC_STATUSES = ['documented', 'hypothesis', 'insufficient_data'] as const
+// Cosa serve per far girare l'ipotesi in live su MT5 (non per verificarla):
+// mt5 = solo prezzi/tick del broker e calendari; free_data / paid_data = serve
+// un dato esterno gratuito / a pagamento; not_tradable = lo strumento non si
+// trada in una prop (solo studio).
+export const LIVE_LEVELS = ['mt5', 'free_data', 'paid_data', 'not_tradable'] as const
+export const LIVE_INPUT_KINDS = ['calendar', 'mt5', 'free', 'paid'] as const
 
 export interface TaxonomyEntry { id: string; dimension: string; slug: string; label: string }
 export interface TaxonomyByDim { mechanism: string[]; participant: string[]; market: string[]; constraint: string[]; frequency: string[] }
@@ -77,6 +83,17 @@ export function articleSchema(tax: TaxonomyByDim): Schema {
       datasets: arr(str()),
       expected_behavior: str(),
       metrics: arr(str()),
+      live: obj({
+        level: en(LIVE_LEVELS, 'Cosa serve per farla girare in live: mt5 = solo dati del broker MT5 e calendari; free_data = serve un dato esterno gratuito; paid_data = serve un dato a pagamento; not_tradable = lo strumento non si trada in una prop'),
+        inputs: arr(obj({
+          name: str('Dato o calendario che serve in live (non i dati che servono solo a verificare la ricerca)'),
+          kind: en(LIVE_INPUT_KINDS, 'calendar = date e orari; mt5 = prezzi, tick, spread o swap dal broker; free = dato esterno gratuito; paid = dato esterno a pagamento'),
+          source: str('Da dove arriva'),
+          timing: str('Quando è disponibile (tempo reale, giornaliero dopo…, annuale)'),
+          optional: bool('true se serve solo per una variante o un filtro facoltativo'),
+        })),
+        note: str('Avvertenza breve, es. strumento non presente in tutte le prop'),
+      }, 'Requisiti per l’esecuzione live su MT5'),
     }, 'Schema per l’import futuro in SpaceQuant Market Research'),
   })
 
@@ -254,6 +271,7 @@ export function overallScore(scores: CleanScores, weights: Record<string, number
 export function cleanHypothesis(h: Any, i: number) {
   const tp = h?.test_plan ?? {}
   const sq = h?.spacequant_spec ?? {}
+  const live = cleanLive(sq.live)
   return {
     code: s(h?.code, 8) || `H${i + 1}`,
     title: s(h?.title, 300),
@@ -299,9 +317,31 @@ export function cleanHypothesis(h: Any, i: number) {
       datasets: sa(sq.datasets, 12, 300),
       expected_behavior: s(sq.expected_behavior, 800),
       metrics: sa(sq.metrics, 15, 200),
+      ...(live ? { live } : {}),
     },
     status: 'proposed' as const,
   }
+}
+
+// Requisiti live: il livello non può essere più «facile» di quanto dicono gli
+// input obbligatori (un dato a pagamento rende l'ipotesi paid_data anche se il
+// modello ha scritto mt5). not_tradable resta com'è.
+export function cleanLive(l: Any) {
+  if (!l || typeof l !== 'object') return null
+  const inputs = (Array.isArray(l.inputs) ? l.inputs : []).slice(0, 12).map((x: Any) => ({
+    name: s(x?.name, 160),
+    kind: oneOf(x?.kind, LIVE_INPUT_KINDS, 'mt5'),
+    source: s(x?.source, 200),
+    timing: s(x?.timing, 160),
+    optional: x?.optional === true,
+  })).filter((x: { name: string }) => x.name)
+  const given = oneOf(l.level, LIVE_LEVELS, 'mt5')
+  const need = inputs.filter((x: { optional: boolean }) => !x.optional).map((x: { kind: string }) => x.kind)
+  const derived = need.includes('paid') ? 'paid_data' : need.includes('free') ? 'free_data' : 'mt5'
+  const rank = { mt5: 0, free_data: 1, paid_data: 2 } as const
+  const level = given === 'not_tradable' ? given : rank[derived] > rank[given] ? derived : given
+  if (!inputs.length && !l.level) return null
+  return { level, inputs, note: s(l.note, 300) }
 }
 
 export function cleanDataRequirements(d: Any) {

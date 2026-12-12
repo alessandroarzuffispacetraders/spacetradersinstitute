@@ -325,7 +325,41 @@
           "Differenza media giorni di roll meno altri giorni",
           "Cumulato giorni 4–10",
           "Quota di mesi con segno atteso"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Finestre di roll GSCI/BCOM per materia prima",
+              "kind": "calendar",
+              "source": "Metodologie S&P GSCI e BCOM",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date di cambio contratto del CFD",
+              "kind": "calendar",
+              "source": "Broker (specifiche del simbolo)",
+              "timing": "mensile o trimestrale",
+              "optional": false
+            },
+            {
+              "name": "Date dei dati settimanali sulle scorte (EIA)",
+              "kind": "calendar",
+              "source": "EIA / calendario economico di MT5",
+              "timing": "settimanale",
+              "optional": true
+            },
+            {
+              "name": "Prezzi D1 di USOIL, UKOIL, NATGAS, XAUUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Petrolio e gas non sono in tutte le prop."
+        }
       }
     },
     {
@@ -441,7 +475,20 @@
         "metrics": [
           "Differenza media della variazione di S",
           "Cumulato sulla finestra"
-        ]
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Prezzi del primo e secondo contratto futures",
+              "kind": "free",
+              "source": "EIA (WTI, gas naturale) e fornitori di dati",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": "Si trada lo spread fra due scadenze dei futures: non disponibile in prop."
+        }
       }
     },
     {
@@ -558,7 +605,34 @@
         "metrics": [
           "Rendimento medio per fase",
           "Cumulato giorni 1–15"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Finestre di roll GSCI/BCOM per materia prima",
+              "kind": "calendar",
+              "source": "Metodologie S&P GSCI e BCOM",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Date di cambio contratto del CFD",
+              "kind": "calendar",
+              "source": "Broker (specifiche del simbolo)",
+              "timing": "mensile o trimestrale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di USOIL, UKOIL, NATGAS, XAUUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Petrolio e gas non sono in tutte le prop."
+        }
       }
     }
   ],

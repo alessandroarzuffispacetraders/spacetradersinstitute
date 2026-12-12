@@ -12,13 +12,37 @@
   "summary": "Grandi fondi pensione e fondi sovrani devono riportare il portafoglio verso pesi strategici quando gli scostamenti superano bande prefissate o a scadenze di calendario, vendendo l'asset salito e comprando quello sceso. Un working paper NBER del 2025-2026 collega questi flussi a una pressione di prezzo di breve durata su azioni e Treasury, concentrata a fine mese per i ribilanciamenti di calendario.",
   "executive_summary": "Il fondo pensione pubblico giapponese GPIF gestisce il portafoglio rispetto a una Policy Asset Mix (25% per ciascuna delle quattro classi: obbligazioni domestiche ed estere, azioni domestiche ed estere) con limiti di deviazione (±6%, ±5%, ±6%, ±6% e ±9% per obbligazioni e azioni nel complesso, quinto periodo aprile 2025 - marzo 2030) e ribilancia quando gli scostamenti lo richiedono; nel FY2025 le sue vendite nette di azioni domestiche sono state circa 10,7 trilioni di yen. Il mandato del Government Pension Fund Global norvegese (versione al 4 settembre 2026) fissa una quota azionaria strategica del 70% e stabilisce che il ribilanciamento scatta se la quota azionaria dell'indice di riferimento effettivo si discosta di oltre due punti percentuali da quella strategica nell'ultimo giorno di borsa del mese. Le regole sono documentate; il momento esatto dell'esecuzione invece no: GPIF parla di ribilanciamento «tempestivo», usa anche futures e deve evitare di concentrare investimenti o disinvestimenti in un periodo specifico, mentre Norges Bank nel 2018 descriveva un rientro graduale con metodo non pubblicato.\n\nSul piano dei prezzi, Harvey, Mazzoleni e Melone (NBER WP 33554, revisione gennaio 2026) simulano un portafoglio 60/40 S&P 500 - Treasury decennale con due regole (soglia e calendario di fine mese) e riportano che, quando le azioni sono sovrappesate, il rendimento azionario del giorno successivo è più basso (circa 16-17 punti base per una deviazione standard del segnale) e quello obbligazionario più alto; la prevedibilità del segnale di calendario si concentra a fine mese e la pressione rientra quasi del tutto entro due settimane. Uno studio della banca centrale olandese su dati 1999-2006 ridimensiona l'intensità: i fondi pensione olandesi ribilanciavano in media circa il 39% degli extra-rendimenti azionari per trimestre.\n\nPer SpaceQuant la ricerca propone test falsificabili su US500, obbligazioni USA (CFD o futures sul decennale, dove disponibili) e GER40, usando segnali costruiti solo con prezzi passati e date di calendario deterministiche (ultimo giorno di borsa del mese/trimestre). Nessun risultato è stato ancora verificato su dati CFD: i punteggi indicano la priorità di approfondimento, non una redditività.",
   "canonical_en": "Pension and sovereign funds with strategic equity-bond targets must sell the outperforming asset and buy the underperforming one when allocations breach tolerance bands or at scheduled month-end and quarter-end rebalancing dates.",
-  "keywords": ["ribilanciamento", "asset allocation strategica", "bande di tolleranza", "fondi pensione", "GPIF", "Norges Bank GPFG", "fine mese", "60/40"],
+  "keywords": [
+    "ribilanciamento",
+    "asset allocation strategica",
+    "bande di tolleranza",
+    "fondi pensione",
+    "GPIF",
+    "Norges Bank GPFG",
+    "fine mese",
+    "60/40"
+  ],
   "classification": {
     "primary_mechanism": "institutional_rebalancing",
-    "mechanisms": ["institutional_rebalancing", "portfolio_allocation"],
-    "participants": ["pension_funds", "sovereign_wealth_funds", "asset_managers"],
-    "markets": ["equity_indices", "bonds", "intermarket"],
-    "constraints": ["regulatory", "contractual", "discretionary"],
+    "mechanisms": [
+      "institutional_rebalancing",
+      "portfolio_allocation"
+    ],
+    "participants": [
+      "pension_funds",
+      "sovereign_wealth_funds",
+      "asset_managers"
+    ],
+    "markets": [
+      "equity_indices",
+      "bonds",
+      "intermarket"
+    ],
+    "constraints": [
+      "regulatory",
+      "contractual",
+      "discretionary"
+    ],
     "frequency": "monthly"
   },
   "mechanism": {
@@ -32,16 +56,66 @@
     "capital_involved": "GPIF: vendite nette di azioni domestiche di circa 10,7 trilioni di yen nel FY2025 (fonte S1). Per il GPFG l'ammontare per singolo ribilanciamento non è documentato nelle fonti lette. A livello aggregato il paper NBER stima un costo per gli investitori di circa 16 miliardi di dollari l'anno (stima degli autori, non un flusso osservato).",
     "opposing_flows": "Investitori momentum e trend-following (che comprano ciò che è salito), fondi target-date con glide path, operatori che anticipano i ribilanciamenti (front-running descritto dal paper NBER), flussi di turn-of-month positivi sulle azioni a inizio mese, aste del Tesoro USA vicine alla fine del mese sul lato obbligazionario.",
     "statements": [
-      {"text": "GPIF effettua ribilanciamenti tempestivi per mantenere la composizione effettiva entro i limiti di deviazione dalla Policy Asset Mix.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Per il quinto periodo (aprile 2025 - marzo 2030) i limiti di deviazione GPIF sono ±6% obbligazioni domestiche, ±5% obbligazioni estere, ±6% azioni domestiche, ±6% azioni estere, ±9% obbligazioni e azioni nel complesso, con target del 25% per classe.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Nel FY2025 le vendite nette di azioni domestiche di GPIF sono state di circa 10,7 trilioni di yen.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "GPIF deve evitare impatti di mercato eccessivi e non concentrare investimenti o disinvestimenti in un periodo specifico; usa futures su indici azionari e su obbligazioni per ridurre l'impatto.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Il mandato GPFG (versione al 4 settembre 2026) fissa la quota azionaria strategica al 70% e fa scattare il ribilanciamento se la quota dell'indice effettivo si discosta di oltre due punti percentuali nell'ultimo giorno di borsa del mese.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Nel 2018 Norges Bank descriveva l'aggiustamento della quota azionaria a fine mese, con il primo aggiustamento nel mese successivo all'attivazione e un rientro graduale con metodo non pubblicato.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Nel paper NBER, quando le azioni sono sovrappesate nel portafoglio 60/40 simulato, il rendimento azionario del giorno successivo è più basso (circa 17 punti base per il segnale di calendario) e la pressione rientra quasi del tutto entro due settimane.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Su dati 1999-2006 i fondi pensione olandesi ribilanciavano in media circa il 39% degli extra-rendimenti azionari per trimestre: il ribilanciamento è parziale, non meccanico al 100%.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "Poiché la direzione del ribilanciamento dipende da rendimenti passati osservabili, un segnale costruito solo con prezzi passati può anticipare il segno della pressione, ma non la sua dimensione né il giorno esatto di esecuzione dei singoli fondi.", "nature": "osservato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "Se la pressione esiste anche sugli strumenti CFD, dovrebbe essere più visibile nell'ultima settimana dei mesi di fine trimestre e dopo ampie divergenze azioni-obbligazioni.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+      {
+        "text": "GPIF effettua ribilanciamenti tempestivi per mantenere la composizione effettiva entro i limiti di deviazione dalla Policy Asset Mix.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Per il quinto periodo (aprile 2025 - marzo 2030) i limiti di deviazione GPIF sono ±6% obbligazioni domestiche, ±5% obbligazioni estere, ±6% azioni domestiche, ±6% azioni estere, ±9% obbligazioni e azioni nel complesso, con target del 25% per classe.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nel FY2025 le vendite nette di azioni domestiche di GPIF sono state di circa 10,7 trilioni di yen.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "GPIF deve evitare impatti di mercato eccessivi e non concentrare investimenti o disinvestimenti in un periodo specifico; usa futures su indici azionari e su obbligazioni per ridurre l'impatto.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il mandato GPFG (versione al 4 settembre 2026) fissa la quota azionaria strategica al 70% e fa scattare il ribilanciamento se la quota dell'indice effettivo si discosta di oltre due punti percentuali nell'ultimo giorno di borsa del mese.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Nel 2018 Norges Bank descriveva l'aggiustamento della quota azionaria a fine mese, con il primo aggiustamento nel mese successivo all'attivazione e un rientro graduale con metodo non pubblicato.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nel paper NBER, quando le azioni sono sovrappesate nel portafoglio 60/40 simulato, il rendimento azionario del giorno successivo è più basso (circa 17 punti base per il segnale di calendario) e la pressione rientra quasi del tutto entro due settimane.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Su dati 1999-2006 i fondi pensione olandesi ribilanciavano in media circa il 39% degli extra-rendimenti azionari per trimestre: il ribilanciamento è parziale, non meccanico al 100%.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Poiché la direzione del ribilanciamento dipende da rendimenti passati osservabili, un segnale costruito solo con prezzi passati può anticipare il segno della pressione, ma non la sua dimensione né il giorno esatto di esecuzione dei singoli fondi.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Se la pressione esiste anche sugli strumenti CFD, dovrebbe essere più visibile nell'ultima settimana dei mesi di fine trimestre e dopo ampie divergenze azioni-obbligazioni.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -126,47 +200,157 @@
       "description": "Si costruisce, solo con prezzi di chiusura passati, la deviazione dal 60% del peso azionario di un portafoglio 60/40 (US500 / Treasury decennale) riportato a 60/40 alla chiusura dell'ultimo giorno di borsa di ogni mese. Nell'ultima settimana di borsa del mese, un valore positivo del segnale (azioni sovrappesate) dovrebbe precedere un rendimento del giorno successivo di US500 inferiore a quello della gamba obbligazionaria; fuori dall'ultima settimana la relazione dovrebbe essere nulla.",
       "rationale": "I ribilanciatori di calendario devono vendere l'asset salito nel mese a ridosso della data di ribilanciamento (fine mese); il paper NBER riporta proprio questa concentrazione temporale su futures 1997-2023.",
       "activation_conditions": "Ultimi 5 giorni di borsa NYSE del mese; segnale calcolato alla chiusura del giorno t e confrontato con il rendimento del giorno t+1.",
-      "independent_variables": ["Segnale di calendario C_t = peso azionario simulato a t meno 60%", "Dummy ultima settimana del mese (ultimi 5 giorni di borsa)", "Interazione C_t × dummy ultima settimana"],
+      "independent_variables": [
+        "Segnale di calendario C_t = peso azionario simulato a t meno 60%",
+        "Dummy ultima settimana del mese (ultimi 5 giorni di borsa)",
+        "Interazione C_t × dummy ultima settimana"
+      ],
       "dependent_variable": "Rendimento close-to-close del giorno t+1 di US500 meno rendimento della gamba obbligazionaria (CFD/futures sul Treasury decennale o, in mancanza, ETF obbligazionario a duration simile).",
       "market": "US500 e Treasury USA a 10 anni (CFD su futures T-Note dove disponibile)",
       "time_window": "Ultimi 5 giorni di borsa del mese, orizzonte 1 giorno; controllo del rientro su 10 giorni successivi",
       "expected_effect": "Coefficiente dell'interazione negativo (azioni sovrappesate → rendimento relativo azionario più basso il giorno dopo), coefficiente fuori dall'ultima settimana vicino a zero; rientro parziale o totale nelle due settimane successive.",
       "null_hypothesis": "Il coefficiente dell'interazione C_t × ultima settimana non è diverso da zero né da quello stimato negli altri giorni del mese.",
       "control_group": "Stessi giorni della settimana e stessa ampiezza di segnale nelle settimane 1-3 del mese; date di «falso fine mese» (es. 10° giorno di borsa) con segnale ricalcolato su quella data.",
-      "confounders": ["Turn-of-month effect azionario (rendimenti positivi a cavallo del cambio mese)", "Aste del Tesoro USA concentrate negli ultimi giorni del mese", "Ribilanciamenti di indici azionari e obbligazionari di fine mese/trimestre", "Momentum e inversioni di breve termine", "Pubblicazioni macro (payroll a inizio mese) e riunioni FOMC", "Window dressing di fine trimestre"],
-      "invalidation": ["Coefficiente dell'interazione non negativo o non distinguibile da quello dei falsi fine mese", "Effetto presente con la stessa intensità in tutte le settimane del mese", "Segno opposto sulla gamba obbligazionaria (obbligazioni che scendono quando le azioni sono sovrappesate)", "Effetto che scompare controllando per momentum/reversal a 1-5 giorni"],
+      "confounders": [
+        "Turn-of-month effect azionario (rendimenti positivi a cavallo del cambio mese)",
+        "Aste del Tesoro USA concentrate negli ultimi giorni del mese",
+        "Ribilanciamenti di indici azionari e obbligazionari di fine mese/trimestre",
+        "Momentum e inversioni di breve termine",
+        "Pubblicazioni macro (payroll a inizio mese) e riunioni FOMC",
+        "Window dressing di fine trimestre"
+      ],
+      "invalidation": [
+        "Coefficiente dell'interazione non negativo o non distinguibile da quello dei falsi fine mese",
+        "Effetto presente con la stessa intensità in tutte le settimane del mese",
+        "Segno opposto sulla gamba obbligazionaria (obbligazioni che scendono quando le azioni sono sovrappesate)",
+        "Effetto che scompare controllando per momentum/reversal a 1-5 giorni"
+      ],
       "test_plan": {
-        "instruments": ["US500", "US10Y (CFD su futures T-Note, se offerto dal broker)", "Futures ES e ZN (dati esterni, per il periodo lungo)"],
+        "instruments": [
+          "US500",
+          "US10Y (CFD su futures T-Note, se offerto dal broker)",
+          "Futures ES e ZN (dati esterni, per il periodo lungo)"
+        ],
         "timeframe": "D1 (chiusure alle 16:00 ET per coerenza tra azioni e obbligazioni)",
-        "datasets": ["Storico D1 del broker MT5 per US500 e US10Y", "Serie giornaliere dell'S&P 500 e dei futures/ETF sul Treasury decennale da fonti esterne per il periodo pre-CFD", "Calendario di borsa NYSE"],
-        "conditions": ["Segnale reimpostato a 60/40 alla chiusura dell'ultimo giorno di borsa del mese precedente", "Solo informazioni disponibili alla chiusura di t", "Esclusione dei giorni a orario ridotto"],
+        "datasets": [
+          "Storico D1 del broker MT5 per US500 e US10Y",
+          "Serie giornaliere dell'S&P 500 e dei futures/ETF sul Treasury decennale da fonti esterne per il periodo pre-CFD",
+          "Calendario di borsa NYSE"
+        ],
+        "conditions": [
+          "Segnale reimpostato a 60/40 alla chiusura dell'ultimo giorno di borsa del mese precedente",
+          "Solo informazioni disponibili alla chiusura di t",
+          "Esclusione dei giorni a orario ridotto"
+        ],
         "horizon": "Massima profondità disponibile (idealmente dal 1997 con dati futures/indice; sui CFD solo gli anni coperti dal broker)",
-        "metrics": ["Coefficiente e t-stat con errori robusti (Newey-West)", "Rendimento medio relativo condizionato ai quintili del segnale", "Hit ratio del segno", "Rendimento cumulato da t+1 a t+10 (rientro)"],
+        "metrics": [
+          "Coefficiente e t-stat con errori robusti (Newey-West)",
+          "Rendimento medio relativo condizionato ai quintili del segnale",
+          "Hit ratio del segno",
+          "Rendimento cumulato da t+1 a t+10 (rientro)"
+        ],
         "sample_size": "Circa 5 giorni × 12 mesi = 60 osservazioni l'anno nell'ultima settimana; dal 1997 circa 1.700 giorni-evento, sui soli CFD tipicamente poche centinaia (dipende dalla profondità del broker).",
         "baseline_comparison": "Stessa regressione stimata sugli altri giorni del mese e su date casuali con lo stesso numero di osservazioni.",
-        "robustness": ["Pesi alternativi (50/50, 70/30)", "Sottoperiodi (pre e post 2010, pre e post 2020)", "Esclusione di marzo 2020 e di altri episodi di stress", "Gamba obbligazionaria con strumenti diversi (futures vs ETF)", "Separazione mesi di fine trimestre vs altri mesi"],
-        "bias_controls": ["Segnale calcolato con chiusure fino a t e rendimento misurato da t a t+1", "Definizione della finestra (ultimi 5 giorni) fissata prima del test, non ottimizzata", "Correzione per test multipli se si provano più finestre o più pesi", "Campione di validazione fuori campione (es. ultimi 3 anni) tenuto separato"],
+        "robustness": [
+          "Pesi alternativi (50/50, 70/30)",
+          "Sottoperiodi (pre e post 2010, pre e post 2020)",
+          "Esclusione di marzo 2020 e di altri episodi di stress",
+          "Gamba obbligazionaria con strumenti diversi (futures vs ETF)",
+          "Separazione mesi di fine trimestre vs altri mesi"
+        ],
+        "bias_controls": [
+          "Segnale calcolato con chiusure fino a t e rendimento misurato da t a t+1",
+          "Definizione della finestra (ultimi 5 giorni) fissata prima del test, non ottimizzata",
+          "Correzione per test multipli se si provano più finestre o più pesi",
+          "Campione di validazione fuori campione (es. ultimi 3 anni) tenuto separato"
+        ],
         "costs_impact": "Effetti attesi dell'ordine di pochi punti base al giorno: spread dei CFD su indici e obbligazioni, commissioni e swap overnight possono assorbire gran parte dell'effetto; i CFD obbligazionari hanno spesso spread più ampi dei futures. Il test va riportato lordo e netto dei costi reali del broker."
       },
       "spacequant_spec": {
-        "markets": ["US500", "US10Y"],
+        "markets": [
+          "US500",
+          "US10Y"
+        ],
         "variables": [
-          {"name": "calendar_signal", "role": "independent", "definition": "Peso azionario simulato del portafoglio 60/40 alla chiusura di t meno 0,60; il portafoglio è riportato a 60/40 alla chiusura dell'ultimo giorno di borsa del mese precedente."},
-          {"name": "last_week_dummy", "role": "filter", "definition": "1 se t è uno degli ultimi 5 giorni di borsa NYSE del mese, altrimenti 0."},
-          {"name": "rel_return_next_day", "role": "dependent", "definition": "Rendimento close-to-close di US500 in t+1 meno rendimento close-to-close di US10Y in t+1."},
-          {"name": "past_5d_return", "role": "control", "definition": "Rendimento di US500 negli ultimi 5 giorni fino a t (controllo per reversal di breve)."}
+          {
+            "name": "calendar_signal",
+            "role": "independent",
+            "definition": "Peso azionario simulato del portafoglio 60/40 alla chiusura di t meno 0,60; il portafoglio è riportato a 60/40 alla chiusura dell'ultimo giorno di borsa del mese precedente."
+          },
+          {
+            "name": "last_week_dummy",
+            "role": "filter",
+            "definition": "1 se t è uno degli ultimi 5 giorni di borsa NYSE del mese, altrimenti 0."
+          },
+          {
+            "name": "rel_return_next_day",
+            "role": "dependent",
+            "definition": "Rendimento close-to-close di US500 in t+1 meno rendimento close-to-close di US10Y in t+1."
+          },
+          {
+            "name": "past_5d_return",
+            "role": "control",
+            "definition": "Rendimento di US500 negli ultimi 5 giorni fino a t (controllo per reversal di breve)."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Usare solo chiusure fino a t", "Escludere giorni a orario ridotto", "Allineare gli orari di chiusura dei due strumenti (16:00 ET)"],
+        "conditions": [
+          "Usare solo chiusure fino a t",
+          "Escludere giorni a orario ridotto",
+          "Allineare gli orari di chiusura dei due strumenti (16:00 ET)"
+        ],
         "events": [
-          {"name": "Ultimo giorno di borsa del mese", "rule": "Ultimo giorno di apertura NYSE del mese di calendario (calendario festività NYSE)."},
-          {"name": "Ultima settimana di borsa del mese", "rule": "Gli ultimi 5 giorni di apertura NYSE del mese di calendario, incluso l'ultimo."}
+          {
+            "name": "Ultimo giorno di borsa del mese",
+            "rule": "Ultimo giorno di apertura NYSE del mese di calendario (calendario festività NYSE)."
+          },
+          {
+            "name": "Ultima settimana di borsa del mese",
+            "rule": "Gli ultimi 5 giorni di apertura NYSE del mese di calendario, incluso l'ultimo."
+          }
         ],
         "horizon": "Dal 1997 con dati esterni; sui CFD tutta la storia D1 disponibile",
-        "control_groups": ["Giorni delle settimane 1-3 del mese", "Falsi fine mese (10° giorno di borsa)"],
-        "datasets": ["Storico D1 broker MT5", "Serie giornaliere S&P 500 e Treasury decennale da fonti esterne"],
+        "control_groups": [
+          "Giorni delle settimane 1-3 del mese",
+          "Falsi fine mese (10° giorno di borsa)"
+        ],
+        "datasets": [
+          "Storico D1 broker MT5",
+          "Serie giornaliere S&P 500 e Treasury decennale da fonti esterne"
+        ],
         "expected_behavior": "Relazione negativa tra segnale di calendario e rendimento relativo US500-US10Y del giorno successivo solo nell'ultima settimana del mese, con rientro nelle due settimane seguenti.",
-        "metrics": ["Coefficiente di regressione con errori Newey-West", "Rendimento medio per quintile del segnale", "Rendimento cumulato t+1..t+10"]
+        "metrics": [
+          "Coefficiente di regressione con errori Newey-West",
+          "Rendimento medio per quintile del segnale",
+          "Rendimento cumulato t+1..t+10"
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Prezzo giornaliero del Treasury a 10 anni",
+              "kind": "free",
+              "source": "CFD obbligazionario del broker se c’è, altrimenti FRED (rendimento DGS10)",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": "La gamba obbligazionaria si trada solo con un CFD sul Treasury; la gamba US500 sì."
+        }
       }
     },
     {
@@ -175,48 +359,152 @@
       "description": "La relazione negativa tra deviazione dal 60/40 e rendimento azionario successivo dovrebbe essere più forte nell'ultima settimana dei mesi di fine trimestre (marzo, giugno, settembre, dicembre) e quando la deviazione supera bande prefissate (es. 2 punti percentuali, la soglia del mandato GPFG), perché più fondi ribilanciano contemporaneamente.",
       "rationale": "Il paper NBER riporta che la capacità predittiva cresce verso fine trimestre; il mandato GPFG usa una banda di 2 punti verificata a fine mese; molti fondi combinano calendario trimestrale e bande.",
       "activation_conditions": "Ultima settimana dei mesi di fine trimestre, oppure fine mese in cui |deviazione| del portafoglio simulato supera la soglia.",
-      "independent_variables": ["Segnale di calendario C_t", "Dummy ultima settimana di fine trimestre", "Dummy |segnale| oltre soglia (griglia 1, 2, 3, 4 punti percentuali, fissata a priori)"],
+      "independent_variables": [
+        "Segnale di calendario C_t",
+        "Dummy ultima settimana di fine trimestre",
+        "Dummy |segnale| oltre soglia (griglia 1, 2, 3, 4 punti percentuali, fissata a priori)"
+      ],
       "dependent_variable": "Rendimento di US500 dalla chiusura di t alla chiusura di t+1 e rendimento cumulato fino a t+10.",
       "market": "US500 (gamba obbligazionaria come verifica secondaria)",
       "time_window": "Ultima settimana del trimestre e prime due settimane del trimestre successivo",
       "expected_effect": "Coefficiente più negativo nell'ultima settimana di fine trimestre rispetto agli altri fine mese; effetto più marcato quando la deviazione supera la soglia; rientro nelle settimane successive.",
       "null_hypothesis": "Il coefficiente nell'ultima settimana di fine trimestre è uguale a quello degli altri fine mese e non dipende dal superamento della soglia.",
       "control_group": "Ultima settimana dei mesi che non chiudono un trimestre; fine mese con deviazione sotto soglia.",
-      "confounders": ["Window dressing di fine trimestre dei gestori azionari (pressione in acquisto, segno opposto)", "Ribilanciamenti trimestrali di indici azionari", "Scadenze trimestrali di futures e opzioni (terzo venerdì)", "Pressioni di bilancio delle banche a fine trimestre"],
-      "invalidation": ["Nessuna differenza tra fine trimestre e altri fine mese", "Effetto più forte sotto soglia che sopra soglia", "Risultato che dipende da una sola soglia della griglia"],
+      "confounders": [
+        "Window dressing di fine trimestre dei gestori azionari (pressione in acquisto, segno opposto)",
+        "Ribilanciamenti trimestrali di indici azionari",
+        "Scadenze trimestrali di futures e opzioni (terzo venerdì)",
+        "Pressioni di bilancio delle banche a fine trimestre"
+      ],
+      "invalidation": [
+        "Nessuna differenza tra fine trimestre e altri fine mese",
+        "Effetto più forte sotto soglia che sopra soglia",
+        "Risultato che dipende da una sola soglia della griglia"
+      ],
       "test_plan": {
-        "instruments": ["US500", "US10Y (se disponibile)"],
+        "instruments": [
+          "US500",
+          "US10Y (se disponibile)"
+        ],
         "timeframe": "D1",
-        "datasets": ["Storico D1 broker", "Serie giornaliere esterne S&P 500 e Treasury decennale", "Calendario NYSE"],
-        "conditions": ["Griglia di soglie dichiarata prima del test", "Segnale calcolato con chiusure fino a t"],
+        "datasets": [
+          "Storico D1 broker",
+          "Serie giornaliere esterne S&P 500 e Treasury decennale",
+          "Calendario NYSE"
+        ],
+        "conditions": [
+          "Griglia di soglie dichiarata prima del test",
+          "Segnale calcolato con chiusure fino a t"
+        ],
         "horizon": "Massima profondità disponibile; minimo 15 anni con dati esterni per avere abbastanza fine trimestre",
-        "metrics": ["Differenza di coefficienti fine trimestre vs altri fine mese", "Rendimento medio condizionato a segnale oltre soglia", "Rendimento cumulato t+1..t+10"],
+        "metrics": [
+          "Differenza di coefficienti fine trimestre vs altri fine mese",
+          "Rendimento medio condizionato a segnale oltre soglia",
+          "Rendimento cumulato t+1..t+10"
+        ],
         "sample_size": "4 fine trimestre l'anno: dal 1997 circa 115 trimestri (circa 575 giorni nell'ultima settimana); campione piccolo, serve cautela nell'inferenza.",
         "baseline_comparison": "Distribuzione del coefficiente stimato su fine mese casuali estratti con la stessa numerosità (bootstrap).",
-        "robustness": ["Esclusione di dicembre (effetti di fine anno)", "Sottoperiodi", "Soglie diverse con correzione per test multipli"],
-        "bias_controls": ["Soglie e finestre fissate prima di guardare i risultati", "Nessuna informazione successiva a t nel segnale", "Fuori campione separato"],
+        "robustness": [
+          "Esclusione di dicembre (effetti di fine anno)",
+          "Sottoperiodi",
+          "Soglie diverse con correzione per test multipli"
+        ],
+        "bias_controls": [
+          "Soglie e finestre fissate prima di guardare i risultati",
+          "Nessuna informazione successiva a t nel segnale",
+          "Fuori campione separato"
+        ],
         "costs_impact": "Pochi eventi l'anno e orizzonte di 1-10 giorni: gli swap overnight dei CFD su indici diventano rilevanti su più giorni; spread e slippage nei giorni di fine trimestre possono essere più alti."
       },
       "spacequant_spec": {
-        "markets": ["US500", "US10Y"],
+        "markets": [
+          "US500",
+          "US10Y"
+        ],
         "variables": [
-          {"name": "calendar_signal", "role": "independent", "definition": "Peso azionario simulato del 60/40 alla chiusura di t meno 0,60, con reset all'ultimo giorno di borsa del mese precedente."},
-          {"name": "quarter_end_week", "role": "filter", "definition": "1 se t è tra gli ultimi 5 giorni di borsa NYSE di marzo, giugno, settembre o dicembre."},
-          {"name": "band_breach", "role": "independent", "definition": "1 se |calendar_signal| supera la soglia k (k in {1,2,3,4} punti percentuali, fissata prima del test)."},
-          {"name": "us500_ret_t1", "role": "dependent", "definition": "Rendimento close-to-close di US500 in t+1."},
-          {"name": "us500_cum_t10", "role": "dependent", "definition": "Rendimento cumulato di US500 da t+1 a t+10."}
+          {
+            "name": "calendar_signal",
+            "role": "independent",
+            "definition": "Peso azionario simulato del 60/40 alla chiusura di t meno 0,60, con reset all'ultimo giorno di borsa del mese precedente."
+          },
+          {
+            "name": "quarter_end_week",
+            "role": "filter",
+            "definition": "1 se t è tra gli ultimi 5 giorni di borsa NYSE di marzo, giugno, settembre o dicembre."
+          },
+          {
+            "name": "band_breach",
+            "role": "independent",
+            "definition": "1 se |calendar_signal| supera la soglia k (k in {1,2,3,4} punti percentuali, fissata prima del test)."
+          },
+          {
+            "name": "us500_ret_t1",
+            "role": "dependent",
+            "definition": "Rendimento close-to-close di US500 in t+1."
+          },
+          {
+            "name": "us500_cum_t10",
+            "role": "dependent",
+            "definition": "Rendimento cumulato di US500 da t+1 a t+10."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Chiusure fino a t", "Esclusione giorni a orario ridotto"],
+        "conditions": [
+          "Chiusure fino a t",
+          "Esclusione giorni a orario ridotto"
+        ],
         "events": [
-          {"name": "Ultima settimana di fine trimestre", "rule": "Ultimi 5 giorni di apertura NYSE di marzo, giugno, settembre e dicembre."},
-          {"name": "Ultimo giorno di borsa del trimestre", "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."}
+          {
+            "name": "Ultima settimana di fine trimestre",
+            "rule": "Ultimi 5 giorni di apertura NYSE di marzo, giugno, settembre e dicembre."
+          },
+          {
+            "name": "Ultimo giorno di borsa del trimestre",
+            "rule": "Ultimo giorno di apertura NYSE di marzo, giugno, settembre e dicembre."
+          }
         ],
         "horizon": "Dal 1997 con dati esterni; sui CFD tutta la storia disponibile",
-        "control_groups": ["Ultima settimana dei mesi non di fine trimestre", "Fine mese con deviazione sotto soglia"],
-        "datasets": ["Storico D1 broker MT5", "Serie giornaliere esterne"],
+        "control_groups": [
+          "Ultima settimana dei mesi non di fine trimestre",
+          "Fine mese con deviazione sotto soglia"
+        ],
+        "datasets": [
+          "Storico D1 broker MT5",
+          "Serie giornaliere esterne"
+        ],
         "expected_behavior": "Relazione negativa più forte a fine trimestre e oltre soglia, seguita da rientro.",
-        "metrics": ["Differenza di coefficienti", "Rendimento medio condizionato", "Bootstrap su fine mese casuali"]
+        "metrics": [
+          "Differenza di coefficienti",
+          "Rendimento medio condizionato",
+          "Bootstrap su fine mese casuali"
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Prezzo giornaliero del Treasury a 10 anni",
+              "kind": "free",
+              "source": "CFD obbligazionario del broker se c’è, altrimenti FRED (rendimento DGS10)",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     },
     {
@@ -225,75 +513,265 @@
       "description": "Il paper NBER riporta che i segnali costruiti su azioni e obbligazioni USA prevedono anche i rendimenti azionari internazionali, con un ritardo di un giorno per i diversi orari di chiusura. Si verifica se il segnale di calendario calcolato alla chiusura USA di t prevede con segno negativo il rendimento del GER40 nella sessione europea di t+1 durante l'ultima settimana del mese.",
       "rationale": "I portafogli globali che ribilanciano azioni vs obbligazioni tendono a ribilanciare anche le azioni non USA, che sono correlate con quelle USA.",
       "activation_conditions": "Ultimi 5 giorni di borsa del mese (calendario NYSE per il segnale, calendario Xetra per il rendimento).",
-      "independent_variables": ["Segnale di calendario USA alla chiusura di t", "Rendimento S&P 500 degli ultimi 2 giorni (controllo per la correlazione tra mercati)"],
+      "independent_variables": [
+        "Segnale di calendario USA alla chiusura di t",
+        "Rendimento S&P 500 degli ultimi 2 giorni (controllo per la correlazione tra mercati)"
+      ],
       "dependent_variable": "Rendimento del GER40 dalla chiusura Xetra di t alla chiusura Xetra di t+1 (o dalla chiusura USA di t alla chiusura europea di t+1).",
       "market": "GER40 (verifica secondaria su EU50)",
       "time_window": "Ultima settimana del mese, orizzonte 1 giorno",
       "expected_effect": "Coefficiente negativo nell'ultima settimana del mese, vicino a zero nelle altre settimane.",
       "null_hypothesis": "Il segnale USA non ha potere predittivo sul GER40 nell'ultima settimana del mese oltre a quello spiegato dai rendimenti USA recenti.",
       "control_group": "Settimane 1-3 del mese; stesso test con un segnale costruito su date casuali.",
-      "confounders": ["Correlazione meccanica tra chiusura USA e apertura europea", "Flussi locali europei di fine mese", "Variazioni EURUSD per investitori non in euro", "Scadenze di derivati Eurex"],
-      "invalidation": ["Effetto che scompare controllando per i rendimenti USA dei 2 giorni precedenti", "Nessuna differenza tra ultima settimana e resto del mese"],
+      "confounders": [
+        "Correlazione meccanica tra chiusura USA e apertura europea",
+        "Flussi locali europei di fine mese",
+        "Variazioni EURUSD per investitori non in euro",
+        "Scadenze di derivati Eurex"
+      ],
+      "invalidation": [
+        "Effetto che scompare controllando per i rendimenti USA dei 2 giorni precedenti",
+        "Nessuna differenza tra ultima settimana e resto del mese"
+      ],
       "test_plan": {
-        "instruments": ["GER40", "EU50", "US500 (solo per il segnale)"],
+        "instruments": [
+          "GER40",
+          "EU50",
+          "US500 (solo per il segnale)"
+        ],
         "timeframe": "D1 (con orari di chiusura allineati)",
-        "datasets": ["Storico D1 broker MT5 per GER40, EU50, US500, US10Y", "Serie giornaliere esterne DAX ed Euro Stoxx 50"],
-        "conditions": ["Segnale USA ritardato di un giorno rispetto alla sessione europea", "Gestione delle festività diverse tra NYSE e Xetra"],
+        "datasets": [
+          "Storico D1 broker MT5 per GER40, EU50, US500, US10Y",
+          "Serie giornaliere esterne DAX ed Euro Stoxx 50"
+        ],
+        "conditions": [
+          "Segnale USA ritardato di un giorno rispetto alla sessione europea",
+          "Gestione delle festività diverse tra NYSE e Xetra"
+        ],
         "horizon": "Massima profondità disponibile",
-        "metrics": ["Coefficiente e t-stat robusti", "Rendimento medio per quintile del segnale"],
+        "metrics": [
+          "Coefficiente e t-stat robusti",
+          "Rendimento medio per quintile del segnale"
+        ],
         "sample_size": "Circa 60 giorni-evento l'anno; con 20 anni di dati circa 1.200 osservazioni.",
         "baseline_comparison": "Regressione negli altri giorni del mese e con segnale permutato.",
-        "robustness": ["Rendimenti in euro e convertiti in dollari", "Sottoperiodi", "Esclusione dei giorni con festività non allineate"],
-        "bias_controls": ["Allineamento temporale rigoroso (nessun dato USA successivo all'apertura europea di t+1 nel segnale)", "Finestre fissate prima del test"],
+        "robustness": [
+          "Rendimenti in euro e convertiti in dollari",
+          "Sottoperiodi",
+          "Esclusione dei giorni con festività non allineate"
+        ],
+        "bias_controls": [
+          "Allineamento temporale rigoroso (nessun dato USA successivo all'apertura europea di t+1 nel segnale)",
+          "Finestre fissate prima del test"
+        ],
         "costs_impact": "Spread del GER40 generalmente contenuti in orario Xetra ma più ampi fuori orario; swap overnight se si misura su più giorni."
       },
       "spacequant_spec": {
-        "markets": ["GER40", "EU50", "US500", "US10Y"],
+        "markets": [
+          "GER40",
+          "EU50",
+          "US500",
+          "US10Y"
+        ],
         "variables": [
-          {"name": "us_calendar_signal", "role": "independent", "definition": "Peso azionario simulato del 60/40 USA alla chiusura NYSE di t meno 0,60."},
-          {"name": "us_ret_2d", "role": "control", "definition": "Rendimento di US500 negli ultimi 2 giorni fino alla chiusura di t."},
-          {"name": "ger40_ret_t1", "role": "dependent", "definition": "Rendimento del GER40 dalla chiusura Xetra di t alla chiusura Xetra di t+1."},
-          {"name": "last_week_dummy", "role": "filter", "definition": "1 se t è tra gli ultimi 5 giorni di apertura NYSE del mese."}
+          {
+            "name": "us_calendar_signal",
+            "role": "independent",
+            "definition": "Peso azionario simulato del 60/40 USA alla chiusura NYSE di t meno 0,60."
+          },
+          {
+            "name": "us_ret_2d",
+            "role": "control",
+            "definition": "Rendimento di US500 negli ultimi 2 giorni fino alla chiusura di t."
+          },
+          {
+            "name": "ger40_ret_t1",
+            "role": "dependent",
+            "definition": "Rendimento del GER40 dalla chiusura Xetra di t alla chiusura Xetra di t+1."
+          },
+          {
+            "name": "last_week_dummy",
+            "role": "filter",
+            "definition": "1 se t è tra gli ultimi 5 giorni di apertura NYSE del mese."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Segnale ritardato di un giorno", "Calendari NYSE e Xetra allineati"],
+        "conditions": [
+          "Segnale ritardato di un giorno",
+          "Calendari NYSE e Xetra allineati"
+        ],
         "events": [
-          {"name": "Ultima settimana di borsa del mese (USA)", "rule": "Ultimi 5 giorni di apertura NYSE del mese di calendario."}
+          {
+            "name": "Ultima settimana di borsa del mese (USA)",
+            "rule": "Ultimi 5 giorni di apertura NYSE del mese di calendario."
+          }
         ],
         "horizon": "Tutta la storia D1 disponibile",
-        "control_groups": ["Settimane 1-3 del mese", "Segnale permutato"],
-        "datasets": ["Storico D1 broker MT5", "Serie esterne DAX/Euro Stoxx 50"],
+        "control_groups": [
+          "Settimane 1-3 del mese",
+          "Segnale permutato"
+        ],
+        "datasets": [
+          "Storico D1 broker MT5",
+          "Serie esterne DAX/Euro Stoxx 50"
+        ],
         "expected_behavior": "Relazione negativa tra segnale USA e rendimento GER40 del giorno dopo solo nell'ultima settimana del mese.",
-        "metrics": ["Coefficiente con errori robusti", "Rendimento medio per quintile"]
+        "metrics": [
+          "Coefficiente con errori robusti",
+          "Rendimento medio per quintile"
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Calendario di borsa Xetra/Eurex",
+              "kind": "calendar",
+              "source": "Deutsche Börse / Eurex",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 di GER40, EU50, US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Prezzo giornaliero del Treasury a 10 anni",
+              "kind": "free",
+              "source": "CFD obbligazionario del broker se c’è, altrimenti FRED (rendimento DGS10)",
+              "timing": "giornaliero",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi giornalieri US500 e GER40", "sources": "Storico del broker MT5; serie indice S&P 500 e DAX da fornitori gratuiti", "cost": "free", "granularity": "D1", "history_depth": "Sui CFD dipende dal broker (spesso alcuni anni, talvolta decenni in D1); serie indice esterne pluridecennali", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Prezzi CFD e indice cash possono differire per dividendi, orari e roll dei futures sottostanti."},
-      {"data": "Prezzi giornalieri del Treasury USA a 10 anni (futures o CFD)", "sources": "CFD obbligazionari del broker se offerti; futures ZN da fornitori di dati; in alternativa rendimenti DGS10 (FRED) convertiti in rendimento di prezzo o ETF obbligazionari", "cost": "mixed", "granularity": "D1", "history_depth": "FRED pluridecennale; futures storici completi spesso a pagamento", "spacequant_usable": "partial", "mt5_live": "partial", "limitations": "Molti broker non offrono CFD sul decennale USA; la conversione da rendimento a prezzo è un'approssimazione."},
-      {"data": "Calendario di borsa NYSE e Xetra", "sources": "Siti delle borse (gratuiti)", "cost": "free", "granularity": "giornaliera", "history_depth": "Ricostruibile per decenni", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Gestire festività e giorni a orario ridotto."},
-      {"data": "Allocazioni e ribilanciamenti effettivi di GPIF e GPFG", "sources": "Rapporti annuali e trimestrali GPIF; rapporti Norges Bank; mandato GPFG", "cost": "free", "granularity": "trimestrale/annuale", "history_depth": "Diversi anni", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Le date di esecuzione non sono pubblicate: utili solo per validazioni a bassa frequenza."},
-      {"data": "Flussi giornalieri di ribilanciamento osservati (es. ordini istituzionali)", "sources": "Non disponibili pubblicamente", "cost": "unknown", "granularity": "giornaliera", "history_depth": "non documentato", "spacequant_usable": "no", "mt5_live": "no", "limitations": "Il test usa solo un proxy (portafoglio 60/40 simulato), non i flussi reali."}
+      {
+        "data": "Prezzi giornalieri US500 e GER40",
+        "sources": "Storico del broker MT5; serie indice S&P 500 e DAX da fornitori gratuiti",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Sui CFD dipende dal broker (spesso alcuni anni, talvolta decenni in D1); serie indice esterne pluridecennali",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Prezzi CFD e indice cash possono differire per dividendi, orari e roll dei futures sottostanti."
+      },
+      {
+        "data": "Prezzi giornalieri del Treasury USA a 10 anni (futures o CFD)",
+        "sources": "CFD obbligazionari del broker se offerti; futures ZN da fornitori di dati; in alternativa rendimenti DGS10 (FRED) convertiti in rendimento di prezzo o ETF obbligazionari",
+        "cost": "mixed",
+        "granularity": "D1",
+        "history_depth": "FRED pluridecennale; futures storici completi spesso a pagamento",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Molti broker non offrono CFD sul decennale USA; la conversione da rendimento a prezzo è un'approssimazione."
+      },
+      {
+        "data": "Calendario di borsa NYSE e Xetra",
+        "sources": "Siti delle borse (gratuiti)",
+        "cost": "free",
+        "granularity": "giornaliera",
+        "history_depth": "Ricostruibile per decenni",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Gestire festività e giorni a orario ridotto."
+      },
+      {
+        "data": "Allocazioni e ribilanciamenti effettivi di GPIF e GPFG",
+        "sources": "Rapporti annuali e trimestrali GPIF; rapporti Norges Bank; mandato GPFG",
+        "cost": "free",
+        "granularity": "trimestrale/annuale",
+        "history_depth": "Diversi anni",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Le date di esecuzione non sono pubblicate: utili solo per validazioni a bassa frequenza."
+      },
+      {
+        "data": "Flussi giornalieri di ribilanciamento osservati (es. ordini istituzionali)",
+        "sources": "Non disponibili pubblicamente",
+        "cost": "unknown",
+        "granularity": "giornaliera",
+        "history_depth": "non documentato",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Il test usa solo un proxy (portafoglio 60/40 simulato), non i flussi reali."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["Ribilanciamento parziale dei fondi pensione olandesi (circa 39% per trimestre, dati 1999-2006): i flussi reali sono inferiori a quelli di un modello meccanico.", "GPIF e Norges Bank non pubblicano la data di esecuzione e dichiarano di contenere l'impatto (esecuzione graduale, uso di futures)."],
-    "data_limits": ["Storico M1/D1 dei CFD spesso limitato a pochi anni presso molti broker", "CFD sul Treasury decennale non sempre disponibili", "Nessun dato pubblico sui flussi giornalieri effettivi di ribilanciamento"],
-    "assumptions": ["Il portafoglio 60/40 simulato è un proxy ragionevole dell'esposizione aggregata dei ribilanciatori", "La data di ribilanciamento di calendario coincide con l'ultimo giorno di borsa del mese"],
-    "competing_mechanisms": ["Turn-of-month effect azionario legato a pagamenti e afflussi", "Window dressing di fine trimestre", "Ribilanciamento mensile degli indici obbligazionari (domanda di Treasury a fine mese)", "Aste del Tesoro USA a fine mese", "Momentum e reversal di breve periodo"],
+    "contrary_evidence": [
+      "Ribilanciamento parziale dei fondi pensione olandesi (circa 39% per trimestre, dati 1999-2006): i flussi reali sono inferiori a quelli di un modello meccanico.",
+      "GPIF e Norges Bank non pubblicano la data di esecuzione e dichiarano di contenere l'impatto (esecuzione graduale, uso di futures)."
+    ],
+    "data_limits": [
+      "Storico M1/D1 dei CFD spesso limitato a pochi anni presso molti broker",
+      "CFD sul Treasury decennale non sempre disponibili",
+      "Nessun dato pubblico sui flussi giornalieri effettivi di ribilanciamento"
+    ],
+    "assumptions": [
+      "Il portafoglio 60/40 simulato è un proxy ragionevole dell'esposizione aggregata dei ribilanciatori",
+      "La data di ribilanciamento di calendario coincide con l'ultimo giorno di borsa del mese"
+    ],
+    "competing_mechanisms": [
+      "Turn-of-month effect azionario legato a pagamenti e afflussi",
+      "Window dressing di fine trimestre",
+      "Ribilanciamento mensile degli indici obbligazionari (domanda di Treasury a fine mese)",
+      "Aste del Tesoro USA a fine mese",
+      "Momentum e reversal di breve periodo"
+    ],
     "decay_risk": "Il paper NBER suggerisce che randomizzare le date di ribilanciamento riduce i costi; se i grandi fondi diversificano tempi ed esecuzione (come già fanno GPIF e Norges Bank) o se il fenomeno viene anticipato da più operatori, l'effetto può ridursi o spostarsi prima della fine del mese.",
-    "backtest_useless_if": ["Lo storico CFD disponibile copre pochi anni e pochi fine trimestre", "I costi del broker superano l'effetto lordo atteso di pochi punti base", "La gamba obbligazionaria non è disponibile e il proxy introduce errori maggiori dell'effetto"]
+    "backtest_useless_if": [
+      "Lo storico CFD disponibile copre pochi anni e pochi fine trimestre",
+      "I costi del broker superano l'effetto lordo atteso di pochi punti base",
+      "La gamba obbligazionaria non è disponibile e il proxy introduce errori maggiori dell'effetto"
+    ]
   },
   "scores": {
-    "obligation": {"score": 7, "rationale": "Regole di ribilanciamento documentate da fonti primarie (mandato GPFG al 4/9/2026, rapporto annuale GPIF FY2025); la tempistica di esecuzione resta però discrezionale."},
-    "recurrence": {"score": 6, "rationale": "Verifiche mensili e ribilanciamenti di calendario mensili/trimestrali; i ribilanciamenti a soglia si attivano solo dopo ampie divergenze."},
-    "economic_relevance": {"score": 8, "rationale": "Masse molto grandi: solo GPIF ha venduto circa 10,7 trilioni di yen di azioni domestiche nel FY2025; il paper NBER stima costi aggregati per circa 16 miliardi di dollari l'anno."},
-    "timing_predictability": {"score": 5, "rationale": "Data di verifica nota (ultimo giorno di borsa del mese) ma esecuzione non pubblicata e spesso graduale; GPIF non ha calendario."},
-    "direction_predictability": {"score": 7, "rationale": "Il segno è deducibile dai rendimenti relativi passati (si vende ciò che è salito), ma l'intensità dipende da quanti fondi agiscono e da quanto ribilanciano."},
-    "evidence_quality": {"score": 6, "rationale": "Regole da fonti primarie aggiornate; evidenza di prezzo da un working paper NBER non ancora pubblicato e nessuna verifica su CFD."},
-    "data_availability": {"score": 7, "rationale": "Prezzi giornalieri di azioni e Treasury facilmente reperibili; CFD obbligazionari e flussi reali limitati."},
-    "automatability": {"score": 7, "rationale": "Segnale e date sono calcolabili in modo deterministico da prezzi di chiusura e calendario di borsa."}
+    "obligation": {
+      "score": 7,
+      "rationale": "Regole di ribilanciamento documentate da fonti primarie (mandato GPFG al 4/9/2026, rapporto annuale GPIF FY2025); la tempistica di esecuzione resta però discrezionale."
+    },
+    "recurrence": {
+      "score": 6,
+      "rationale": "Verifiche mensili e ribilanciamenti di calendario mensili/trimestrali; i ribilanciamenti a soglia si attivano solo dopo ampie divergenze."
+    },
+    "economic_relevance": {
+      "score": 8,
+      "rationale": "Masse molto grandi: solo GPIF ha venduto circa 10,7 trilioni di yen di azioni domestiche nel FY2025; il paper NBER stima costi aggregati per circa 16 miliardi di dollari l'anno."
+    },
+    "timing_predictability": {
+      "score": 5,
+      "rationale": "Data di verifica nota (ultimo giorno di borsa del mese) ma esecuzione non pubblicata e spesso graduale; GPIF non ha calendario."
+    },
+    "direction_predictability": {
+      "score": 7,
+      "rationale": "Il segno è deducibile dai rendimenti relativi passati (si vende ciò che è salito), ma l'intensità dipende da quanti fondi agiscono e da quanto ribilanciano."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Regole da fonti primarie aggiornate; evidenza di prezzo da un working paper NBER non ancora pubblicato e nessuna verifica su CFD."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "Prezzi giornalieri di azioni e Treasury facilmente reperibili; CFD obbligazionari e flussi reali limitati."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Segnale e date sono calcolabili in modo deterministico da prezzi di chiusura e calendario di borsa."
+    }
   },
   "scientific_status": "documented"
 }

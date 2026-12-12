@@ -243,6 +243,39 @@ export const HYPOTHESIS_LABELS: Record<HypothesisStatus, string> = {
   insufficient_data: 'Dati insufficienti',
 }
 
+// Cosa serve per far girare un'ipotesi in live su MT5 (spacequant_spec.live).
+export type LiveLevel = 'mt5' | 'free_data' | 'paid_data' | 'not_tradable'
+export type LiveInputKind = 'calendar' | 'mt5' | 'free' | 'paid'
+export interface LiveInput { name: string; kind: LiveInputKind; source: string; timing: string; optional?: boolean }
+export interface LiveInfo { level: LiveLevel; inputs: LiveInput[]; note?: string }
+
+export const LIVE_LEVELS: LiveLevel[] = ['mt5', 'free_data', 'paid_data', 'not_tradable']
+export const LIVE_LABELS: Record<LiveLevel, string> = {
+  mt5: 'Solo MT5 + calendario',
+  free_data: 'Serve un dato gratuito',
+  paid_data: 'Serve un dato a pagamento',
+  not_tradable: 'Non tradabile in prop',
+}
+export const LIVE_HINTS: Record<LiveLevel, string> = {
+  mt5: 'Bastano prezzi, tick e spread del broker più date e orari calcolabili o da un file calendario.',
+  free_data: 'Serve anche un dato esterno gratuito, da portare in MT5 (file o richiesta web).',
+  paid_data: 'Serve un dato esterno a pagamento in tempo reale.',
+  not_tradable: 'Lo strumento non si trada in una prop: resta materiale di studio.',
+}
+export const LIVE_COLORS: Record<LiveLevel, string> = {
+  mt5: '#4CC38A', free_data: '#7CBBD0', paid_data: '#E8C46A', not_tradable: '#A9B4C2',
+}
+export const LIVE_KIND_LABELS: Record<LiveInputKind, string> = {
+  calendar: 'Calendario', mt5: 'MT5', free: 'Gratuito', paid: 'A pagamento',
+}
+
+export function liveOf(v: unknown): LiveInfo | null {
+  const l = v as Partial<LiveInfo> | null | undefined
+  if (!l || typeof l !== 'object' || !LIVE_LEVELS.includes(l.level as LiveLevel)) return null
+  const inputs = Array.isArray(l.inputs) ? l.inputs.filter(x => x && typeof x.name === 'string') : []
+  return { level: l.level as LiveLevel, inputs, note: typeof l.note === 'string' ? l.note : '' }
+}
+
 export const SCORE_LABELS: Record<string, string> = {
   obligation: 'Forza dell’obbligo istituzionale',
   recurrence: 'Ricorrenza del fenomeno',
@@ -638,6 +671,13 @@ export interface AdminArticle extends ArticleListItem {
   job_id: string | null
   model: string | null
   scheduled_for: string | null
+  research_hypotheses?: { code: string; live: unknown }[]
+}
+
+// Livelli live delle ipotesi di una ricerca, dal più semplice da automatizzare.
+export function articleLiveLevels(a: AdminArticle): LiveLevel[] {
+  const found = new Set((a.research_hypotheses ?? []).map(h => liveOf(h.live)?.level).filter(Boolean) as LiveLevel[])
+  return LIVE_LEVELS.filter(l => found.has(l))
 }
 
 export function useAdminArticles(statuses: EditorialStatus[]) {
@@ -645,7 +685,7 @@ export function useAdminArticles(statuses: EditorialStatus[]) {
   const [loading, setLoading] = useState(true)
   const key = statuses.join(',')
   const load = useCallback(async () => {
-    const { data } = await supabase.from('research_articles').select(`${LIST_COLUMNS}, quality, duplicate_of, job_id, model, scheduled_for`)
+    const { data } = await supabase.from('research_articles').select(`${LIST_COLUMNS}, quality, duplicate_of, job_id, model, scheduled_for, research_hypotheses(code, live:spacequant_spec->live)`)
       .in('editorial_status', key.split(',')).order('created_at', { ascending: false }).limit(200)
     setArticles((data ?? []) as unknown as AdminArticle[])
     setLoading(false)

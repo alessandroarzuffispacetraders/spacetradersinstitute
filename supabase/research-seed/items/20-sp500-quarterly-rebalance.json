@@ -329,7 +329,27 @@
           "Differenza media di vol_ratio_close",
           "Test non parametrico",
           "Rendimento medio della finestra"
-        ]
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Terzi venerdì del mese + calendario NYSE",
+              "kind": "calendar",
+              "source": "Regola di calendario + NYSE",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     },
     {
@@ -459,7 +479,27 @@
           "Differenza dal controllo",
           "Hit rate",
           "Risultato netto di costi e swap"
-        ]
+        ],
+        "live": {
+          "level": "free_data",
+          "inputs": [
+            {
+              "name": "Prezzi D1 dei CFD sulle azioni aggiunte e di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Annunci di aggiunte all’S&P 500",
+              "kind": "free",
+              "source": "Comunicati S&P Dow Jones Indices",
+              "timing": "all’annuncio",
+              "optional": false
+            }
+          ],
+          "note": "Solo se la prop offre CFD sulle azioni aggiunte."
+        }
       }
     }
   ],

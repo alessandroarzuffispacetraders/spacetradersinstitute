@@ -348,7 +348,34 @@
           "Test di permutazione",
           "Hit rate del segno",
           "Risultato netto dei costi"
-        ]
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Calendario delle aste del Tesoro USA",
+              "kind": "free",
+              "source": "Fiscal Data del Tesoro USA (API gratuita)",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 del CFD sul T-Note a 10 anni",
+              "kind": "mt5",
+              "source": "Pochi broker",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+        }
       }
     },
     {
@@ -473,7 +500,34 @@
           "Differenza dal controllo",
           "t-stat robusta",
           "Risultato netto di costi e swap"
-        ]
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Calendario delle aste del Tesoro USA",
+              "kind": "free",
+              "source": "Fiscal Data del Tesoro USA (API gratuita)",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Date e ora dei comunicati FOMC",
+              "kind": "calendar",
+              "source": "federalreserve.gov o calendario economico di MT5",
+              "timing": "annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 del CFD sul T-Note a 10 anni",
+              "kind": "mt5",
+              "source": "Pochi broker",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+        }
       }
     }
   ],

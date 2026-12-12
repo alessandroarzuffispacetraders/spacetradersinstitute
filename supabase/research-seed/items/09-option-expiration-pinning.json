@@ -12,13 +12,36 @@
   "summary": "Nel giorno di scadenza mensile delle opzioni (terzo venerdì) la ricopertura delta di chi è lungo opzioni può spingere il sottostante verso lo strike più vicino (pinning), mentre chi è corto opzioni tende ad allontanarlo. La letteratura lo documenta sulle singole azioni USA e sui futures S&P 500 nelle scadenze seriali, ma non trova pinning nell'indice S&P 500 in sé.",
   "executive_summary": "Le opzioni standard USA scadono il terzo venerdì del mese (S1). Chi ha venduto o comprato opzioni e copre il rischio in delta (tipicamente i market maker) deve ribilanciare la copertura man mano che la scadenza si avvicina: se è netto lungo opzioni, la ricopertura tende a vendere sopra lo strike e comprare sotto, spingendo il prezzo verso lo strike; se è netto corto succede il contrario (S3, S5). Non esiste alcun obbligo di «tenere» il prezzo sullo strike: è un effetto collaterale incentivato dalla gestione del rischio, oppure, secondo parte della letteratura, il risultato di manipolazione.\n\nLe evidenze sono solide per le singole azioni: uno studio su 93 titoli con opzioni settimanali (2010-2012) trova che il pinning resta diffuso nelle scadenze mensili ma non è significativo nelle settimanali (S5). Sull'S&P 500 il quadro è diverso: Golez e Jackwerth documentano pinning nei futures S&P 500 quando scadono le opzioni seriali sui futures, ma nessun pinning nell'indice S&P 500 né nell'ETF SPY legato alle scadenze delle rispettive opzioni (S3, S4); per l'indice i market maker risultano tipicamente corti opzioni, condizione che teoricamente produce anti-pinning (S3). Un'analisi del caso AAPL a 500 dollari (gennaio 2013) sostiene inoltre che la teoria della copertura, corretta matematicamente, produce movimenti di prezzo molto più deboli di quanto spesso si afferma (S6).\n\nPer uno studente che usa CFD su MT5 la domanda utile non è «dove chiuderà il prezzo» ma se, sui dati recenti, la distribuzione delle chiusure del terzo venerdì sia diversa da quella degli altri giorni. Le ipotesi proposte sono test descrittivi e falsificabili; lo stato scientifico resta «hypothesis» perché il comportamento è incentivato/osservato, non obbligatorio, e i dati decisivi (open interest e posizionamento dei market maker) sono a pagamento.",
   "canonical_en": "Delta-hedging option market makers rebalance their stock or futures hedges as monthly options approach expiration on the third Friday, which can pull (when hedgers are net long options) or push away (when net short) the underlying's closing price relative to heavily traded strike prices.",
-  "keywords": ["option expiration", "pinning", "terzo venerdì", "delta hedging", "market maker", "open interest", "strike", "S&P 500"],
+  "keywords": [
+    "option expiration",
+    "pinning",
+    "terzo venerdì",
+    "delta hedging",
+    "market maker",
+    "open interest",
+    "strike",
+    "S&P 500"
+  ],
   "classification": {
     "primary_mechanism": "derivatives_expiration",
-    "mechanisms": ["derivatives_expiration", "derivatives_hedging", "market_microstructure"],
-    "participants": ["options_dealers", "market_makers"],
-    "markets": ["equities", "equity_indices", "derivatives"],
-    "constraints": ["contractual", "economic"],
+    "mechanisms": [
+      "derivatives_expiration",
+      "derivatives_hedging",
+      "market_microstructure"
+    ],
+    "participants": [
+      "options_dealers",
+      "market_makers"
+    ],
+    "markets": [
+      "equities",
+      "equity_indices",
+      "derivatives"
+    ],
+    "constraints": [
+      "contractual",
+      "economic"
+    ],
     "frequency": "monthly"
   },
   "mechanism": {
@@ -32,16 +55,66 @@
     "capital_involved": "Non documentato in modo aggregato nelle fonti lette; l'unica cifra letta è la stima di almeno 115 milioni di dollari di valore nozionale dei futures S&P 500 spostato per giorno di scadenza (S4).",
     "opposing_flows": "Delta hedger con posizioni di segno opposto (netti corti), arbitraggisti che vendono il sottostante «schiacciato» sullo strike (più difficile quando serve vendere allo scoperto un paniere, S3), ordini di chiusura legati ad altri eventi dello stesso venerdì, flussi informativi del giorno.",
     "statements": [
-      {"text": "Le opzioni standard USA scadono il terzo venerdì del mese; nella settimana di quella scadenza le borse non quotano nuove opzioni settimanali.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Le opzioni SPX mensili smettono di essere negoziate di norma il giorno lavorativo (di solito giovedì) precedente il calcolo del valore di regolamento; le SPXW smettono alle 16:00 ET del giorno di scadenza.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Secondo Golez e Jackwerth, nelle singole azioni i probabili delta hedger tendono a essere lunghi opzioni, mentre sull'indice S&P 500 i market maker sono tipicamente corti opzioni.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "I futures S&P 500 chiudono più spesso vicino allo strike più prossimo nei giorni in cui scadono le opzioni seriali sui futures; non si osserva pinning nell'indice S&P 500 né nello SPY per le scadenze delle opzioni SPX e SPY.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Nella versione pubblicata (2012) gli autori riportano anche «anti-cross-pinning»: subito prima della scadenza delle opzioni sull'indice S&P 500 i futures vengono allontanati dallo strike at-the-money corretto per il cost of carry.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Su 93 azioni USA (2010-2012) il pinning resta diffuso nei giorni di scadenza mensile e non è significativo in quelli delle opzioni settimanali.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "Nel caso AAPL del 18 gennaio 2013 il modello di copertura non è quantitativamente coerente con il movimento osservato e, corretto matematicamente, produce movimenti molto più deboli.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S6"},
-      {"text": "La ricopertura delle opzioni da parte dei market maker incide sulla volatilità delle azioni e sulla probabilità di grandi movimenti anche al di fuori delle scadenze.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S7"},
-      {"text": "Sui CFD che replicano azioni e indici USA l'eventuale pinning dovrebbe riflettersi nel prezzo di chiusura del terzo venerdì, purché il broker usi come chiusura un prezzo vicino a quello ufficiale.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""},
-      {"text": "Con la crescita delle scadenze settimanali e giornaliere l'open interest si distribuisce su più date: il peso relativo della scadenza mensile potrebbe essersi ridotto.", "nature": "osservato", "basis": "inferenza_teorica", "source_ref": ""}
+      {
+        "text": "Le opzioni standard USA scadono il terzo venerdì del mese; nella settimana di quella scadenza le borse non quotano nuove opzioni settimanali.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Le opzioni SPX mensili smettono di essere negoziate di norma il giorno lavorativo (di solito giovedì) precedente il calcolo del valore di regolamento; le SPXW smettono alle 16:00 ET del giorno di scadenza.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo Golez e Jackwerth, nelle singole azioni i probabili delta hedger tendono a essere lunghi opzioni, mentre sull'indice S&P 500 i market maker sono tipicamente corti opzioni.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "I futures S&P 500 chiudono più spesso vicino allo strike più prossimo nei giorni in cui scadono le opzioni seriali sui futures; non si osserva pinning nell'indice S&P 500 né nello SPY per le scadenze delle opzioni SPX e SPY.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nella versione pubblicata (2012) gli autori riportano anche «anti-cross-pinning»: subito prima della scadenza delle opzioni sull'indice S&P 500 i futures vengono allontanati dallo strike at-the-money corretto per il cost of carry.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Su 93 azioni USA (2010-2012) il pinning resta diffuso nei giorni di scadenza mensile e non è significativo in quelli delle opzioni settimanali.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nel caso AAPL del 18 gennaio 2013 il modello di copertura non è quantitativamente coerente con il movimento osservato e, corretto matematicamente, produce movimenti molto più deboli.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "La ricopertura delle opzioni da parte dei market maker incide sulla volatilità delle azioni e sulla probabilità di grandi movimenti anche al di fuori delle scadenze.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Sui CFD che replicano azioni e indici USA l'eventuale pinning dovrebbe riflettersi nel prezzo di chiusura del terzo venerdì, purché il broker usi come chiusura un prezzo vicino a quello ufficiale.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      },
+      {
+        "text": "Con la crescita delle scadenze settimanali e giornaliere l'open interest si distribuisce su più date: il peso relativo della scadenza mensile potrebbe essersi ridotto.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -58,13 +131,90 @@
     "notes": "Situazione al dicembre 2026: la pagina OIC (S1) e le specifiche Cboe (S2, «Product Snapshot as of March 19, 2024», pagina con © 2026) sono le versioni lette online; non risultano cambiamenti alla regola del terzo venerdì nelle fonti lette. Gli studi empirici coprono dati fino al 2009 (S3), 2010-2012 (S5) e un singolo caso del 2013 (S6): non ci sono, fra le fonti lette, studi sul pinning mensile nel periodo dominato dalle scadenze giornaliere (dal 2022). Le versioni lette di S3 e S5 sono un working paper del 2010 e un articolo del 2015; della versione pubblicata di S3 (2012) è stato letto solo l'abstract (S4). Lo studio di Ni, Pearson e Poteshman (2005), riferimento centrale del tema, non è stato letto direttamente: è citato solo tramite S3 e S5."
   },
   "sources": [
-    {"ref": "S1", "url": "https://www.optionseducation.org/referencelibrary/faq/weekly-options", "publisher": "The Options Industry Council (OCC)", "title": "Weekly Options (FAQ)", "published": "", "version": "", "section": "Do exchanges list weekly options every week?", "excerpt": "The exchanges do not list new weekly options that expire during the expiration week for standard options (the third Friday of each month).", "relevance": "Documenta il calendario: la scadenza standard mensile è il terzo venerdì.", "role": "context"},
-    {"ref": "S2", "url": "https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/", "publisher": "Cboe Exchange", "title": "S&P 500 Index Options Product Specifications", "published": "", "version": "Product Snapshot as of March 19, 2024", "section": "Expiration Trading Hours", "excerpt": "Trading in SPX options will ordinarily cease on the business day (usually a Thursday) preceding the day on which the exercise-settlement value (i.e., the expiration date) is calculated, 5:00 pm ET.", "relevance": "Regole contrattuali di fine negoziazione per le SPX mensili e le SPXW: indicano in quale finestra può agire la ricopertura legata alla scadenza.", "role": "context"},
-    {"ref": "S3", "url": "https://www.uni-konstanz.de/FuF/wiwi/workingpaperseries/WP_Jackwerth-Golez-12-10.pdf", "publisher": "Benjamin Golez e Jens Carsten Jackwerth, University of Konstanz", "title": "Pinning in the S&P 500 Futures", "published": "This version: August 23, 2010", "version": "Working Paper Series 2010-12", "section": "Introduzione, pp. 2-4", "excerpt": "For the same reason, there is no pinning in the S&P 500 index itself due to expiration of SPX options on the S&P 500 index nor in the exchanged traded fund on the S&P 500 (SPDR) due to expiration of its SPY options.", "relevance": "Studio di riferimento sul pinning a livello aggregato: pinning nei futures S&P 500 sulle scadenze seriali, nessun pinning nell'indice e nello SPY; descrive i canali (decadimento della copertura, rivendita, esercizio anticipato).", "role": "contrary"},
-    {"ref": "S4", "url": "https://ideas.repec.org/a/eee/jfinec/v106y2012i3p566-585.html", "publisher": "IDEAS/RePEc (abstract di Journal of Financial Economics)", "title": "Pinning in the S&P 500 futures (Golez, Jackwerth)", "published": "2012", "version": "Journal of Financial Economics, vol. 106(3), pp. 566-585", "section": "Abstract", "excerpt": "We show that Standard & Poor's (S&P) 500 futures are pulled toward the at-the-money strike price on days when serial options on the S&P 500 futures expire (pinning)", "relevance": "Abstract della versione pubblicata: conferma il pinning sulle scadenze seriali, aggiunge l'anti-pinning prima della scadenza SPX e la stima di almeno 115 milioni di dollari di nozionale spostato.", "role": "supporting"},
-    {"ref": "S5", "url": "https://wpunj.edu/Weekly%20Options%20on%20Stock%20Pinning%20upto%20page%208.pdf", "publisher": "Ge Zhang, Haiyang Chen, Francis Cai", "title": "Weekly Options on Stock Pinning", "published": "Spring/Fall 2015", "version": "The Journal of Business and Economic Studies, Vol. 21, No. 1/No. 2 (estratto fino a p. 8)", "section": "Introduzione e Tabella 1", "excerpt": "We show that stock pinning is still pervasive on the expiration days of monthly options after the introduction of weekly options. However stock pinning effect is not significant on the expiration days of weekly options.", "relevance": "Evidenza recente (2010-2012) sulle singole azioni USA: pinning nelle scadenze mensili, non nelle settimanali; trova evidenze sia per la ricopertura sia per la manipolazione.", "role": "supporting"},
-    {"ref": "S6", "url": "https://arxiv.org/abs/1402.0910", "publisher": "Yavni Bar-Yam, Marcus A.M. de Aguiar, Yaneer Bar-Yam (arXiv)", "title": "The $500.00 AAPL close: Manipulation or hedging? A quantitative analysis", "published": "Submitted on 4 Feb 2014", "version": "v1", "section": "Abstract", "excerpt": "We also show that a long published theory of the role of hedging is incomplete mathematically, and that the correct theory results in much weaker price movements.", "relevance": "Ridimensiona la spiegazione basata sulla copertura in un caso molto citato (AAPL a 500 dollari, 18 gennaio 2013).", "role": "contrary"},
-    {"ref": "S7", "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i4p1952-1986..html", "publisher": "IDEAS/RePEc (abstract di The Review of Financial Studies)", "title": "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices? (Ni, Pearson, Poteshman, White)", "published": "2021", "version": "The Review of Financial Studies, vol. 34(4), pp. 1952-1986", "section": "Abstract", "excerpt": "This paper provides evidence of a noninformational channel through which option market maker hedge rebalancing affects stock return volatility and the probability of large stock price moves.", "relevance": "Conferma che la ricopertura dei market maker influenza volatilità e grandi movimenti delle azioni, base teorica del meccanismo anche fuori dalla scadenza.", "role": "supporting"}
+    {
+      "ref": "S1",
+      "url": "https://www.optionseducation.org/referencelibrary/faq/weekly-options",
+      "publisher": "The Options Industry Council (OCC)",
+      "title": "Weekly Options (FAQ)",
+      "published": "",
+      "version": "",
+      "section": "Do exchanges list weekly options every week?",
+      "excerpt": "The exchanges do not list new weekly options that expire during the expiration week for standard options (the third Friday of each month).",
+      "relevance": "Documenta il calendario: la scadenza standard mensile è il terzo venerdì.",
+      "role": "context"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/",
+      "publisher": "Cboe Exchange",
+      "title": "S&P 500 Index Options Product Specifications",
+      "published": "",
+      "version": "Product Snapshot as of March 19, 2024",
+      "section": "Expiration Trading Hours",
+      "excerpt": "Trading in SPX options will ordinarily cease on the business day (usually a Thursday) preceding the day on which the exercise-settlement value (i.e., the expiration date) is calculated, 5:00 pm ET.",
+      "relevance": "Regole contrattuali di fine negoziazione per le SPX mensili e le SPXW: indicano in quale finestra può agire la ricopertura legata alla scadenza.",
+      "role": "context"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.uni-konstanz.de/FuF/wiwi/workingpaperseries/WP_Jackwerth-Golez-12-10.pdf",
+      "publisher": "Benjamin Golez e Jens Carsten Jackwerth, University of Konstanz",
+      "title": "Pinning in the S&P 500 Futures",
+      "published": "This version: August 23, 2010",
+      "version": "Working Paper Series 2010-12",
+      "section": "Introduzione, pp. 2-4",
+      "excerpt": "For the same reason, there is no pinning in the S&P 500 index itself due to expiration of SPX options on the S&P 500 index nor in the exchanged traded fund on the S&P 500 (SPDR) due to expiration of its SPY options.",
+      "relevance": "Studio di riferimento sul pinning a livello aggregato: pinning nei futures S&P 500 sulle scadenze seriali, nessun pinning nell'indice e nello SPY; descrive i canali (decadimento della copertura, rivendita, esercizio anticipato).",
+      "role": "contrary"
+    },
+    {
+      "ref": "S4",
+      "url": "https://ideas.repec.org/a/eee/jfinec/v106y2012i3p566-585.html",
+      "publisher": "IDEAS/RePEc (abstract di Journal of Financial Economics)",
+      "title": "Pinning in the S&P 500 futures (Golez, Jackwerth)",
+      "published": "2012",
+      "version": "Journal of Financial Economics, vol. 106(3), pp. 566-585",
+      "section": "Abstract",
+      "excerpt": "We show that Standard & Poor's (S&P) 500 futures are pulled toward the at-the-money strike price on days when serial options on the S&P 500 futures expire (pinning)",
+      "relevance": "Abstract della versione pubblicata: conferma il pinning sulle scadenze seriali, aggiunge l'anti-pinning prima della scadenza SPX e la stima di almeno 115 milioni di dollari di nozionale spostato.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://wpunj.edu/Weekly%20Options%20on%20Stock%20Pinning%20upto%20page%208.pdf",
+      "publisher": "Ge Zhang, Haiyang Chen, Francis Cai",
+      "title": "Weekly Options on Stock Pinning",
+      "published": "Spring/Fall 2015",
+      "version": "The Journal of Business and Economic Studies, Vol. 21, No. 1/No. 2 (estratto fino a p. 8)",
+      "section": "Introduzione e Tabella 1",
+      "excerpt": "We show that stock pinning is still pervasive on the expiration days of monthly options after the introduction of weekly options. However stock pinning effect is not significant on the expiration days of weekly options.",
+      "relevance": "Evidenza recente (2010-2012) sulle singole azioni USA: pinning nelle scadenze mensili, non nelle settimanali; trova evidenze sia per la ricopertura sia per la manipolazione.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://arxiv.org/abs/1402.0910",
+      "publisher": "Yavni Bar-Yam, Marcus A.M. de Aguiar, Yaneer Bar-Yam (arXiv)",
+      "title": "The $500.00 AAPL close: Manipulation or hedging? A quantitative analysis",
+      "published": "Submitted on 4 Feb 2014",
+      "version": "v1",
+      "section": "Abstract",
+      "excerpt": "We also show that a long published theory of the role of hedging is incomplete mathematically, and that the correct theory results in much weaker price movements.",
+      "relevance": "Ridimensiona la spiegazione basata sulla copertura in un caso molto citato (AAPL a 500 dollari, 18 gennaio 2013).",
+      "role": "contrary"
+    },
+    {
+      "ref": "S7",
+      "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i4p1952-1986..html",
+      "publisher": "IDEAS/RePEc (abstract di The Review of Financial Studies)",
+      "title": "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices? (Ni, Pearson, Poteshman, White)",
+      "published": "2021",
+      "version": "The Review of Financial Studies, vol. 34(4), pp. 1952-1986",
+      "section": "Abstract",
+      "excerpt": "This paper provides evidence of a noninformational channel through which option market maker hedge rebalancing affects stock return volatility and the probability of large stock price moves.",
+      "relevance": "Conferma che la ricopertura dei market maker influenza volatilità e grandi movimenti delle azioni, base teorica del meccanismo anche fuori dalla scadenza.",
+      "role": "supporting"
+    }
   ],
   "hypotheses": [
     {
@@ -73,49 +223,156 @@
       "description": "Sui CFD di azioni USA large cap con opzioni molto scambiate, la quota di chiusure entro ±0,125 USD da un multiplo della griglia di strike è più alta il terzo venerdì del mese che negli altri giorni.",
       "rationale": "Se i delta hedger delle opzioni su singole azioni sono netti lunghi opzioni (S3), la ricopertura vicino alla scadenza spinge il prezzo verso lo strike; S5 lo trova ancora nel 2010-2012 per le scadenze mensili. Il test verifica se l'effetto è osservabile sui CFD e se persiste dopo il 2012.",
       "activation_conditions": "Terzo venerdì del mese, giorno di borsa USA completo; prezzo del titolo vicino a un multiplo della griglia nelle ultime ore di seduta.",
-      "independent_variables": ["Dummy giorno di scadenza mensile (terzo venerdì)", "Griglia di strike assunta (1; 2,5; 5 USD)", "Livello di prezzo del titolo", "Periodo (prima/dopo il 2022)"],
+      "independent_variables": [
+        "Dummy giorno di scadenza mensile (terzo venerdì)",
+        "Griglia di strike assunta (1; 2,5; 5 USD)",
+        "Livello di prezzo del titolo",
+        "Periodo (prima/dopo il 2022)"
+      ],
       "dependent_variable": "Dpin: 1 se la chiusura del CFD (ultima quotazione prima delle 16:00 ET) cade entro ±0,125 USD da un multiplo della griglia, 0 altrimenti.",
       "market": "CFD su azioni USA large cap (es. i titoli più capitalizzati di S&P 500 e Nasdaq-100 disponibili presso il broker)",
       "time_window": "Ultima ora della seduta USA del terzo venerdì; confronto con i due giorni prima e dopo e con gli altri venerdì.",
       "expected_effect": "Frequenza di Dpin più alta il terzo venerdì rispetto ai giorni di controllo, coerente con S5 (con griglia 5 USD: 10% nei giorni di scadenza mensile contro circa 6% negli altri giorni, dati 2010-2012). Effetto atteso più debole dopo il 2022 se le scadenze brevi hanno diluito l'open interest mensile.",
       "null_hypothesis": "La probabilità che la chiusura cada vicino a un multiplo della griglia è la stessa nel terzo venerdì e nei giorni di controllo.",
       "control_group": "Stessi titoli nei giorni -2, -1, +1, +2 rispetto al terzo venerdì e negli altri venerdì del mese; placebo con griglia spostata di metà passo (es. multipli di 5 USD + 1,25 USD) che non corrisponde a strike.",
-      "confounders": ["Clustering dei prezzi su numeri tondi indipendente dalle scadenze", "Asta di chiusura e differenze fra chiusura ufficiale e ultima quotazione del CFD", "Altri eventi del terzo venerdì (scadenze trimestrali di futures, possibili ribilanciamenti di indici da verificare nelle metodologie)", "Notizie societarie o macro nello stesso giorno", "Frazionamenti azionari che cambiano la griglia"],
-      "invalidation": ["Nessuna differenza significativa di Dpin fra terzo venerdì e giorni di controllo nel campione completo e nei sottoperiodi", "Differenza presente anche con la griglia placebo (indica clustering generico, non pinning)", "Effetto che scompare usando la chiusura ufficiale invece di quella del broker"],
+      "confounders": [
+        "Clustering dei prezzi su numeri tondi indipendente dalle scadenze",
+        "Asta di chiusura e differenze fra chiusura ufficiale e ultima quotazione del CFD",
+        "Altri eventi del terzo venerdì (scadenze trimestrali di futures, possibili ribilanciamenti di indici da verificare nelle metodologie)",
+        "Notizie societarie o macro nello stesso giorno",
+        "Frazionamenti azionari che cambiano la griglia"
+      ],
+      "invalidation": [
+        "Nessuna differenza significativa di Dpin fra terzo venerdì e giorni di controllo nel campione completo e nei sottoperiodi",
+        "Differenza presente anche con la griglia placebo (indica clustering generico, non pinning)",
+        "Effetto che scompare usando la chiusura ufficiale invece di quella del broker"
+      ],
       "test_plan": {
-        "instruments": ["CFD azioni USA large cap (10-30 titoli)"],
+        "instruments": [
+          "CFD azioni USA large cap (10-30 titoli)"
+        ],
         "timeframe": "M1 per l'ultima ora (o M5); D1 per la chiusura",
-        "datasets": ["Storico M1/M5 dei CFD azionari del broker MT5", "Prezzi di chiusura ufficiali delle azioni (fonte gratuita a fine giornata) per controllo", "Calendario dei terzi venerdì e delle festività di borsa USA"],
-        "conditions": ["Escludere i terzi venerdì festivi o a seduta ridotta", "Escludere i giorni con frazionamenti o dividendi straordinari", "Usare per ogni titolo la griglia compatibile con il livello di prezzo; robustezza con 1, 2,5 e 5 USD"],
+        "datasets": [
+          "Storico M1/M5 dei CFD azionari del broker MT5",
+          "Prezzi di chiusura ufficiali delle azioni (fonte gratuita a fine giornata) per controllo",
+          "Calendario dei terzi venerdì e delle festività di borsa USA"
+        ],
+        "conditions": [
+          "Escludere i terzi venerdì festivi o a seduta ridotta",
+          "Escludere i giorni con frazionamenti o dividendi straordinari",
+          "Usare per ogni titolo la griglia compatibile con il livello di prezzo; robustezza con 1, 2,5 e 5 USD"
+        ],
         "horizon": "Massima profondità disponibile; separare prima e dopo maggio 2022 (scadenze giornaliere su SPX e diffusione delle opzioni brevi)",
-        "metrics": ["Frequenza di Dpin", "Distanza media della chiusura dal multiplo più vicino, normalizzata per la griglia", "Differenza di frequenza e test binomiale o regressione logistica con effetti fissi per titolo"],
+        "metrics": [
+          "Frequenza di Dpin",
+          "Distanza media della chiusura dal multiplo più vicino, normalizzata per la griglia",
+          "Differenza di frequenza e test binomiale o regressione logistica con effetti fissi per titolo"
+        ],
         "sample_size": "Circa 12 terzi venerdì all'anno per titolo: con 20 titoli e 5 anni circa 1.200 osservazioni-evento contro circa 4.800 giorni di controllo vicini.",
         "baseline_comparison": "Distribuzione uniforme della distanza dalla griglia attesa in assenza di attrazione (per una banda di ±0,125 USD su griglia 5 USD la quota attesa è circa il 5%) e frequenza osservata nei giorni di controllo.",
-        "robustness": ["Bande ±0,05 e ±0,25 USD", "Griglie alternative", "Sottoperiodi annuali", "Solo titoli sopra 100 USD", "Uso della chiusura ufficiale invece di quella del broker"],
-        "bias_controls": ["Lista dei titoli fissata prima del test (nessuna selezione a posteriori dei titoli che mostrano l'effetto)", "Calendario degli eventi definito solo dalla data, senza usare prezzi futuri", "Banda e griglia fissate prima di guardare i risultati; le alternative riportate tutte come robustezza", "Correzione per test multipli quando si analizzano molti titoli"],
+        "robustness": [
+          "Bande ±0,05 e ±0,25 USD",
+          "Griglie alternative",
+          "Sottoperiodi annuali",
+          "Solo titoli sopra 100 USD",
+          "Uso della chiusura ufficiale invece di quella del broker"
+        ],
+        "bias_controls": [
+          "Lista dei titoli fissata prima del test (nessuna selezione a posteriori dei titoli che mostrano l'effetto)",
+          "Calendario degli eventi definito solo dalla data, senza usare prezzi futuri",
+          "Banda e griglia fissate prima di guardare i risultati; le alternative riportate tutte come robustezza",
+          "Correzione per test multipli quando si analizzano molti titoli"
+        ],
         "costs_impact": "Il test è descrittivo. Un uso operativo dovrebbe confrontare l'effetto (pochi centesimi intorno allo strike) con lo spread dei CFD azionari nell'ultima ora, le commissioni e lo swap del weekend se la posizione resta aperta oltre il venerdì: con effetti di pochi centesimi i costi possono annullarlo."
       },
       "spacequant_spec": {
-        "markets": ["CFD azioni USA large cap"],
+        "markets": [
+          "CFD azioni USA large cap"
+        ],
         "variables": [
-          {"name": "monthly_expiry_day", "role": "independent", "definition": "1 se la data è il terzo venerdì del mese ed è giorno di borsa USA completo, 0 altrimenti"},
-          {"name": "dpin", "role": "dependent", "definition": "1 se |close_16ET - G*round(close_16ET/G)| <= 0,125 USD, con G griglia di strike assunta"},
-          {"name": "dist_norm", "role": "dependent", "definition": "|close_16ET - G*round(close_16ET/G)| / G"},
-          {"name": "price_level", "role": "control", "definition": "Prezzo di chiusura del giorno precedente, per assegnare la griglia"},
-          {"name": "placebo_grid", "role": "control", "definition": "Stessa misura con griglia spostata di G/4"},
-          {"name": "post_2022", "role": "filter", "definition": "1 per date dal 2022-05-11 in poi"}
+          {
+            "name": "monthly_expiry_day",
+            "role": "independent",
+            "definition": "1 se la data è il terzo venerdì del mese ed è giorno di borsa USA completo, 0 altrimenti"
+          },
+          {
+            "name": "dpin",
+            "role": "dependent",
+            "definition": "1 se |close_16ET - G*round(close_16ET/G)| <= 0,125 USD, con G griglia di strike assunta"
+          },
+          {
+            "name": "dist_norm",
+            "role": "dependent",
+            "definition": "|close_16ET - G*round(close_16ET/G)| / G"
+          },
+          {
+            "name": "price_level",
+            "role": "control",
+            "definition": "Prezzo di chiusura del giorno precedente, per assegnare la griglia"
+          },
+          {
+            "name": "placebo_grid",
+            "role": "control",
+            "definition": "Stessa misura con griglia spostata di G/4"
+          },
+          {
+            "name": "post_2022",
+            "role": "filter",
+            "definition": "1 per date dal 2022-05-11 in poi"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Solo sedute USA complete", "Esclusi giorni con eventi societari straordinari"],
+        "conditions": [
+          "Solo sedute USA complete",
+          "Esclusi giorni con eventi societari straordinari"
+        ],
         "events": [
-          {"name": "Scadenza mensile opzioni USA", "rule": "Per ogni mese: il terzo venerdì del calendario; l'occorrenza è valida se è giorno di borsa USA a seduta completa, altrimenti viene esclusa"},
-          {"name": "Giorni di controllo", "rule": "Giorni di borsa -2, -1, +1, +2 rispetto a ogni scadenza mensile e tutti gli altri venerdì del mese"}
+          {
+            "name": "Scadenza mensile opzioni USA",
+            "rule": "Per ogni mese: il terzo venerdì del calendario; l'occorrenza è valida se è giorno di borsa USA a seduta completa, altrimenti viene esclusa"
+          },
+          {
+            "name": "Giorni di controllo",
+            "rule": "Giorni di borsa -2, -1, +1, +2 rispetto a ogni scadenza mensile e tutti gli altri venerdì del mese"
+          }
         ],
         "horizon": "Ultima ora della seduta USA (15:00-16:00 ET)",
-        "control_groups": ["Giorni vicini alla scadenza", "Altri venerdì", "Griglia placebo"],
-        "datasets": ["Storico M1 CFD azionari del broker", "Chiusure ufficiali giornaliere per controllo"],
+        "control_groups": [
+          "Giorni vicini alla scadenza",
+          "Altri venerdì",
+          "Griglia placebo"
+        ],
+        "datasets": [
+          "Storico M1 CFD azionari del broker",
+          "Chiusure ufficiali giornaliere per controllo"
+        ],
         "expected_behavior": "Se il pinning esiste sui dati recenti, dpin è più frequente e dist_norm più bassa nei terzi venerdì rispetto ai controlli; nessuna differenza con la griglia placebo.",
-        "metrics": ["Frequenza dpin evento vs controllo", "Media dist_norm", "Odds ratio da regressione logistica", "p-value corretto per test multipli"]
+        "metrics": [
+          "Frequenza dpin evento vs controllo",
+          "Media dist_norm",
+          "Odds ratio da regressione logistica",
+          "p-value corretto per test multipli"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Terzi venerdì del mese + calendario NYSE",
+              "kind": "calendar",
+              "source": "Regola di calendario + NYSE",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 dei CFD su azioni USA",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Solo se la prop offre CFD sulle azioni USA."
+        }
       }
     },
     {
@@ -124,77 +381,262 @@
       "description": "La chiusura delle 16:00 ET di US500 e USTEC nel terzo venerdì non è più vicina ai multipli tondi degli strike rispetto agli altri venerdì; se c'è un effetto, ci si aspetta più anti-pinning (allontanamento) e volatilità dell'ultima ora più alta.",
       "rationale": "Per l'indice S&P 500 i market maker risultano tipicamente corti opzioni (S3) e Golez e Jackwerth non trovano pinning nell'indice né nello SPY (S3), con anti-pinning prima della scadenza SPX nella versione pubblicata (S4). L'ipotesi replica sui CFD un risultato nullo/contrario, utile per smentire l'idea diffusa del «magnete» sugli strike dell'indice.",
       "activation_conditions": "Terzo venerdì del mese, seduta USA completa.",
-      "independent_variables": ["Dummy terzo venerdì", "Griglia di strike assunta per l'indice (5, 25, 50 punti per US500; 50, 100 punti per USTEC)", "Volatilità realizzata dei 20 giorni precedenti"],
+      "independent_variables": [
+        "Dummy terzo venerdì",
+        "Griglia di strike assunta per l'indice (5, 25, 50 punti per US500; 50, 100 punti per USTEC)",
+        "Volatilità realizzata dei 20 giorni precedenti"
+      ],
       "dependent_variable": "Distanza normalizzata della chiusura delle 16:00 ET dal multiplo di griglia più vicino; volatilità realizzata dei rendimenti M1 tra le 15:00 e le 16:00 ET.",
       "market": "US500 e USTEC (CFD su indici)",
       "time_window": "Ultima ora della seduta USA del terzo venerdì; per le SPX mensili anche la prima mezz'ora del venerdì (finestra in cui si forma il valore di regolamento: la regola di calcolo non è nelle fonti lette e va verificata).",
       "expected_effect": "Nessuna attrazione verso la griglia (coerente con S3); possibile allontanamento dalla griglia e volatilità dell'ultima ora superiore ai controlli se prevale la copertura di posizioni corte in opzioni.",
       "null_hypothesis": "Distanza dalla griglia e volatilità dell'ultima ora hanno la stessa distribuzione nel terzo venerdì e negli altri venerdì.",
       "control_group": "Gli altri venerdì dello stesso mese con seduta completa; placebo con griglia spostata di metà passo.",
-      "confounders": ["Scadenze trimestrali dei futures e delle opzioni (marzo, giugno, settembre, dicembre)", "Dati macro e discorsi di banca centrale del venerdì", "Scadenze giornaliere SPXW presenti anche negli altri venerdì dal 2022 (riduce il contrasto evento-controllo)", "Prezzo del CFD che segue il future e non l'indice cash (base e orari diversi)"],
-      "invalidation": ["Attrazione significativa verso la griglia il terzo venerdì su più griglie e sottoperiodi (contraddirebbe S3 per i dati recenti)", "Effetti presenti in egual misura sulla griglia placebo"],
+      "confounders": [
+        "Scadenze trimestrali dei futures e delle opzioni (marzo, giugno, settembre, dicembre)",
+        "Dati macro e discorsi di banca centrale del venerdì",
+        "Scadenze giornaliere SPXW presenti anche negli altri venerdì dal 2022 (riduce il contrasto evento-controllo)",
+        "Prezzo del CFD che segue il future e non l'indice cash (base e orari diversi)"
+      ],
+      "invalidation": [
+        "Attrazione significativa verso la griglia il terzo venerdì su più griglie e sottoperiodi (contraddirebbe S3 per i dati recenti)",
+        "Effetti presenti in egual misura sulla griglia placebo"
+      ],
       "test_plan": {
-        "instruments": ["US500", "USTEC"],
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
         "timeframe": "M1 per l'ultima ora e per la prima mezz'ora; D1 per i controlli",
-        "datasets": ["Storico M1 di US500 e USTEC del broker MT5 (o fornitore gratuito di dati storici sui CFD, da verificare)", "Calendario dei terzi venerdì e delle festività USA"],
-        "conditions": ["Riferire le misure all'orario 16:00 ET convertito nell'orario del server del broker, gestendo l'ora legale", "Escludere sedute ridotte"],
+        "datasets": [
+          "Storico M1 di US500 e USTEC del broker MT5 (o fornitore gratuito di dati storici sui CFD, da verificare)",
+          "Calendario dei terzi venerdì e delle festività USA"
+        ],
+        "conditions": [
+          "Riferire le misure all'orario 16:00 ET convertito nell'orario del server del broker, gestendo l'ora legale",
+          "Escludere sedute ridotte"
+        ],
         "horizon": "Massimo storico disponibile, con analisi separata prima e dopo il 2022",
-        "metrics": ["Distanza normalizzata media e mediana", "Test di Kolmogorov-Smirnov fra distribuzioni evento e controllo", "Rapporto fra volatilità realizzata dell'ultima ora evento/controllo"],
+        "metrics": [
+          "Distanza normalizzata media e mediana",
+          "Test di Kolmogorov-Smirnov fra distribuzioni evento e controllo",
+          "Rapporto fra volatilità realizzata dell'ultima ora evento/controllo"
+        ],
         "sample_size": "12 eventi all'anno per indice: con 5 anni di M1 circa 60 eventi per indice contro circa 200 venerdì di controllo; campione piccolo, servono test non parametrici e intervalli bootstrap.",
         "baseline_comparison": "Distribuzione uniforme attesa della distanza dalla griglia e distribuzione osservata negli altri venerdì.",
-        "robustness": ["Griglie diverse", "Solo scadenze non trimestrali (come nelle scadenze seriali studiate da S3)", "Esclusione dei giorni con dati macro rilevanti"],
-        "bias_controls": ["Griglie e finestre definite prima del test", "Nessuna ottimizzazione della griglia sui risultati", "Riportare tutte le varianti provate"],
+        "robustness": [
+          "Griglie diverse",
+          "Solo scadenze non trimestrali (come nelle scadenze seriali studiate da S3)",
+          "Esclusione dei giorni con dati macro rilevanti"
+        ],
+        "bias_controls": [
+          "Griglie e finestre definite prima del test",
+          "Nessuna ottimizzazione della griglia sui risultati",
+          "Riportare tutte le varianti provate"
+        ],
         "costs_impact": "Test descrittivo; un eventuale uso operativo nell'ultima ora dovrebbe considerare lo spread dei CFD su indici nella chiusura USA, che può allargarsi, e lo swap overnight/del weekend."
       },
       "spacequant_spec": {
-        "markets": ["US500", "USTEC"],
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
         "variables": [
-          {"name": "third_friday", "role": "independent", "definition": "1 se la data è il terzo venerdì del mese con seduta USA completa"},
-          {"name": "dist_norm", "role": "dependent", "definition": "|close_16ET - G*round(close_16ET/G)| / G con G = 25 punti (US500) o 100 punti (USTEC); robustezza con altre griglie"},
-          {"name": "rv_last_hour", "role": "dependent", "definition": "Radice della somma dei quadrati dei rendimenti logaritmici M1 tra le 15:00 e le 16:00 ET"},
-          {"name": "rv20_daily", "role": "control", "definition": "Volatilità realizzata annualizzata dei 20 rendimenti giornalieri precedenti"},
-          {"name": "quarterly_month", "role": "filter", "definition": "1 se il mese è marzo, giugno, settembre o dicembre"}
+          {
+            "name": "third_friday",
+            "role": "independent",
+            "definition": "1 se la data è il terzo venerdì del mese con seduta USA completa"
+          },
+          {
+            "name": "dist_norm",
+            "role": "dependent",
+            "definition": "|close_16ET - G*round(close_16ET/G)| / G con G = 25 punti (US500) o 100 punti (USTEC); robustezza con altre griglie"
+          },
+          {
+            "name": "rv_last_hour",
+            "role": "dependent",
+            "definition": "Radice della somma dei quadrati dei rendimenti logaritmici M1 tra le 15:00 e le 16:00 ET"
+          },
+          {
+            "name": "rv20_daily",
+            "role": "control",
+            "definition": "Volatilità realizzata annualizzata dei 20 rendimenti giornalieri precedenti"
+          },
+          {
+            "name": "quarterly_month",
+            "role": "filter",
+            "definition": "1 se il mese è marzo, giugno, settembre o dicembre"
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Solo sedute USA complete", "Orari convertiti da ET all'ora del server"],
+        "conditions": [
+          "Solo sedute USA complete",
+          "Orari convertiti da ET all'ora del server"
+        ],
         "events": [
-          {"name": "Terzo venerdì", "rule": "Il terzo venerdì di ogni mese se giorno di borsa USA a seduta completa"},
-          {"name": "Venerdì di controllo", "rule": "Tutti gli altri venerdì a seduta completa dello stesso mese"}
+          {
+            "name": "Terzo venerdì",
+            "rule": "Il terzo venerdì di ogni mese se giorno di borsa USA a seduta completa"
+          },
+          {
+            "name": "Venerdì di controllo",
+            "rule": "Tutti gli altri venerdì a seduta completa dello stesso mese"
+          }
         ],
         "horizon": "15:00-16:00 ET del giorno evento; 09:30-10:00 ET per la finestra di apertura",
-        "control_groups": ["Altri venerdì", "Griglia placebo"],
-        "datasets": ["Storico M1 US500 e USTEC"],
+        "control_groups": [
+          "Altri venerdì",
+          "Griglia placebo"
+        ],
+        "datasets": [
+          "Storico M1 US500 e USTEC"
+        ],
         "expected_behavior": "Nessuna attrazione verso la griglia; eventuale dist_norm più alta e rv_last_hour più alta il terzo venerdì se prevale l'anti-pinning.",
-        "metrics": ["Differenza mediane dist_norm", "Statistica KS", "Rapporto rv_last_hour evento/controllo con intervallo bootstrap"]
+        "metrics": [
+          "Differenza mediane dist_norm",
+          "Statistica KS",
+          "Rapporto rv_last_hour evento/controllo con intervallo bootstrap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Terzi venerdì del mese + calendario NYSE",
+              "kind": "calendar",
+              "source": "Regola di calendario + NYSE",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500 e USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi M1 dei CFD su azioni USA, US500 e USTEC", "sources": "Server MT5 del broker; fornitori gratuiti di storico CFD (da verificare)", "cost": "free", "granularity": "M1", "history_depth": "Spesso pochi anni sul server del broker; più profondità solo da fonti esterne", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "La chiusura del CFD può non coincidere con il prezzo d'asta ufficiale; l'orario del server va convertito in ET con l'ora legale."},
-      {"data": "Prezzi di chiusura ufficiali giornalieri delle azioni", "sources": "Fonti pubbliche di dati di fine giornata", "cost": "free", "granularity": "D1", "history_depth": "Decenni", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Servono solo come controllo della chiusura del CFD."},
-      {"data": "Open interest e volumi per strike delle opzioni (azioni, SPX, NDX)", "sources": "Fornitori di dati opzioni (es. OptionMetrics, Cboe DataShop)", "cost": "paid", "granularity": "Giornaliera per serie", "history_depth": "Pluridecennale presso i fornitori", "spacequant_usable": "no", "mt5_live": "no", "limitations": "Senza questi dati la griglia di strike è solo approssimata e non si conosce dove si concentra l'open interest."},
-      {"data": "Posizione netta dei market maker (segno della gamma)", "sources": "Dati di borsa per tipo di cliente (es. Cboe Open-Close), stime di fornitori commerciali", "cost": "paid", "granularity": "Giornaliera o intraday", "history_depth": "Variabile", "spacequant_usable": "no", "mt5_live": "no", "limitations": "È la variabile che decide il segno atteso dell'effetto; le stime pubbliche si basano su ipotesi."},
-      {"data": "Calendario dei terzi venerdì e delle festività USA", "sources": "Calendario di borsa pubblicato dalle borse", "cost": "free", "granularity": "Giornaliera", "history_depth": "Completa", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Le sedute ridotte vanno escluse o trattate a parte."}
+      {
+        "data": "Prezzi M1 dei CFD su azioni USA, US500 e USTEC",
+        "sources": "Server MT5 del broker; fornitori gratuiti di storico CFD (da verificare)",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "Spesso pochi anni sul server del broker; più profondità solo da fonti esterne",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "La chiusura del CFD può non coincidere con il prezzo d'asta ufficiale; l'orario del server va convertito in ET con l'ora legale."
+      },
+      {
+        "data": "Prezzi di chiusura ufficiali giornalieri delle azioni",
+        "sources": "Fonti pubbliche di dati di fine giornata",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Decenni",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Servono solo come controllo della chiusura del CFD."
+      },
+      {
+        "data": "Open interest e volumi per strike delle opzioni (azioni, SPX, NDX)",
+        "sources": "Fornitori di dati opzioni (es. OptionMetrics, Cboe DataShop)",
+        "cost": "paid",
+        "granularity": "Giornaliera per serie",
+        "history_depth": "Pluridecennale presso i fornitori",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Senza questi dati la griglia di strike è solo approssimata e non si conosce dove si concentra l'open interest."
+      },
+      {
+        "data": "Posizione netta dei market maker (segno della gamma)",
+        "sources": "Dati di borsa per tipo di cliente (es. Cboe Open-Close), stime di fornitori commerciali",
+        "cost": "paid",
+        "granularity": "Giornaliera o intraday",
+        "history_depth": "Variabile",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "È la variabile che decide il segno atteso dell'effetto; le stime pubbliche si basano su ipotesi."
+      },
+      {
+        "data": "Calendario dei terzi venerdì e delle festività USA",
+        "sources": "Calendario di borsa pubblicato dalle borse",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Completa",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le sedute ridotte vanno escluse o trattate a parte."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["Nessun pinning nell'indice S&P 500 e nello SPY dovuto alle loro scadenze (S3)", "Anti-pinning dei futures prima della scadenza SPX nella versione pubblicata (S4)", "Teoria della copertura corretta con effetti molto più deboli nel caso AAPL (S6)", "Pinning non significativo nelle scadenze settimanali (S5)"],
-    "data_limits": ["Open interest e posizionamento dei market maker sono dati a pagamento: senza di essi non si può condizionare il test sul segno della gamma", "Lo storico M1 dei broker è spesso limitato a pochi anni", "I CFD su azioni possono avere chiusure diverse da quelle ufficiali"],
-    "assumptions": ["Griglia di strike approssimata con multipli tondi", "I delta hedger delle opzioni su singole azioni sono netti lunghi come nel periodo studiato da S3 e S5", "La chiusura del CFD riflette il prezzo del sottostante alle 16:00 ET"],
-    "competing_mechanisms": ["Clustering generico su numeri tondi", "Manipolazione del prezzo di chiusura (S5)", "Ribilanciamenti e altri flussi di chiusura del venerdì", "Scadenze giornaliere e settimanali che distribuiscono l'open interest su altre date"],
+    "contrary_evidence": [
+      "Nessun pinning nell'indice S&P 500 e nello SPY dovuto alle loro scadenze (S3)",
+      "Anti-pinning dei futures prima della scadenza SPX nella versione pubblicata (S4)",
+      "Teoria della copertura corretta con effetti molto più deboli nel caso AAPL (S6)",
+      "Pinning non significativo nelle scadenze settimanali (S5)"
+    ],
+    "data_limits": [
+      "Open interest e posizionamento dei market maker sono dati a pagamento: senza di essi non si può condizionare il test sul segno della gamma",
+      "Lo storico M1 dei broker è spesso limitato a pochi anni",
+      "I CFD su azioni possono avere chiusure diverse da quelle ufficiali"
+    ],
+    "assumptions": [
+      "Griglia di strike approssimata con multipli tondi",
+      "I delta hedger delle opzioni su singole azioni sono netti lunghi come nel periodo studiato da S3 e S5",
+      "La chiusura del CFD riflette il prezzo del sottostante alle 16:00 ET"
+    ],
+    "competing_mechanisms": [
+      "Clustering generico su numeri tondi",
+      "Manipolazione del prezzo di chiusura (S5)",
+      "Ribilanciamenti e altri flussi di chiusura del venerdì",
+      "Scadenze giornaliere e settimanali che distribuiscono l'open interest su altre date"
+    ],
     "decay_risk": "Le evidenze lette si fermano al 2012 per le azioni e al 2009 per i futures; con la crescita delle scadenze settimanali e giornaliere l'open interest della scadenza mensile pesa relativamente meno e l'effetto potrebbe essersi ridotto o spostato su altre date. Non documentato nelle fonti lette per il periodo successivo al 2022.",
-    "backtest_useless_if": ["La chiusura del CFD non corrisponde a un prezzo vicino a quello ufficiale delle 16:00 ET", "Lo storico M1 copre troppi pochi terzi venerdì per una stima stabile", "Non si dispone di una griglia di strike verosimile per i titoli scelti"]
+    "backtest_useless_if": [
+      "La chiusura del CFD non corrisponde a un prezzo vicino a quello ufficiale delle 16:00 ET",
+      "Lo storico M1 copre troppi pochi terzi venerdì per una stima stabile",
+      "Non si dispone di una griglia di strike verosimile per i titoli scelti"
+    ]
   },
   "scores": {
-    "obligation": {"score": 2, "rationale": "Solo la data di scadenza è contrattuale (S1, S2); la ricopertura è una scelta di gestione del rischio e il pinning un effetto collaterale, non un obbligo."},
-    "recurrence": {"score": 8, "rationale": "Evento mensile con data nota in anticipo (S1)."},
-    "economic_relevance": {"score": 4, "rationale": "L'unica cifra letta è di almeno 115 milioni di dollari di nozionale dei futures S&P 500 per scadenza (S4): modesta rispetto agli scambi dell'indice; per le azioni l'effetto è di pochi centesimi."},
-    "timing_predictability": {"score": 8, "rationale": "Data e ora di scadenza note dal calendario (S1, S2); incerta solo la finestra intraday in cui agisce la ricopertura."},
-    "direction_predictability": {"score": 2, "rationale": "La direzione dipende dalla posizione rispetto allo strike e dal segno della posizione netta dei delta hedger, non osservabile senza dati a pagamento; per l'indice le evidenze sono contrarie (S3, S4)."},
-    "evidence_quality": {"score": 6, "rationale": "Più studi accademici concordi sul meccanismo (S3, S5, S7) ma dati non recenti, una sola versione pubblicata letta in abstract e risultati opposti fra azioni e indice."},
-    "data_availability": {"score": 4, "rationale": "Prezzi M1 e calendario disponibili su MT5; open interest e posizionamento dei market maker solo a pagamento."},
-    "automatability": {"score": 7, "rationale": "Eventi e misure sono definiti dal calendario e dai prezzi: facili da codificare in SpaceQuant, salvo la griglia di strike approssimata."}
+    "obligation": {
+      "score": 2,
+      "rationale": "Solo la data di scadenza è contrattuale (S1, S2); la ricopertura è una scelta di gestione del rischio e il pinning un effetto collaterale, non un obbligo."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Evento mensile con data nota in anticipo (S1)."
+    },
+    "economic_relevance": {
+      "score": 4,
+      "rationale": "L'unica cifra letta è di almeno 115 milioni di dollari di nozionale dei futures S&P 500 per scadenza (S4): modesta rispetto agli scambi dell'indice; per le azioni l'effetto è di pochi centesimi."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Data e ora di scadenza note dal calendario (S1, S2); incerta solo la finestra intraday in cui agisce la ricopertura."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "La direzione dipende dalla posizione rispetto allo strike e dal segno della posizione netta dei delta hedger, non osservabile senza dati a pagamento; per l'indice le evidenze sono contrarie (S3, S4)."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Più studi accademici concordi sul meccanismo (S3, S5, S7) ma dati non recenti, una sola versione pubblicata letta in abstract e risultati opposti fra azioni e indice."
+    },
+    "data_availability": {
+      "score": 4,
+      "rationale": "Prezzi M1 e calendario disponibili su MT5; open interest e posizionamento dei market maker solo a pagamento."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi e misure sono definiti dal calendario e dai prezzi: facili da codificare in SpaceQuant, salvo la griglia di strike approssimata."
+    }
   },
   "scientific_status": "hypothesis"
 }

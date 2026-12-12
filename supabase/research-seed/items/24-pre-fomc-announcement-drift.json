@@ -1,0 +1,842 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Anomalia di calendario legata agli annunci programmati della politica monetaria USA (FOMC), non a ribilanciamenti, scadenze o flussi di fine periodo già trattati in archivio; i collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Pre-FOMC announcement drift: il rialzo dell'azionario USA nelle 24 ore prima della Fed e cosa ne resta oggi",
+  "subtitle": "Documentato dalla Fed di New York su dati 1994-2011, più piccolo e anticipato dopo il 2011 e, secondo uno studio, scomparso dopo il 2015: un'anomalia da ritestare fuori campione su US500, USTEC, US30 e sugli indici europei",
+  "summary": "Tra il 1994 e il 2011 l'S&P 500 è salito in media di 49 punti base nelle 24 ore prima degli annunci programmati del FOMC, un'anomalia che nessun obbligo spiega e su cui non c'è consenso. Gli studi successivi la trovano solo nelle riunioni con conferenza stampa, più piccola e spostata prima dell'annuncio, oppure scomparsa dopo il 2015: la ricerca propone test fuori campione 2016-2026 sui CFD di indici.",
+  "executive_summary": "Il Federal Open Market Committee (FOMC), il comitato della Federal Reserve che decide i tassi, tiene otto riunioni programmate l'anno secondo un calendario pubblico (il calendario 2027 è già online, aggiornato al 9 dicembre 2026) e pubblica il comunicato alle 14:00 ora di New York; nella settimana prima della riunione i suoi membri non parlano di politica monetaria (blackout period). Lucca e Moench (Fed di New York, Staff Report 512) documentano che dal 1994 al marzo 2011 l'S&P 500 è salito in media di 49 punti base nelle 24 ore tra le 14:00 del giorno prima e le 14:00 del giorno dell'annuncio, senza inversione nei giorni successivi, con rendimenti simili su DAX, FTSE 100, CAC 40 e altri indici europei ma non sul Nikkei 225, e nessun effetto su Treasury e futures sui tassi. Il rendimento dall'annuncio alla chiusura era in media nullo.\n\nNon esiste un operatore obbligato a comprare: le spiegazioni proposte (premio per l'incertezza che si risolve prima dell'annuncio, liquidità che si ritira, buone notizie inattese) sono in competizione e la rassegna della Fed del 2026 (Knox e Vissing-Jorgensen) conclude che non c'è consenso. Le evidenze successive divergono: nel 2011-2018 il drift compare solo nelle riunioni con conferenza stampa e inizia già dall'apertura del giorno prima (Lucca e Moench, 2018); Zhu (BIS, 2023) lo trova ridotto a 22 punti base e spostato al secondo giorno prima; Kurov, Wolfe e Gilbert lo trovano sostanzialmente scomparso dopo il 2015 (dati fino al 2019); Knox e Vissing-Jorgensen misurano ancora circa 20 punti base per riunione nella notte prima dell'annuncio dal 2011 al 2023.\n\nLa ricerca propone tre test fuori campione (2016-2026) con dati MT5: il drift nella finestra di 24 ore su US500, USTEC e US30; la sua scomposizione oraria, per verificare se oggi si concentri nella notte prima dell'annuncio; e l'effetto sugli indici europei (GER40, EU50, UK100), che chiudono prima del comunicato, con JPN225 come controllo. La finestra finisce prima del comunicato: le regole delle prop firm sulle notizie ad alto impatto variano e vanno verificate. Nessuna fonte letta documenta effetti pre-FOMC su dollaro od oro, quindi non si propongono ipotesi su quei mercati.",
+  "canonical_en": "US and other major equity indices have historically earned large average excess returns in the 24 hours before scheduled FOMC policy announcements (now released at 2:00 pm New York time), without any participant being obliged to trade; later studies find the pre-FOMC drift smaller, shifted earlier, or gone after 2011-2015.",
+  "keywords": [
+    "pre-FOMC drift",
+    "FOMC",
+    "Federal Reserve",
+    "annunci di politica monetaria",
+    "blackout period",
+    "US500",
+    "GER40",
+    "anomalia di calendario"
+  ],
+  "classification": {
+    "primary_mechanism": "monetary_policy",
+    "mechanisms": [
+      "monetary_policy",
+      "market_microstructure"
+    ],
+    "participants": [
+      "central_banks",
+      "asset_managers",
+      "hedge_funds",
+      "other_institutional"
+    ],
+    "markets": [
+      "equity_indices"
+    ],
+    "constraints": [
+      "economic",
+      "discretionary"
+    ],
+    "frequency": "event_driven"
+  },
+  "mechanism": {
+    "operator": "Non c'è un operatore obbligato. L'evento è l'annuncio della decisione del FOMC, il comitato di politica monetaria della Federal Reserve, secondo un calendario pubblico; il rialzo che lo precede è un comportamento aggregato dei prezzi azionari che le fonti non attribuiscono a una categoria precisa di investitori. Zhu (BIS) lo collega in parte a operatori che riducono gli scambi prima dell'annuncio.",
+    "obligation_or_incentive": "Nessun obbligo di negoziare. Sono documentati solo gli elementi istituzionali: otto riunioni programmate l'anno, comunicato a orario fisso (oggi 14:00 ora di New York) e blackout period, la settimana prima della riunione in cui i membri del FOMC non discutono di politica monetaria in pubblico. Le spiegazioni proposte (premio al rischio per un'incertezza che si risolve prima dell'annuncio, riallocazione dell'attenzione degli investitori, liquidità che si ritira, buone notizie inattese nel campione storico) sono incentivi ipotizzati, non obblighi.",
+    "why_it_exists": "Non c'è una spiegazione condivisa. Lucca e Moench discutono rischio non diversificabile, partecipazione al mercato che varia nel tempo e buone notizie inattese, e definiscono il fenomeno un rompicapo. Hu, Pan, Wang e Zhu lo leggono come premio per un'incertezza elevata che si dissolve prima dell'annuncio; Zhu attribuisce circa un terzo del drift agli shock di liquidità e alla dinamica dei volumi; Kurov, Wolfe e Gilbert collegano la scomparsa dopo il 2015 a una minore incertezza; Knox e Vissing-Jorgensen indicano che il drift del 1994-2011 potrebbe dipendere più da buone notizie inattese che da un premio al rischio.",
+    "activation_conditions": "Solo riunioni programmate con comunicato a orario noto (dal 1994); le riunioni straordinarie non rientrano. Nel campione originale il drift è più alto quando la curva dei rendimenti è piatta, la volatilità implicita (VIX) è alta e i drift pre-FOMC precedenti sono stati alti. Nel 2011-2018 compare solo nelle riunioni con conferenza stampa; dal 2019 la conferenza stampa segue ogni riunione.",
+    "timing": "Finestra originale: dalle 14:00 del giorno prima alle 14:00 del giorno dell'annuncio, ora di New York, quando l'annuncio usciva verso le 14:15. Dal 2013 il comunicato esce alle 14:00 e la conferenza stampa inizia alle 14:30; il comunicato del 9 dicembre 2026 riporta l'uscita alle 14:00 EST. Le 14:00 di New York sono le 19:00 UTC con l'ora solare USA (EST) e le 18:00 UTC con l'ora legale (EDT); in Italia di norma le 20:00, ma le 19:00 nelle settimane in cui USA ed Europa non hanno ancora allineato l'ora legale (riunioni del 17-18 marzo e del 27-28 ottobre 2026, del 16-17 marzo 2027). Dopo il 2011 il rialzo si sarebbe spostato prima: dall'apertura del giorno precedente, al secondo giorno prima, o nella notte prima dell'annuncio, a seconda della fonte. L'ora del server MT5 dipende dal broker: ogni evento va convertito data per data.",
+    "exposure_to_adjust": "Non documentata: nessuna posizione deve essere modificata per regola. Se vale la spiegazione della liquidità, alcuni operatori riducono gli scambi prima dell'annuncio; se vale quella del premio al rischio, chi tiene azioni nelle ore precedenti viene compensato per l'incertezza.",
+    "market_pressure": "Rialzo medio degli indici azionari USA e di diversi indici europei prima dell'annuncio, con volatilità realizzata e volumi più bassi del normale nelle ore precedenti e un salto di entrambi all'annuncio; nel campione originale nessun effetto analogo su Treasury e futures sui tassi. Effetti pre-FOMC su dollaro e oro: non documentati nelle fonti lette.",
+    "capital_involved": "Non documentato in termini di flussi. Zhu stima che nel 1996-2020 il turnover dell'ETF SPY nelle 24 ore prima degli annunci sia in media circa il 24% più basso della media del mese precedente (circa 3,4 miliardi di dollari di scambi in meno).",
+    "opposing_flows": "Operatori che anticipano l'anomalia comprando prima (Lucca e Moench ipotizzano nel 2018 che questo abbia spostato il rialzo più indietro e possa farlo sparire); coperture e riduzioni di rischio prima di annunci attesi come sfavorevoli; notizie macro e utili societari nella stessa finestra.",
+    "statements": [
+      {
+        "text": "Dal 1994 a marzo 2011 l'S&P 500 è salito in media di 49 punti base nelle 24 ore prima degli annunci programmati del FOMC; questi rendimenti non si invertono nei giorni successivi e spiegano circa l'80% dei rendimenti azionari in eccesso annui realizzati nel periodo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nello stesso campione il rendimento dall'annuncio alla chiusura è in media nullo, volatilità e volumi sono più bassi nelle ore prima dell'annuncio, Treasury e futures sui tassi non mostrano effetti pre-FOMC e il drift non differisce tra cicli di rialzo e di taglio dei tassi.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "DAX, FTSE 100, CAC 40, IBEX e SMI mostrano rendimenti medi elevati da chiusura a chiusura nel giorno dell'annuncio (che per il fuso orario non includono l'annuncio stesso), ad esempio 0,43 punti percentuali per il DAX nel 1994-2011; il Nikkei 225 è l'unico grande indice senza un effetto significativo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "I membri del FOMC non discutono di politica monetaria in pubblico nella settimana prima delle riunioni (blackout period), che comprende la finestra pre-FOMC.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il FOMC tiene otto riunioni programmate all'anno; il calendario 2027 è pubblicato e ogni data resta provvisoria fino alla conferma nella riunione precedente.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Il comunicato del FOMC del 9 dicembre 2026 è stato diffuso alle 14:00 ora della costa est (EST).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Nel periodo aprile 2011-giugno 2018 il drift compare solo nelle riunioni con conferenza stampa, circa 40 punti base dall'apertura del giorno prima a circa l'ora di pranzo del giorno dell'annuncio, e inizia prima rispetto al campione originale.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Kurov, Wolfe e Gilbert, con dati fino a dicembre 2019, trovano che il drift è sostanzialmente scomparso dopo il 2015, sia nelle riunioni con conferenza stampa sia in quelle senza.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Zhu (BIS) trova nel 1996-2020 un drift medio di circa 36 punti base; dopo il 2011 si sposta al secondo giorno prima dell'annuncio e scende a 22 punti base; circa un terzo è spiegato da shock di liquidità.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Knox e Vissing-Jorgensen (Fed, 2026) riportano un rialzo medio di circa 20 punti base per riunione nella notte prima dell'annuncio da marzo 2011 (dati fino a dicembre 2023), circa 180 punti base per riunione nelle 15 riunioni 2008-2009, e concludono che non c'è consenso sulla spiegazione.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Secondo la stessa rassegna, il premio al rischio azionario implicito nelle opzioni sull'S&P 500 è solo di circa 1-2 punti base più alto nei giorni con annuncio FOMC (agosto 2016-dicembre 2023), molto meno del drift realizzato.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Hu, Pan, Wang e Zhu trovano rendimenti pre-annuncio elevati anche prima dei dati su occupazione (Nonfarm Payroll), PIL e ISM, mentre Lucca e Moench non li trovano per gli altri annunci macro.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Se il drift è un compenso per un'incertezza che si risolve prima dell'annuncio, dovrebbe essere più forte quando la volatilità implicita è alta e più debole quando la politica monetaria è prevedibile.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sui CFD di indici il drift, se ancora presente, dovrebbe vedersi nella notte e nella mattina USA del giorno dell'annuncio più che nel pomeriggio del giorno prima, e potrebbe essere troppo piccolo rispetto a spread e swap: è da verificare.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Tutte le fonti concordano che nel campione 1994-2011 gli indici azionari USA salivano in media in modo anomalo prima degli annunci programmati del FOMC (S1, S3, S4, S5).",
+      "Volumi e volatilità più bassi prima dell'annuncio e più alti dopo sono documentati sia nel campione originale sia fino al 2020 (S1, S4).",
+      "Tutte le fonti successive al 2011 riportano un drift più debole, spostato prima dell'annuncio o assente (S2, S3, S4, S5)."
+    ],
+    "conflicting_behaviors": [
+      "Kurov, Wolfe e Gilbert: drift sostanzialmente scomparso dopo il 2015 (dati fino al 2019); Knox e Vissing-Jorgensen: circa 20 punti base per riunione nella notte prima dell'annuncio nel 2011-2023; Zhu: 22 punti base dopo il 2011, al secondo giorno prima. Le conclusioni dipendono dalla finestra oraria e dal campione.",
+      "Lucca e Moench non trovano drift prima degli altri annunci macro; Hu, Pan, Wang e Zhu lo trovano prima di Nonfarm Payroll, PIL e ISM.",
+      "Spiegazioni in competizione: premio per l'incertezza (Hu et al.), liquidità (Zhu), buone notizie inattese (Knox e Vissing-Jorgensen), minore incertezza come causa della scomparsa (Kurov et al.)."
+    ],
+    "notes": "Calendario e orario del comunicato sono documentati da fonti ufficiali aggiornate (calendario FOMC aggiornato al 9 dicembre 2026, comunicato del 9 dicembre 2026). L'anomalia di prezzo è documentata soprattutto su dati fino al 2011; le evidenze successive lette arrivano al 2018 (Lucca e Moench), 2019 (Kurov et al.), 2020 (Zhu) e 2023 (Knox e Vissing-Jorgensen): il periodo 2024-2026 non è coperto da nessuna fonte letta. Per Kurov, Wolfe e Gilbert è stato letto solo l'abstract della versione pubblicata (pagina RePEc/IDEAS): il testo completo dell'editore non è scaricabile e la bozza sul sito dell'autore non risulta più disponibile. Nessuna fonte letta documenta effetti pre-FOMC su dollaro od oro."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf",
+      "publisher": "Federal Reserve Bank of New York - David O. Lucca, Emanuel Moench",
+      "title": "The Pre-FOMC Announcement Drift",
+      "published": "September 2011; revised August 2013",
+      "version": "Staff Report No. 512 (pubblicato poi nel Journal of Finance, 2015)",
+      "section": "Abstract; Introduction; Section 3 e Table 6 (indici internazionali)",
+      "excerpt": "We document that since 1994, the S&P500 index has on average increased 49 basis points in the 24 hours before scheduled FOMC announcements.",
+      "relevance": "Studio originale: definisce la finestra 14:00-14:00 ora di New York, misura il drift su S&P 500, indici europei e Nikkei, documenta l'assenza di effetti su Treasury e futures sui tassi, il blackout period e il calo di volumi e volatilità prima dell'annuncio.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2018/11/the-pre-fomc-announcement-drift-more-recent-evidence.html",
+      "publisher": "Federal Reserve Bank of New York, Liberty Street Economics - David O. Lucca, Emanuel Moench",
+      "title": "The Pre-FOMC Announcement Drift: More Recent Evidence",
+      "published": "November 26, 2018",
+      "version": "",
+      "section": "",
+      "excerpt": "We find evidence of continued large excess returns during FOMC meetings, but only for those featuring a press conference by the Chair of the FOMC.",
+      "relevance": "Aggiornamento degli stessi autori su aprile 2011-giugno 2018: drift solo con conferenza stampa, circa 40 punti base, iniziato già dall'apertura del giorno prima; orari del comunicato (14:00) e della conferenza (14:30) dal 2013.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://ideas.repec.org/a/eee/finlet/v40y2021ics1544612320315956.html",
+      "publisher": "Alexander Kurov, Marketa Halova Wolfe, Thomas Gilbert - Finance Research Letters (abstract su RePEc/IDEAS)",
+      "title": "The disappearing pre-FOMC announcement drift",
+      "published": "2021",
+      "version": "Finance Research Letters, vol. 40; letto solo l'abstract",
+      "section": "Abstract",
+      "excerpt": "the pre-FOMC drift essentially disappeared after 2015 in both announcements accompanied by press conferences and announcements not accompanied by press conferences",
+      "relevance": "Principale evidenza contraria: estende il campione a dicembre 2019 e trova il drift sostanzialmente scomparso dopo il 2015, attribuendolo a una minore incertezza.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.bis.org/publications/working-paper-1079-volume-dynamics-around-fomc-announcements.pdf",
+      "publisher": "Bank for International Settlements - Xingyu Sonya Zhu",
+      "title": "Volume dynamics around FOMC announcements",
+      "published": "March 2023 (revised May 2023)",
+      "version": "BIS Working Papers No 1079",
+      "section": "Introduction; Section 2",
+      "excerpt": "After 2011, the pre-FOMC price drift shifted to the second day before scheduled FOMC announcements and its size also reduced to 22 basis points.",
+      "relevance": "Evidenza su dati 1996-2020: drift ridotto e anticipato dopo il 2011, calo dei volumi dell'ETF SPY prima dell'annuncio, un terzo del drift spiegato da shock di liquidità; cronologia degli orari del comunicato e delle conferenze stampa.",
+      "role": "context"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf",
+      "publisher": "Board of Governors of the Federal Reserve System - Benjamin Knox, Annette Vissing-Jorgensen",
+      "title": "The Effect of the Federal Reserve on the Stock Market: Magnitudes, Channels and Shocks",
+      "published": "Finance and Economics Discussion Series 2026-023 (testo datato August 25, 2025)",
+      "version": "FEDS 2026-023",
+      "section": "Sections 5.2-5.5",
+      "excerpt": "or to the 20 bps per meeting overnight drift since March 2011",
+      "relevance": "Rassegna più recente letta: aggiorna il drift a dicembre 2023 (circa 20 punti base nella notte prima dell'annuncio), riporta che non c'è consenso sulla spiegazione, che il premio implicito nelle opzioni è piccolo e che i rendimenti fuori dagli USA sono alti attorno alle riunioni della Fed ma non attorno a quelle delle banche centrali locali.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Meeting calendars and information",
+      "published": "Last Update: December 09, 2026",
+      "version": "",
+      "section": "2026 FOMC Meetings; 2027 FOMC Meetings",
+      "excerpt": "The FOMC holds eight regularly scheduled meetings during the year and other meetings as needed.",
+      "relevance": "Fonte ufficiale delle date delle riunioni 2021-2027 (con le riunioni associate alle proiezioni economiche) usate per datare gli eventi.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Federal Reserve issues FOMC statement",
+      "published": "December 09, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Federal Reserve issues FOMC statement For release at 2:00 p.m. EST",
+      "relevance": "Conferma l'orario attuale del comunicato (14:00 ora della costa est) che fissa la fine della finestra pre-annuncio.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.nber.org/system/files/working_papers/w25817/revisions/w25817.rev1.pdf",
+      "publisher": "Grace Xing Hu, Jun Pan, Jiang Wang, Haoxiang Zhu - National Bureau of Economic Research",
+      "title": "Premium for Heightened Uncertainty: Solving the FOMC Puzzle",
+      "published": "May 2019, Revised July 2019",
+      "version": "NBER Working Paper No. 25817",
+      "section": "Abstract",
+      "excerpt": "we find large pre-announcement returns prior to the releases of Nonfarm Payroll, GDP and ISM index.",
+      "relevance": "Spiegazione basata sull'incertezza e evidenza di rendimenti pre-annuncio anche prima di altri dati macro: confondente da controllare e lettura alternativa del meccanismo.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Drift pre-FOMC su US500, USTEC e US30 fuori campione (2016-2026)",
+      "description": "Nelle riunioni programmate del FOMC dal 2016 a oggi, il rendimento dei CFD su US500, USTEC e US30 dalle 14:00 ora di New York del giorno di borsa precedente alle 13:45 del giorno dell'annuncio è in media superiore al rendimento della stessa finestra di 24 ore negli altri giorni.",
+      "rationale": "È il test diretto dell'anomalia di Lucca e Moench (S1) nel periodo in cui le fonti sono in disaccordo: Kurov et al. la trovano scomparsa dopo il 2015 (S3), Knox e Vissing-Jorgensen misurano ancora circa 20 punti base nella notte prima (S5). Gli anni 2020-2026 non sono coperti da Kurov et al. e 2024-2026 da nessuna fonte letta. La finestra termina 15 minuti prima del comunicato delle 14:00, come quella originale terminava prima dell'annuncio delle 14:15: il rendimento non contiene la decisione.",
+      "activation_conditions": "Solo riunioni programmate presenti nel calendario ufficiale; escluse riunioni straordinarie e annunci non programmati; la finestra non deve includere il comunicato.",
+      "independent_variables": [
+        "Dummy pre-FOMC (1 se la finestra termina il giorno di un annuncio programmato)",
+        "Riunione associata alle proiezioni economiche (SEP) sì/no",
+        "Volatilità realizzata a 20 giorni dell'indice (o VIX se disponibile)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio (bid+ask)/2 del CFD dalle 14:00 ET del giorno T-1 alle 13:45 ET del giorno T, con T giorno dell'annuncio.",
+      "market": "US500, USTEC, US30 (CFD su MT5)",
+      "time_window": "14:00 ET di T-1 - 13:45 ET di T (19:00-18:45 UTC con ora solare USA, 18:00-17:45 UTC con ora legale USA)",
+      "expected_effect": "Rendimento medio positivo e superiore agli altri giorni. Riferimenti: 49 punti base nel 1994-2011 (S1), 22 punti base dopo il 2011 (S4), circa 20 punti base nella notte prima nel 2011-2023 (S5), circa zero dopo il 2015 secondo S3.",
+      "null_hypothesis": "Il rendimento medio della finestra pre-FOMC è uguale a quello della stessa finestra di 24 ore negli altri giorni di borsa.",
+      "control_group": "Tutte le altre finestre 14:00-13:45 ET nei giorni di borsa USA non adiacenti ad annunci FOMC; in aggiunta, finestre placebo che terminano una settimana prima di ogni annuncio (stesso giorno della settimana).",
+      "confounders": [
+        "Dati macro USA nella finestra (ad esempio inflazione o occupazione alle 8:30 ET)",
+        "Stagione degli utili delle grandi società tecnologiche (pesa su USTEC)",
+        "Tendenza rialzista generale del mercato nel campione",
+        "Scadenze di opzioni e ribilanciamenti trimestrali vicini alle riunioni di marzo, giugno, settembre e dicembre",
+        "Shock di volatilità (2020, 2022)"
+      ],
+      "invalidation": [
+        "Differenza media nulla o negativa nel campione 2016-2026",
+        "Effetto dovuto a poche riunioni estreme che scompare escludendole",
+        "Effetto di pari intensità nelle finestre placebo",
+        "Effetto medio inferiore al costo di un'operazione andata e ritorno più lo swap di una notte"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "timeframe": "M15 (M1 se disponibile) per misurare i prezzi agli orari evento",
+        "datasets": [
+          "Storico M1/M15 bid/ask dei CFD sugli indici del broker MT5",
+          "Calendario ufficiale delle riunioni FOMC (federalreserve.gov), anni 2016-2027",
+          "Volatilità implicita giornaliera da fonte pubblica gratuita (facoltativa)"
+        ],
+        "conditions": [
+          "Convertire ogni orario da America/New_York all'ora del server MT5 data per data",
+          "Escludere i giorni con borsa USA chiusa o a orario ridotto",
+          "Verificare che il CFD quoti alle 14:00 ET di T-1 e alle 13:45 ET di T",
+          "Verificare che le regole della propria prop firm consentano di tenere la posizione nella finestra e di chiuderla prima del comunicato: le regole sulle notizie ad alto impatto variano da firma a firma"
+        ],
+        "horizon": "Gennaio 2016 - dicembre 2026, con sotto-campione 2020-2026 non coperto da Kurov et al.",
+        "metrics": [
+          "Rendimento medio e mediano in punti base con errore standard robusto",
+          "Differenza rispetto agli altri giorni (test t e test non parametrico)",
+          "Quota di riunioni con rendimento positivo",
+          "Rendimento medio al netto dello spread effettivo e dello swap di una notte"
+        ],
+        "sample_size": "8 riunioni programmate l'anno: circa 88 eventi tra il 2016 e il 2026 se lo storico del broker copre tutto il periodo; con poche decine di eventi la potenza statistica è bassa e gli intervalli di confidenza saranno ampi.",
+        "baseline_comparison": "Distribuzione dei rendimenti della stessa finestra di 24 ore in tutti gli altri giorni del campione e nelle finestre placebo.",
+        "robustness": [
+          "Fine finestra alle 13:30 e alle 13:55 ET",
+          "Partenza alla chiusura delle 16:00 ET di T-1",
+          "Riunioni con e senza proiezioni economiche separate",
+          "Sotto-periodi 2016-2019 e 2020-2026",
+          "Esclusione del 2020"
+        ],
+        "bias_controls": [
+          "Finestre, strumenti e campione fissati prima di guardare i risultati",
+          "Calendario preso dalle pagine ufficiali senza escludere riunioni a posteriori",
+          "Correzione per test multipli (tre indici, più finestre)",
+          "Nessun filtro basato su informazioni successive all'inizio della finestra"
+        ],
+        "costs_impact": "Con un effetto di 20-22 punti base (stime post-2011 di S4 e S5), per un indice a 6.000 punti si tratterebbe di circa 12-13 punti indice (esempio aritmetico): va confrontato con lo spread effettivo del proprio CFD alle 14:00 ET e alle 13:45 ET misurato nei dati MT5, con la commissione del conto e con lo swap di una notte, perché la posizione resta aperta da T-1 a T. Se vale la stima di S3 (effetto nullo dopo il 2015) nessun costo è coperto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "variables": [
+          {
+            "name": "r_pre_fomc",
+            "role": "dependent",
+            "definition": "log(mid alle 13:45 ET di T / mid alle 14:00 ET di T-1), T = giorno dell'annuncio programmato"
+          },
+          {
+            "name": "is_fomc_window",
+            "role": "independent",
+            "definition": "1 se la finestra termina il giorno di un annuncio FOMC programmato, altrimenti 0"
+          },
+          {
+            "name": "has_sep",
+            "role": "filter",
+            "definition": "1 se la riunione è associata al Summary of Economic Projections (asterisco nel calendario ufficiale)"
+          },
+          {
+            "name": "vol_20d",
+            "role": "control",
+            "definition": "Deviazione standard dei rendimenti giornalieri dell'indice nei 20 giorni precedenti T-1"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Solo riunioni programmate",
+          "Finestra che termina prima delle 14:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Annuncio FOMC programmato",
+            "rule": "Secondo giorno di ogni riunione del calendario ufficiale federalreserve.gov (2026: 28/1, 18/3, 29/4, 17/6, 29/7, 16/9, 28/10, 9/12; 2027: 27/1, 17/3, 28/4, 9/6, 28/7, 15/9, 27/10, 17/11, provvisorie fino alla conferma); comunicato alle 14:00 America/New_York, convertito nell'ora del server MT5 data per data."
+          },
+          {
+            "name": "Inizio finestra",
+            "rule": "14:00 America/New_York del giorno di borsa USA precedente all'annuncio."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Tutte le altre finestre 14:00-13:45 ET",
+          "Finestre placebo una settimana prima di ogni annuncio"
+        ],
+        "datasets": [
+          "Storico CFD indici del broker MT5",
+          "Calendario FOMC ufficiale"
+        ],
+        "expected_behavior": "Rendimento medio positivo nella finestra pre-FOMC se l'anomalia persiste; nessuna differenza dagli altri giorni se ha ragione Kurov et al.",
+        "metrics": [
+          "Rendimento medio in punti base",
+          "Differenza dagli altri giorni e t-stat robusta",
+          "Hit rate",
+          "Rendimento netto di spread e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date e ora dei comunicati FOMC",
+              "kind": "calendar",
+              "source": "federalreserve.gov o calendario economico di MT5",
+              "timing": "annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di US500, USTEC, US30",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Le regole delle prop sul trading attorno alle notizie variano: controllale."
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Dove si concentra oggi il rialzo: scomposizione oraria delle 48 ore prima del comunicato",
+      "description": "Nelle riunioni 2016-2026 il rendimento medio dei CFD su US500, USTEC e US30 prima del comunicato si concentra nel segmento notturno (dalle 16:00 ET di T-1 alle 9:30 ET di T) più che nella sessione di T-2, nel pomeriggio di T-1 o nella mattina di T, in confronto agli stessi segmenti dei giorni ordinari.",
+      "rationale": "Le fonti post-2011 indicano che il rialzo si è spostato prima dell'annuncio: dall'apertura del giorno precedente (S2), al secondo giorno prima (S4), alla notte prima (S5). I CFD sugli indici quotano spesso anche fuori dall'orario della borsa a pronti perché derivati dai futures, quindi il segmento notturno è misurabile su MT5; serve però separare l'effetto FOMC dal rendimento notturno medio di tutti i giorni.",
+      "activation_conditions": "Riunioni programmate; CFD con quotazioni continue nella notte americana (da verificare sul proprio broker).",
+      "independent_variables": [
+        "Segmento: sessione di T-2 (9:30-16:00 ET), pomeriggio di T-1 (14:00-16:00 ET), notte (16:00 ET di T-1 - 9:30 ET di T), mattina di T (9:30-13:45 ET)",
+        "Dummy pre-FOMC"
+      ],
+      "dependent_variable": "Rendimento logaritmico del prezzo medio del CFD in ciascun segmento.",
+      "market": "US500, USTEC, US30",
+      "time_window": "Dalle 9:30 ET di T-2 alle 13:45 ET di T, in quattro segmenti",
+      "expected_effect": "Rendimento medio più alto nel segmento notturno rispetto allo stesso segmento dei giorni ordinari (circa 20 punti base per riunione nel 2011-2023 secondo S5); differenze minori o nulle negli altri segmenti se il drift si è davvero spostato.",
+      "null_hypothesis": "Per ciascun segmento il rendimento medio prima delle riunioni è uguale a quello dello stesso segmento negli altri giorni.",
+      "control_group": "Stessi segmenti orari nei giorni di borsa non adiacenti a riunioni FOMC; rendimento notturno medio di tutti i giorni come riferimento.",
+      "confounders": [
+        "Rendimento notturno strutturalmente diverso da quello diurno in tutti i giorni",
+        "Dati macro USA alle 8:30 ET del giorno T",
+        "Andamento dei mercati asiatici ed europei nella notte",
+        "Spread più ampi del CFD nelle ore notturne e attorno alla chiusura delle 17:00 ET"
+      ],
+      "invalidation": [
+        "Nessun segmento diverso dai giorni ordinari",
+        "Effetto notturno identico negli altri giorni (effetto overnight generale, non FOMC)",
+        "Effetto netto negativo dopo spread notturno e swap"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "timeframe": "M15 per i prezzi di segmento; M1 per lo spread",
+        "datasets": [
+          "Storico M1/M15 bid/ask dei CFD del broker MT5",
+          "Calendario ufficiale FOMC"
+        ],
+        "conditions": [
+          "Segmenti definiti in ora America/New_York e convertiti data per data",
+          "Escludere le sessioni a orario ridotto",
+          "Usare il prezzo medio per evitare che lo spread notturno crei rendimenti fittizi"
+        ],
+        "horizon": "Gennaio 2016 - dicembre 2026",
+        "metrics": [
+          "Rendimento medio per segmento e differenza dai giorni ordinari",
+          "Quota del rendimento pre-FOMC totale spiegata da ciascun segmento",
+          "Rendimento netto per segmento con spread misurato all'ingresso e all'uscita"
+        ],
+        "sample_size": "Circa 88 riunioni per segmento tra il 2016 e il 2026 se lo storico è completo; il segmento notturno dei giorni di controllo offre migliaia di osservazioni.",
+        "baseline_comparison": "Stessi segmenti in tutti gli altri giorni di borsa, con particolare attenzione al rendimento notturno medio.",
+        "robustness": [
+          "Notte divisa in sessione asiatica e mattina europea",
+          "Esclusione dei giorni con dati macro alle 8:30 ET",
+          "Sotto-periodi 2016-2019 e 2020-2026",
+          "Confronto tra US500 e USTEC"
+        ],
+        "bias_controls": [
+          "Segmenti fissati prima del test",
+          "Correzione per test multipli sui quattro segmenti e tre indici",
+          "Nessuna scelta del segmento migliore a posteriori senza verifica fuori campione (stima 2016-2021, verifica 2022-2026)"
+        ],
+        "costs_impact": "Il segmento notturno attraversa il cambio di giorno del broker: si paga lo swap di una notte e lo spread è spesso più ampio attorno alla chiusura delle 17:00 ET e nella notte. Con un effetto atteso nell'ordine di 20 punti base (S5) il margine netto dipende da questi costi, da misurare nei dati tick del proprio conto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "variables": [
+          {
+            "name": "r_segment",
+            "role": "dependent",
+            "definition": "log(mid fine segmento / mid inizio segmento) per ciascuno dei quattro segmenti"
+          },
+          {
+            "name": "segment_id",
+            "role": "independent",
+            "definition": "T2_session, T1_afternoon, overnight, T_morning"
+          },
+          {
+            "name": "is_fomc_window",
+            "role": "independent",
+            "definition": "1 se il segmento precede un annuncio FOMC programmato del giorno T, altrimenti 0"
+          },
+          {
+            "name": "macro_0830",
+            "role": "control",
+            "definition": "1 se alle 8:30 ET del giorno T è previsto un dato macro USA ad alto impatto"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Solo riunioni programmate",
+          "CFD quotato in tutti i segmenti"
+        ],
+        "events": [
+          {
+            "name": "Annuncio FOMC programmato",
+            "rule": "Come in H1: secondo giorno di riunione del calendario ufficiale, 14:00 America/New_York."
+          },
+          {
+            "name": "Segmenti pre-annuncio",
+            "rule": "T2_session 9:30-16:00 ET di T-2; T1_afternoon 14:00-16:00 ET di T-1; overnight 16:00 ET di T-1 - 9:30 ET di T; T_morning 9:30-13:45 ET di T."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Stessi segmenti nei giorni non adiacenti a riunioni FOMC"
+        ],
+        "datasets": [
+          "Storico CFD indici del broker MT5",
+          "Calendario FOMC ufficiale",
+          "Calendario macro con orari"
+        ],
+        "expected_behavior": "Eccesso di rendimento concentrato nel segmento notturno, se il drift si è spostato come indica S5; nessun eccesso in nessun segmento se è scomparso.",
+        "metrics": [
+          "Rendimento medio per segmento",
+          "Differenza dai giorni ordinari",
+          "Rendimento netto di spread e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date e ora dei comunicati FOMC",
+              "kind": "calendar",
+              "source": "federalreserve.gov o calendario economico di MT5",
+              "timing": "annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Calendario macro con orari (dati ad alto impatto)",
+              "kind": "calendar",
+              "source": "Calendario economico integrato di MT5",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Calendario NYSE: festività e chiusure anticipate",
+              "kind": "calendar",
+              "source": "NYSE (pubblicato con anni di anticipo)",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di US500, USTEC, US30",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "GER40, EU50 e UK100 nel giorno dell'annuncio, con JPN225 come controllo",
+      "description": "Il rendimento da chiusura a chiusura della sessione europea di GER40, EU50 e UK100 nel giorno di un annuncio FOMC programmato (la borsa europea chiude prima del comunicato delle 14:00 ET) è in media superiore a quello degli altri giorni nel 2016-2026, mentre JPN225 non mostra differenze.",
+      "rationale": "Lucca e Moench (S1) trovano nel 1994-2011 rendimenti pre-FOMC significativi su DAX (0,43 punti percentuali), FTSE 100 (0,34), CAC 40 (0,52) e altri indici europei, ma non sul Nikkei 225; la rassegna Fed del 2026 (S5) riporta che fuori dagli USA i rendimenti sono alti attorno alle riunioni della Fed ma non attorno a quelle delle banche centrali locali. GER40 ed EU50 sono tra i CFD più usati in prop firm e il loro rendimento giornaliero non contiene il comunicato.",
+      "activation_conditions": "Giorno di annuncio FOMC programmato in cui la borsa europea è aperta.",
+      "independent_variables": [
+        "Dummy giorno di annuncio FOMC",
+        "Rendimento di US500 nella notte precedente (controllo)",
+        "Dummy riunioni BCE o Bank of England nello stesso giorno"
+      ],
+      "dependent_variable": "Rendimento logaritmico del CFD tra la chiusura della sessione a pronti europea di T-1 e quella di T (orario da prendere dal calendario ufficiale della borsa di riferimento, convertito nell'ora server).",
+      "market": "GER40, EU50, UK100; controllo JPN225",
+      "time_window": "Chiusura europea di T-1 - chiusura europea di T, sempre prima delle 14:00 ET",
+      "expected_effect": "Rendimento medio positivo nel giorno dell'annuncio superiore agli altri giorni per gli indici europei (nel 1994-2011 tra 0,3 e 0,5 punti percentuali secondo S1); nessuna differenza per JPN225.",
+      "null_hypothesis": "Il rendimento medio degli indici europei nel giorno dell'annuncio FOMC è uguale a quello degli altri giorni.",
+      "control_group": "Altri giorni di borsa europea; JPN225 negli stessi giorni; giorni di riunione della BCE e della Bank of England come placebo di banca centrale locale.",
+      "confounders": [
+        "Dati macro europei e decisioni di BCE o Bank of England nello stesso giorno",
+        "Andamento dei futures USA nella mattina europea",
+        "Scadenze di derivati europei (terzo venerdì) vicine all'annuncio",
+        "Notizie politiche o societarie europee"
+      ],
+      "invalidation": [
+        "Nessuna differenza nel 2016-2026 per GER40 ed EU50",
+        "Effetto uguale nei giorni di riunione BCE (non specifico della Fed)",
+        "Effetto presente anche su JPN225 con la stessa intensità (rischio globale generico)",
+        "Effetto inferiore ai costi del CFD"
+      ],
+      "test_plan": {
+        "instruments": [
+          "GER40",
+          "EU50",
+          "UK100",
+          "JPN225"
+        ],
+        "timeframe": "M15 per fissare i prezzi all'orario di chiusura europea; D1 per la robustezza",
+        "datasets": [
+          "Storico M15/D1 dei CFD del broker MT5",
+          "Calendario ufficiale FOMC",
+          "Calendari delle riunioni BCE e Bank of England"
+        ],
+        "conditions": [
+          "Prezzi presi all'orario di chiusura della sessione a pronti, non alla chiusura della barra giornaliera del broker",
+          "Escludere i giorni di festività europee",
+          "Gestire le settimane di disallineamento dell'ora legale tra USA ed Europa"
+        ],
+        "horizon": "Gennaio 2016 - dicembre 2026",
+        "metrics": [
+          "Rendimento medio nel giorno FOMC e differenza dagli altri giorni",
+          "Confronto con il rendimento nei giorni di riunione BCE",
+          "Rendimento netto dello spread"
+        ],
+        "sample_size": "Circa 88 giorni di annuncio nel 2016-2026 contro circa 2.700 giorni di controllo per indice, se lo storico è completo.",
+        "baseline_comparison": "Rendimento medio da chiusura a chiusura negli altri giorni e nei giorni di riunione della banca centrale locale.",
+        "robustness": [
+          "Finestra alternativa dalla chiusura europea di T-1 alle 13:45 ET di T (include la mattina USA)",
+          "Sotto-periodi 2016-2019 e 2020-2026",
+          "Esclusione dei giorni con riunione BCE o Bank of England",
+          "Panel con tutti gli indici europei"
+        ],
+        "bias_controls": [
+          "Orari di chiusura e indici fissati prima del test",
+          "JPN225 usato solo come controllo, non come strumento da selezionare a posteriori",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "Posizione di un giorno con passaggio della notte: spread di ingresso e uscita alla chiusura europea più swap di una notte. Con effetti storici di 30-50 punti base (S1, dati 1994-2011) i costi sarebbero coperti, ma se l'effetto attuale è di pochi punti base o nullo (S3) non lo sono: serve la misura con dati recenti e con lo spread effettivo dell'ora di chiusura europea."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "GER40",
+          "EU50",
+          "UK100",
+          "JPN225"
+        ],
+        "variables": [
+          {
+            "name": "r_eu_close",
+            "role": "dependent",
+            "definition": "log(mid alla chiusura europea di T / mid alla chiusura europea di T-1)"
+          },
+          {
+            "name": "is_fomc_day",
+            "role": "independent",
+            "definition": "1 se T è il giorno di un annuncio FOMC programmato, altrimenti 0"
+          },
+          {
+            "name": "local_cb_day",
+            "role": "control",
+            "definition": "1 se in T c'è una decisione di BCE (GER40, EU50) o Bank of England (UK100)"
+          },
+          {
+            "name": "us_overnight",
+            "role": "control",
+            "definition": "Rendimento di US500 dalle 16:00 ET di T-1 all'apertura europea di T"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Solo giorni di borsa europea aperta",
+          "Chiusura europea sempre precedente alle 14:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Giorno di annuncio FOMC",
+            "rule": "Secondo giorno di riunione del calendario ufficiale federalreserve.gov; per gli indici europei si usa la chiusura della sessione a pronti di quel giorno, convertita nell'ora del server MT5."
+          },
+          {
+            "name": "Giorno placebo banca centrale locale",
+            "rule": "Giorni di decisione di politica monetaria della BCE o della Bank of England secondo i calendari ufficiali."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Altri giorni di borsa",
+          "JPN225 negli stessi giorni",
+          "Giorni di riunione BCE o Bank of England"
+        ],
+        "datasets": [
+          "Storico CFD indici del broker MT5",
+          "Calendari ufficiali FOMC, BCE, Bank of England"
+        ],
+        "expected_behavior": "Rendimento medio più alto nei giorni FOMC per GER40, EU50 e UK100, nessun effetto su JPN225, se l'anomalia internazionale persiste.",
+        "metrics": [
+          "Rendimento medio e differenza dai controlli",
+          "t-stat robusta",
+          "Rendimento netto di spread e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date e ora dei comunicati FOMC",
+              "kind": "calendar",
+              "source": "federalreserve.gov o calendario economico di MT5",
+              "timing": "annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Date delle decisioni BCE e Bank of England",
+              "kind": "calendar",
+              "source": "Calendari ufficiali o calendario economico di MT5",
+              "timing": "annuale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di GER40, EU50, UK100, JPN225, US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Prezzi bid/ask M1-M15 dei CFD US500, USTEC, US30, GER40, EU50, UK100, JPN225",
+        "sources": "Storico del broker MT5; fornitori di dati storici sui futures per gli anni non coperti",
+        "cost": "mixed",
+        "granularity": "M1-M15",
+        "history_depth": "Lo storico intraday dei broker spesso copre pochi anni: per il 2016-2026 può servire una fonte esterna",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "I CFD sugli indici sono spesso derivati dai futures e non coincidono con l'indice a pronti usato dagli studi; orari di quotazione e pause giornaliere dipendono dal broker."
+      },
+      {
+        "data": "Calendario delle riunioni FOMC programmate e orario del comunicato",
+        "sources": "federalreserve.gov (calendari 2021-2027 e pagine storiche)",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Tutto il periodo di test",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Va trascritto a mano o importato; le date future sono provvisorie fino alla conferma; il calendario economico integrato in MT5 può includere l'evento ma la sua completezza storica va verificata."
+      },
+      {
+        "data": "Volatilità implicita giornaliera (VIX) come variabile di controllo",
+        "sources": "Fonti pubbliche gratuite di dati giornalieri",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Non sempre disponibile come simbolo nel broker; si può sostituire con la volatilità realizzata dell'indice."
+      },
+      {
+        "data": "Calendario macro con orari (dati USA alle 8:30 ET, riunioni BCE e Bank of England)",
+        "sources": "Calendari ufficiali delle banche centrali e calendari macro gratuiti",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Variabile",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "La completezza dei calendari storici gratuiti va verificata."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Kurov, Wolfe e Gilbert trovano il drift sostanzialmente scomparso dopo il 2015 (S3).",
+      "Nel 2011-2018 il drift manca nelle riunioni senza conferenza stampa (S2); oggi tutte le riunioni hanno la conferenza stampa, quindi questa distinzione non è più testabile.",
+      "Il premio implicito nelle opzioni nei giorni FOMC è di 1-2 punti base (S5): se il drift storico era dovuto a buone notizie inattese, non c'è motivo che persista.",
+      "Zhu misura dopo il 2011 un drift ridotto a 22 punti base e spostato al secondo giorno prima (S4)."
+    ],
+    "data_limits": [
+      "Nessuna fonte letta copre il 2024-2026.",
+      "Per S3 è stato letto solo l'abstract.",
+      "I CFD sugli indici sono spesso derivati dai futures: prezzi e orari differiscono dall'indice a pronti degli studi.",
+      "Lo storico intraday dei broker è spesso breve; gli spread notturni e quelli attorno alla chiusura delle 17:00 ET sono più ampi e vanno misurati."
+    ],
+    "assumptions": [
+      "Che il calendario programmato resti rispettato e che il comunicato continui a uscire alle 14:00 ET.",
+      "Che i prezzi dei CFD riflettano i movimenti dei futures sugli indici anche nella notte.",
+      "Che le regole della propria prop firm consentano di tenere posizioni aperte nella finestra e di chiuderle prima del comunicato: le regole sulle notizie ad alto impatto (finestre vietate attorno all'annuncio, obblighi di chiusura) variano da firma a firma e vanno verificate."
+    ],
+    "competing_mechanisms": [
+      "Rendimento notturno medio positivo su tutti i giorni, indipendente dal FOMC.",
+      "Rendimenti pre-annuncio prima di altri dati macro (S8).",
+      "Tendenza rialzista generale del mercato azionario nel campione.",
+      "Flussi legati a scadenze di opzioni e ribilanciamenti trimestrali vicini alle riunioni."
+    ],
+    "decay_risk": "Alto. L'anomalia è pubblica dal 2011 ed è stata ampiamente discussa; gli stessi autori nel 2018 ipotizzavano che chi cerca di sfruttarla stesse anticipando il rialzo e potesse farlo sparire, e uno studio lo trova scomparso dopo il 2015. La spiegazione del premio al rischio, l'unica che garantirebbe persistenza, è messa in dubbio dalle misure basate sulle opzioni.",
+    "backtest_useless_if": [
+      "Lo storico non copre almeno diversi anni di riunioni dopo il 2016.",
+      "Gli orari non vengono convertiti da New York all'ora del server tenendo conto dell'ora legale di USA ed Europa.",
+      "Nel campione entrano riunioni straordinarie o finestre che includono il comunicato delle 14:00.",
+      "Lo spread e lo swap effettivi del proprio conto non vengono misurati."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 2,
+      "rationale": "Nessun operatore è obbligato a negoziare: sono obbligatori solo il calendario, l'orario del comunicato e il blackout dei membri del FOMC."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Otto riunioni programmate l'anno, con calendario pubblicato con largo anticipo (a dicembre 2026 sono già online le date del 2027)."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Nel 1994-2011 il drift spiegava circa l'80% dei rendimenti azionari in eccesso annui; oggi la sua dimensione è contestata (da circa zero a circa 20 punti base per riunione)."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Date ufficiali e comunicato alle 14:00 ET documentati; incertezza solo su quale segmento delle ore precedenti concentri oggi il rialzo."
+    },
+    "direction_predictability": {
+      "score": 4,
+      "rationale": "Direzione storicamente positiva, ma le evidenze dopo il 2015 vanno da effetto scomparso a effetto ridotto e spostato."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Staff report e blog della Fed di New York, working paper BIS, rassegna FEDS 2026, paper NBER e fonti ufficiali Fed letti; lo studio contrario è letto solo nell'abstract e nessuna fonte copre il 2024-2026."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "Prezzi intraday dei CFD sugli indici e calendario ufficiale facilmente disponibili; lo storico dei broker può essere breve e i CFD non coincidono con l'indice a pronti."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Eventi e finestre deterministici e implementabili; serve solo una gestione accurata di ora legale e orari del server."
+    }
+  },
+  "scientific_status": "hypothesis"
+}

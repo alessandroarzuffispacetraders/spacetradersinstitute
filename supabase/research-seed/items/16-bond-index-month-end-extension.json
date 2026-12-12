@@ -12,13 +12,36 @@
   "summary": "Gli indici obbligazionari come il FTSE WGBI congelano la composizione prima di fine mese e la applicano dal mese successivo, escludendo i titoli scesi sotto la scadenza minima e includendo le nuove emissioni; i gestori indicizzati si allineano all'ultimo giorno di borsa del mese. Studi accademici e della Fed di New York documentano rendimenti dei Treasury più alti negli ultimi giorni del mese e una forte concentrazione degli scambi a fine mese attorno all'orario di fixing degli indici.",
   "executive_summary": "La metodologia FTSE Fixed Income (Index Guide v3.2, settembre 2026) prevede un ribilanciamento mensile: una data di fixing del profilo, fissata prima di ogni fine mese, congela i componenti, che restano invariati per tutto il mese successivo; entrano le nuove emissioni ed escono, tra gli altri, i titoli che a fine mese non rispettano più la scadenza minima (almeno un anno per il WGBI). Il calendario 2026 delle date di fixing è pubblicato (es. 25 marzo, 24 giugno, 24 settembre, 20 novembre, 21 dicembre 2026). Poiché a ogni fine mese escono titoli brevi ed entrano emissioni nuove, la duration dell'indice tende a cambiare a fine mese e i gestori che lo replicano devono adeguare la propria: questa «estensione» è un'inferenza dalle regole, non una cifra documentata nelle fonti lette.\n\nLe evidenze di mercato vanno nella stessa direzione. Hartley e Schwarz (WP novembre 2019, dati 1990-2018) trovano rendimenti in eccesso dei Treasury coupon positivi e significativi negli ultimi giorni del mese e non diversi da zero negli altri giorni, crescenti con la scadenza, con effetti anche sui futures; l'indice Bloomberg Barclays si ribilancia l'ultimo giorno di borsa del mese, le compagnie vita sono forti acquirenti netti in quelle date e l'effetto è temporaneo. La Fed di New York documenta che dal 2020 gli scambi nei Treasury benchmark sono circa il 46% più alti nell'ultimo giorno di borsa del mese (fenomeno quasi assente prima del 2015), con liquidità migliore e senza maggiore volatilità, e (settembre 2026) che a fine mese gli scambi si concentrano attorno all'orario di fixing degli indici, spostatosi dalle 15:00 alle 16:00 ET quando Bloomberg ha cambiato orario il 14 gennaio 2021. Un confondente importante sono le aste del Tesoro: secondo la Fed di New York quelle delle note a 2 e 5 anni si concentrano due-tre giorni prima di fine mese, e uno Staff Report del 2026 documenta pressione sui prezzi prima delle aste e rientro dopo.\n\nPer SpaceQuant si propongono test su CFD o futures sul Treasury decennale (finestra degli ultimi tre giorni di borsa, rientro a inizio mese, finestra intraday attorno alle 16:00 ET) e, come ipotesi da verificare, sul Bund. Un effetto indiretto su USDJPY o EURUSD non è documentato nelle fonti lette e non viene proposto.",
   "canonical_en": "Index-tracking bond funds and benchmarked insurers must realign holdings on the last trading day of each month, when bond indices such as the FTSE WGBI and the Bloomberg US Treasury index drop bonds below the minimum maturity and add new issues, typically lengthening index duration and concentrating Treasury buying around the month-end index pricing time.",
-  "keywords": ["ribilanciamento indici obbligazionari", "fine mese", "estensione di duration", "FTSE WGBI", "Treasury", "index strike time", "fondi indicizzati", "compagnie assicurative"],
+  "keywords": [
+    "ribilanciamento indici obbligazionari",
+    "fine mese",
+    "estensione di duration",
+    "FTSE WGBI",
+    "Treasury",
+    "index strike time",
+    "fondi indicizzati",
+    "compagnie assicurative"
+  ],
   "classification": {
     "primary_mechanism": "institutional_rebalancing",
-    "mechanisms": ["institutional_rebalancing", "execution_benchmarking"],
-    "participants": ["index_funds", "asset_managers", "insurance_companies"],
-    "markets": ["bonds", "interest_rates"],
-    "constraints": ["contractual", "mathematical", "operational"],
+    "mechanisms": [
+      "institutional_rebalancing",
+      "execution_benchmarking"
+    ],
+    "participants": [
+      "index_funds",
+      "asset_managers",
+      "insurance_companies"
+    ],
+    "markets": [
+      "bonds",
+      "interest_rates"
+    ],
+    "constraints": [
+      "contractual",
+      "mathematical",
+      "operational"
+    ],
     "frequency": "monthly"
   },
   "mechanism": {
@@ -32,16 +55,66 @@
     "capital_involved": "Non documentato nelle fonti lette per il controvalore dei ribilanciamenti mensili. La Fed di New York riporta che gli ETF sui Treasury sono cresciuti di oltre dieci volte tra il 2013 e metà 2024, senza indicare l'ammontare scambiato a fine mese.",
     "opposing_flows": "Dealer che assorbono la domanda, investitori che vendono le emissioni appena entrate, offerta nelle aste del Tesoro (spesso negli ultimi giorni del mese), operatori che anticipano il pattern, ribilanciamenti azioni/obbligazioni dei fondi pensione che a seconda del mese possono comprare o vendere obbligazioni.",
     "statements": [
-      {"text": "Gli indici FTSE Fixed Income fissano i componenti a una data di fixing prima di ogni fine mese; i componenti restano gli stessi per il mese successivo.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Escono a fine mese i titoli che non rispettano più la scadenza minima dell'indice (per il WGBI almeno un anno); entrano tra gli altri le nuove emissioni.", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S1"},
-      {"text": "Il calendario 2026 delle date di fixing FTSE è pubblicato in anticipo (es. 25 marzo, 24 giugno, 24 settembre, 21 dicembre 2026).", "nature": "obbligatorio", "basis": "fatto_documentato", "source_ref": "S2"},
-      {"text": "Hartley-Schwarz riportano che l'indice Bloomberg Barclays si ribilancia l'ultimo giorno di borsa del mese e che le compagnie vita sono forti acquirenti netti di Treasury nelle date di ribilanciamento.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Hartley-Schwarz trovano rendimenti in eccesso dei Treasury coupon positivi negli ultimi giorni del mese (1990-2018), crescenti con la scadenza, temporanei e presenti anche sui futures.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S3"},
-      {"text": "Dal 2020 gli scambi nei Treasury benchmark sono circa il 46% più alti nell'ultimo giorno di borsa del mese, senza maggiore volatilità e con minore impatto di prezzo.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S4"},
-      {"text": "Dal 14 gennaio 2021 Bloomberg ha spostato l'orario di pricing dei suoi indici in dollari dalle 15:00 alle 16:00 ET e gli scambi di fine mese si sono spostati di conseguenza.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S5"},
-      {"text": "Nelle aste del Tesoro i rendimenti salgono nelle ore prima dell'asta e rientrano dopo: un meccanismo concorrente vicino a fine mese.", "nature": "osservato", "basis": "fatto_documentato", "source_ref": "S6"},
-      {"text": "Poiché a fine mese escono titoli brevi ed entrano nuove emissioni, la duration dell'indice tende ad aumentare a fine mese e i replicanti devono allungare la propria (estensione).", "nature": "incentivato", "basis": "inferenza_teorica", "source_ref": ""},
-      {"text": "Se la domanda di fine mese sposta i prezzi, CFD/futures sul Treasury decennale dovrebbero mostrare rendimenti medi più alti negli ultimi tre giorni di borsa del mese e un parziale rientro a inizio mese; lo stesso potrebbe valere per il Bund.", "nature": "osservato", "basis": "ipotesi_sperimentale", "source_ref": ""}
+      {
+        "text": "Gli indici FTSE Fixed Income fissano i componenti a una data di fixing prima di ogni fine mese; i componenti restano gli stessi per il mese successivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Escono a fine mese i titoli che non rispettano più la scadenza minima dell'indice (per il WGBI almeno un anno); entrano tra gli altri le nuove emissioni.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il calendario 2026 delle date di fixing FTSE è pubblicato in anticipo (es. 25 marzo, 24 giugno, 24 settembre, 21 dicembre 2026).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Hartley-Schwarz riportano che l'indice Bloomberg Barclays si ribilancia l'ultimo giorno di borsa del mese e che le compagnie vita sono forti acquirenti netti di Treasury nelle date di ribilanciamento.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Hartley-Schwarz trovano rendimenti in eccesso dei Treasury coupon positivi negli ultimi giorni del mese (1990-2018), crescenti con la scadenza, temporanei e presenti anche sui futures.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Dal 2020 gli scambi nei Treasury benchmark sono circa il 46% più alti nell'ultimo giorno di borsa del mese, senza maggiore volatilità e con minore impatto di prezzo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Dal 14 gennaio 2021 Bloomberg ha spostato l'orario di pricing dei suoi indici in dollari dalle 15:00 alle 16:00 ET e gli scambi di fine mese si sono spostati di conseguenza.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nelle aste del Tesoro i rendimenti salgono nelle ore prima dell'asta e rientrano dopo: un meccanismo concorrente vicino a fine mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Poiché a fine mese escono titoli brevi ed entrano nuove emissioni, la duration dell'indice tende ad aumentare a fine mese e i replicanti devono allungare la propria (estensione).",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Se la domanda di fine mese sposta i prezzi, CFD/futures sul Treasury decennale dovrebbero mostrare rendimenti medi più alti negli ultimi tre giorni di borsa del mese e un parziale rientro a inizio mese; lo stesso potrebbe valere per il Bund.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
     ]
   },
   "evidence_summary": {
@@ -138,49 +211,157 @@
       "description": "Il rendimento di prezzo di un CFD o future sul Treasury decennale dalla chiusura del quarto ultimo giorno di borsa (T-3) alla chiusura dell'ultimo giorno di borsa del mese (T) dovrebbe essere in media più alto di quello di finestre di tre giorni negli altri periodi del mese, anche controllando per i giorni attorno alle aste; nei primi tre giorni del mese successivo ci si attende un parziale rientro.",
       "rationale": "Hartley-Schwarz trovano rendimenti in eccesso positivi negli ultimi giorni del mese, effetti anche sui futures e natura temporanea della domanda legata al ribilanciamento degli indici.",
       "activation_conditions": "Ogni fine mese; analisi separata per i mesi in cui la data di fixing e le aste cadono vicino alla fine del mese.",
-      "independent_variables": ["Dummy finestra di fine mese (T-2, T-1, T)", "Dummy giorni d'asta del Tesoro e tre giorni prima/dopo", "Dummy mesi di fine trimestre"],
+      "independent_variables": [
+        "Dummy finestra di fine mese (T-2, T-1, T)",
+        "Dummy giorni d'asta del Tesoro e tre giorni prima/dopo",
+        "Dummy mesi di fine trimestre"
+      ],
       "dependent_variable": "Rendimento di prezzo cumulato del CFD/future sul Treasury decennale da close(T-3) a close(T) e da close(T) a close(T+3).",
       "market": "US10Y (CFD su future T-Note a 10 anni, nome variabile secondo il broker); in alternativa future ZN o rendimento DGS10 convertito in prezzo",
       "time_window": "Ultimi tre giorni di borsa del mese e primi tre del mese successivo",
       "expected_effect": "Rendimento medio positivo e superiore alle finestre di controllo negli ultimi tre giorni; rendimento medio inferiore alla norma nei primi tre giorni del mese successivo.",
       "null_hypothesis": "Il rendimento medio della finestra di fine mese non è diverso da quello delle finestre di tre giorni negli altri periodi del mese, al netto dei giorni d'asta.",
       "control_group": "Finestre di tre giorni di borsa a metà mese (es. giorni 8-10 del mese) e finestre casuali; stesse finestre escludendo i giorni d'asta.",
-      "confounders": ["Aste del Tesoro e relativo ciclo di pressione", "Roll trimestrale e date di consegna del future sottostante al CFD (verificare le specifiche del contratto)", "Dati macro (payroll) e riunioni FOMC", "Ribilanciamenti azioni/obbligazioni dei fondi pensione", "Fine trimestre e vincoli di bilancio delle banche"],
-      "invalidation": ["Finestra di fine mese non superiore alle finestre di controllo", "Effetto interamente spiegato dalle dummy d'asta", "Nessun rientro (effetto permanente, non coerente con una pressione temporanea)", "Effetto presente solo prima del 2015, mentre la concentrazione degli scambi cresce dopo"],
+      "confounders": [
+        "Aste del Tesoro e relativo ciclo di pressione",
+        "Roll trimestrale e date di consegna del future sottostante al CFD (verificare le specifiche del contratto)",
+        "Dati macro (payroll) e riunioni FOMC",
+        "Ribilanciamenti azioni/obbligazioni dei fondi pensione",
+        "Fine trimestre e vincoli di bilancio delle banche"
+      ],
+      "invalidation": [
+        "Finestra di fine mese non superiore alle finestre di controllo",
+        "Effetto interamente spiegato dalle dummy d'asta",
+        "Nessun rientro (effetto permanente, non coerente con una pressione temporanea)",
+        "Effetto presente solo prima del 2015, mentre la concentrazione degli scambi cresce dopo"
+      ],
       "test_plan": {
-        "instruments": ["US10Y (CFD su T-Note)", "Future ZN (dati esterni)", "US30Y/T-Bond se disponibile"],
+        "instruments": [
+          "US10Y (CFD su T-Note)",
+          "Future ZN (dati esterni)",
+          "US30Y/T-Bond se disponibile"
+        ],
         "timeframe": "D1 (chiusure alle 16:00 ET o alla chiusura del future)",
-        "datasets": ["Storico D1 del CFD obbligazionario del broker", "Serie DGS10 della Federal Reserve (FRED) per il periodo lungo", "Calendario delle aste del Tesoro USA (TreasuryDirect)", "Calendario NYSE/SIFMA dei giorni lavorativi del mercato obbligazionario"],
-        "conditions": ["Finestre fissate in base a T (ultimo giorno lavorativo del mercato obbligazionario USA)", "Gestione dei giorni di roll del future nel CFD (prezzo continuo rettificato)"],
+        "datasets": [
+          "Storico D1 del CFD obbligazionario del broker",
+          "Serie DGS10 della Federal Reserve (FRED) per il periodo lungo",
+          "Calendario delle aste del Tesoro USA (TreasuryDirect)",
+          "Calendario NYSE/SIFMA dei giorni lavorativi del mercato obbligazionario"
+        ],
+        "conditions": [
+          "Finestre fissate in base a T (ultimo giorno lavorativo del mercato obbligazionario USA)",
+          "Gestione dei giorni di roll del future nel CFD (prezzo continuo rettificato)"
+        ],
         "horizon": "Massima storia disponibile; dati esterni dal 1990 per confronto con Hartley-Schwarz e periodo 2019-2026 come verifica fuori campione",
-        "metrics": ["Rendimento medio e mediano per finestra", "t-stat con errori robusti", "Percentuale di mesi positivi", "Differenza pre/post 2015"],
+        "metrics": [
+          "Rendimento medio e mediano per finestra",
+          "t-stat con errori robusti",
+          "Percentuale di mesi positivi",
+          "Differenza pre/post 2015"
+        ],
         "sample_size": "12 eventi l'anno: circa 95 mesi da gennaio 2019 a novembre 2026 fuori dal campione di Hartley-Schwarz; sui CFD dipende dalla storia del broker.",
         "baseline_comparison": "Distribuzione dei rendimenti di finestre di tre giorni in tutti gli altri periodi del mese.",
-        "robustness": ["Esclusione dei mesi di roll del future", "Esclusione di marzo 2020", "Finestre di 2 e 4 giorni dichiarate prima", "Separazione mesi di fine trimestre"],
-        "bias_controls": ["Finestra presa dalla letteratura, non ottimizzata sui dati", "Periodo 2019-2026 trattato come fuori campione", "Nessun uso di informazioni successive a close(T-3) nella selezione dei mesi"],
+        "robustness": [
+          "Esclusione dei mesi di roll del future",
+          "Esclusione di marzo 2020",
+          "Finestre di 2 e 4 giorni dichiarate prima",
+          "Separazione mesi di fine trimestre"
+        ],
+        "bias_controls": [
+          "Finestra presa dalla letteratura, non ottimizzata sui dati",
+          "Periodo 2019-2026 trattato come fuori campione",
+          "Nessun uso di informazioni successive a close(T-3) nella selezione dei mesi"
+        ],
         "costs_impact": "Effetti attesi di pochi punti base di rendimento: spread dei CFD obbligazionari (spesso più ampi dei futures), swap overnight e rettifiche di roll possono annullare l'effetto; riportare risultati lordi e netti."
       },
       "spacequant_spec": {
-        "markets": ["US10Y", "US30Y"],
+        "markets": [
+          "US10Y",
+          "US30Y"
+        ],
         "variables": [
-          {"name": "eom_window_ret", "role": "dependent", "definition": "Rendimento di prezzo da close(T-3) a close(T), con T ultimo giorno lavorativo del mese per il mercato obbligazionario USA."},
-          {"name": "bom_window_ret", "role": "dependent", "definition": "Rendimento di prezzo da close(T) a close(T+3) nel mese successivo."},
-          {"name": "auction_window", "role": "control", "definition": "1 se nella finestra cade un'asta di note/bond del Tesoro USA o uno dei tre giorni precedenti/successivi."},
-          {"name": "roll_flag", "role": "filter", "definition": "1 se nella finestra il CFD effettua il roll del future sottostante."},
-          {"name": "quarter_end", "role": "control", "definition": "1 se T è l'ultimo giorno lavorativo di marzo, giugno, settembre o dicembre."}
+          {
+            "name": "eom_window_ret",
+            "role": "dependent",
+            "definition": "Rendimento di prezzo da close(T-3) a close(T), con T ultimo giorno lavorativo del mese per il mercato obbligazionario USA."
+          },
+          {
+            "name": "bom_window_ret",
+            "role": "dependent",
+            "definition": "Rendimento di prezzo da close(T) a close(T+3) nel mese successivo."
+          },
+          {
+            "name": "auction_window",
+            "role": "control",
+            "definition": "1 se nella finestra cade un'asta di note/bond del Tesoro USA o uno dei tre giorni precedenti/successivi."
+          },
+          {
+            "name": "roll_flag",
+            "role": "filter",
+            "definition": "1 se nella finestra il CFD effettua il roll del future sottostante."
+          },
+          {
+            "name": "quarter_end",
+            "role": "control",
+            "definition": "1 se T è l'ultimo giorno lavorativo di marzo, giugno, settembre o dicembre."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Prezzi rettificati per i roll", "Giorni lavorativi del mercato obbligazionario USA"],
+        "conditions": [
+          "Prezzi rettificati per i roll",
+          "Giorni lavorativi del mercato obbligazionario USA"
+        ],
         "events": [
-          {"name": "Ultimo giorno lavorativo del mese (T)", "rule": "Ultimo giorno di apertura del mercato obbligazionario USA nel mese di calendario."},
-          {"name": "Finestra di fine mese", "rule": "Dalla chiusura del giorno T-3 alla chiusura del giorno T (ultimi tre giorni lavorativi)."},
-          {"name": "Data di fixing FTSE", "rule": "Data pubblicata nel calendario annuale FTSE delle date di fixing del profilo (es. 21 dicembre 2026)."}
+          {
+            "name": "Ultimo giorno lavorativo del mese (T)",
+            "rule": "Ultimo giorno di apertura del mercato obbligazionario USA nel mese di calendario."
+          },
+          {
+            "name": "Finestra di fine mese",
+            "rule": "Dalla chiusura del giorno T-3 alla chiusura del giorno T (ultimi tre giorni lavorativi)."
+          },
+          {
+            "name": "Data di fixing FTSE",
+            "rule": "Data pubblicata nel calendario annuale FTSE delle date di fixing del profilo (es. 21 dicembre 2026)."
+          }
         ],
         "horizon": "Dal 1990 con dati esterni; sui CFD tutta la storia disponibile",
-        "control_groups": ["Finestre di tre giorni a metà mese", "Finestre casuali", "Finestre senza aste"],
-        "datasets": ["Storico D1 broker MT5", "FRED DGS10", "Calendario aste TreasuryDirect"],
+        "control_groups": [
+          "Finestre di tre giorni a metà mese",
+          "Finestre casuali",
+          "Finestre senza aste"
+        ],
+        "datasets": [
+          "Storico D1 broker MT5",
+          "FRED DGS10",
+          "Calendario aste TreasuryDirect"
+        ],
         "expected_behavior": "Rendimento medio positivo negli ultimi tre giorni del mese, superiore ai controlli anche senza aste, e parziale rientro a inizio mese.",
-        "metrics": ["Rendimento medio per finestra", "t-stat robusti", "Quota di mesi positivi"]
+        "metrics": [
+          "Rendimento medio per finestra",
+          "t-stat robusti",
+          "Quota di mesi positivi"
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Calendario delle aste del Tesoro USA",
+              "kind": "free",
+              "source": "Fiscal Data del Tesoro USA (API gratuita)",
+              "timing": "settimanale",
+              "optional": false
+            },
+            {
+              "name": "Prezzi D1 dei CFD sul Treasury a 10 e 30 anni",
+              "kind": "mt5",
+              "source": "Pochi broker",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+        }
       }
     },
     {
@@ -189,48 +370,137 @@
       "description": "Nell'ultimo giorno lavorativo del mese, la variazione di prezzo del future/CFD sul Treasury decennale nella finestra 15:55-16:05 ET dovrebbe essere in media positiva e più ampia (in valore assoluto) rispetto agli altri giorni dopo il 14 gennaio 2021; prima di quella data lo stesso comportamento dovrebbe comparire nella finestra 14:55-15:05 ET.",
       "rationale": "La Fed di New York documenta che a fine mese gli scambi si concentrano attorno all'orario di pricing degli indici e che si sono spostati dalle 15:00 alle 16:00 ET dopo il cambio di Bloomberg; se la domanda dei replicanti è netta in acquisto (estensione), il prezzo dovrebbe salire in quella finestra. L'effetto di prezzo non è documentato: solo quello sui volumi.",
       "activation_conditions": "Ultimo giorno lavorativo del mese senza chiusura anticipata.",
-      "independent_variables": ["Regime di pricing (prima/dopo il 14 gennaio 2021)", "Finestra 14:55-15:05 vs 15:55-16:05 ET", "Dummy ultimo giorno del mese"],
+      "independent_variables": [
+        "Regime di pricing (prima/dopo il 14 gennaio 2021)",
+        "Finestra 14:55-15:05 vs 15:55-16:05 ET",
+        "Dummy ultimo giorno del mese"
+      ],
       "dependent_variable": "Rendimento con segno e rendimento assoluto del future/CFD sul Treasury decennale nelle due finestre di dieci minuti.",
       "market": "US10Y (CFD su T-Note) o future ZN",
       "time_window": "14:55-15:05 ET e 15:55-16:05 ET dell'ultimo giorno lavorativo del mese",
       "expected_effect": "Dopo gennaio 2021: rendimento medio positivo e volatilità più alta nella finestra delle 16:00 a fine mese rispetto agli altri giorni; prima del 2021 lo stesso nella finestra delle 15:00.",
       "null_hypothesis": "Il rendimento nelle finestre di pricing dell'ultimo giorno non differisce da quello delle stesse finestre negli altri giorni, e il cambio del 14 gennaio 2021 non sposta nulla.",
       "control_group": "Stesse finestre nei giorni lavorativi non di fine mese; finestra 15:25-15:35 ET come controllo neutro.",
-      "confounders": ["Chiusura del mercato azionario cash alle 16:00 ET e flussi cross-asset", "Fixing valutari e altri benchmark di fine giornata", "Annunci macro o della Fed nella stessa giornata", "Qualità variabile del prezzo CFD fuori dagli orari di maggiore liquidità"],
-      "invalidation": ["Nessuna differenza di rendimento tra fine mese e altri giorni nella finestra delle 16:00 dopo il 2021", "Nessuno spostamento tra le finestre delle 15:00 e delle 16:00 attorno al 14 gennaio 2021", "Rendimento medio negativo nella finestra di pricing a fine mese"],
+      "confounders": [
+        "Chiusura del mercato azionario cash alle 16:00 ET e flussi cross-asset",
+        "Fixing valutari e altri benchmark di fine giornata",
+        "Annunci macro o della Fed nella stessa giornata",
+        "Qualità variabile del prezzo CFD fuori dagli orari di maggiore liquidità"
+      ],
+      "invalidation": [
+        "Nessuna differenza di rendimento tra fine mese e altri giorni nella finestra delle 16:00 dopo il 2021",
+        "Nessuno spostamento tra le finestre delle 15:00 e delle 16:00 attorno al 14 gennaio 2021",
+        "Rendimento medio negativo nella finestra di pricing a fine mese"
+      ],
       "test_plan": {
-        "instruments": ["US10Y (CFD su T-Note)", "Future ZN (dati intraday esterni)"],
+        "instruments": [
+          "US10Y (CFD su T-Note)",
+          "Future ZN (dati intraday esterni)"
+        ],
         "timeframe": "M1",
-        "datasets": ["Storico M1 broker (se copre il periodo)", "Dati intraday del future ZN da fornitori a pagamento per il periodo 2016-2026", "Calendario dei giorni lavorativi e delle chiusure anticipate del mercato obbligazionario USA"],
-        "conditions": ["Orari convertiti in ET con ora legale", "Esclusione delle chiusure anticipate", "Data di cambio regime fissata al 14 gennaio 2021"],
+        "datasets": [
+          "Storico M1 broker (se copre il periodo)",
+          "Dati intraday del future ZN da fornitori a pagamento per il periodo 2016-2026",
+          "Calendario dei giorni lavorativi e delle chiusure anticipate del mercato obbligazionario USA"
+        ],
+        "conditions": [
+          "Orari convertiti in ET con ora legale",
+          "Esclusione delle chiusure anticipate",
+          "Data di cambio regime fissata al 14 gennaio 2021"
+        ],
         "horizon": "Almeno 2016-2026 (cinque anni prima e cinque dopo il cambio)",
-        "metrics": ["Rendimento medio con segno per finestra e regime", "Rendimento assoluto medio", "Test di differenza fine mese vs altri giorni"],
+        "metrics": [
+          "Rendimento medio con segno per finestra e regime",
+          "Rendimento assoluto medio",
+          "Test di differenza fine mese vs altri giorni"
+        ],
         "sample_size": "Circa 60 fine mese prima e circa 70 dopo gennaio 2021 nel periodo 2016-2026.",
         "baseline_comparison": "Stesse finestre negli altri giorni e finestra neutra delle 15:30.",
-        "robustness": ["Finestre di 5 e 20 minuti", "Esclusione dei giorni con annunci FOMC", "Analisi separata dei mesi di fine trimestre"],
-        "bias_controls": ["Finestre e data di cambio presi dalle fonti, non dai dati", "Nessuna ricerca dell'orario ottimale"],
+        "robustness": [
+          "Finestre di 5 e 20 minuti",
+          "Esclusione dei giorni con annunci FOMC",
+          "Analisi separata dei mesi di fine trimestre"
+        ],
+        "bias_controls": [
+          "Finestre e data di cambio presi dalle fonti, non dai dati",
+          "Nessuna ricerca dell'orario ottimale"
+        ],
         "costs_impact": "Finestre di pochi minuti: spread e slippage dominano rispetto a movimenti attesi di frazioni di tick; il test serve soprattutto a capire la microstruttura, non a valutare una strategia."
       },
       "spacequant_spec": {
-        "markets": ["US10Y"],
+        "markets": [
+          "US10Y"
+        ],
         "variables": [
-          {"name": "strike_window_ret", "role": "dependent", "definition": "Rendimento dal prezzo delle 15:55 ET al prezzo delle 16:05 ET (dopo il 14/1/2021) o dalle 14:55 alle 15:05 ET (prima)."},
-          {"name": "abs_strike_window_ret", "role": "dependent", "definition": "Valore assoluto della stessa variazione."},
-          {"name": "month_end_day", "role": "independent", "definition": "1 se il giorno è l'ultimo giorno lavorativo del mese per il mercato obbligazionario USA."},
-          {"name": "pricing_regime", "role": "filter", "definition": "0 prima del 14 gennaio 2021, 1 dal 14 gennaio 2021."},
-          {"name": "neutral_window_ret", "role": "control", "definition": "Rendimento 15:25-15:35 ET dello stesso giorno."}
+          {
+            "name": "strike_window_ret",
+            "role": "dependent",
+            "definition": "Rendimento dal prezzo delle 15:55 ET al prezzo delle 16:05 ET (dopo il 14/1/2021) o dalle 14:55 alle 15:05 ET (prima)."
+          },
+          {
+            "name": "abs_strike_window_ret",
+            "role": "dependent",
+            "definition": "Valore assoluto della stessa variazione."
+          },
+          {
+            "name": "month_end_day",
+            "role": "independent",
+            "definition": "1 se il giorno è l'ultimo giorno lavorativo del mese per il mercato obbligazionario USA."
+          },
+          {
+            "name": "pricing_regime",
+            "role": "filter",
+            "definition": "0 prima del 14 gennaio 2021, 1 dal 14 gennaio 2021."
+          },
+          {
+            "name": "neutral_window_ret",
+            "role": "control",
+            "definition": "Rendimento 15:25-15:35 ET dello stesso giorno."
+          }
         ],
         "timeframe": "M1",
-        "conditions": ["Orari in ET con gestione dell'ora legale", "Chiusure anticipate escluse"],
+        "conditions": [
+          "Orari in ET con gestione dell'ora legale",
+          "Chiusure anticipate escluse"
+        ],
         "events": [
-          {"name": "Ultimo giorno lavorativo del mese", "rule": "Ultimo giorno di apertura del mercato obbligazionario USA nel mese di calendario."},
-          {"name": "Cambio orario di pricing Bloomberg", "rule": "14 gennaio 2021: prima finestra di riferimento 15:00 ET, dopo 16:00 ET."}
+          {
+            "name": "Ultimo giorno lavorativo del mese",
+            "rule": "Ultimo giorno di apertura del mercato obbligazionario USA nel mese di calendario."
+          },
+          {
+            "name": "Cambio orario di pricing Bloomberg",
+            "rule": "14 gennaio 2021: prima finestra di riferimento 15:00 ET, dopo 16:00 ET."
+          }
         ],
         "horizon": "2016-2026",
-        "control_groups": ["Giorni non di fine mese", "Finestra neutra 15:30 ET"],
-        "datasets": ["Storico M1 broker", "Dati intraday future ZN a pagamento"],
+        "control_groups": [
+          "Giorni non di fine mese",
+          "Finestra neutra 15:30 ET"
+        ],
+        "datasets": [
+          "Storico M1 broker",
+          "Dati intraday future ZN a pagamento"
+        ],
         "expected_behavior": "Movimento di prezzo positivo e più ampio nella finestra di pricing dell'ultimo giorno del mese, spostato dalle 15:00 alle 16:00 ET dopo il 14 gennaio 2021.",
-        "metrics": ["Rendimento medio per finestra e regime", "Rendimento assoluto medio", "Test di differenza"]
+        "metrics": [
+          "Rendimento medio per finestra e regime",
+          "Rendimento assoluto medio",
+          "Test di differenza"
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Prezzi M1 del CFD sul Treasury a 10 anni",
+              "kind": "mt5",
+              "source": "Pochi broker",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+        }
       }
     },
     {
@@ -239,76 +509,258 @@
       "description": "Il WGBI include i titoli di Stato dell'area euro, tra cui quelli tedeschi, e segue le stesse regole di ribilanciamento mensile. Si verifica se il CFD/future sul Bund mostra rendimenti medi più alti negli ultimi tre giorni lavorativi del mese rispetto ad altre finestre, al netto del movimento del Treasury decennale nella stessa finestra e delle aste tedesche.",
       "rationale": "Se la domanda legata al ribilanciamento degli indici globali e dell'area euro sposta i prezzi, il pattern documentato sui Treasury dovrebbe comparire anche sul Bund; nessuna fonte letta lo documenta, quindi è un'ipotesi pura.",
       "activation_conditions": "Ogni fine mese (calendario TARGET2/Eurex).",
-      "independent_variables": ["Dummy finestra di fine mese (ultimi tre giorni lavorativi)", "Rendimento del Treasury decennale nella stessa finestra", "Dummy giorni d'asta dei titoli federali tedeschi"],
+      "independent_variables": [
+        "Dummy finestra di fine mese (ultimi tre giorni lavorativi)",
+        "Rendimento del Treasury decennale nella stessa finestra",
+        "Dummy giorni d'asta dei titoli federali tedeschi"
+      ],
       "dependent_variable": "Rendimento di prezzo cumulato del CFD/future sul Bund da close(T-3) a close(T).",
       "market": "Bund (CFD su Euro-Bund future, nome variabile secondo il broker)",
       "time_window": "Ultimi tre giorni lavorativi del mese e primi tre del mese successivo",
       "expected_effect": "Rendimento medio positivo e superiore alle finestre di controllo, in parte indipendente dal Treasury.",
       "null_hypothesis": "Il rendimento della finestra di fine mese del Bund non differisce dalle finestre di controllo, una volta controllato per il Treasury.",
       "control_group": "Finestre di tre giorni a metà mese; finestre senza aste tedesche.",
-      "confounders": ["Spillover dal Treasury USA", "Aste dei titoli federali tedeschi", "Roll trimestrale del future Euro-Bund", "Riunioni BCE e dati di inflazione dell'area euro", "Ribilanciamenti di indici in euro con date proprie"],
-      "invalidation": ["Nessuna differenza rispetto ai controlli", "Effetto interamente spiegato dal Treasury nella stessa finestra", "Effetto interamente spiegato dalle aste tedesche"],
+      "confounders": [
+        "Spillover dal Treasury USA",
+        "Aste dei titoli federali tedeschi",
+        "Roll trimestrale del future Euro-Bund",
+        "Riunioni BCE e dati di inflazione dell'area euro",
+        "Ribilanciamenti di indici in euro con date proprie"
+      ],
+      "invalidation": [
+        "Nessuna differenza rispetto ai controlli",
+        "Effetto interamente spiegato dal Treasury nella stessa finestra",
+        "Effetto interamente spiegato dalle aste tedesche"
+      ],
       "test_plan": {
-        "instruments": ["Bund (CFD su Euro-Bund)", "US10Y (controllo)"],
+        "instruments": [
+          "Bund (CFD su Euro-Bund)",
+          "US10Y (controllo)"
+        ],
         "timeframe": "D1",
-        "datasets": ["Storico D1 broker", "Dati futures Euro-Bund da fornitori esterni (spesso a pagamento)", "Calendario aste dell'Agenzia tedesca del debito (Finanzagentur)", "Calendario TARGET2"],
-        "conditions": ["Prezzi rettificati per i roll", "Ultimo giorno lavorativo definito sul calendario TARGET2"],
+        "datasets": [
+          "Storico D1 broker",
+          "Dati futures Euro-Bund da fornitori esterni (spesso a pagamento)",
+          "Calendario aste dell'Agenzia tedesca del debito (Finanzagentur)",
+          "Calendario TARGET2"
+        ],
+        "conditions": [
+          "Prezzi rettificati per i roll",
+          "Ultimo giorno lavorativo definito sul calendario TARGET2"
+        ],
         "horizon": "Massima storia disponibile",
-        "metrics": ["Rendimento medio per finestra", "Coefficiente della dummy di fine mese con controllo Treasury", "Quota di mesi positivi"],
+        "metrics": [
+          "Rendimento medio per finestra",
+          "Coefficiente della dummy di fine mese con controllo Treasury",
+          "Quota di mesi positivi"
+        ],
         "sample_size": "12 eventi l'anno; con 10 anni di dati circa 120 osservazioni.",
         "baseline_comparison": "Finestre di tre giorni negli altri periodi del mese.",
-        "robustness": ["Esclusione dei mesi di roll", "Sottoperiodi (prima/dopo il 2015)", "Separazione mesi di fine trimestre"],
-        "bias_controls": ["Stessa finestra di H1, non ottimizzata", "Correzione per test multipli con H1"],
+        "robustness": [
+          "Esclusione dei mesi di roll",
+          "Sottoperiodi (prima/dopo il 2015)",
+          "Separazione mesi di fine trimestre"
+        ],
+        "bias_controls": [
+          "Stessa finestra di H1, non ottimizzata",
+          "Correzione per test multipli con H1"
+        ],
         "costs_impact": "Spread dei CFD sul Bund, swap overnight e rettifiche di roll possono essere paragonabili all'effetto atteso."
       },
       "spacequant_spec": {
-        "markets": ["Bund", "US10Y"],
+        "markets": [
+          "Bund",
+          "US10Y"
+        ],
         "variables": [
-          {"name": "bund_eom_ret", "role": "dependent", "definition": "Rendimento di prezzo del CFD sul Bund da close(T-3) a close(T), con T ultimo giorno lavorativo TARGET2 del mese."},
-          {"name": "ust_eom_ret", "role": "control", "definition": "Rendimento di US10Y nella stessa finestra di calendario."},
-          {"name": "german_auction", "role": "control", "definition": "1 se nella finestra cade un'asta di titoli federali tedeschi."},
-          {"name": "eom_window", "role": "independent", "definition": "1 per la finestra degli ultimi tre giorni lavorativi del mese, 0 per le finestre di controllo."}
+          {
+            "name": "bund_eom_ret",
+            "role": "dependent",
+            "definition": "Rendimento di prezzo del CFD sul Bund da close(T-3) a close(T), con T ultimo giorno lavorativo TARGET2 del mese."
+          },
+          {
+            "name": "ust_eom_ret",
+            "role": "control",
+            "definition": "Rendimento di US10Y nella stessa finestra di calendario."
+          },
+          {
+            "name": "german_auction",
+            "role": "control",
+            "definition": "1 se nella finestra cade un'asta di titoli federali tedeschi."
+          },
+          {
+            "name": "eom_window",
+            "role": "independent",
+            "definition": "1 per la finestra degli ultimi tre giorni lavorativi del mese, 0 per le finestre di controllo."
+          }
         ],
         "timeframe": "D1",
-        "conditions": ["Prezzi rettificati per i roll", "Calendario TARGET2"],
+        "conditions": [
+          "Prezzi rettificati per i roll",
+          "Calendario TARGET2"
+        ],
         "events": [
-          {"name": "Ultimo giorno lavorativo TARGET2 del mese (T)", "rule": "Ultimo giorno di apertura di TARGET2 nel mese di calendario."},
-          {"name": "Finestra di fine mese", "rule": "Dalla chiusura di T-3 alla chiusura di T."}
+          {
+            "name": "Ultimo giorno lavorativo TARGET2 del mese (T)",
+            "rule": "Ultimo giorno di apertura di TARGET2 nel mese di calendario."
+          },
+          {
+            "name": "Finestra di fine mese",
+            "rule": "Dalla chiusura di T-3 alla chiusura di T."
+          }
         ],
         "horizon": "Tutta la storia disponibile",
-        "control_groups": ["Finestre di metà mese", "Finestre senza aste"],
-        "datasets": ["Storico D1 broker", "Dati futures Euro-Bund esterni", "Calendario Finanzagentur"],
+        "control_groups": [
+          "Finestre di metà mese",
+          "Finestre senza aste"
+        ],
+        "datasets": [
+          "Storico D1 broker",
+          "Dati futures Euro-Bund esterni",
+          "Calendario Finanzagentur"
+        ],
         "expected_behavior": "Rendimento medio positivo negli ultimi tre giorni del mese non spiegato interamente dal Treasury.",
-        "metrics": ["Rendimento medio per finestra", "Coefficiente con controllo Treasury"]
+        "metrics": [
+          "Rendimento medio per finestra",
+          "Coefficiente con controllo Treasury"
+        ],
+        "live": {
+          "level": "not_tradable",
+          "inputs": [
+            {
+              "name": "Prezzi D1 del CFD sul Bund",
+              "kind": "mt5",
+              "source": "Pochi broker",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Calendario delle aste dei titoli federali tedeschi",
+              "kind": "free",
+              "source": "Finanzagentur",
+              "timing": "trimestrale",
+              "optional": false
+            }
+          ],
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+        }
       }
     }
   ],
   "data_requirements": {
     "items": [
-      {"data": "Prezzi giornalieri di CFD/futures sul Treasury decennale e trentennale", "sources": "Storico del broker MT5 (se offre CFD obbligazionari); futures ZN/ZB da fornitori di dati", "cost": "mixed", "granularity": "D1", "history_depth": "CFD: dipende dal broker; futures: decenni presso fornitori a pagamento", "spacequant_usable": "partial", "mt5_live": "partial", "limitations": "Molti broker non offrono CFD obbligazionari; i CFD seguono il future e richiedono rettifiche di roll."},
-      {"data": "Rendimenti giornalieri dei Treasury", "sources": "FRED (serie DGS10 e altre scadenze)", "cost": "free", "granularity": "D1", "history_depth": "Decenni", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "Rendimenti a scadenza costante, non prezzi negoziabili: la conversione in rendimento di prezzo è approssimata."},
-      {"data": "Dati intraday del future sul Treasury decennale", "sources": "Fornitori di dati futures a pagamento; storico M1 del broker per gli anni coperti", "cost": "paid", "granularity": "M1", "history_depth": "Necessari almeno 2016-2026 per H2", "spacequant_usable": "partial", "mt5_live": "partial", "limitations": "Lo storico M1 dei broker raramente risale al 2016."},
-      {"data": "Calendario delle aste del Tesoro USA e dei titoli federali tedeschi", "sources": "TreasuryDirect; Finanzagentur", "cost": "free", "granularity": "evento", "history_depth": "Pluriennale", "spacequant_usable": "yes", "mt5_live": "yes", "limitations": "Serve abbinare le date d'asta ai giorni lavorativi del mercato."},
-      {"data": "Date di fixing e composizione degli indici obbligazionari", "sources": "Calendario fixing FTSE (gratuito); profili e file di preview degli indici (in abbonamento)", "cost": "mixed", "granularity": "mensile", "history_depth": "Calendari annuali pubblicati; storico dei profili a pagamento", "spacequant_usable": "partial", "mt5_live": "no", "limitations": "La variazione di duration dell'indice a fine mese non è disponibile gratuitamente: si usa la sola data come evento."}
+      {
+        "data": "Prezzi giornalieri di CFD/futures sul Treasury decennale e trentennale",
+        "sources": "Storico del broker MT5 (se offre CFD obbligazionari); futures ZN/ZB da fornitori di dati",
+        "cost": "mixed",
+        "granularity": "D1",
+        "history_depth": "CFD: dipende dal broker; futures: decenni presso fornitori a pagamento",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Molti broker non offrono CFD obbligazionari; i CFD seguono il future e richiedono rettifiche di roll."
+      },
+      {
+        "data": "Rendimenti giornalieri dei Treasury",
+        "sources": "FRED (serie DGS10 e altre scadenze)",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Decenni",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Rendimenti a scadenza costante, non prezzi negoziabili: la conversione in rendimento di prezzo è approssimata."
+      },
+      {
+        "data": "Dati intraday del future sul Treasury decennale",
+        "sources": "Fornitori di dati futures a pagamento; storico M1 del broker per gli anni coperti",
+        "cost": "paid",
+        "granularity": "M1",
+        "history_depth": "Necessari almeno 2016-2026 per H2",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Lo storico M1 dei broker raramente risale al 2016."
+      },
+      {
+        "data": "Calendario delle aste del Tesoro USA e dei titoli federali tedeschi",
+        "sources": "TreasuryDirect; Finanzagentur",
+        "cost": "free",
+        "granularity": "evento",
+        "history_depth": "Pluriennale",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Serve abbinare le date d'asta ai giorni lavorativi del mercato."
+      },
+      {
+        "data": "Date di fixing e composizione degli indici obbligazionari",
+        "sources": "Calendario fixing FTSE (gratuito); profili e file di preview degli indici (in abbonamento)",
+        "cost": "mixed",
+        "granularity": "mensile",
+        "history_depth": "Calendari annuali pubblicati; storico dei profili a pagamento",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "La variazione di duration dell'indice a fine mese non è disponibile gratuitamente: si usa la sola data come evento."
+      }
     ]
   },
   "limitations": {
-    "contrary_evidence": ["Secondo la Fed di New York la maggiore attività di fine mese si accompagna a migliore liquidità e nessun aumento di volatilità: l'impatto di prezzo può essere contenuto.", "Le aste del Tesoro generano pressioni di prezzo proprie e quelle delle note a 2 e 5 anni cadono a ridosso della fine del mese."],
-    "data_limits": ["CFD obbligazionari non sempre disponibili e con storico breve", "Dati intraday dei futures per il periodo 2016-2026 a pagamento", "Variazioni di duration degli indici non disponibili gratuitamente"],
-    "assumptions": ["La domanda dei replicanti è netta in acquisto di duration a fine mese", "Il future sul decennale riflette la domanda di Treasury lunghi, anche se Hartley-Schwarz ricordano che il paniere di consegna del future a 10 anni va da 6,5 a 10 anni"],
-    "competing_mechanisms": ["Ciclo delle aste del Tesoro", "Window dressing di bilancio a fine mese/trimestre", "Ribilanciamento azioni/obbligazioni dei fondi pensione", "Flussi di liquidità di fine mese (vendite di attività per pagamenti)"],
+    "contrary_evidence": [
+      "Secondo la Fed di New York la maggiore attività di fine mese si accompagna a migliore liquidità e nessun aumento di volatilità: l'impatto di prezzo può essere contenuto.",
+      "Le aste del Tesoro generano pressioni di prezzo proprie e quelle delle note a 2 e 5 anni cadono a ridosso della fine del mese."
+    ],
+    "data_limits": [
+      "CFD obbligazionari non sempre disponibili e con storico breve",
+      "Dati intraday dei futures per il periodo 2016-2026 a pagamento",
+      "Variazioni di duration degli indici non disponibili gratuitamente"
+    ],
+    "assumptions": [
+      "La domanda dei replicanti è netta in acquisto di duration a fine mese",
+      "Il future sul decennale riflette la domanda di Treasury lunghi, anche se Hartley-Schwarz ricordano che il paniere di consegna del future a 10 anni va da 6,5 a 10 anni"
+    ],
+    "competing_mechanisms": [
+      "Ciclo delle aste del Tesoro",
+      "Window dressing di bilancio a fine mese/trimestre",
+      "Ribilanciamento azioni/obbligazioni dei fondi pensione",
+      "Flussi di liquidità di fine mese (vendite di attività per pagamenti)"
+    ],
     "decay_risk": "La Fed di New York mostra che la concentrazione degli scambi a fine mese cresce con gli attivi indicizzati e con una liquidità migliore: più operatori che anticipano o accompagnano il ribilanciamento possono ridurre l'impatto di prezzo anche se i volumi crescono; un nuovo cambio dell'orario di pricing degli indici sposterebbe la finestra intraday.",
-    "backtest_useless_if": ["Il broker non offre CFD obbligazionari o ne offre con storico di pochi mesi", "Le rettifiche di roll del CFD cadono nella finestra di fine mese e non sono gestite", "Gli spread del CFD superano l'effetto atteso di pochi punti base"]
+    "backtest_useless_if": [
+      "Il broker non offre CFD obbligazionari o ne offre con storico di pochi mesi",
+      "Le rettifiche di roll del CFD cadono nella finestra di fine mese e non sono gestite",
+      "Gli spread del CFD superano l'effetto atteso di pochi punti base"
+    ]
   },
   "scores": {
-    "obligation": {"score": 6, "rationale": "Regole di ribilanciamento degli indici documentate e vincolanti per il calcolo; per i gestori l'allineamento è un vincolo di mandato, non di legge."},
-    "recurrence": {"score": 9, "rationale": "Evento mensile con date note in anticipo."},
-    "economic_relevance": {"score": 7, "rationale": "Volumi di fine mese molto più alti (circa +46% sui benchmark dal 2020) in un mercato molto grande; controvalore dei ribilanciamenti non documentato."},
-    "timing_predictability": {"score": 9, "rationale": "Ultimo giorno lavorativo del mese e orario di pricing delle 16:00 ET documentati."},
-    "direction_predictability": {"score": 6, "rationale": "Domanda di Treasury e rendimenti positivi a fine mese documentati da Hartley-Schwarz, ma impatto di prezzo potenzialmente ridotto dalla maggiore liquidità e confuso dalle aste."},
-    "evidence_quality": {"score": 7, "rationale": "Metodologia primaria aggiornata (settembre 2026), due analisi recenti della Fed di New York e un working paper accademico; nessuna evidenza letta sul Bund."},
-    "data_availability": {"score": 6, "rationale": "Rendimenti giornalieri gratuiti; CFD obbligazionari e dati intraday dei futures limitati o a pagamento."},
-    "automatability": {"score": 7, "rationale": "Eventi deterministici; servono gestione dei roll del CFD e calendari delle aste."}
+    "obligation": {
+      "score": 6,
+      "rationale": "Regole di ribilanciamento degli indici documentate e vincolanti per il calcolo; per i gestori l'allineamento è un vincolo di mandato, non di legge."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Evento mensile con date note in anticipo."
+    },
+    "economic_relevance": {
+      "score": 7,
+      "rationale": "Volumi di fine mese molto più alti (circa +46% sui benchmark dal 2020) in un mercato molto grande; controvalore dei ribilanciamenti non documentato."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Ultimo giorno lavorativo del mese e orario di pricing delle 16:00 ET documentati."
+    },
+    "direction_predictability": {
+      "score": 6,
+      "rationale": "Domanda di Treasury e rendimenti positivi a fine mese documentati da Hartley-Schwarz, ma impatto di prezzo potenzialmente ridotto dalla maggiore liquidità e confuso dalle aste."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Metodologia primaria aggiornata (settembre 2026), due analisi recenti della Fed di New York e un working paper accademico; nessuna evidenza letta sul Bund."
+    },
+    "data_availability": {
+      "score": 6,
+      "rationale": "Rendimenti giornalieri gratuiti; CFD obbligazionari e dati intraday dei futures limitati o a pagamento."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Eventi deterministici; servono gestione dei roll del CFD e calendari delle aste."
+    }
   },
   "scientific_status": "documented"
 }
