@@ -52,6 +52,42 @@ Finiscono dove finiscono le tabelle (14 dicembre 2027; Shanghai 31 dicembre 2027
 | `nikkei_sq_trimestrale.csv` | Asia/Tokyo | 28 H1, H2 |
 | `shanghai_giorni_chiusi.csv` | Asia/Shanghai | 25 H1, H2 |
 
+## Liste da fonti ufficiali
+
+Queste non vengono da una regola: ogni riga ha la sua fonte nella colonna `fonte`.
+
+| File | Fuso | Ricerche |
+|---|---|---|
+| `russell_ricostituzione.csv` | America/New_York | 01 H1, H2 |
+| `dax_revisione_con_modifiche.csv` | Europe/Berlin | 04 H2 |
+| `dax_revisione_senza_modifiche.csv` | Europe/Berlin | 04 H2 (controllo) |
+| `dax_straordinarie.csv` (solo consultazione) | Europe/Berlin | 04: giorni da escludere |
+
+- **Russell (15 righe, giugno 2013 → dicembre 2026):** il giorno è il venerdì dopo la
+  cui chiusura la ricostituzione diventa effettiva. La data d'annuncio è quella del
+  comunicato FTSE Russell con il calendario (con l'ora dove la fonte la dà). Dal 2022
+  al 2025 è un limite prudente: la data compariva già in documenti di gennaio o
+  febbraio. Giugno 2027 non c'è ancora perché FTSE Russell lo pubblica in primavera.
+  Per regola sarebbe il 25/06/2027.
+  Nota point-in-time: dal 16/01/2025 al 05/11/2025 la seconda ricostituzione del 2026
+  era annunciata per il 13/11/2026, poi spostata all'11/12/2026. Il 13/11 non è nel
+  file perché non è avvenuta.
+- **DAX (56 revisioni trimestrali, marzo 2013 → dicembre 2026; 15 con modifiche):**
+  il giorno è il venerdì di implementazione, cioè la seduta prima della data di
+  efficacia. La data d'annuncio è quella del comunicato di Deutsche Börse o di STOXX.
+  L'annuncio esce dopo le 22:00, e SpaceQuant lo legge dalla mezzanotte successiva:
+  quindi vale dalla seduta dopo l'annuncio.
+  - In 9 revisioni senza modifiche il comunicato non nomina il DAX: lo "0" viene
+    dall'elenco storico ufficiale delle composizioni di STOXX.
+  - Marzo 2027 non è ancora pubblicata.
+  - `dax_revisioni_completo.csv` ha tutte le revisioni con la colonna `modifiche`.
+  - `dax_straordinarie.csv` elenca le modifiche fuori revisione (Wirecard 2020,
+    Linde 2023, Covestro 2024, spin-off inclusi per un giorno). L'unica riga senza
+    fonte ufficiale è Osram 2013.
+  - Il regime è cambiato nel tempo. Fino al 2020 il DAX aveva 30 titoli, con
+    revisione ordinaria solo a settembre e fast entry/exit ogni trimestre. Dal 2021
+    le revisioni ordinarie sono a marzo e settembre. Da settembre 2021 i titoli sono 40.
+
 ## Approssimazioni da sapere
 
 - **Aste IBA:** i giorni senza asta sono i festivi feriali di Londra, la stessa
