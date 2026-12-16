@@ -376,7 +376,10 @@
               "optional": true
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Il giorno della ricostituzione viene da una regola (terzo venerdì di dicembre o seduta precedente): lista CSV. US500 solo come confronto.",
+          "csv_bridge": false
         }
       }
     },
@@ -539,7 +542,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g3",
+          "group_note": "Il peso delle aggiunte è un valore per evento importato da file: l’EA non lo riceve.",
+          "csv_bridge": false
         }
       }
     }

@@ -87,6 +87,9 @@ TOP_KEYS = ['decision', 'discard_reason', 'relation', 'title', 'subtitle', 'summ
 
 LIVE_LEVELS = ('mt5', 'free_data', 'paid_data', 'not_tradable')
 LIVE_KINDS = ('calendar', 'mt5', 'free', 'paid')
+# Gruppo SpaceQuant (stato del 16/12/2026), obbligatorio per ogni ipotesi:
+# g1 backtest e MT5 dopo la parità, g2 MT5 più avanti, g3 solo studio, out non testabile.
+SQ_GROUPS = ('g1', 'g2', 'g3', 'out')
 
 
 def check_live(lv) -> list[str]:
@@ -108,6 +111,15 @@ def check_live(lv) -> list[str]:
     derived = 'paid_data' if 'paid' in need else 'free_data' if 'free' in need else 'mt5'
     if lv.get('level') in ('mt5', 'free_data', 'paid_data') and lv['level'] != derived:
         errs.append(f'live.level è {lv["level"]} ma gli input obbligatori indicano {derived}')
+    group = lv.get('group')
+    if group not in SQ_GROUPS:
+        errs.append(f'live.group mancante o non valido ({group}): indica il gruppo SpaceQuant g1/g2/g3/out')
+    elif lv.get('level') in ('not_tradable', 'paid_data') and group != 'out':
+        errs.append(f'live.group è {group} ma il livello {lv["level"]} vuole «out»')
+    if lv.get('csv_bridge') and group != 'g2':
+        errs.append('live.csv_bridge vale solo per il gruppo g2')
+    if 'group_note' in lv and not isinstance(lv['group_note'], str):
+        errs.append('live.group_note deve essere un testo')
     return errs
 
 

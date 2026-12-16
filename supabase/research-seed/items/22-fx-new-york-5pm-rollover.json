@@ -442,7 +442,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "out",
+          "group_note": "Servono tick e spread minuto per minuto, esclusi da SpaceQuant. Il risultato si usa come filtro: niente ingressi attorno alle 17:00 di New York.",
+          "csv_bridge": false
         }
       }
     },
@@ -594,7 +597,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "out",
+          "group_note": "Servono tick e spread minuto per minuto, esclusi da SpaceQuant. Il risultato si usa come filtro: niente ingressi attorno alle 17:00 di New York.",
+          "csv_bridge": false
         }
       }
     },
@@ -754,7 +760,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "out",
+          "group_note": "Servono tick e swap storici, esclusi da SpaceQuant.",
+          "csv_bridge": false
         }
       }
     }

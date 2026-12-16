@@ -412,7 +412,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Regola sui giorni della settimana; il controllo macro resta nel backtest.",
+          "csv_bridge": false
         }
       }
     },
@@ -570,7 +573,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Un mercato (US500); il FOMC arriva dal calendario degli eventi.",
+          "csv_bridge": false
         }
       }
     }

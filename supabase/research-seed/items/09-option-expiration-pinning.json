@@ -371,7 +371,10 @@
               "optional": false
             }
           ],
-          "note": "Solo se la prop offre CFD sulle azioni USA."
+          "note": "Solo se la prop offre CFD sulle azioni USA.",
+          "group": "out",
+          "group_note": "Servono i CFD sulle azioni: SpaceQuant non li ha.",
+          "csv_bridge": false
         }
       }
     },
@@ -515,7 +518,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Terzo venerdì: regola di sole date.",
+          "csv_bridge": false
         }
       }
     }

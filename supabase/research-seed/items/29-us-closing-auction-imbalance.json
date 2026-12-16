@@ -457,7 +457,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Orari al minuto; i giorni speciali di fine mese arrivano con la lista CSV. US30 dal catalogo di SpaceQuant.",
+          "csv_bridge": false
         }
       }
     },
@@ -629,7 +632,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Un mercato per EA; i giorni di fine mese da escludere arrivano con la lista CSV.",
+          "csv_bridge": false
         }
       }
     },
@@ -784,7 +790,10 @@
               "optional": false
             }
           ],
-          "note": "Gli squilibri in tempo reale sono a pagamento e non arrivano su MT5."
+          "note": "Gli squilibri in tempo reale sono a pagamento e non arrivano su MT5.",
+          "group": "out",
+          "group_note": "Squilibri d’asta di borsa: dati a pagamento.",
+          "csv_bridge": false
         }
       }
     }

@@ -396,7 +396,10 @@
               "optional": true
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Solo prezzi D1, un mercato per EA (XAUUSD, XAGUSD, US500 o GER40); il petrolio non c’è.",
+          "csv_bridge": false
         }
       }
     },
@@ -548,7 +551,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Serve la lista CSV delle date di aumento dei margini CME con la data d’annuncio: lavoro lungo da compilare.",
+          "csv_bridge": false
         }
       }
     }

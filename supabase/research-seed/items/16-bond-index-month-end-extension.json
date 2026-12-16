@@ -360,7 +360,10 @@
               "optional": false
             }
           ],
-          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara.",
+          "group": "out",
+          "group_note": "Obbligazioni: non ci sono in SpaceQuant e non sono tradabili in tutte le prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -499,7 +502,10 @@
               "optional": false
             }
           ],
-          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara.",
+          "group": "out",
+          "group_note": "Obbligazioni: non ci sono in SpaceQuant e non sono tradabili in tutte le prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -642,7 +648,10 @@
               "optional": false
             }
           ],
-          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara."
+          "note": "Riguarda i titoli di Stato: tradabile solo se la prop offre CFD obbligazionari, cosa rara.",
+          "group": "out",
+          "group_note": "Obbligazioni: non ci sono in SpaceQuant e non sono tradabili in tutte le prop.",
+          "csv_bridge": false
         }
       }
     }

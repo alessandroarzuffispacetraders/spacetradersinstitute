@@ -247,7 +247,38 @@ export const HYPOTHESIS_LABELS: Record<HypothesisStatus, string> = {
 export type LiveLevel = 'mt5' | 'free_data' | 'paid_data' | 'not_tradable'
 export type LiveInputKind = 'calendar' | 'mt5' | 'free' | 'paid'
 export interface LiveInput { name: string; kind: LiveInputKind; source: string; timing: string; optional?: boolean }
-export interface LiveInfo { level: LiveLevel; inputs: LiveInput[]; note?: string }
+// Gruppo SpaceQuant: cosa si può fare oggi con SpaceQuant (backtest) e con l'EA che esporta.
+export type SqGroup = 'g1' | 'g2' | 'g3' | 'out'
+export interface LiveInfo {
+  level: LiveLevel
+  inputs: LiveInput[]
+  note?: string
+  group?: SqGroup
+  group_note?: string
+  csv_bridge?: boolean
+}
+
+export const SQ_GROUPS: SqGroup[] = ['g1', 'g2', 'g3', 'out']
+export const SQ_GROUP_LABELS: Record<SqGroup, string> = {
+  g1: 'Gruppo 1 · backtest e MT5',
+  g2: 'Gruppo 2 · MT5 più avanti',
+  g3: 'Gruppo 3 · solo studio',
+  out: 'Non testabile',
+}
+export const SQ_GROUP_SHORT: Record<SqGroup, string> = {
+  g1: 'Gruppo 1', g2: 'Gruppo 2', g3: 'Gruppo 3', out: 'Non testabile',
+}
+export const SQ_GROUP_HINTS: Record<SqGroup, string> = {
+  g1: 'Si testa oggi in SpaceQuant e va in MT5 dopo la prova di parità: un simbolo, calendari di eventi (FOMC, BCE, BoE o CSV) e regole di sole date e orari.',
+  g2: 'Si testa oggi in SpaceQuant, ma l’EA non ha ancora quello che serve: calendari di borsa, calendario economico di MT5 o due mercati.',
+  g3: 'Solo studio: si regge su dati stimati (livello C, come la curva del Tesoro) o su valori importati, che l’EA non riceve.',
+  out: 'Non si testa in SpaceQuant: strumento non tradabile in prop, dati che non ci sono (VIX, petrolio, azioni, obbligazioni, tick) o a pagamento.',
+}
+export const SQ_GROUP_COLORS: Record<SqGroup, string> = {
+  g1: '#4CC38A', g2: '#7CBBD0', g3: '#E8C46A', out: '#A9B4C2',
+}
+export const CSV_BRIDGE_LABEL = 'Gruppo 1 con lista CSV'
+export const CSV_BRIDGE_HINT = 'Le date si sanno in anticipo: importate in SpaceQuant come lista di eventi CSV arrivano anche nell’EA, e l’ipotesi passa al gruppo 1.'
 
 export const LIVE_LEVELS: LiveLevel[] = ['mt5', 'free_data', 'paid_data', 'not_tradable']
 export const LIVE_LABELS: Record<LiveLevel, string> = {
@@ -273,7 +304,15 @@ export function liveOf(v: unknown): LiveInfo | null {
   const l = v as Partial<LiveInfo> | null | undefined
   if (!l || typeof l !== 'object' || !LIVE_LEVELS.includes(l.level as LiveLevel)) return null
   const inputs = Array.isArray(l.inputs) ? l.inputs.filter(x => x && typeof x.name === 'string') : []
-  return { level: l.level as LiveLevel, inputs, note: typeof l.note === 'string' ? l.note : '' }
+  const group = SQ_GROUPS.includes(l.group as SqGroup) ? (l.group as SqGroup) : undefined
+  return {
+    level: l.level as LiveLevel,
+    inputs,
+    note: typeof l.note === 'string' ? l.note : '',
+    group,
+    group_note: typeof l.group_note === 'string' ? l.group_note : '',
+    csv_bridge: group === 'g2' && l.csv_bridge === true,
+  }
 }
 
 export const SCORE_LABELS: Record<string, string> = {
@@ -678,6 +717,12 @@ export interface AdminArticle extends ArticleListItem {
 export function articleLiveLevels(a: AdminArticle): LiveLevel[] {
   const found = new Set((a.research_hypotheses ?? []).map(h => liveOf(h.live)?.level).filter(Boolean) as LiveLevel[])
   return LIVE_LEVELS.filter(l => found.has(l))
+}
+
+// Gruppi SpaceQuant delle ipotesi di una ricerca, dal più vicino al live.
+export function articleGroups(a: AdminArticle): SqGroup[] {
+  const found = new Set((a.research_hypotheses ?? []).map(h => liveOf(h.live)?.group).filter(Boolean) as SqGroup[])
+  return SQ_GROUPS.filter(g => found.has(g))
 }
 
 export function useAdminArticles(statuses: EditorialStatus[]) {

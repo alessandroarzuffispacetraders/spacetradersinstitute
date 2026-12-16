@@ -368,7 +368,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Serve l’ultimo giorno di borsa NYSE del mese: con la lista CSV arriva anche nell’EA.",
+          "csv_bridge": true
         }
       }
     },
@@ -524,7 +527,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Serve l’ultimo giorno di borsa Xetra del mese: lista CSV. EU50 e UK100 dal catalogo di SpaceQuant.",
+          "csv_bridge": true
         }
       }
     },
@@ -665,7 +671,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Ultimo giorno di borsa del mese e quarto venerdì con i festivi: liste CSV.",
+          "csv_bridge": true
         }
       }
     }

@@ -349,7 +349,10 @@
               "optional": false
             }
           ],
-          "note": "La gamba obbligazionaria si trada solo con un CFD sul Treasury; la gamba US500 sì."
+          "note": "La gamba obbligazionaria si trada solo con un CFD sul Treasury; la gamba US500 sì.",
+          "group": "g3",
+          "group_note": "Il Treasury a 10 anni è di livello C (orario stimato): solo studio.",
+          "csv_bridge": false
         }
       }
     },
@@ -503,7 +506,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g3",
+          "group_note": "Il Treasury a 10 anni è di livello C (orario stimato): solo studio.",
+          "csv_bridge": false
         }
       }
     },
@@ -652,7 +658,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g3",
+          "group_note": "Treasury di livello C e due mercati: solo studio.",
+          "csv_bridge": false
         }
       }
     }

@@ -19,6 +19,8 @@ export const AI_SCIENTIFIC_STATUSES = ['documented', 'hypothesis', 'insufficient
 // trada in una prop (solo studio).
 export const LIVE_LEVELS = ['mt5', 'free_data', 'paid_data', 'not_tradable'] as const
 export const LIVE_INPUT_KINDS = ['calendar', 'mt5', 'free', 'paid'] as const
+// Gruppo SpaceQuant (stato del 16/12/2026): cosa si testa oggi e cosa arriva nell'EA.
+export const SQ_GROUPS = ['g1', 'g2', 'g3', 'out'] as const
 
 export interface TaxonomyEntry { id: string; dimension: string; slug: string; label: string }
 export interface TaxonomyByDim { mechanism: string[]; participant: string[]; market: string[]; constraint: string[]; frequency: string[] }
@@ -93,6 +95,9 @@ export function articleSchema(tax: TaxonomyByDim): Schema {
           optional: bool('true se serve solo per una variante o un filtro facoltativo'),
         })),
         note: str('Avvertenza breve, es. strumento non presente in tutte le prop'),
+        group: en(SQ_GROUPS, 'Gruppo SpaceQuant: g1 = backtest oggi e in MT5 dopo la prova di parità (un simbolo, fino a H1, solo calendari di eventi FOMC/BCE/BoE/CSV e regole di sole date e orari); g2 = backtest oggi, MT5 più avanti (calendari di borsa, calendario economico MT5, due mercati); g3 = solo studio (dati di livello C come la curva del Tesoro, o valori importati); out = non testabile (non tradabile in prop, dati assenti come VIX, petrolio, azioni, obbligazioni, tick, o a pagamento)'),
+        group_note: str('Cosa si riduce o cosa serve per stare nel gruppo (breve)'),
+        csv_bridge: bool('true se è g2 ma passa a g1 importando le date come lista di eventi CSV'),
       }, 'Requisiti per l’esecuzione live su MT5'),
     }, 'Schema per l’import futuro in SpaceQuant Market Research'),
   })
@@ -341,7 +346,13 @@ export function cleanLive(l: Any) {
   const rank = { mt5: 0, free_data: 1, paid_data: 2 } as const
   const level = given === 'not_tradable' ? given : rank[derived] > rank[given] ? derived : given
   if (!inputs.length && !l.level) return null
-  return { level, inputs, note: s(l.note, 300) }
+  // Gruppo SpaceQuant: un'ipotesi non tradabile o con dati a pagamento è sempre «out».
+  const g = (SQ_GROUPS as readonly string[]).includes(l.group) ? l.group as typeof SQ_GROUPS[number] : null
+  const group = g && (level === 'not_tradable' || level === 'paid_data') ? 'out' : g
+  return {
+    level, inputs, note: s(l.note, 300),
+    ...(group ? { group, group_note: s(l.group_note, 300), csv_bridge: group === 'g2' && l.csv_bridge === true } : {}),
+  }
 }
 
 export function cleanDataRequirements(d: Any) {

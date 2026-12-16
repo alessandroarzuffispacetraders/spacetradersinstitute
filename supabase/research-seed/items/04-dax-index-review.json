@@ -340,7 +340,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Terzo venerdì trimestrale: regola di sole date; per i venerdì festivi serve la lista CSV delle scadenze.",
+          "csv_bridge": false
         }
       }
     },
@@ -487,7 +490,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Serve la lista CSV dei venerdì trimestrali con modifiche al DAX, con la data d’annuncio.",
+          "csv_bridge": false
         }
       }
     }

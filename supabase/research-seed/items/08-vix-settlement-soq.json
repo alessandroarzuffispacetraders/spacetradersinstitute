@@ -359,7 +359,10 @@
               "optional": false
             }
           ],
-          "note": "Riguarda il VIX: non tradabile in prop."
+          "note": "Riguarda il VIX: non tradabile in prop.",
+          "group": "out",
+          "group_note": "VIX e valore SOQ: non tradabile in prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -514,7 +517,10 @@
               "optional": true
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Mercoledì di settlement del VIX: regola di sole date (lista CSV per i casi con festivi, regola CFE da leggere). Il controllo macro resta nel backtest.",
+          "csv_bridge": false
         }
       }
     }

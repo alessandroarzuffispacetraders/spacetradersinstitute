@@ -358,7 +358,10 @@
               "optional": false
             }
           ],
-          "note": "Petrolio e gas non sono in tutte le prop."
+          "note": "Petrolio e gas non sono in tutte le prop.",
+          "group": "out",
+          "group_note": "Petrolio e gas non sono ancora in SpaceQuant (previsti nella tappa M2); servono anche le date di roll dei CFD.",
+          "csv_bridge": false
         }
       }
     },
@@ -487,7 +490,10 @@
               "optional": false
             }
           ],
-          "note": "Si trada lo spread fra due scadenze dei futures: non disponibile in prop."
+          "note": "Si trada lo spread fra due scadenze dei futures: non disponibile in prop.",
+          "group": "out",
+          "group_note": "Spread tra scadenze dei futures: non tradabile in prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -631,7 +637,10 @@
               "optional": false
             }
           ],
-          "note": "Petrolio e gas non sono in tutte le prop."
+          "note": "Petrolio e gas non sono in tutte le prop.",
+          "group": "out",
+          "group_note": "Petrolio e gas non sono ancora in SpaceQuant (previsti nella tappa M2); servono anche le date di roll dei CFD.",
+          "csv_bridge": false
         }
       }
     }

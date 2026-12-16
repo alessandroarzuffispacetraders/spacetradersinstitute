@@ -373,7 +373,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Decide sul cambio guardando gli indici: due mercati, che l’EA non legge. Serve anche l’ultimo giorno lavorativo del mese a Londra.",
+          "csv_bridge": false
         }
       }
     },
@@ -526,7 +529,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Ultimo giorno lavorativo del mese a Londra: lista CSV. Il controllo macro resta nel backtest.",
+          "csv_bridge": true
         }
       }
     }

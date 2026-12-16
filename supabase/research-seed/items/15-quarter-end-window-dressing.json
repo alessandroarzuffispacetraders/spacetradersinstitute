@@ -365,7 +365,10 @@
               "optional": true
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Ultimo giorno di borsa NYSE del trimestre: lista CSV.",
+          "csv_bridge": true
         }
       }
     },
@@ -500,7 +503,10 @@
               "optional": false
             }
           ],
-          "note": "US2000 non è in tutte le prop."
+          "note": "US2000 non è in tutte le prop.",
+          "group": "g2",
+          "group_note": "Primo e ultimo giorno di borsa del trimestre: liste CSV. US2000 dal catalogo di SpaceQuant; US500 solo come confronto.",
+          "csv_bridge": true
         }
       }
     },
@@ -629,7 +635,10 @@
               "optional": false
             }
           ],
-          "note": "È una verifica storica (l’effetto si è attenuato?), non una regola operativa."
+          "note": "È una verifica storica (l’effetto si è attenuato?), non una regola operativa.",
+          "group": "out",
+          "group_note": "Confronta prima e dopo il 2001: i dati di SpaceQuant partono dal 2015.",
+          "csv_bridge": false
         }
       }
     }

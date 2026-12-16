@@ -20,6 +20,7 @@ import {
   useArticle, useBookmarks, useResearchAccess, useTaxonomy, formatDate, RELATION_LABELS, SCORE_KEYS, SCORE_LABELS,
   HYPOTHESIS_LABELS, SOURCE_ROLE_LABELS, VERIFICATION_LABELS, STATEMENT_BASIS, STATEMENT_NATURE,
   LIVE_LABELS, LIVE_HINTS, LIVE_COLORS, LIVE_KIND_LABELS, liveOf,
+  SQ_GROUP_LABELS, SQ_GROUP_HINTS, SQ_GROUP_COLORS, CSV_BRIDGE_LABEL, CSV_BRIDGE_HINT,
   type ArticleDetail, type Hypothesis, type RelatedArticle, type TaxonomyItem,
 } from '../../lib/research'
 
@@ -911,19 +912,35 @@ const strList = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => 
 const objList = (v: unknown) => Array.isArray(v) ? v.filter((x): x is Record<string, unknown> => !!x && typeof x === 'object') : []
 const str = (v: unknown) => typeof v === 'string' && v.trim() ? v : null
 
-// Cosa serve per far girare l'ipotesi in live su MT5 (non per verificarla).
+// Il gruppo SpaceQuant dell'ipotesi (cosa si testa oggi e cosa va nell'EA) e cosa
+// serve per farla girare in live su MT5 (non per verificarla).
 function LiveBlock({ spec }: { spec: Record<string, unknown> }) {
   const live = liveOf(spec?.live)
   if (!live) return null
-  const c = LIVE_COLORS[live.level]
+  const lc = LIVE_COLORS[live.level]
+  const g = live.group
+  const gc = g ? SQ_GROUP_COLORS[g] : lc
+  const green = SQ_GROUP_COLORS.g1
   return (
-    <Block title="In live su MT5" icon={RadioTower}>
+    <Block title="SpaceQuant e live su MT5" icon={RadioTower}>
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[12px] font-bold px-2.5 py-1 rounded-full" style={{ color: c, background: `${c}1F`, border: `1px solid ${c}40` }}>
+        {g && (
+          <span className="text-[12px] font-bold px-2.5 py-1 rounded-full" style={{ color: gc, background: `${gc}1F`, border: `1px solid ${gc}40` }}>
+            {SQ_GROUP_LABELS[g]}
+          </span>
+        )}
+        {live.csv_bridge && (
+          <span className="text-[12px] font-bold px-2.5 py-1 rounded-full" style={{ color: green, background: `${green}14`, border: `1px dashed ${green}66` }}>
+            {CSV_BRIDGE_LABEL}
+          </span>
+        )}
+        <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full" style={{ color: lc, background: 'transparent', border: `1px solid ${lc}40` }}>
           {LIVE_LABELS[live.level]}
         </span>
-        <span className="text-[13px]" style={{ color: 'var(--ist-text-muted)' }}>{LIVE_HINTS[live.level]}</span>
       </div>
+      <p className="mt-2.5 text-[13px]" style={{ color: 'var(--ist-text-muted)' }}>{g ? SQ_GROUP_HINTS[g] : LIVE_HINTS[live.level]}</p>
+      {live.csv_bridge && <p className="mt-1.5 text-[13px]" style={{ color: green }}>{CSV_BRIDGE_HINT}</p>}
+      {live.group_note && <p className="mt-1.5 text-[13px] text-white">{live.group_note}</p>}
       {live.note && <p className="mt-2.5 text-[13px]" style={{ color: '#E8C46A' }}>{live.note}</p>}
       {live.inputs.length > 0 && (
         <div className="mt-3.5 rounded-xl overflow-hidden" style={{ border: '1px solid rgba(124,187,208,0.14)' }}>

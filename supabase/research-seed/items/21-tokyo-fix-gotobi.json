@@ -386,7 +386,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Gotobi con lo spostamento solo nel fine settimana; per i festivi giapponesi esatti serve la lista CSV. Il filtro sullo spread si toglie (niente tick).",
+          "csv_bridge": false
         }
       }
     },
@@ -528,7 +531,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Come H1: i festivi giapponesi esatti arrivano con la lista CSV.",
+          "csv_bridge": false
         }
       }
     },
@@ -667,7 +673,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "EURJPY dal catalogo di SpaceQuant; come H1 per i festivi giapponesi.",
+          "csv_bridge": false
         }
       }
     }

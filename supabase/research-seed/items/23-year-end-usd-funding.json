@@ -413,7 +413,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "out",
+          "group_note": "Servono gli spread dai tick, esclusi da SpaceQuant.",
+          "csv_bridge": false
         }
       }
     },
@@ -561,7 +564,10 @@
               "optional": false
             }
           ],
-          "note": "Un solo evento l’anno: campione piccolo."
+          "note": "Un solo evento l’anno: campione piccolo.",
+          "group": "g1",
+          "group_note": "Finestra di date fissa (ultime due settimane dell’anno e inizio di gennaio).",
+          "csv_bridge": false
         }
       }
     },
@@ -710,7 +716,10 @@
               "optional": false
             }
           ],
-          "note": "Un solo evento l’anno: campione piccolo."
+          "note": "Un solo evento l’anno: campione piccolo.",
+          "group": "g1",
+          "group_note": "Finestra di fine settembre; il FOMC arriva dal calendario degli eventi.",
+          "csv_bridge": false
         }
       }
     }

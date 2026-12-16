@@ -357,7 +357,10 @@
               "optional": false
             }
           ],
-          "note": "Si tradano i futures VIX: non disponibili in prop."
+          "note": "Si tradano i futures VIX: non disponibili in prop.",
+          "group": "out",
+          "group_note": "VIX e posizioni degli ETP: dati che SpaceQuant non ha, strumento non tradabile in prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -504,7 +507,10 @@
               "optional": false
             }
           ],
-          "note": "Serve un CFD sul VIX: quasi nessuna prop lo offre."
+          "note": "Serve un CFD sul VIX: quasi nessuna prop lo offre.",
+          "group": "out",
+          "group_note": "VIX e posizioni degli ETP: dati che SpaceQuant non ha, strumento non tradabile in prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -645,7 +651,10 @@
               "optional": false
             }
           ],
-          "note": "Per stimare il fabbisogno degli ETP alle 15:30 servono i futures VIX in tempo reale."
+          "note": "Per stimare il fabbisogno degli ETP alle 15:30 servono i futures VIX in tempo reale.",
+          "group": "out",
+          "group_note": "Servono i futures VIX intraday: dati a pagamento.",
+          "csv_bridge": false
         }
       }
     }

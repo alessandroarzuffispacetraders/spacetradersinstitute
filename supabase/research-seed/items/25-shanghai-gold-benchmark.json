@@ -471,7 +471,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Giorni di chiusura della SGE: lista CSV. Il controllo macro cinese resta nel backtest.",
+          "csv_bridge": true
         }
       }
     },
@@ -613,7 +616,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Giorni di chiusura della SGE: lista CSV.",
+          "csv_bridge": true
         }
       }
     },
@@ -752,7 +758,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g3",
+          "group_note": "Il prezzo SHAU si importa a mano e USDCNH non c’è: solo studio.",
+          "csv_bridge": false
         }
       }
     }

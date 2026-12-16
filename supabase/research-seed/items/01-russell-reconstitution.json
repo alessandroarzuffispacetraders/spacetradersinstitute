@@ -369,7 +369,10 @@
               "optional": false
             }
           ],
-          "note": "US2000 non è in tutte le prop."
+          "note": "US2000 non è in tutte le prop.",
+          "group": "g1",
+          "group_note": "Serve US2000 (dal catalogo di SpaceQuant) e la lista CSV delle date Russell con la data d’annuncio. US500 serve solo come confronto nella ricerca.",
+          "csv_bridge": false
         }
       }
     },
@@ -517,7 +520,10 @@
               "optional": false
             }
           ],
-          "note": "US2000 non è in tutte le prop."
+          "note": "US2000 non è in tutte le prop.",
+          "group": "g2",
+          "group_note": "Il segnale è lo spread US2000–US500: due mercati, che l’EA non legge. Variante a un mercato: solo US2000.",
+          "csv_bridge": false
         }
       }
     }

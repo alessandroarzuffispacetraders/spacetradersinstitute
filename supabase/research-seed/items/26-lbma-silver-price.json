@@ -439,7 +439,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Giorni senza asta IBA dell’argento (festivi di Londra): lista CSV. XAGUSD dal catalogo di SpaceQuant.",
+          "csv_bridge": true
         }
       }
     },
@@ -587,7 +590,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g2",
+          "group_note": "Giorni senza asta IBA dell’argento: lista CSV.",
+          "csv_bridge": true
         }
       }
     }

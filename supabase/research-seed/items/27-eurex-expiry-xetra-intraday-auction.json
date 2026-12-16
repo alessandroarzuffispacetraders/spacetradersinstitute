@@ -471,7 +471,10 @@
               "optional": false
             }
           ],
-          "note": "Attenzione al cambio di contratto del CFD nei venerdì trimestrali."
+          "note": "Attenzione al cambio di contratto del CFD nei venerdì trimestrali.",
+          "group": "g1",
+          "group_note": "Terzo venerdì: regola di sole date (lista CSV per i venerdì festivi). Servono le date di roll del CFD della tua prop.",
+          "csv_bridge": false
         }
       }
     },
@@ -626,7 +629,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "EU50 dal catalogo di SpaceQuant; si misura solo la volatilità, perché il tick volume non c’è.",
+          "csv_bridge": false
         }
       }
     },
@@ -778,7 +784,10 @@
               "optional": false
             }
           ],
-          "note": "Attenzione al cambio di contratto del CFD nei venerdì trimestrali."
+          "note": "Attenzione al cambio di contratto del CFD nei venerdì trimestrali.",
+          "group": "g1",
+          "group_note": "Come H1.",
+          "csv_bridge": false
         }
       }
     }

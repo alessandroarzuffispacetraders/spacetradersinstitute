@@ -370,7 +370,10 @@
               "optional": false
             }
           ],
-          "note": "La regola di esposizione si calcola dalle chiusure giornaliere."
+          "note": "La regola di esposizione si calcola dalle chiusure giornaliere.",
+          "group": "g1",
+          "group_note": "Un mercato; la volatilità giornaliera si conta in barre (in SpaceQuant non c’è il multi-timeframe).",
+          "csv_bridge": false
         }
       }
     },
@@ -537,7 +540,10 @@
               "optional": false
             }
           ],
-          "note": "Con CFD obbligazionari nel broker diventa «solo MT5»."
+          "note": "Con CFD obbligazionari nel broker diventa «solo MT5».",
+          "group": "g3",
+          "group_note": "Treasury di livello C e Bund non disponibile: solo studio.",
+          "csv_bridge": false
         }
       }
     }

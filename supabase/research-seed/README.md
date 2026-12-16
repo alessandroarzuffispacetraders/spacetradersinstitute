@@ -108,6 +108,9 @@ Lo schema completo, con la descrizione di ogni campo, è `articleSchema` in
   (serve un dato a pagamento), `not_tradable` (lo strumento non si trada in prop).
   `inputs`: voci `{name, kind: calendar|mt5|free|paid, source, timing, optional}`;
   il livello deve coincidere con gli input non facoltativi. `note`: avvertenza breve.
+  `group` (obbligatorio): il gruppo SpaceQuant, vedi «Cosa può fare SpaceQuant».
+  `group_note`: cosa si riduce o cosa serve per stare nel gruppo. `csv_bridge`:
+  `true` solo nel `g2` quando le date si possono importare come lista di eventi CSV.
 - `data_requirements`, `limitations`, `scores` (8 punteggi 0-10 con motivazione),
   `scientific_status` (`documented` se l'obbligo è documentato da fonti primarie
   lette, altrimenti `hypothesis`).
@@ -120,3 +123,34 @@ Lo schema completo, con la descrizione di ogni campo, è `articleSchema` in
   risultati di un paper si riportano solo se letti, attribuendoli al paper.
 - I punteggi indicano la priorità di approfondimento, non la redditività.
 - Nessun segnale operativo, nessuna promessa di guadagno.
+
+## Cosa può fare SpaceQuant (stato del 16/12/2026)
+
+Le ricerche servono a essere testate in SpaceQuant e, se reggono, a girare in un
+EA su MT5 in una prop. Si propongono ipotesi che stanno nel gruppo 1, o che ci
+arrivano con una lista di date; il resto solo se il motivo è forte.
+
+- **g1 — backtest oggi, MT5 dopo la prova di parità.** Un simbolo per EA, fino a
+  H1 se legge un calendario. Nell'EA arrivano solo i calendari di eventi (FOMC,
+  BCE, BoE, liste CSV con la data d'annuncio) e le regole di sole date e orari
+  (n-esimo venerdì, gotobi, finestre nel fuso della città).
+- **g2 — backtest oggi, MT5 più avanti:** calendari di borsa (festivi, primo e
+  ultimo giorno di borsa, mezze giornate), calendario economico di MT5, due mercati.
+  Se le date si sanno in anticipo, come lista CSV passano al g1 (`csv_bridge`).
+- **g3 — solo studio:** dati di livello C (la curva del Tesoro: orario stimato) o
+  valori per evento importati da file, che l'EA non riceve.
+- **out — non testabile:** strumento non tradabile in prop o dati che SpaceQuant
+  non ha.
+
+Dati: candele M1 Dukascopy di forex, oro, argento e indici (US500, USTEC, US30,
+US2000, GER40, EU50, UK100, JPN225 e altri indici europei e asiatici). Non ci sono:
+petrolio, gas, USDCNH, azioni, obbligazioni, VIX, tick. Budget 0 €: niente dati a
+pagamento. Serie esterne: FOMC (noto in anticipo dal 2000, con l'ora dal 2016),
+BCE (nota solo a fine giornata), BoE solo 2026-2027, Treasury (livello C),
+calendario MT5 (dal 2007, previsioni dal 2017, solo backtest). Gli orari di seduta
+storici sono quelli di oggi: Tokyo chiude alle 15:30 solo dal 5/11/2024.
+
+Da non proporre: misure che richiedono tick, tick volume o spread per fascia
+oraria (i costi sono la mediana annua dello spread più la commissione), dati a
+pagamento. Per le finestre fuori dalla sessione principale scrivere nel testo il
+guadagno medio per operazione da confrontare con lo spread visto su MT5.

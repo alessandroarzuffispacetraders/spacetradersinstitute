@@ -8,9 +8,9 @@ import ChangeCard from '../../components/research/ChangeCard'
 import {
   useAdminArticles, useArticle, useMarketChanges, useTaxonomy, updateArticle, updateMarketChange, updateHypothesis,
   addResult, setArticleTags, invokeEngine, formatDate, scheduleArticle, formatSlot, DIMENSIONS, DIMENSION_LABELS, SCIENTIFIC_LABELS,
-  HYPOTHESIS_LABELS, RELATION_LABELS, LIVE_LEVELS, LIVE_LABELS, LIVE_HINTS, LIVE_COLORS, liveOf, articleLiveLevels,
+  HYPOTHESIS_LABELS, RELATION_LABELS, SQ_GROUPS, SQ_GROUP_LABELS, SQ_GROUP_SHORT, SQ_GROUP_HINTS, SQ_GROUP_COLORS, liveOf, articleGroups,
   type AdminArticle, type EditorialStatus, type ScientificStatus,
-  type Hypothesis, type ArticleTag, type HypothesisStatus, type LiveLevel,
+  type Hypothesis, type ArticleTag, type HypothesisStatus, type SqGroup,
 } from '../../lib/research'
 
 type Filter = 'pending' | 'scheduled' | 'published' | 'archived'
@@ -25,10 +25,10 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
   const [filter, setFilter] = useState<Filter>(focusArticleId ? 'published' : 'pending')
   const { articles, loading, reload } = useAdminArticles(FILTER_STATUSES[filter])
   const { changes, reload: reloadChanges } = useMarketChanges(filter === 'pending' ? ['review', 'draft', 'approved'] : filter === 'published' ? ['published'] : filter === 'scheduled' ? [] : ['archived', 'discarded'])
-  // Filtro «Live»: ricerche con almeno un'ipotesi a quel livello.
-  const [live, setLive] = useState<LiveLevel | 'all'>('all')
-  const liveCount = (l: LiveLevel) => articles.filter(a => articleLiveLevels(a).includes(l)).length
-  const shown = live === 'all' ? articles : articles.filter(a => articleLiveLevels(a).includes(live))
+  // Filtro «SpaceQuant»: ricerche con almeno un'ipotesi in quel gruppo.
+  const [group, setGroup] = useState<SqGroup | 'all'>('all')
+  const groupCount = (g: SqGroup) => articles.filter(a => articleGroups(a).includes(g)).length
+  const shown = group === 'all' ? articles : articles.filter(a => articleGroups(a).includes(group))
   // In calendario: in ordine di uscita.
   const list = filter === 'scheduled'
     ? [...shown].sort((a, b) => (a.scheduled_for ?? '').localeCompare(b.scheduled_for ?? ''))
@@ -52,14 +52,14 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
         <Chip active={filter === 'archived'} onClick={() => setFilter('archived')}>Archiviate e scartate</Chip>
       </div>
       <div className="flex gap-1.5 flex-wrap items-center">
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] mr-1" style={{ color: 'var(--ist-text-dim)' }}>In live</span>
-        <Chip active={live === 'all'} onClick={() => setLive('all')}>Tutte</Chip>
-        {LIVE_LEVELS.map(l => (
-          <Chip key={l} active={live === l} onClick={() => setLive(l)}>{LIVE_LABELS[l]} · {liveCount(l)}</Chip>
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em] mr-1" style={{ color: 'var(--ist-text-dim)' }}>SpaceQuant</span>
+        <Chip active={group === 'all'} onClick={() => setGroup('all')}>Tutte</Chip>
+        {SQ_GROUPS.map(g => (
+          <Chip key={g} active={group === g} onClick={() => setGroup(g)}>{SQ_GROUP_LABELS[g]} · {groupCount(g)}</Chip>
         ))}
       </div>
-      {live !== 'all' && (
-        <Notice>{LIVE_HINTS[live]} Sono elencate le ricerche con almeno un’ipotesi a questo livello.</Notice>
+      {group !== 'all' && (
+        <Notice>{SQ_GROUP_HINTS[group]} Sono elencate le ricerche con almeno un’ipotesi in questo gruppo.</Notice>
       )}
 
       {filter === 'pending' && (
@@ -100,20 +100,22 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
   )
 }
 
-// Per ogni livello live, le ipotesi che ci rientrano (es. «Solo MT5 + calendario: H1, H2»).
+// Per ogni gruppo SpaceQuant, le ipotesi che ci rientrano (es. «Gruppo 1: H1, H2»);
+// nel gruppo 2 sono segnate quelle che passano al gruppo 1 con una lista CSV.
 function LiveLine({ a }: { a: AdminArticle }) {
-  const byLevel = new Map<LiveLevel, string[]>()
+  const byGroup = new Map<SqGroup, string[]>()
   for (const h of a.research_hypotheses ?? []) {
-    const l = liveOf(h.live)?.level
-    if (l) byLevel.set(l, [...(byLevel.get(l) ?? []), h.code])
+    const l = liveOf(h.live)
+    if (!l?.group) continue
+    byGroup.set(l.group, [...(byGroup.get(l.group) ?? []), l.csv_bridge ? `${h.code} (→ 1 con CSV)` : h.code])
   }
-  if (!byLevel.size) return null
+  if (!byGroup.size) return null
   return (
     <div className="mt-2 flex flex-wrap gap-1.5">
-      {LIVE_LEVELS.filter(l => byLevel.has(l)).map(l => (
-        <span key={l} className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
-          style={{ color: LIVE_COLORS[l], background: `${LIVE_COLORS[l]}1F`, border: `1px solid ${LIVE_COLORS[l]}40` }}>
-          {LIVE_LABELS[l]}: {byLevel.get(l)!.sort().join(', ')}
+      {SQ_GROUPS.filter(g => byGroup.has(g)).map(g => (
+        <span key={g} className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
+          style={{ color: SQ_GROUP_COLORS[g], background: `${SQ_GROUP_COLORS[g]}1F`, border: `1px solid ${SQ_GROUP_COLORS[g]}40` }}>
+          {SQ_GROUP_SHORT[g]}: {byGroup.get(g)!.sort().join(', ')}
         </span>
       ))}
     </div>

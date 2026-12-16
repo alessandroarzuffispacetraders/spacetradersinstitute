@@ -408,7 +408,10 @@
               "optional": false
             }
           ],
-          "note": "Le regole delle prop sul trading attorno alle notizie variano: controllale."
+          "note": "Le regole delle prop sul trading attorno alle notizie variano: controllale.",
+          "group": "g1",
+          "group_note": "Un mercato per EA; FOMC dal calendario degli eventi, con l’ora esatta dal 2016. US30 dal catalogo di SpaceQuant. Prima ipotesi consigliata per la prova di parità, su US500.",
+          "csv_bridge": false
         }
       }
     },
@@ -566,7 +569,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Il controllo sui dati delle 8:30 resta nel backtest.",
+          "csv_bridge": false
         }
       }
     },
@@ -723,7 +729,10 @@
               "optional": false
             }
           ],
-          "note": ""
+          "note": "",
+          "group": "g1",
+          "group_note": "Il controllo «giorno BCE/BoE» si toglie. EU50 e UK100 dal catalogo di SpaceQuant.",
+          "csv_bridge": false
         }
       }
     }

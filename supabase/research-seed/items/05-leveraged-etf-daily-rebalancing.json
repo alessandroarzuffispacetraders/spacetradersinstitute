@@ -404,7 +404,10 @@
               "optional": true
             }
           ],
-          "note": "La versione base usa solo il movimento del giorno; il patrimonio degli ETF serve per la versione completa."
+          "note": "La versione base usa solo il movimento del giorno; il patrimonio degli ETF serve per la versione completa.",
+          "group": "g1",
+          "group_note": "Un mercato per EA (US500, USTEC, US30 o GER40; US30 dal catalogo di SpaceQuant); il FOMC arriva dal calendario degli eventi. Il patrimonio degli ETF a leva resta facoltativo.",
+          "csv_bridge": false
         }
       }
     },
@@ -563,7 +566,10 @@
               "optional": true
             }
           ],
-          "note": "La versione base usa solo il movimento del giorno; il patrimonio degli ETF serve per la versione completa."
+          "note": "La versione base usa solo il movimento del giorno; il patrimonio degli ETF serve per la versione completa.",
+          "group": "g1",
+          "group_note": "Il controllo sui dati delle 8:30 usa il calendario economico di MT5: resta nel backtest, nell’EA si toglie.",
+          "csv_bridge": false
         }
       }
     }
