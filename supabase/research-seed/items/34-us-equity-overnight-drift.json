@@ -1,0 +1,809 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Andamento orario della notte sui futures azionari USA: il rendimento si concentra all'apertura europea (2:00-3:00 ora di New York) ed è spiegato dagli autori con le scorte che i liquidity provider si portano dalla chiusura USA. È distinto dall'asta di chiusura (29), che studia gli squilibri delle 15:50-16:00 ET e il loro rientro fino all'apertura USA; dal ribilanciamento degli ETF a leva nell'ultima ora (05); dal drift pre-FOMC (24), legato a un evento di calendario; dal rollover FX delle 17:00 (22). Qui conta l'ora della notte in cui il rientro avviene, ogni giorno, e il fatto che gli stessi autori lo trovino sparito nel 2021-2025. I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Overnight drift: il rialzo dei futures USA all'apertura europea (2:00-3:00 ora di New York) e la sua scomparsa dopo il 2021",
+  "subtitle": "Documentato dalla Fed di New York sull'E-mini S&P 500 nel 1998-2020 e spiegato con le scorte dei liquidity provider rimaste dalla chiusura USA; gli stessi autori lo trovano piatto nel 2021-2025. Una finestra oraria da ritestare su US500 e USTEC, anche solo dopo le chiusure in vendita",
+  "summary": "Nel 1998-2020 i futures sull'S&P 500 hanno guadagnato in media il 3,7% annuo (1,48 punti base al giorno) nella sola ora fra le 2:00 e le 3:00 di New York, quando aprono i mercati europei, soprattutto dopo chiusure USA in vendita, e gli autori lo spiegano con i liquidity provider che smaltiscono le scorte accumulate alla chiusura. Nel luglio 2026 gli stessi autori riportano che nel 2021-2025 quella finestra ha reso circa zero: la ricerca propone test fuori campione su US500 e USTEC, anche condizionati alle chiusure in vendita, e un controllo sulle settimane in cui l'ora legale USA ed europea non coincide.",
+  "executive_summary": "Boyarchenko, Larsen e Whelan (Fed di New York, Staff Report 917, febbraio 2020 rivisto ad agosto 2022; pubblicato sulla Review of Financial Studies nel 2023) studiano i futures E-mini S&P 500, che si negoziano quasi 24 ore su 24, dal 5 gennaio 1998 al 31 dicembre 2020. Il rendimento non si distribuisce in modo uniforme: l'ora fra le 2:00 e le 3:00 di New York (ET), quando aprono Eurex e la Borsa di Francoforte (8:00 locali), rende in media il 3,7% annualizzato, 1,48 punti base al giorno; è positiva in 20 anni su 23, significativa in tutti i giorni della settimana e non è spiegata dagli annunci macro, di politica monetaria o dagli utili. È molto più forte dopo le chiusure USA in vendita: con lo squilibrio di chiusura nel terzile più negativo, l'ora 2:00-3:00 rende il 7,5% annualizzato, mentre dopo le chiusure in acquisto non c'è inversione.\n\nLa spiegazione proposta è il rischio di scorta (inventory risk): chi fornisce liquidità alla chiusura (non ci sono market maker designati sull'E-mini) assorbe lo squilibrio, porta la posizione nella notte, quando i volumi asiatici sono 50-100 volte più bassi di quelli USA, e la smaltisce con un premio quando arrivano gli operatori europei. È documentata la correlazione con il volume con segno della chiusura e con l'ora legale (la prevedibilità si sposta con l'orario di arrivo degli operatori asiatici ed europei); le posizioni dei liquidity provider però non sono osservate, e l'asimmetria fra vendite e acquisti è una congettura degli autori. Bondarenko e Muravyev (JFQA, 2023) confermano la concentrazione del rendimento nelle ore dell'apertura europea, ma la attribuiscono alla risoluzione dell'incertezza e sostengono che il rischio di scorta non la spiega. L'aggiornamento più importante è del 1° luglio 2026: gli stessi autori riportano che nel 2021-2025 la finestra 2:00-3:00 è piatta su S&P 500, Nasdaq-100 e Dow Jones, che la dispersione degli squilibri di chiusura si è più che dimezzata e che gli ETF NightShares lanciati nel 2022 per catturare i rendimenti notturni hanno chiuso dopo quattordici mesi.\n\nPer SpaceQuant la ricerca propone tre test con sole regole d'orario in ora di New York (gruppo g1): la finestra 2:00-3:00 ET su US500 e USTEC per sottoperiodi (2015-2020, 2021-2025 e il 2026, che nessuna fonte copre); la finestra 1:30-3:30 ET solo dopo un'ultima ora della seduta USA in forte ribasso, come sostituto del volume con segno che SpaceQuant non ha; e le settimane di ora legale non allineata, per capire se il rendimento segue l'orologio di New York o quello europeo. La finestra non attraversa le 17:00 di New York, quindi non paga swap; lo spread dei CFD a quell'ora è però in genere più ampio che nella seduta USA, e un guadagno storico di circa 1,5 punti base per notte va confrontato con lo spread visto su MT5 in quella fascia. Nessuna conclusione sulla redditività: i punteggi indicano la priorità di approfondimento.",
+  "canonical_en": "Liquidity providers who absorb end-of-day order imbalances in S&P 500 and Nasdaq-100 index futures at the US close carry that inventory overnight and offload it when European traders arrive around 2:00-3:00 a.m. New York time (the Frankfurt/Eurex open), producing positive average futures returns in that hour that are strongest after US closing sell-offs; the authors report this overnight drift was flat in 2021-2025.",
+  "keywords": [
+    "overnight drift",
+    "apertura europea",
+    "E-mini S&P 500",
+    "inventory risk",
+    "liquidity provider",
+    "order imbalance",
+    "US500",
+    "USTEC"
+  ],
+  "classification": {
+    "primary_mechanism": "liquidity_inventory",
+    "mechanisms": [
+      "liquidity_inventory",
+      "market_microstructure"
+    ],
+    "participants": [
+      "market_makers",
+      "hedge_funds",
+      "other_institutional"
+    ],
+    "markets": [
+      "equity_indices",
+      "derivatives"
+    ],
+    "constraints": [
+      "economic",
+      "operational"
+    ],
+    "frequency": "daily"
+  },
+  "mechanism": {
+    "operator": "Chi fornisce liquidità sui futures E-mini (S&P 500, e secondo l'aggiornamento 2026 anche Nasdaq-100 e Dow Jones) esponendo ordini limite su entrambi i lati: il CME non designa market maker ufficiali su questi contratti. Dall'altro lato gli investitori che vendono o comprano in chiusura della seduta USA e i nuovi operatori che arrivano di notte, soprattutto europei all'apertura di Francoforte e Londra. Nessuna fonte identifica gli operatori con dati di posizione.",
+    "obligation_or_incentive": "Nessun obbligo di negoziare. L'incentivo proposto da Boyarchenko, Larsen e Whelan è il compenso per il rischio di scorta (modello di Grossman e Miller): chi assorbe lo squilibrio della chiusura chiede uno sconto e lo recupera quando rivende ai nuovi arrivati; il compenso dovrebbe crescere con lo squilibrio e con la volatilità. L'asimmetria (rientro forte dopo le vendite, debole dopo gli acquisti) è attribuita dagli autori a vincoli di rischio dei dealer (Value-at-Risk) che si stringono nei ribassi: è una congettura, non un fatto osservato. Bondarenko e Muravyev propongono invece un premio per l'incertezza che si risolve quando gli europei elaborano le notizie della notte.",
+    "why_it_exists": "La notte i mercati sono sottili: alle 16:15 ET (fine della seduta regolare dei futures negli anni studiati) il volume crolla, e nel 2009-2020 i volumi delle ore asiatiche (18:00-2:00 ET) erano da 50 a 100 volte inferiori a quelli della seduta USA. Gli autori stimano che servano circa 60.000 contratti, il volume medio scambiato entro le 3:00, per compensare lo squilibrio di fine giornata: il rientro si completa quindi quando arrivano i volumi europei. Con flussi in arrivo scarsi anche ordini modesti muovono molto i prezzi, amplificando il rimbalzo.",
+    "activation_conditions": "Ogni notte di borsa. Più forte dopo chiusure con squilibrio in vendita (volume con segno relativo, RSV, negativo nell'ultima ora 15:15-16:15 ET) e quando il VIX è alto; rendimento piccolo e non significativo quando lo squilibrio di chiusura è vicino a zero; nessun rientro nell'ora 2:00-3:00 dopo le chiusure in acquisto più forti. Nel 2021-2025 la dispersione degli squilibri di chiusura si è più che dimezzata e il drift risulta circa nullo; secondo gli autori ricomparirebbe se gli squilibri tornassero ai livelli precedenti il 2020.",
+    "timing": "Ora centrale: 2:00-3:00 New York (ET), che corrisponde alle 8:00-9:00 di Francoforte (apertura di Eurex e della Borsa di Francoforte; Xetra e Londra aprono alle 3:00 ET). In UTC: 07:00-08:00 con l'ora solare USA, 06:00-07:00 con l'ora legale USA; in Italia di norma 8:00-9:00, ma 7:00-8:00 nelle settimane in cui l'ora legale USA ed europea non coincide (giorni feriali 9-27 marzo e 26-30 ottobre 2026; 15-26 marzo e 1-5 novembre 2027, dalle regole: USA dalla seconda domenica di marzo alla prima di novembre, Europa dall'ultima domenica di marzo all'ultima di ottobre). In quelle settimane gli autori trovano la prevedibilità spostata alle 4:00-5:00 ET (meno di 300 giorni, stima imprecisa). Bondarenko e Muravyev usano una finestra di quattro ore, 23:30-3:30 ET. L'E-mini quota da domenica 18:00 a venerdì 17:00 ET con pausa 17:00-18:00. L'ora del server MT5 dipende dal broker.",
+    "exposure_to_adjust": "La posizione netta in futures accumulata alla chiusura da chi ha fornito liquidità: lunga dopo una chiusura in vendita (ha comprato da chi vendeva), corta dopo una chiusura in acquisto; va riportata verso zero nella notte.",
+    "market_pressure": "Rialzo medio dei futures sull'indice nell'ora dell'apertura europea, concentrato nelle notti successive a chiusure USA in vendita; poiché i rientri dopo le vendite sono più forti di quelli dopo gli acquisti, il risultato medio su tutte le notti è positivo. Nel 2021-2025 questa pressione non si vede più nei rendimenti medi.",
+    "capital_involved": "Non documentato in termini di flussi monetari. Gli autori stimano in circa 60.000 contratti E-mini il volume necessario per compensare lo squilibrio di fine giornata (pari al volume medio scambiato entro le 3:00) e riportano che la quota notturna del volume E-mini è passata dal 15% al 16% fra il campione originale e il 2021-2025.",
+    "opposing_flows": "Operatori che cercano di anticipare il drift: gli ETF NightShares (NSPY e NIWM, giugno 2022) compravano futures alla chiusura e vendevano all'apertura USA e sono stati chiusi dopo quattordici mesi. Liquidity provider algoritmici che frazionano gli ordini e lasciano meno scorta alla chiusura (lavoro in corso degli autori). Notizie notturne, dati europei alle 8:00 di Francoforte, e il rendimento negativo prima dell'apertura USA (8:30-10:00 ET) documentato nel campione originale.",
+    "statements": [
+      {
+        "text": "Nel campione 5 gennaio 1998 - 31 dicembre 2020 i futures E-mini S&P 500 hanno reso in media il 3,7% annualizzato (1,48 punti base al giorno) fra le 2:00 e le 3:00 ET, l'ora con il rendimento positivo più alto della giornata, che coincide con l'apertura europea.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il rendimento 2:00-3:00 ET è positivo in 20 anni su 23 (statisticamente significativo in 17) ed è significativo in tutti i giorni della settimana e in 9 mesi su 12; secondo gli autori gli annunci macro, di politica monetaria e degli utili non lo spiegano.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nel 1998-2019, con lo squilibrio di chiusura nel terzile più negativo, il rendimento di chiusura è in media -81% annualizzato e l'ora 2:00-3:00 della notte successiva rende il 7,5% annualizzato; con lo squilibrio nel terzile più positivo non c'è inversione in quell'ora.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Nella versione pubblicata (Review of Financial Studies, 2023) gli autori riportano che le vendite in chiusura generano inversioni notturne robuste, mentre quelle dopo i rialzi sono molto più modeste.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Nel 2009-2020 i volumi delle ore asiatiche regolari (18:00-2:00 ET) erano da 50 a 100 volte inferiori a quelli della seduta USA; gli autori stimano che servano circa 60.000 contratti, il volume medio scambiato entro le 3:00, per compensare lo squilibrio di fine giornata.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Esperimento naturale sull'ora legale: la prevedibilità attorno all'apertura di Tokyo si sposta di un'ora quando gli USA passano all'ora legale; nei giorni in cui USA ed Europa hanno 4 ore di differenza invece di 5 la prevedibilità sparisce dalle 2:00-3:00 e compare alle 4:00-5:00 ET (meno di 300 giorni, stima poco precisa secondo gli autori).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Strategie sui futures 2004-2020: stare lunghi 2:00-3:00 dà uno Sharpe di 1,1 prima dei costi e -0,5 dopo lo spread denaro-lettera; 1:30-3:30 dà 1,3 prima e 0,3 dopo; stare lunghi 1:30-3:30 solo dopo uno squilibrio di chiusura negativo dà 1,8 prima e 1,1 dopo i costi, perché si paga lo spread in circa metà dei giorni.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "L'E-mini si negozia da domenica alle 18:00 a venerdì alle 17:00 ET, con una pausa di manutenzione giornaliera fra le 17:00 e le 18:00 (dal 2020).",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nel 2021-2025 (1.245 giorni) la finestra 2:00-3:00 ET è piatta sull'E-mini S&P 500, e lo stesso vale per Nasdaq-100 e Dow Jones; nel 1998-2020 quella finestra produceva oltre il 60% del rendimento annualizzato da chiusura a chiusura del 5,9%.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Fra il campione originale e il 2021-2025 la deviazione standard dello squilibrio di chiusura (RSV 15:15-16:15 ET) è scesa dal 6,5% al 2,9%, mentre VIX medio (da 20,4 a 19,4) e quota notturna del volume (dal 15% al 16%) sono quasi invariati: gli autori attribuiscono la scomparsa alla compressione degli squilibri e prevedono che il drift ricompaia se la loro dispersione torna ai livelli pre-2020.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Gli ETF NightShares NSPY e NIWM, lanciati nel giugno 2022 per catturare i rendimenti notturni con futures comprati alla chiusura e venduti all'apertura USA, sono stati chiusi dopo quattordici mesi.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Bondarenko e Muravyev trovano che le quattro ore attorno all'apertura europea spiegano l'intero rendimento medio dell'E-mini S&P 500, con Sharpe 1,6 e rendimenti alti anche dopo i costi, e li collegano alla risoluzione dell'incertezza (i futures sul VIX salgono di notte e scendono all'apertura europea).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Nell'appendice gli stessi autori definiscono la finestra 23:30-3:30 ET, usano dati 2004-luglio 2018 e sostengono che il rischio di scorta non spiega i rendimenti medi dell'apertura europea, perché le ore precedenti hanno un rendimento leggermente negativo (-1,25% annuo).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Sui futures lo spread denaro-lettera è quasi sempre di un tick e aumenta leggermente durante l'apertura europea; in Europa l'ora legale va dall'ultima domenica di marzo all'ultima di ottobre, negli USA dalla seconda domenica di marzo alla prima di novembre.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Il ruolo causale delle scorte dei liquidity provider è dedotto da correlazioni (volume con segno della chiusura, VIX) e dall'esperimento sull'ora legale: le posizioni dei liquidity provider non sono osservate in nessuna fonte letta.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Il rendimento dell'ultima ora della seduta USA può fare da sostituto dello squilibrio di chiusura (che richiede il volume con segno, assente in SpaceQuant), perché nei giorni con lo squilibrio più negativo anche il rendimento di chiusura è fortemente negativo; i due indicatori però non coincidono.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sui CFD US500 e USTEC il drift dovrebbe vedersi nel 2015-2020 e mancare nel 2021-2025; il 2026 non è coperto da nessuna fonte e va misurato.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Concentrazione del rendimento dei futures S&P 500 nelle ore dell'apertura europea, documentata da due gruppi di autori su campioni diversi (S1 e S4 sul 1998-2020, S5 e S6 sul 2004-2018).",
+      "Mercato notturno sottile, con volumi bassi nelle ore asiatiche e un aumento all'apertura di Francoforte e Londra (S1, S6).",
+      "Rendimento senza costi elevato, ma margine piccolo rispetto allo spread per la finestra di un'ora (S1)."
+    ],
+    "conflicting_behaviors": [
+      "Spiegazione: rischio di scorta dei liquidity provider (S1, S2, S4) contro risoluzione dell'incertezza all'arrivo degli europei (S5, S6, che giudicano il rischio di scorta incapace di spiegare i rendimenti medi).",
+      "Costi: per S1 la finestra 2:00-3:00 diventa negativa dopo lo spread dei futures e resta positiva solo la versione condizionata; per S5 le quattro ore dell'apertura europea restano redditizie dopo i costi.",
+      "Persistenza: positiva in 20 anni su 23 fino al 2020 (S1), piatta nel 2021-2025 (S3) sia su S&P 500 sia su Nasdaq-100 e Dow Jones.",
+      "Orario nelle settimane di ora legale non allineata: lo spostamento alle 4:00-5:00 ET (S1) non coincide con l'apertura di Francoforte, che in quelle settimane cade alle 3:00 ET; la stima si basa su meno di 300 giorni."
+    ],
+    "notes": "Fonti lette: lo Staff Report 917 completo (revisione agosto 2022, dati fino al 2020), l'abstract della versione pubblicata sulla Review of Financial Studies (2023, testo dell'editore non scaricabile), i due post Liberty Street Economics degli autori (maggio 2021 e 1° luglio 2026, dati fino a dicembre 2025), l'abstract della versione JFQA di Bondarenko e Muravyev e la loro appendice (agosto 2021). L'unica evidenza successiva al 2020 viene dagli stessi autori del lavoro originale: non è stata letta una replica indipendente recente. Il 2026 non è coperto da nessuna fonte. Tutte le misure riguardano i futures CME, non i CFD; la versione CEPR del paper non è scaricabile (HTTP 403)."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf",
+      "publisher": "Federal Reserve Bank of New York - Nina Boyarchenko, Lars C. Larsen, Paul Whelan",
+      "title": "The Overnight Drift",
+      "published": "February 2020; revised August 2022",
+      "version": "Staff Report No. 917",
+      "section": "Introduction; I. Data; II. Returns around the clock; Table VIII; V. Trading overnight reversals",
+      "excerpt": "In fact, the largest positive returns are between 2:00 and 3:00 - the opening of European markets in U.S. Eastern Time terms (ET) - averaging 3.7% on an annualized basis (1.48 basis points per day).",
+      "relevance": "Studio originale (E-mini S&P 500, 1998-2020): misura il drift orario, la persistenza per anno, giorno e mese, il legame con lo squilibrio di chiusura (RSV 15:15-16:15 ET) e con il VIX, l'esperimento sull'ora legale, gli orari CME e le strategie prima e dopo lo spread.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://ideas.repec.org/a/oup/rfinst/v36y2023i9p3502-3547..html",
+      "publisher": "Nina Boyarchenko, Lars C. Larsen, Paul Whelan - The Review of Financial Studies (abstract su RePEc/IDEAS)",
+      "title": "The Overnight Drift",
+      "published": "2023",
+      "version": "Review of Financial Studies, vol. 36(9), pp. 3502-3547; letto solo l'abstract",
+      "section": "Abstract",
+      "excerpt": "market sell-offs generate robust positive overnight reversals, while reversals following market rallies are much more modest",
+      "relevance": "Conferma che il lavoro è stato pubblicato dopo revisione paritaria con le stesse conclusioni principali: rendimenti positivi nelle ore di apertura europea, legame con gli squilibri di chiusura, asimmetria fra vendite e acquisti.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/",
+      "publisher": "Federal Reserve Bank of New York, Liberty Street Economics - Nina Boyarchenko, Lars C. Larsen, Paul Whelan",
+      "title": "The Disappearing Overnight Drift",
+      "published": "July 1, 2026",
+      "version": "",
+      "section": "Has the Drift Faded in the Post-Publication Sample?; Why Has Overnight Drift Declined?",
+      "excerpt": "the 2:00–3:00 window that previously generated roughly 3.7 percent per annum has averaged close to zero since 2021",
+      "relevance": "Evidenza più recente (gennaio 2021 - dicembre 2025): drift piatto su E-mini S&P 500, Nasdaq-100 e Dow Jones; dispersione degli squilibri di chiusura dimezzata; VIX e liquidità notturna quasi invariati; chiusura degli ETF NightShares; previsione di un ritorno se gli squilibri si riallargano.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S4",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2021/05/the-overnight-drift-in-us-equity-returns",
+      "publisher": "Federal Reserve Bank of New York, Liberty Street Economics - Nina Boyarchenko, Lars C. Larsen, Paul Whelan",
+      "title": "The Overnight Drift in U.S. Equity Returns",
+      "published": "May 26, 2021",
+      "version": "",
+      "section": "Overnight Drift is Larger following Large Order Imbalance Days",
+      "excerpt": "Of the 20 percent reversal, returns earned around the opening of European markets between 2:00 a.m. and 3:00 a.m. equal 7.5 percent.",
+      "relevance": "Quantifica per terzili di squilibrio di chiusura (1998-2019) il rendimento di chiusura e quello della notte successiva: base per l'ipotesi condizionata alle chiusure in vendita.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://ideas.repec.org/a/cup/jfinqa/v58y2023i3p939-967_1.html",
+      "publisher": "Oleg Bondarenko, Dmitriy Muravyev - Journal of Financial and Quantitative Analysis (abstract su RePEc/IDEAS)",
+      "title": "Market Return Around the Clock: A Puzzle",
+      "published": "May 2023",
+      "version": "JFQA vol. 58(3), pp. 939-967; letto solo l'abstract",
+      "section": "Abstract",
+      "excerpt": "Strikingly, 4 hours around European open account for the entire average market return. This period’s returns have a 1.6 Sharpe ratio and remain high after transaction costs.",
+      "relevance": "Studio indipendente che conferma la concentrazione del rendimento attorno all'apertura europea ma propone un'altra spiegazione (risoluzione dell'incertezza) e trova rendimenti alti anche dopo i costi.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0022109022000783/resource/name/S0022109022000783sup001.pdf",
+      "publisher": "Oleg Bondarenko, Dmitriy Muravyev - Internet Appendix (Cambridge University Press)",
+      "title": "Internet Appendix to Market Return Around the Clock: A Puzzle",
+      "published": "August 25, 2021",
+      "version": "",
+      "section": "IA.1; IA.2 Alternative definitions of EU-open; IA.3 Inventory risk; tabella degli orari di borsa",
+      "excerpt": "Inventory risk seems intuitive and plausible, but this hypothesis struggles to explain average EU-open returns.",
+      "relevance": "Definisce la finestra 23:30-3:30 ET e il campione 2004-luglio 2018, descrive spread e volumi notturni, elenca gli orari di apertura delle borse con le regole dell'ora legale e critica la spiegazione basata sul rischio di scorta.",
+      "role": "contrary"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Finestra 2:00-3:00 ET su US500 e USTEC: presente nel 2015-2020, sparita nel 2021-2025, e nel 2026?",
+      "description": "Il rendimento medio dei CFD US500 e USTEC fra le 2:00 e le 3:00 ora di New York è positivo e superiore a quello delle altre ore della notte nel 2015-2020, mentre nel 2021-2025 non è diverso da zero, come riportano gli autori per i futures. Il 2026, che nessuna fonte copre, si misura a parte per vedere se il drift è tornato.",
+      "rationale": "S1 e S4 documentano il drift sui futures fino al 2020, S3 lo trova piatto nel 2021-2025 su S&P 500, Nasdaq-100 e Dow Jones. I CFD sugli indici seguono i futures anche di notte, e SpaceQuant ha US500 dal 2015 e USTEC dal 2011: si può verificare se il fenomeno e la sua scomparsa si vedono anche sui prezzi CFD e sorvegliare un eventuale ritorno, che gli autori considerano possibile se gli squilibri di chiusura tornano ad allargarsi.",
+      "activation_conditions": "Ogni notte fra due giorni di borsa USA; la notte di lunedì contiene il fine settimana e va analizzata a parte. La finestra è definita in ora di New York con l'ora legale USA.",
+      "independent_variables": [
+        "Fascia oraria della notte (una per ogni ora dalle 18:00 alle 9:00 ET)",
+        "Sottoperiodo: 2011-2014 (solo USTEC), 2015-2020, 2021-2025, 2026",
+        "Giorno della settimana (lunedì separato)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del CFD fra le 2:00 e le 3:00 ET; in SpaceQuant sul prezzo bid M1, nel controllo con lo storico del broker sul prezzo medio fra bid e ask.",
+      "market": "US500 e USTEC (CFD su MT5); facoltativo US30",
+      "time_window": "2:00-3:00 America/New_York: 07:00-08:00 UTC con l'ora solare USA, 06:00-07:00 UTC con l'ora legale USA",
+      "expected_effect": "Rendimento medio positivo nel 2015-2020 (riferimento sui futures: 1,48 punti base al giorno, 3,7% annualizzato nel 1998-2020, S1) e circa nullo nel 2021-2025 (S3); nessuna previsione per il 2026.",
+      "null_hypothesis": "In ogni sottoperiodo il rendimento medio 2:00-3:00 ET è zero e non è diverso da quello delle altre ore della notte.",
+      "control_group": "Le altre fasce orarie della stessa notte (18:00-2:00 e 3:00-9:30 ET) e la stessa fascia nei sottoperiodi in cui le fonti non trovano drift.",
+      "confounders": [
+        "Notizie e dati europei pubblicati alle 8:00 di Francoforte (2:00 ET)",
+        "Tendenza rialzista generale degli indici nel campione",
+        "Variazione dello spread fra le 2:00 e le 3:00: con le sole candele bid un restringimento dello spread produce un rialzo fittizio",
+        "Rendimento del fine settimana nella notte di lunedì",
+        "Episodi di crisi (2020) con rendimenti notturni estremi"
+      ],
+      "invalidation": [
+        "Rendimento 2015-2020 nullo o negativo sui CFD: il drift dei futures non si trasferisce ai prezzi CFD",
+        "Rendimento 2:00-3:00 non diverso da quello delle altre ore della notte",
+        "Effetto che sparisce passando dal prezzo bid al prezzo medio bid/ask",
+        "Effetto medio per operazione inferiore a spread più commissione misurati su MT5 in quella fascia"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30 (facoltativo)"
+        ],
+        "timeframe": "M1 aggregato in fasce orarie in ora di New York",
+        "datasets": [
+          "Candele M1 bid Dukascopy in SpaceQuant: US500 dal 2015, USTEC dal 2011, US30 scaricabile",
+          "Storico bid/ask del proprio broker MT5 nella fascia 1:30-3:30 ET, per misurare lo spread effettivo e il prezzo medio"
+        ],
+        "conditions": [
+          "Orari in America/New_York convertiti data per data nell'ora del server MT5",
+          "Scartare le notti con barre mancanti alle 2:00 o alle 3:00 ET",
+          "Notte di lunedì e notti dopo un festivo USA analizzate a parte",
+          "Verificare che il broker quoti il CFD fra le 1:30 e le 3:30 ET senza pause"
+        ],
+        "horizon": "US500 gennaio 2015 - dicembre 2026; USTEC 2011 - dicembre 2026",
+        "metrics": [
+          "Rendimento medio e mediano per fascia oraria in punti base, con errore standard robusto",
+          "Rendimento annualizzato per anno della fascia 2:00-3:00 (quanti anni positivi)",
+          "Differenza fra la fascia 2:00-3:00 e la media delle altre fasce notturne",
+          "Guadagno medio per operazione in punti indice, da confrontare con lo spread MT5 della fascia"
+        ],
+        "sample_size": "Circa 250 notti l'anno: per US500 circa 1.500 notti nel 2015-2020, 1.250 nel 2021-2025 e 230 nel 2026; per USTEC circa 1.000 notti in più nel 2011-2014. Con un effetto di 1-2 punti base e una volatilità oraria molto più grande servono molti anni per distinguerlo da zero.",
+        "baseline_comparison": "Distribuzione dei rendimenti delle altre fasce orarie della notte e della stessa fascia nel 2021-2025, quando le fonti non trovano drift.",
+        "robustness": [
+          "Finestra 1:30-3:30 ET (OD+ degli autori)",
+          "Finestra 23:30-3:30 ET di Bondarenko e Muravyev",
+          "Esclusione del 2020",
+          "Stessa fascia su GER40 come contrasto esplorativo (nessuna fonte letta la documenta)",
+          "Confronto fra US500 e USTEC nello stesso periodo"
+        ],
+        "bias_controls": [
+          "Fasce orarie e sottoperiodi fissati prima di guardare i risultati, usando quelli delle fonti",
+          "Correzione per test multipli sulle 15 fasce orarie e sui due indici",
+          "Nessuna scelta a posteriori della fascia migliore senza verifica su un periodo separato",
+          "Controllo del prezzo medio bid/ask su un campione recente per escludere l'effetto dello spread"
+        ],
+        "costs_impact": "Nel 1998-2020 l'effetto medio era di 1,48 punti base per notte (S1): con l'indice a 6.000 punti sono circa 0,9 punti (esempio aritmetico), e già sui futures lo spread di un tick portava lo Sharpe da 1,1 a -0,5 (S1). Sui CFD lo spread fra le 2:00 e le 3:00 ET è in genere più ampio che nella seduta USA, mentre SpaceQuant applica la mediana annua: il guadagno medio per operazione va confrontato con lo spread visto su MT5 in quella fascia più la commissione. La finestra non attraversa le 17:00 di New York: nessuno swap. Con il drift circa nullo dal 2021 (S3) nessun costo sarebbe coperto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_0203",
+            "role": "dependent",
+            "definition": "log(prezzo alle 3:00 ET / prezzo alle 2:00 ET) dello stesso giorno"
+          },
+          {
+            "name": "hour_bucket",
+            "role": "independent",
+            "definition": "Fascia oraria della notte in ora di New York, dalle 18:00 alle 9:00"
+          },
+          {
+            "name": "period",
+            "role": "independent",
+            "definition": "2011-2014, 2015-2020, 2021-2025, 2026"
+          },
+          {
+            "name": "is_monday",
+            "role": "control",
+            "definition": "1 se la notte segue il fine settimana"
+          }
+        ],
+        "timeframe": "M1 (fasce orarie in ora di New York)",
+        "conditions": [
+          "Solo notti fra due giorni di borsa USA",
+          "Prezzo disponibile alle 2:00 e alle 3:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Finestra apertura europea",
+            "rule": "Ogni giorno da lunedì a venerdì: ingresso alle 2:00:00 e uscita alle 3:00:00 America/New_York (ora legale USA dalla seconda domenica di marzo alla prima domenica di novembre), convertite nell'ora del server MT5 data per data."
+          }
+        ],
+        "horizon": "2011-01 (USTEC) / 2015-01 (US500) - ultimo dato disponibile",
+        "control_groups": [
+          "Altre fasce orarie della stessa notte",
+          "Stessa fascia nel 2021-2025"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di US500 e USTEC",
+          "Storico bid/ask MT5 del proprio broker per lo spread della fascia"
+        ],
+        "expected_behavior": "Rendimento medio positivo della fascia 2:00-3:00 nel 2015-2020 e circa nullo dal 2021, se i CFD riflettono quanto le fonti misurano sui futures.",
+        "metrics": [
+          "Rendimento medio per fascia in punti base",
+          "Anni positivi su anni totali",
+          "Guadagno medio per operazione in punti indice",
+          "Rendimento netto con lo spread della fascia"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Regola dell'ora legale di New York",
+              "kind": "calendar",
+              "source": "Regola di calendario: dalla seconda domenica di marzo alla prima domenica di novembre",
+              "timing": "nota in anticipo",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500 o USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Festività NYSE (notti dopo una seduta chiusa)",
+              "kind": "calendar",
+              "source": "Calendario NYSE",
+              "timing": "annuale",
+              "optional": true
+            }
+          ],
+          "note": "Lo spread del CFD alle 2:00-3:00 ET va misurato sul proprio conto; secondo gli autori il drift è circa nullo dal 2021.",
+          "group": "g1",
+          "group_note": "Un simbolo per EA e una finestra in ora di New York: solo regole d'orario. Il filtro sui festivi NYSE resta nel backtest (calendario di borsa, g2).",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Dopo una chiusura USA in forte ribasso: US500 fra le 1:30 e le 3:30 ET",
+      "description": "Nelle notti che seguono un'ultima ora di seduta (15:15-16:15 ET) con rendimento di US500 nel terzile più basso dei 250 giorni precedenti, il rendimento fra le 1:30 e le 3:30 ET è più alto che nelle notti dopo un'ultima ora nel terzile più alto; la differenza dovrebbe essere ampia nel 2015-2020 e ridotta dal 2021.",
+      "rationale": "Il drift è concentrato dopo le chiusure in vendita: 7,5% annualizzato nell'ora 2:00-3:00 dopo il terzile di squilibrio più negativo e nessuna inversione dopo quello più positivo (S4, 1998-2019); la strategia degli autori che compra 1:30-3:30 solo dopo uno squilibrio di chiusura negativo resta positiva dopo i costi sui futures (S1). SpaceQuant non ha il volume con segno: si usa il rendimento dell'ultima ora, che nei giorni del terzile più negativo è in media fortemente negativo (S4). S3 riporta che dal 2021 il legame fra squilibrio di chiusura e rendimento notturno si è molto ridotto: il test misura quanto ne resta sui CFD.",
+      "activation_conditions": "Giorno T di borsa USA con seduta completa; rendimento 15:15-16:15 ET di T nel terzile più basso, con soglie calcolate solo sui 250 giorni precedenti; posizione nella notte fra T e T+1.",
+      "independent_variables": [
+        "Terzile del rendimento di US500 fra le 15:15 e le 16:15 ET del giorno T (soglie dai 250 giorni precedenti)",
+        "Volatilità realizzata dei 20 giorni precedenti, al posto del VIX",
+        "Sottoperiodo: 2015-2020, 2021-2025, 2026"
+      ],
+      "dependent_variable": "Rendimento logaritmico di US500 fra le 1:30 e le 3:30 ET della notte successiva.",
+      "market": "US500; replica su USTEC",
+      "time_window": "Segnale 15:15-16:15 ET di T (20:15-21:15 UTC con ora solare USA, 19:15-20:15 UTC con ora legale); posizione 1:30-3:30 ET di T+1 (06:30-08:30 UTC con ora solare, 05:30-07:30 UTC con ora legale)",
+      "expected_effect": "Rendimento più alto dopo il terzile più basso che dopo quello più alto; riferimento sui futures 1998-2019: circa 7,5% annualizzato nella sola ora 2:00-3:00 dopo il terzile più negativo (S4); differenza molto più piccola dal 2021 (S3).",
+      "null_hypothesis": "Il rendimento 1:30-3:30 ET non dipende dal terzile del rendimento dell'ultima ora della seduta precedente.",
+      "control_group": "Notti dopo il terzile centrale e più alto; la fascia 18:00-1:30 ET dopo il terzile più basso, per separare il rientro all'apertura europea da un rientro generico di tutta la notte; la stessa finestra in tutte le notti.",
+      "confounders": [
+        "Rientro generico dei movimenti di chiusura, già studiato nelle ricerche 05 (ETF a leva) e 29 (asta di chiusura)",
+        "Volatilità più alta dopo i ribassi, che allarga gli spread notturni",
+        "Notizie notturne e risultati societari dopo la chiusura",
+        "Notti di lunedì con il fine settimana"
+      ],
+      "invalidation": [
+        "Nessuna differenza fra terzile basso e alto nel 2015-2020",
+        "Differenza uguale anche nella fascia 18:00-1:30 ET: rientro generico, non legato all'apertura europea",
+        "Effetto medio per operazione inferiore a spread e commissione misurati su MT5 alle 1:30 e alle 3:30 ET"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "M15 (M1 per i prezzi esatti agli orari evento)",
+        "datasets": [
+          "Candele M1 bid Dukascopy di US500 (dal 2015) e USTEC (dal 2011)",
+          "Storico bid/ask del broker MT5 per lo spread alle 1:30 e alle 3:30 ET"
+        ],
+        "conditions": [
+          "Soglie dei terzili calcolate solo con i 250 giorni precedenti (niente informazione futura)",
+          "Escludere le sedute a orario ridotto (chiusura alle 13:00 ET)",
+          "Orari convertiti da America/New_York all'ora del server MT5 data per data"
+        ],
+        "horizon": "US500 2015-2026; USTEC 2011-2026",
+        "metrics": [
+          "Rendimento medio 1:30-3:30 ET per terzile, in punti base",
+          "Differenza terzile basso meno terzile alto con errore standard robusto",
+          "Quota di notti positive nel terzile basso",
+          "Guadagno medio per operazione in punti indice e netto dello spread MT5"
+        ],
+        "sample_size": "Circa 83 notti l'anno per terzile: circa 500 notti nel terzile basso nel 2015-2020 e 415 nel 2021-2025 su US500.",
+        "baseline_comparison": "Rendimento della stessa finestra in tutte le notti (H1) e nelle notti dopo il terzile alto.",
+        "robustness": [
+          "Ultima ora 15:00-16:00 ET invece di 15:15-16:15",
+          "Rendimento dell'intera seduta 9:30-16:00 ET come segnale alternativo",
+          "Solo la fascia 2:00-3:00 ET",
+          "Quintile più basso invece del terzile",
+          "Sotto-campioni con volatilità realizzata alta e bassa (gli autori trovano rientri più forti con VIX alto)"
+        ],
+        "bias_controls": [
+          "Segnale e soglie fissati prima del test, come nelle fonti (terzili, ultima ora)",
+          "Correzione per test multipli sulle varianti del segnale",
+          "Stima 2015-2020 e verifica separata 2021-2026"
+        ],
+        "costs_impact": "Nel 1998-2019 il 7,5% annualizzato dopo il terzile più negativo (S4) equivale a circa 3 punti base per notte nella sola ora 2:00-3:00 (diviso 252, calcolo aritmetico), circa 1,8 punti con l'indice a 6.000. Si opera in circa un terzo delle notti, quindi lo spread si paga meno spesso (S1 attribuisce a questo il risultato positivo dopo i costi sui futures). Su MT5 lo spread fra le 1:30 e le 3:30 ET è in genere più ampio che nella seduta USA: il guadagno medio per operazione va confrontato con lo spread visto in quella fascia più la commissione. Nessuno swap: la posizione non attraversa le 17:00 di New York."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_od_plus",
+            "role": "dependent",
+            "definition": "log(prezzo alle 3:30 ET / prezzo alle 1:30 ET) della notte fra T e T+1"
+          },
+          {
+            "name": "close_hour_ret",
+            "role": "independent",
+            "definition": "log(prezzo alle 16:15 ET / prezzo alle 15:15 ET) del giorno T"
+          },
+          {
+            "name": "close_tercile",
+            "role": "filter",
+            "definition": "Terzile di close_hour_ret rispetto ai 250 giorni precedenti; si entra solo nel terzile più basso"
+          },
+          {
+            "name": "vol_20d",
+            "role": "control",
+            "definition": "Deviazione standard dei rendimenti giornalieri dei 20 giorni precedenti"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Seduta USA completa il giorno T",
+          "Soglie dei terzili solo con dati passati"
+        ],
+        "events": [
+          {
+            "name": "Segnale di chiusura",
+            "rule": "Ogni giorno di borsa USA: rendimento fra le 15:15 e le 16:15 America/New_York sullo stesso simbolo."
+          },
+          {
+            "name": "Finestra apertura europea estesa",
+            "rule": "Notte successiva: ingresso alle 1:30 e uscita alle 3:30 America/New_York, convertite nell'ora del server MT5 data per data."
+          }
+        ],
+        "horizon": "2015-01 (US500) / 2011-01 (USTEC) - ultimo dato disponibile",
+        "control_groups": [
+          "Notti dopo il terzile alto e centrale",
+          "Fascia 18:00-1:30 ET dopo il terzile basso"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di US500 e USTEC",
+          "Storico bid/ask MT5 per lo spread notturno"
+        ],
+        "expected_behavior": "Rendimento 1:30-3:30 ET più alto dopo le ultime ore in forte ribasso, chiaro nel 2015-2020 e più debole dal 2021.",
+        "metrics": [
+          "Rendimento medio per terzile",
+          "Differenza basso meno alto",
+          "Guadagno medio per operazione",
+          "Rendimento netto dello spread della fascia"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Regola dell'ora legale di New York",
+              "kind": "calendar",
+              "source": "Regola di calendario: dalla seconda domenica di marzo alla prima domenica di novembre",
+              "timing": "nota in anticipo",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di US500 o USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Chiusure anticipate NYSE",
+              "kind": "calendar",
+              "source": "calendari/nyse_chiusure_anticipate.csv",
+              "timing": "annuale",
+              "optional": true
+            }
+          ],
+          "note": "Il volume con segno usato dagli autori non c'è: il segnale è il rendimento dell'ultima ora, un sostituto non verificato.",
+          "group": "g1",
+          "group_note": "Il segnale usa solo barre dello stesso simbolo e orari di New York: un simbolo per EA. L'esclusione delle mezze sedute arriva con la lista CSV facoltativa.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Quale orologio segue il drift: le settimane con ora legale USA ed europea non allineate",
+      "description": "Nelle settimane in cui New York è in ora legale e l'Europa no (marzo, fine ottobre-inizio novembre), l'apertura di Francoforte cade alle 3:00 ET e quella di Londra e Xetra alle 4:00 ET. Se il drift dipende dall'arrivo degli operatori europei, in quelle settimane il rendimento di US500 si sposta dalla fascia 2:00-3:00 ET a una fascia più tardi (3:00-4:00 o 4:00-5:00 ET); se resta alle 2:00-3:00 ET il legame con l'apertura europea non è confermato.",
+      "rationale": "S1 usa le differenze di ora legale come esperimento naturale e trova, nei giorni con 4 ore di differenza fra New York e Londra, la prevedibilità spostata alle 4:00-5:00 ET, con meno di 300 giorni e una stima imprecisa. S6 riporta le regole dell'ora legale e gli orari delle borse (Francoforte ed Eurex alle 8:00 locali, Londra e Xetra più tardi). Il test serve anche a decidere come impostare l'orologio dell'EA: in ora di New York o in ora di Francoforte, che differiscono solo in queste settimane.",
+      "activation_conditions": "Giorni feriali fra l'inizio dell'ora legale USA (seconda domenica di marzo) e quello europeo (ultima domenica di marzo), e fra la fine di quella europea (ultima domenica di ottobre) e quella USA (prima domenica di novembre). Ha senso soprattutto negli anni in cui H1 trova il drift.",
+      "independent_variables": [
+        "Settimana non allineata (1) o normale (0)",
+        "Fascia oraria: 1:00-2:00, 2:00-3:00, 3:00-4:00, 4:00-5:00 ET"
+      ],
+      "dependent_variable": "Rendimento logaritmico orario di US500 (e USTEC) in ciascuna delle quattro fasce.",
+      "market": "US500; USTEC per allungare il campione dal 2011",
+      "time_window": "1:00-5:00 ET. Nelle settimane non allineate 2:00 ET corrisponde alle 06:00 UTC e alle 7:00 in Italia; nel 2026 giorni feriali 9-27 marzo e 26-30 ottobre, nel 2027 15-26 marzo e 1-5 novembre",
+      "expected_effect": "Nelle settimane normali rendimento più alto alle 2:00-3:00 ET; nelle settimane non allineate rendimento spostato a una fascia successiva (S1 indica le 4:00-5:00 ET), se il drift è ancora presente nel periodo.",
+      "null_hypothesis": "La distribuzione del rendimento fra le quattro fasce orarie è la stessa nelle settimane non allineate e in quelle normali.",
+      "control_group": "Le stesse fasce orarie nelle settimane immediatamente prima e dopo quelle non allineate (stessa stagione).",
+      "confounders": [
+        "Stagionalità di marzo (fine trimestre, scadenze trimestrali dei derivati il terzo venerdì)",
+        "Dati USA e europei pubblicati in quelle settimane",
+        "Possibile assenza del drift dopo il 2020, che rende il test poco informativo"
+      ],
+      "invalidation": [
+        "Nessuno spostamento della fascia con il rendimento più alto nelle settimane non allineate del periodo in cui H1 trova il drift",
+        "Rendimento nelle settimane non allineate concentrato in una fascia diversa da tutte quelle legate alle aperture europee"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "M1 aggregato in fasce orarie in ora di New York",
+        "datasets": [
+          "Candele M1 Dukascopy di US500 (dal 2015) e USTEC (dal 2011)",
+          "Date di inizio e fine dell'ora legale USA ed europea dalle regole di calendario"
+        ],
+        "conditions": [
+          "Tutti gli orari in America/New_York, con l'ora europea calcolata a parte per marcare le settimane non allineate",
+          "Escludere le notti con barre mancanti"
+        ],
+        "horizon": "USTEC 2011-2026, US500 2015-2026; analisi separata per gli anni in cui H1 trova il drift",
+        "metrics": [
+          "Rendimento medio per fascia nelle settimane non allineate e normali",
+          "Fascia con il rendimento più alto in ciascun gruppo",
+          "Intervalli di confidenza ottenuti ricampionando le notti (bootstrap)"
+        ],
+        "sample_size": "Circa 3-4 settimane non allineate l'anno, cioè 15-20 notti: circa 170-200 notti per USTEC nel 2011-2020 e circa 100 per US500 nel 2015-2020. Campione piccolo: il test può solo indicare una direzione.",
+        "baseline_comparison": "Profilo orario delle settimane normali dello stesso anno e delle settimane vicine.",
+        "robustness": [
+          "Solo marzo e solo ottobre-novembre separatamente",
+          "Panel US500 + USTEC per aumentare le osservazioni"
+        ],
+        "bias_controls": [
+          "Settimane non allineate definite solo dalle regole di calendario",
+          "Fasce orarie fissate prima del test (le quattro di S1 e S6)"
+        ],
+        "costs_impact": "Come H1: effetto storico dell'ordine di 1,5 punti base per notte (S1), da confrontare con lo spread visto su MT5 nella fascia scelta più la commissione; nessuno swap perché la finestra non attraversa le 17:00 di New York. Il test serve soprattutto a fissare l'orologio dell'EA."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_hour",
+            "role": "dependent",
+            "definition": "Rendimento logaritmico in ciascuna fascia oraria 1:00-2:00, 2:00-3:00, 3:00-4:00, 4:00-5:00 ET"
+          },
+          {
+            "name": "dst_mismatch",
+            "role": "independent",
+            "definition": "1 se New York è in ora legale e l'Europa centrale no (o viceversa), altrimenti 0"
+          }
+        ],
+        "timeframe": "M1 (fasce orarie in ora di New York)",
+        "conditions": [
+          "Notti fra due giorni di borsa USA",
+          "Prezzi disponibili dalle 1:00 alle 5:00 ET"
+        ],
+        "events": [
+          {
+            "name": "Settimane di ora legale non allineata",
+            "rule": "Giorni feriali dalla seconda domenica di marzo all'ultima domenica di marzo e dall'ultima domenica di ottobre alla prima domenica di novembre (regole USA ed europea)."
+          }
+        ],
+        "horizon": "2011-01 (USTEC) / 2015-01 (US500) - ultimo dato disponibile",
+        "control_groups": [
+          "Settimane normali dello stesso anno",
+          "Settimane immediatamente prima e dopo"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di US500 e USTEC"
+        ],
+        "expected_behavior": "La fascia con il rendimento più alto si sposta più tardi in ora di New York nelle settimane non allineate, se il drift segue l'arrivo degli operatori europei.",
+        "metrics": [
+          "Rendimento medio per fascia e per gruppo",
+          "Fascia di massimo rendimento",
+          "Intervallo di confidenza bootstrap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Regole dell'ora legale USA ed europea",
+              "kind": "calendar",
+              "source": "Regole di calendario (USA: seconda domenica di marzo - prima di novembre; Europa: ultima di marzo - ultima di ottobre)",
+              "timing": "note in anticipo",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di US500 o USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Campione piccolo: serve a scegliere l'orologio dell'EA (New York o Francoforte), non a operare.",
+          "group": "g1",
+          "group_note": "Solo regole d'orario: un simbolo per EA, le date dell'ora legale si calcolano dalle regole.",
+          "csv_bridge": false
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Candele M1 di US500, USTEC (e US30) nelle ore notturne",
+        "sources": "Dukascopy in SpaceQuant (US500 dal 2015, USTEC dal 2011, US30 scaricabile); storico del broker MT5",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "US500 dal 2015, USTEC dal 2011",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "In SpaceQuant solo prezzi bid: se lo spread cambia fra inizio e fine finestra il rendimento bid è distorto. I CFD derivano dai futures ma non coincidono con i prezzi CME usati dagli studi."
+      },
+      {
+        "data": "Spread bid/ask del CFD nella fascia 1:30-3:30 ET",
+        "sources": "Storico tick o bid/ask del proprio broker MT5",
+        "cost": "free",
+        "granularity": "Tick o M1 bid/ask",
+        "history_depth": "Di solito pochi mesi o anni",
+        "spacequant_usable": "no",
+        "mt5_live": "yes",
+        "limitations": "SpaceQuant usa la mediana annua dello spread, non lo spread per fascia oraria: il costo notturno va misurato a parte sul conto."
+      },
+      {
+        "data": "Volume con segno (RSV) dei futures E-mini nell'ultima ora 15:15-16:15 ET",
+        "sources": "Dati tick CME o fornitori a pagamento (gli autori usano LSEG DataScope e CME)",
+        "cost": "paid",
+        "granularity": "Tick",
+        "history_depth": "Dal 1998 nelle fonti",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Non disponibile: in H2 si usa il rendimento dell'ultima ora come sostituto."
+      },
+      {
+        "data": "Date dell'ora legale USA ed europea",
+        "sources": "Regole di calendario (riportate in S6)",
+        "cost": "free",
+        "granularity": "Giornaliera",
+        "history_depth": "Tutto il periodo",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "L'ora del server MT5 dipende dal broker e può seguire l'ora legale USA o europea: la conversione va fatta data per data."
+      },
+      {
+        "data": "VIX come misura dell'incertezza (controllo facoltativo)",
+        "sources": "Fonti pubbliche giornaliere",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "no",
+        "mt5_live": "partial",
+        "limitations": "SpaceQuant non ha il VIX: si sostituisce con la volatilità realizzata dell'indice."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Gli stessi autori riportano il drift piatto nel 2021-2025 su S&P 500, Nasdaq-100 e Dow Jones (S3).",
+      "Sui futures la finestra 2:00-3:00 diventa negativa dopo lo spread di un tick (Sharpe da 1,1 a -0,5, S1).",
+      "Bondarenko e Muravyev ritengono che il rischio di scorta non spieghi i rendimenti medi dell'apertura europea (S6).",
+      "Gli ETF NightShares costruiti per catturare i rendimenti notturni hanno chiuso dopo quattordici mesi (S3)."
+    ],
+    "data_limits": [
+      "Nessuna fonte copre il 2026; le evidenze dopo il 2020 vengono solo dagli autori del lavoro originale.",
+      "Della versione pubblicata (RFS 2023) e di quella JFQA di Bondarenko e Muravyev è stato letto solo l'abstract.",
+      "Tutte le misure sono sui futures CME, non sui CFD.",
+      "SpaceQuant ha solo candele bid, niente spread per fascia oraria e niente volume con segno."
+    ],
+    "assumptions": [
+      "Che il CFD del broker quoti senza interruzioni fra le 1:30 e le 3:30 ET e segua i futures anche di notte.",
+      "Che il rendimento dell'ultima ora sia un sostituto accettabile dello squilibrio di chiusura (H2).",
+      "Che le regole della propria prop firm consentano di operare nelle ore notturne e con posizioni brevi: limiti su orari, durata minima delle operazioni e strategie considerate scalping variano da firma a firma e vanno verificati."
+    ],
+    "competing_mechanisms": [
+      "Risoluzione dell'incertezza all'arrivo degli operatori europei (S5, S6).",
+      "Rientro generico dei movimenti di chiusura nel corso della notte (ricerche 05 e 29).",
+      "Notizie e dati europei pubblicati alle 8:00 di Francoforte.",
+      "Premio per il rischio azionario maturato di notte, indipendente dall'ora."
+    ],
+    "decay_risk": "Alto e in parte già osservato: gli autori trovano il drift piatto dopo la pubblicazione (2021-2025) e lo collegano alla compressione degli squilibri di chiusura, forse perché i liquidity provider algoritmici frazionano gli ordini. Il tentativo commerciale di sfruttarlo (ETF NightShares) è stato chiuso. Gli autori prevedono che ricompaia se gli squilibri di chiusura tornano ad allargarsi: per questo ha senso tenerlo sotto osservazione più che usarlo.",
+    "backtest_useless_if": [
+      "Gli orari non vengono convertiti da New York all'ora del server tenendo conto delle due ore legali.",
+      "Si misura il rendimento sul solo prezzo bid senza controllare la variazione dello spread nella fascia.",
+      "Non si separano i sottoperiodi 2015-2020 e 2021-2026.",
+      "Non si conosce lo spread effettivo del CFD fra le 1:30 e le 3:30 ET sul proprio conto."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 2,
+      "rationale": "Nessun obbligo: il meccanismo proposto è un incentivo (compenso per il rischio di scorta) e la spiegazione è contestata da un altro studio."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "La finestra si ripete ogni notte di borsa; nella versione condizionata (H2) circa una notte su tre."
+    },
+    "economic_relevance": {
+      "score": 4,
+      "rationale": "Storicamente più del 60% del rendimento dei futures S&P 500 nel 1998-2020, ma solo 1,48 punti base per notte, negativo dopo lo spread nella versione semplice e circa nullo nel 2021-2025."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Orario fisso in ora di New York, documentato da più fonti; incertezza sulla finestra esatta (una ora contro quattro) e sulle settimane di ora legale non allineata."
+    },
+    "direction_predictability": {
+      "score": 3,
+      "rationale": "Positivo in 20 anni su 23 fino al 2020, ma piatto nel 2021-2025 secondo gli stessi autori; la versione dopo le chiusure in vendita è più netta ma anch'essa indebolita."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Staff Report della Fed di New York poi pubblicato su RFS, aggiornamento degli autori del luglio 2026 e studio indipendente su JFQA con appendice; mancano repliche indipendenti dopo il 2020 e il 2026."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "Candele M1 di US500 e USTEC disponibili in SpaceQuant; mancano spread per fascia oraria, prezzo ask e volume con segno."
+    },
+    "automatability": {
+      "score": 9,
+      "rationale": "Pura regola d'orario in ora di New York su un solo simbolo; la versione condizionata usa solo le barre dello stesso simbolo."
+    }
+  },
+  "scientific_status": "hypothesis"
+}

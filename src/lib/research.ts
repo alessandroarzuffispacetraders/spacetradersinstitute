@@ -747,6 +747,25 @@ export async function scheduleArticle(id: string, at?: string | null): Promise<s
   return data as string
 }
 
+// Scorta del calendario: quante ricerche approvate aspettano di uscire e
+// quando esce l'ultima, per sapere quando preparare un nuovo lotto.
+export function useScheduledStock(refreshKey: unknown) {
+  const [stock, setStock] = useState<{ count: number; last: string | null } | null>(null)
+  useEffect(() => {
+    let alive = true
+    supabase.from('research_articles').select('scheduled_for')
+      .eq('editorial_status', 'approved').not('scheduled_for', 'is', null)
+      .order('scheduled_for', { ascending: false })
+      .then(({ data }) => {
+        if (!alive) return
+        const rows = (data ?? []) as { scheduled_for: string }[]
+        setStock({ count: rows.length, last: rows[0]?.scheduled_for ?? null })
+      })
+    return () => { alive = false }
+  }, [refreshKey])
+  return stock
+}
+
 export function formatSlot(iso: string | null | undefined): string {
   if (!iso) return '—'
   return new Date(iso).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })

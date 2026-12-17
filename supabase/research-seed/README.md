@@ -28,6 +28,22 @@ bundle.json             file da caricare in Admin → Institutional Research →
    primo giorno libero del calendario (giorni e orario nelle Impostazioni) e
    si pubblica da sola; le notifiche partono come sempre alla pubblicazione.
 
+### Dal terminale, senza passare dal pannello
+
+`tools/pubblica.py` fa import e calendario con la CLI Supabase (la chiave
+segreta la legge al momento, non la stampa). `importa` e `programma` cambiano
+la produzione: si lanciano solo col consenso del proprietario.
+
+```
+python tools/pubblica.py stato                 # quante in calendario e fino a quando
+python tools/pubblica.py importa bundle.json   # entrano in revisione
+python tools/pubblica.py programma 30-slug 31-slug …   # approva e mette in calendario in quest'ordine
+```
+
+Ritmo voluto (16/12/2026): una ricerca al giorno. Il pannello di revisione
+avvisa quando in calendario resta meno di una settimana: è il momento di
+chiedere un nuovo lotto.
+
 ## Procedura
 
 1. Trova le fonti e leggile con `fetch_text.py` (serve `pypdf` per i PDF):
@@ -40,7 +56,9 @@ bundle.json             file da caricare in Admin → Institutional Research →
 2. Scrivi `items/NN-slug.json` nel formato sotto.
 3. `python tools/build_bundle.py --only NN-slug` finché non risulta ✓.
 4. `python tools/build_bundle.py` genera `bundle.json` (si ferma se anche una
-   sola ricerca ha errori).
+   sola ricerca ha errori). Per un lotto nuovo basta
+   `python tools/build_bundle.py --lotto --only 30-slug --only 31-slug …`: le
+   ricerche già caricate non servono, e un import le salterebbe comunque.
 5. Admin → Institutional Research → Sessione interna → «Importa ricerche
    preparate»: carica `bundle.json`. Le ricerche entrano **in revisione**:
    si approvano e programmano una per una dalla coda.

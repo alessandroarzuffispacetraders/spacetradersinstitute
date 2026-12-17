@@ -1,0 +1,885 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Stesso evento della ricerca 24 (annuncio FOMC programmato) ma mercati e finestre diversi: la 24 studia solo il rialzo degli indici azionari nelle 24 ore prima del comunicato; questa studia cambi e oro, il premio sulle valute contro dollaro e la sua restituzione dopo l'annuncio, il confronto fra la reazione al comunicato delle 14:00 e quella alla conferenza stampa delle 14:30 e la durata della volatilità anomala (filtro «fuori dal mercato N minuti»). Non riguarda il fix WMR (17) né il rollover delle 17:00 (22). I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "FOMC su cambi e oro: il dollaro prima del comunicato, la conferenza stampa delle 14:30 e i minuti da evitare su EURUSD, USDJPY e XAUUSD",
+  "subtitle": "Un premio per l'incertezza sui tassi USA documentato sulle valute nel 1994-2013 e in parte restituito nelle 24 ore successive, e una conferenza stampa che dal 2022 tende a correggere la reazione al comunicato: tre test 2016-2026 con il solo calendario FOMC dell'EA",
+  "summary": "Nel 1994-2013 euro, sterlina e dollaro australiano si sono apprezzati in media contro il dollaro nei giorni di annuncio FOMC, per circa tre quarti prima del comunicato (lo yen no), e uno studio del 2025 trova che circa il 65% del rialzo pre-annuncio si restituisce entro 24 ore. Dal 2019 ogni riunione ha la conferenza stampa delle 14:30 ET, che per la Fed di San Francisco porta oggi più notizie del comunicato e dal 2022 tende a correggerlo: la ricerca propone test 2016-2026 su EURUSD, GBPUSD, AUDUSD, USDJPY e XAUUSD.",
+  "executive_summary": "Il Federal Open Market Committee (FOMC), il comitato della Federal Reserve che decide i tassi, tiene otto riunioni programmate l'anno (calendario aggiornato al 9 dicembre 2026, già con le date del 2027) e pubblica il comunicato alle 14:00 ora di New York (ET): così anche il 9 dicembre 2026. Alle 14:30 inizia la conferenza stampa del Presidente, con una parte di domande dei giornalisti; introdotta nell'aprile 2011 solo dopo le riunioni con le proiezioni economiche (SEP), dal gennaio 2019 si tiene dopo ogni riunione. Il database pubblico della Fed di San Francisco (USMPD, working paper aggiornato ad agosto 2026) misura la reazione dei mercati in due finestre distinte: comunicato dalle 13:50 alle 14:20 e conferenza dalle 14:20 alle 15:30.\n\nSui cambi, Mueller, Tahbaz-Salehi e Vedolin (Journal of Finance 2017, dati 1994-2013, 160 annunci) documentano che comprare le principali valute contro dollaro rende di più nei giorni FOMC: rispetto agli altri giorni, 10,2 punti base in più per l'euro, 13,3 per la sterlina e 16,1 per il dollaro australiano (dalle 16:00 alle 16:00 ET), nessuna differenza significativa per lo yen. Circa tre quarti del rendimento in più arriva prima dell'annuncio (dalle 16:00 del giorno prima alle 14:15 di allora), il resto dopo; l'effetto cresce con l'incertezza sui tassi e quando la Fed allenta, e la volatilità resta normale fino al picco dell'annuncio. Gli autori lo leggono come compenso a intermediari con capacità di rischio limitata. Lee e Wang (Review of Asset Pricing Studies 2025, letto solo l'abstract) trovano che circa il 65% del rialzo pre-annuncio si restituisce, soprattutto fra 12 e 24 ore dopo. Sulla conferenza stampa: secondo la USMPD è oggi la principale fonte di notizie sulla politica monetaria, e la correlazione fra sorpresa del comunicato e sorpresa della conferenza, positiva prima del 2022, è negativa da allora; Narain e Sangani (IJCB, gennaio 2026, dati fino a marzo 2024) trovano volatilità tre volte più alta nelle conferenze di Powell e, dal Covid, movimenti di azioni e Treasury opposti a quelli del comunicato. Sull'oro ci sono solo indizi: salti di prezzo concentrati nell'ora 14:00-15:00 ET (2010-2018, paper di convegno) e reazione più forte alle sorprese espansive (abstract). Nessuna fonte letta documenta una deriva pre-FOMC sull'oro né la correzione da conferenza stampa sui cambi.\n\nLa ricerca propone tre test 2016-2026 con candele M1 e il calendario FOMC con l'ora esatta: il premio pre-annuncio e la sua restituzione su EURUSD, GBPUSD e AUDUSD con USDJPY di controllo; il segno della mossa nella finestra della conferenza rispetto a quella del comunicato su EURUSD, USDJPY e XAUUSD; la durata della volatilità anomala attorno alle 14:00 e alle 14:30 per stimare quanti minuti stare fuori. Il premio sulle valute è documentato solo fino al 2013 e nessuna fonte letta copre il 2014-2026 per i cambi; spread allargati sulla notizia e regole delle prop sulle notizie ad alto impatto vanno verificati caso per caso.",
+  "canonical_en": "On scheduled FOMC days, with the policy statement at 2:00 pm New York time and the Chair's press conference from 2:30 pm, higher-yielding currencies and the euro have historically earned excess returns against the US dollar mostly before the statement as compensation for monetary-policy uncertainty (largely given back within 24 hours), FX and gold volatility jumps at the statement, and since 2022 press-conference news has tended to offset the statement's market move.",
+  "keywords": [
+    "FOMC",
+    "conferenza stampa Fed",
+    "EURUSD",
+    "USDJPY",
+    "XAUUSD",
+    "premio per l'incertezza monetaria",
+    "volatilità attorno alle notizie",
+    "filtro notizie"
+  ],
+  "classification": {
+    "primary_mechanism": "monetary_policy",
+    "mechanisms": [
+      "monetary_policy",
+      "market_microstructure",
+      "capital_constraints"
+    ],
+    "participants": [
+      "central_banks",
+      "commercial_banks",
+      "hedge_funds",
+      "other_institutional"
+    ],
+    "markets": [
+      "forex",
+      "precious_metals"
+    ],
+    "constraints": [
+      "economic",
+      "discretionary"
+    ],
+    "frequency": "event_driven"
+  },
+  "mechanism": {
+    "operator": "Non c'è un operatore obbligato a negoziare. L'evento è la comunicazione programmata del FOMC: comunicato alle 14:00 ET e conferenza stampa del Presidente dalle 14:30 ET. Nel modello di Mueller, Tahbaz-Salehi e Vedolin i cambi si muovono perché intermediari finanziari con capacità di rischio limitata (vincoli di impegno o di value-at-risk) intermediano la domanda globale di valute e chiedono un compenso per l'incertezza sui tassi USA.",
+    "obligation_or_incentive": "Obbligatori sono solo gli elementi istituzionali: otto riunioni programmate l'anno con date pubblicate in anticipo, comunicato a orario fisso (oggi 14:00 ET) e, per prassi annunciata dal Presidente, conferenza stampa dopo ogni riunione dal gennaio 2019. Il comportamento dei prezzi è un incentivo ipotizzato: un premio per chi tiene valute diverse dal dollaro mentre l'incertezza sulla politica monetaria è alta (Mueller et al.), che si riduce quando l'incertezza si risolve (Lee e Wang).",
+    "why_it_exists": "Mueller, Tahbaz-Salehi e Vedolin: se l'incertezza sui tassi USA cresce prima dell'annuncio, gli intermediari vincolati sono disposti a tenere valute estere solo con un rendimento atteso più alto; la componente dopo l'annuncio dipende dalla decisione (più alta quando la Fed allenta). Lee e Wang collegano la restituzione successiva alla risoluzione dell'incertezza e ai salti di volatilità all'annuncio. Per la conferenza stampa, la USMPD indica che le risposte del Presidente portano notizie sul percorso dei tassi indipendenti dal comunicato e, dal 2022, di segno opposto in media; Narain e Sangani collegano le correzioni al linguaggio usato nelle domande e risposte.",
+    "activation_conditions": "Solo riunioni programmate (le riunioni straordinarie e le conferenze d'emergenza sono escluse dalle fonti). Il premio sulle valute era maggiore con alta incertezza sui tassi, con politica espansiva e per le valute con differenziale di tasso più alto verso il dollaro; nullo per lo yen. Finestra della conferenza: tutte le riunioni dal 2019; nel 2016-2018 solo le quattro riunioni annuali con proiezioni economiche (SEP), le altre fanno da controllo naturale.",
+    "timing": "Comunicato alle 14:00 ET dal 2013 (prima di solito alle 14:15), conferenza dalle 14:30 per 45-60 minuti. Le 14:00 ET sono le 19:00 UTC con l'ora solare USA e le 18:00 UTC con l'ora legale; in Italia di norma le 20:00 e la conferenza alle 20:30, ma un'ora prima nelle settimane in cui USA ed Europa non hanno allineato l'ora legale (riunioni del 17-18 marzo e del 27-28 ottobre 2026 e del 16-17 marzo 2027). Il premio sulle valute era misurato dalle 16:00 ET del giorno prima; la restituzione di Lee e Wang avviene soprattutto fra 12 e 24 ore dopo l'annuncio, cioè nella notte e nella mattina del giorno successivo. Il rollover FX delle 17:00 ET cade fra le due fasi. L'ora del server MT5 dipende dal broker e va convertita data per data.",
+    "exposure_to_adjust": "Non documentata per regola. Nel modello di Mueller et al. gli intermediari riducono la disponibilità a tenere valute estere quando l'incertezza sui tassi USA aumenta, e vengono compensati se le tengono; dopo il comunicato e durante la conferenza gli operatori riallineano le posizioni alle nuove attese sui tassi.",
+    "market_pressure": "Nel 1994-2013 apprezzamento medio di euro, sterlina e valute ad alto rendimento contro dollaro nei giorni FOMC, per circa tre quarti prima dell'annuncio (per il portafoglio medio 7,89 dei 10,28 punti base in più); nessun effetto sullo yen. Volatilità dei cambi normale nelle ore precedenti e picco all'annuncio. Restituzione di circa il 65% del rialzo pre-annuncio entro 24 ore (Lee e Wang). Il segno della reazione al comunicato segue la sorpresa: il dollaro si apprezza con sorprese restrittive. Oro: salti di prezzo frequenti nell'ora 14:00-15:00 ET; deriva pre-FOMC sull'oro non documentata nelle fonti lette.",
+    "capital_involved": "Non documentato in termini di flussi legati all'evento. Mueller et al. ricordano solo che il mercato dei cambi scambia oltre 5.000 miliardi di dollari al giorno.",
+    "opposing_flows": "Operatori che anticipano il premio comprando valute prima dell'annuncio; coperture in dollari di imprese e gestori; dati macro USA delle 8:30 ET dello stesso giorno; decisioni di altre banche centrali nella stessa settimana (Mueller et al. trovano un effetto simile negli annunci della Banca del Giappone); flussi di fine mese sul fix WMR quando la riunione cade a fine mese.",
+    "statements": [
+      {
+        "text": "Nel 1994-2013 (160 annunci programmati) un portafoglio lungo sulle principali valute e corto sul dollaro rende in media molto di più nei giorni FOMC: rispetto agli altri giorni, 10,19 punti base in più per l'euro (t 1,96), 13,30 per la sterlina (t 2,94), 16,12 per il dollaro australiano (t 2,51), mentre per lo yen la differenza è -3,35 e non significativa; quasi tutto il rendimento viene dal cambio, non dal differenziale di tasso.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Scomponendo il giorno, il portafoglio medio rende 7,89 punti base in più dalle 16:00 ET del giorno prima alle 14:15 (t 2,02) e 2,39 punti base in più dalle 14:15 alle 16:00 (t 2,32); l'effetto cresce con l'incertezza sui tassi misurata dalle opzioni sui Treasury ed è maggiore quando la Fed adotta una politica espansiva.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nei giorni FOMC la volatilità realizzata dei cambi è bassa e indistinguibile da quella degli altri giorni per gran parte della giornata, e sale nettamente per tutte le valute attorno all'ora dell'annuncio.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Lee e Wang (2025) trovano sui cambi rendimenti dopo l'annuncio significativamente bassi, che cancellano circa il 65% della deriva positiva pre-FOMC e si realizzano soprattutto fra 12 e 24 ore dopo l'annuncio, legati alla risoluzione dell'incertezza (letto solo l'abstract: campione non documentato).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il FOMC tiene otto riunioni programmate l'anno; ogni data resta provvisoria fino alla conferma nella riunione precedente.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Il comunicato della riunione dell'8-9 dicembre 2026 e le proiezioni sono stati pubblicati il 9 dicembre 2026 alle 14:00, con conferenza stampa.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Dal gennaio 2019 la Fed tiene la conferenza stampa dopo ogni riunione del FOMC invece che una sì e una no.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S10"
+      },
+      {
+        "text": "Nella USMPD (dati fino a dicembre 2024) la finestra del comunicato va da 10 minuti prima a 20 minuti dopo, quella della conferenza da 10 minuti prima a 60 minuti dopo il suo inizio; le conferenze sono diventate la principale fonte di notizie sulla politica monetaria e la correlazione fra le due sorprese, leggermente positiva prima del rialzo dei tassi del marzo 2022, è negativa da allora.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nella stessa banca dati l'indice del dollaro sale con le sorprese restrittive sia per i comunicati (1994-2024) sia per le conferenze (2011-2024), con risposte e potere esplicativo maggiori per le conferenze.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Le conferenze, introdotte nell'aprile 2011, si tenevano quattro volte l'anno solo con le proiezioni economiche fino al 2018. Narain e Sangani (73 conferenze da aprile 2011 a marzo 2024) trovano volatilità di mercato più di tre volte più alta durante le conferenze di Powell rispetto a Yellen e Bernanke e, dal Covid, movimenti di azioni e Treasury durante la conferenza opposti a quelli seguiti al comunicato; i cambi non sono studiati.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Sui rendimenti a 5 minuti dell'S&P 500 nei giorni FOMC dal marzo 2013 al dicembre 2023 la volatilità ha un picco subito dopo le 14:00 e un secondo picco subito dopo le 14:30, all'inizio della conferenza stampa.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Secondo una nota della Fed (dati 2002-2017) il dollaro si è storicamente apprezzato del 2,5-5% contro la maggior parte delle valute per una sorpresa di 100 punti base al rialzo nelle attese sui tassi USA, con sensibilità variabile nel tempo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S11"
+      },
+      {
+        "text": "Sui futures sull'oro COMEX e sull'ETF SPDR sull'oro (gennaio 2010-marzo 2018) il 16% dei salti di prezzo intraday cade fra le 14:00 e le 15:00 ET, seconda fascia dopo quella dei dati delle 8:30; la decisione FOMC è la notizia programmata più rilevante per prevederli.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Awartani, Hussain e Virk (2024) trovano che rendimento e volatilità dell'oro 5 minuti dopo l'annuncio reagiscono più alle sorprese espansive che a quelle restrittive e che l'aggiustamento continua oltre i 5 minuti (letto solo l'abstract).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Se il premio sulle valute compensa l'incertezza sui tassi, dal 2019 una parte dell'incertezza si risolve solo con la conferenza delle 14:30: la volatilità e la parte post-annuncio del movimento dovrebbero spostarsi in parte dopo le 14:30.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sui CFD un premio dell'ordine di 8-16 punti base al giorno può essere assorbito da spread allargati attorno alla notizia e dallo swap della notte: va verificato con i dati del proprio broker.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Comunicato e conferenza stampa sono gli eventi di maggiore volatilità del giorno FOMC su cambi e azioni, con picchi alle 14:00 e alle 14:30 ET (S1, S3, S4, S5).",
+      "Il dollaro si apprezza con sorprese restrittive e si deprezza con quelle espansive: la direzione della reazione all'annuncio dipende dalla sorpresa, non è fissa (S3, S11).",
+      "Le conferenze stampa portano notizie proprie, oggi comparabili o superiori a quelle del comunicato (S3, S4, S5)."
+    ],
+    "conflicting_behaviors": [
+      "Mueller et al. trovano un premio che si accumula nel giorno dell'annuncio (1994-2013); Lee e Wang trovano che circa il 65% della deriva pre-annuncio si restituisce entro 24 ore: il guadagno su più giorni è minore di quello misurato sul solo giorno FOMC.",
+      "Prima del 2020-2022 la conferenza rafforzava la reazione al comunicato (Gómez-Cram e Grotteria, citati in S4); dopo la tende a correggere (S3, S4): il segno dipende dal periodo.",
+      "Oro: un abstract trova reazione più forte alle sorprese espansive (S7), il paper di convegno usa la decisione FOMC come predittore sia dei salti al rialzo sia di quelli al ribasso (S6): direzione non stabilita."
+    ],
+    "notes": "Il premio sulle valute è documentato su dati interbancari 1994-2013 (S1); per Lee e Wang (S2) e per Awartani et al. (S7) è stato letto solo l'abstract su RePEc/IDEAS, quindi campione e dettagli non sono documentati; il lavoro sull'oro di Sobti (S6) è un paper di convegno EFMA 2024 di un solo autore, su dati 2010-2018. Le fonti più recenti (USMPD, agosto 2026; Narain e Sangani, gennaio 2026; Knox e Vissing-Jorgensen, 2026) arrivano al 2024 e studiano soprattutto tassi e azioni: la correzione della conferenza stampa sui cambi e sull'oro non è documentata. Nessuna fonte letta copre il premio sulle valute nel 2014-2026 né una deriva pre-FOMC sull'oro. Calendario e orari sono documentati da pagine ufficiali aggiornate a dicembre 2026."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.kellogg.northwestern.edu/faculty/alirezat/FXAnnouncements.pdf",
+      "publisher": "Philippe Mueller, Alireza Tahbaz-Salehi, Andrea Vedolin - The Journal of Finance (copia sul sito dell'autore, Kellogg School of Management)",
+      "title": "Exchange Rates and Monetary Policy Uncertainty",
+      "published": "June 2017",
+      "version": "The Journal of Finance, vol. LXXII, no. 3 (pagina iniziale 1213)",
+      "section": "Table I; Section B.1 e Table IV (pre- and postannouncement returns); Figure 2",
+      "excerpt": "the estimated coefficients for the dol portfolio over the preannouncement window indicate 7.89 bps higher returns on announcement days compared to the same time window on all other days",
+      "relevance": "Studio principale sui cambi: premio delle valute contro dollaro nei giorni FOMC 1994-2013, per singola valuta (euro, sterlina, dollaro australiano sì, yen no), scomposto prima e dopo l'annuncio, legato all'incertezza sui tassi; volatilità intraday normale fino all'annuncio.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://ideas.repec.org/a/oup/rasset/v15y2025i3-4p247-287..html",
+      "publisher": "Suzanne S. Lee, Minho Wang - The Review of Asset Pricing Studies (abstract su RePEc/IDEAS)",
+      "title": "Jumps and Post-FOMC Announcement Returns in Currency Markets",
+      "published": "2025",
+      "version": "vol. 15(3-4), pp. 247-287; letto solo l'abstract",
+      "section": "Abstract",
+      "excerpt": "post-FOMC announcement returns are significantly low, cancelling out approximately 65% of positive pre-FOMC announcement drifts",
+      "relevance": "Evidenza più recente sui cambi: la deriva pre-FOMC delle valute esiste ma è in gran parte restituita entro 24 ore, soprattutto fra 12 e 24 ore dopo l'annuncio.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.frbsf.org/wp-content/uploads/wp2025-30.pdf",
+      "publisher": "Federal Reserve Bank of San Francisco - Miguel Acosta, Andrea Ajello, Michael Bauer, Francesca Loria, Silvia Miranda-Agrippino",
+      "title": "Financial Market Effects of FOMC Communication: Evidence from a New Event-Study Database",
+      "published": "August 27, 2026",
+      "version": "Working Paper 2025-30",
+      "section": "Sections 2.1-2.3 (eventi e finestre), Section 3, Table 3 (risk assets)",
+      "excerpt": "The correlation between the two types of surprises has varied notably over time: modestly positive before the 2022 liftoff and negative since, as press conferences have tended to counteract the shift in rate expectations caused by the statement release.",
+      "relevance": "Fonte Fed più aggiornata: definisce le finestre del comunicato (13:50-14:20) e della conferenza (14:20-15:30), documenta che la conferenza è oggi la principale fonte di notizie e che dal 2022 tende a correggere il comunicato; il dollaro (DXY, euro, yen nella banca dati) risponde alle sorprese.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.ijcb.org/sites/default/files/journal/v22n1/ijcb-v22n1-market-impact-fed-communications-role-press-conference.pdf",
+      "publisher": "Namrata Narain, Kunal Sangani - International Journal of Central Banking",
+      "title": "The Market Impact of Fed Communications: The Role of the Press Conference",
+      "published": "January 2026",
+      "version": "IJCB vol. 22 no. 1 (pagina iniziale 313)",
+      "section": "Abstract; Section 3 (Institutional Background and Data)",
+      "excerpt": "market volatility is more than three times higher during press conferences given by Chair Jerome Powell than during press conferences by his predecessors Janet Yellen and Ben Bernanke",
+      "relevance": "Documenta volatilità più alta e correzioni della reazione al comunicato durante le conferenze di Powell dal Covid (azioni e Treasury, 2011-marzo 2024) e la storia delle conferenze (dal 2011, ogni riunione dal 2019).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf",
+      "publisher": "Board of Governors of the Federal Reserve System - Benjamin Knox, Annette Vissing-Jorgensen",
+      "title": "The Effect of the Federal Reserve on the Stock Market: Magnitudes, Channels and Shocks",
+      "published": "Finance and Economics Discussion Series 2026-023",
+      "version": "FEDS 2026-023",
+      "section": "Section 3.3.1 (Figure 2); Section 3.3.3",
+      "excerpt": "Figure 2b has a second volatility spike just after 2:30 PM, which lines up with the start of press conferences",
+      "relevance": "Mostra sull'S&P 500 (2013-2023) i due picchi di volatilità alle 14:00 e alle 14:30 e che le conferenze sono informative quanto gli annunci: riferimento per verificare se lo stesso doppio picco c'è su cambi e oro.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2024-Lisbon/papers/EFMA_COMPLETEMANU_NSOBTI.pdf",
+      "publisher": "Neharika Sobti - European Financial Management Association, Annual Meeting 2024 (Lisbona)",
+      "title": "What causes intraday price jumps and co-jump in Gold - Market Psych, Macroeconomic News or Illiquidity?",
+      "published": "2024",
+      "version": "Paper di convegno",
+      "section": "Sezione sui salti per fascia oraria (Figure 1) e sulle notizie macro (Table 8)",
+      "excerpt": "The second highest number of price jumps (16%) and co-jumps (17%) takes place during 14:00-15:00 ET",
+      "relevance": "Unica fonte letta con dati intraday sull'oro attorno all'annuncio FOMC (futures COMEX ed ETF SPDR sull'oro, 2010-2018): concentra i salti di prezzo nell'ora del comunicato.",
+      "role": "context"
+    },
+    {
+      "ref": "S7",
+      "url": "https://ideas.repec.org/a/eee/finana/v95y2024ipbs1057521924004186.html",
+      "publisher": "Basel Awartani, Syed Mujahid Hussain, Nader Virk - International Review of Financial Analysis (abstract su RePEc/IDEAS)",
+      "title": "How do the gold intra-day returns and volatility react to monetary policy shocks?",
+      "published": "2024",
+      "version": "vol. 95, parte B; letto solo l'abstract",
+      "section": "Abstract",
+      "excerpt": "The gold returns and volatility 5 min after the shock are found to be more sensitive to looser than tighter FOMC rate announcement changes.",
+      "relevance": "Indica una reazione asimmetrica dell'oro alle sorprese FOMC e un aggiustamento che dura oltre 5 minuti: rilevante per la durata della finestra da evitare su XAUUSD.",
+      "role": "context"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Meeting calendars and information",
+      "published": "Last Update: December 09, 2026",
+      "version": "",
+      "section": "2026 FOMC Meetings; 2027 FOMC Meetings",
+      "excerpt": "The FOMC holds eight regularly scheduled meetings during the year and other meetings as needed.",
+      "relevance": "Fonte ufficiale delle date 2021-2027, con le riunioni associate alle proiezioni economiche (asterisco) e i link alle conferenze stampa di ogni riunione del 2026.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S9",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "December 8-9, 2026 FOMC Meeting",
+      "published": "Last Update: December 09, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Released December 09, 2026 at 2:00 p.m.",
+      "relevance": "Conferma l'orario attuale del comunicato (14:00 ET) e la conferenza stampa dell'ultima riunione del 2026.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S10",
+      "url": "https://www.federalreserve.gov/newsevents/testimony/powell20190226a.htm",
+      "publisher": "Board of Governors of the Federal Reserve System - Jerome H. Powell",
+      "title": "Testimony by Chairman Powell on the semiannual Monetary Policy Report to the Congress",
+      "published": "February 26, 2019",
+      "version": "",
+      "section": "",
+      "excerpt": "Last month we began conducting press conferences after every FOMC meeting instead of every other one.",
+      "relevance": "Fonte ufficiale del passaggio alla conferenza stampa dopo ogni riunione dal gennaio 2019.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S11",
+      "url": "https://www.federalreserve.gov/econres/notes/ifdp-notes/the-sensitivity-of-the-us-dollar-exchange-rate-to-changes-in-monetary-policy-expectations-20170922.htm",
+      "publisher": "Board of Governors of the Federal Reserve System - Stephanie E. Curcuru",
+      "title": "The Sensitivity of the U.S. Dollar Exchange Rate to Changes in Monetary Policy Expectations",
+      "published": "September 22, 2017",
+      "version": "IFDP Notes",
+      "section": "Introduction; Section II",
+      "excerpt": "historically the dollar has appreciated between 2.5 and 5 percent against most other currencies following a 100 basis point surprise increase in U.S. monetary policy expectations",
+      "relevance": "Misura quanto il dollaro reagisce alle sorprese sui tassi nei giorni FOMC (2002-2017) e che la sensibilità varia nel tempo: la direzione della mossa all'annuncio dipende dalla sorpresa.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Premio delle valute contro dollaro prima del comunicato e sua restituzione nelle 24 ore dopo (EURUSD, GBPUSD, AUDUSD; USDJPY di controllo), 2016-2026",
+      "description": "Nei giorni di annuncio FOMC programmato dal 2016, il rendimento dal lato della valuta estera di EURUSD, GBPUSD e AUDUSD dalle 16:00 ET del giorno prima alle 13:55 ET del giorno dell'annuncio è in media più alto di quello della stessa finestra negli altri giorni, mentre il rendimento dalle 02:00 alle 14:00 ET del giorno successivo è in media negativo (restituzione); su USDJPY nessuna differenza.",
+      "rationale": "Mueller et al. (S1) documentano nel 1994-2013 un premio delle valute contro dollaro concentrato per circa tre quarti prima dell'annuncio (7,89 punti base in più per il portafoglio medio), significativo per euro, sterlina e dollaro australiano ma non per lo yen; Lee e Wang (S2) trovano che circa il 65% della deriva pre-annuncio si restituisce soprattutto fra 12 e 24 ore dopo. Nessuna fonte letta copre il 2014-2026: è il test fuori campione, possibile in SpaceQuant dal 2016 con l'ora esatta dei comunicati. Diversamente dalla ricerca 24, la finestra parte dalla chiusura di New York del giorno prima, come in S1.",
+      "activation_conditions": "Solo riunioni programmate presenti nel calendario; finestra pre-annuncio chiusa prima delle 14:00 ET; esclusi i giorni con mercato USA chiuso.",
+      "independent_variables": [
+        "Dummy giorno FOMC (1 se la finestra termina il giorno di un annuncio programmato)",
+        "Riunione con proiezioni economiche (SEP) sì/no",
+        "Volatilità realizzata del cambio nei 20 giorni precedenti (controllo dell'incertezza, calcolabile dall'EA)"
+      ],
+      "dependent_variable": "r_pre = ln(bid 13:55 ET di T / bid 16:00 ET di T-1) con il segno della valuta estera (per USDJPY il segno è invertito); r_rev = ln(bid 14:00 ET di T+1 / bid 02:00 ET di T+1).",
+      "market": "EURUSD, GBPUSD, AUDUSD; USDJPY come controllo (CFD/spot su MT5)",
+      "time_window": "Pre-annuncio: 16:00 ET di T-1 - 13:55 ET di T (21:00-18:55 UTC con ora solare USA, 20:00-17:55 UTC con ora legale). Restituzione: 02:00-14:00 ET di T+1.",
+      "expected_effect": "r_pre medio positivo e superiore agli altri giorni (nel 1994-2013 circa 8 punti base per il portafoglio medio, 10-16 punti base sull'intera giornata per euro, sterlina e dollaro australiano secondo S1); r_rev medio negativo, pari a una parte rilevante di r_pre (circa il 65% secondo S2); nessun effetto su USDJPY.",
+      "null_hypothesis": "Il rendimento medio delle due finestre nei giorni FOMC è uguale a quello delle stesse finestre negli altri giorni.",
+      "control_group": "Stesse finestre (16:00-13:55 ET e 02:00-14:00 ET) in tutti gli altri giorni lavorativi; finestre placebo che terminano lo stesso giorno della settimana una settimana prima di ogni annuncio; USDJPY come valuta di finanziamento senza effetto atteso.",
+      "confounders": [
+        "Dati macro USA delle 8:30 ET del giorno dell'annuncio",
+        "Decisioni BCE, Bank of England o Banca del Giappone nella stessa settimana",
+        "Tendenza generale del dollaro nel campione (2021-2022 forte apprezzamento)",
+        "Flussi di fine mese sul fix WMR delle 16:00 di Londra quando la riunione cade a fine mese",
+        "Riunioni con sorprese molto grandi (2020, 2022)"
+      ],
+      "invalidation": [
+        "Differenza media nulla o negativa per EURUSD, GBPUSD e AUDUSD nel 2016-2026",
+        "Effetto uguale su USDJPY (non legato al differenziale di tasso come previsto da S1)",
+        "Effetto di pari intensità nelle finestre placebo",
+        "Effetto medio inferiore a spread, commissione e swap di una notte"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDJPY"
+        ],
+        "timeframe": "M1 (prezzi agli orari evento)",
+        "datasets": [
+          "Candele M1 bid Dukascopy in SpaceQuant (EURUSD e USDJPY dal 2010, GBPUSD dal 2006, AUDUSD dal 2015)",
+          "Calendario FOMC di SpaceQuant con l'ora esatta dal 2016 (federalreserve.gov)"
+        ],
+        "conditions": [
+          "Convertire gli orari da America/New_York all'ora del server MT5 data per data (ora legale USA ed europea)",
+          "Escludere riunioni straordinarie",
+          "Per EURUSD e GBPUSD verificare anche il 2010-2013, che si sovrappone al campione di S1, come controllo dei dati (gli annunci erano di solito alle 14:15 fino a gennaio 2013)",
+          "Verificare che le regole della prop consentano di tenere la posizione fino a pochi minuti prima del comunicato"
+        ],
+        "horizon": "Gennaio 2016 - dicembre 2026 (sotto-periodi 2016-2019, 2020-2022, 2023-2026)",
+        "metrics": [
+          "Rendimento medio e mediano in punti base con errore standard robusto",
+          "Differenza rispetto agli altri giorni (test t e test non parametrico)",
+          "Rapporto medio r_rev / r_pre",
+          "Rendimento netto di spread mediano, commissione e swap"
+        ],
+        "sample_size": "8 riunioni programmate l'anno: circa 88 eventi nel 2016-2026 per EURUSD, GBPUSD e USDJPY, circa 88 per AUDUSD (dati dal 2015); circa 2.700 giorni di controllo per simbolo. Con meno di cento eventi la potenza è bassa.",
+        "baseline_comparison": "Distribuzione delle stesse finestre in tutti gli altri giorni lavorativi e nelle finestre placebo.",
+        "robustness": [
+          "Fine finestra alle 13:30 ET",
+          "Inizio alle 17:05 ET (dopo il rollover) invece che alle 16:00",
+          "Riunioni con e senza proiezioni economiche separate",
+          "Riunioni di rialzo, taglio e invariate separate (classificate dopo l'evento, solo come analisi)",
+          "Esclusione del 2020"
+        ],
+        "bias_controls": [
+          "Finestre, simboli e campione fissati prima di guardare i risultati",
+          "Calendario preso dalle pagine ufficiali senza togliere riunioni a posteriori",
+          "Correzione per test multipli (quattro simboli, due finestre)",
+          "USDJPY tenuto come controllo, non selezionato a posteriori"
+        ],
+        "costs_impact": "Esempio aritmetico: 8 punti base su EURUSD a 1,10 sono circa 8,8 pip. Va confrontato con lo spread mediano annuo più la commissione che SpaceQuant addebita e con lo spread visto su MT5 alle 16:00 ET (vicino al rollover) e alle 13:55 ET, quando può allargarsi in attesa della notizia. La finestra pre-annuncio attraversa le 17:00 ET del giorno prima: si paga uno swap (normale se la riunione è di mercoledì; il giorno triplo, di norma il mercoledì sera, dipende dal broker). La finestra di restituzione 02:00-14:00 ET non attraversa il rollover."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDJPY"
+        ],
+        "variables": [
+          {
+            "name": "r_pre",
+            "role": "dependent",
+            "definition": "ln(bid 13:55 ET di T / bid 16:00 ET di T-1), segno della valuta estera"
+          },
+          {
+            "name": "r_rev",
+            "role": "dependent",
+            "definition": "ln(bid 14:00 ET di T+1 / bid 02:00 ET di T+1), segno della valuta estera"
+          },
+          {
+            "name": "is_fomc",
+            "role": "independent",
+            "definition": "1 se T è il giorno di un annuncio FOMC programmato"
+          },
+          {
+            "name": "has_sep",
+            "role": "filter",
+            "definition": "1 se la riunione ha le proiezioni economiche (asterisco nel calendario ufficiale)"
+          },
+          {
+            "name": "vol_20d",
+            "role": "control",
+            "definition": "Deviazione standard dei rendimenti giornalieri del cambio nei 20 giorni prima di T"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Solo riunioni programmate",
+          "Finestra pre-annuncio chiusa alle 13:55 ET"
+        ],
+        "events": [
+          {
+            "name": "Annuncio FOMC programmato",
+            "rule": "Secondo giorno di ogni riunione del calendario ufficiale (2026: 28/1, 18/3, 29/4, 17/6, 29/7, 16/9, 28/10, 9/12; 2027: 27/1, 17/3, 28/4, 9/6, 28/7, 15/9, 27/10, 17/11, provvisorie fino alla conferma); comunicato alle 14:00 America/New_York convertito nell'ora del server MT5."
+          },
+          {
+            "name": "Finestre",
+            "rule": "Pre: 16:00 ET del giorno lavorativo precedente - 13:55 ET di T. Restituzione: 02:00-14:00 ET del giorno lavorativo successivo."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Stesse finestre negli altri giorni",
+          "Finestre placebo una settimana prima",
+          "USDJPY"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "r_pre più alto nei giorni FOMC per EURUSD, GBPUSD e AUDUSD e r_rev negativo se premio e restituzione persistono; nessuna differenza su USDJPY.",
+        "metrics": [
+          "Rendimento medio in punti base",
+          "Differenza dagli altri giorni e t-stat robusta",
+          "Rapporto r_rev/r_pre",
+          "Rendimento netto di costi e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date e ora dei comunicati FOMC (14:00 America/New_York)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (ora esatta dal 2016) / federalreserve.gov",
+              "timing": "annuale, con conferma a ogni riunione",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di EURUSD, GBPUSD, AUDUSD o USDJPY (un simbolo per EA)",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Le regole delle prop sul trading attorno alle notizie variano: controllale.",
+          "group": "g1",
+          "group_note": "Un simbolo per EA, M1, solo calendario FOMC con l'ora esatta dal 2016. AUDUSD ha dati solo dal 2015. Prima ipotesi consigliata per la prova di parità, su EURUSD.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Comunicato contro conferenza stampa: la mossa delle 14:20-15:30 ET corregge quella delle 13:50-14:20 ET? (EURUSD, USDJPY, XAUUSD)",
+      "description": "Nelle riunioni con conferenza stampa dal 2016, il rendimento di EURUSD, USDJPY e XAUUSD nella finestra della conferenza (14:20-15:30 ET) è negativamente correlato con quello della finestra del comunicato (13:50-14:20 ET) dal marzo 2022, mentre nel 2016-2019 la correlazione è positiva o nulla.",
+      "rationale": "La USMPD (S3) trova che le sorprese sui tassi della conferenza sono correlate negativamente con quelle del comunicato dal rialzo dei tassi del marzo 2022 e leggermente positive prima; Narain e Sangani (S4) trovano che dal Covid azioni e Treasury si muovono durante la conferenza in direzione opposta alla reazione al comunicato. Poiché il dollaro risponde alle sorprese sui tassi (S3, S11), la stessa correzione dovrebbe vedersi sui cambi; sull'oro la reazione alle sorprese è documentata solo in un abstract (S7). Per cambi e oro questa correzione non è documentata: è il test. Le riunioni 2016-2018 senza conferenza danno un controllo naturale sulla stessa finestra oraria.",
+      "activation_conditions": "Riunioni programmate seguite da conferenza stampa (tutte dal 2019; nel 2016-2018 solo quelle con proiezioni economiche).",
+      "independent_variables": [
+        "r_stmt: rendimento nella finestra del comunicato (13:50-14:20 ET)",
+        "Dummy periodo dal 16 marzo 2022 in poi",
+        "Dummy riunione con conferenza stampa (per il confronto 2016-2018)",
+        "Ampiezza di r_stmt (valore assoluto, per separare le riunioni con grande sorpresa)"
+      ],
+      "dependent_variable": "r_pc = ln(bid 15:30 ET / bid 14:20 ET) nel giorno dell'annuncio.",
+      "market": "EURUSD, USDJPY, XAUUSD",
+      "time_window": "13:50-14:20 ET (comunicato) e 14:20-15:30 ET (conferenza): 18:50-19:20 e 19:20-20:30 UTC con ora solare USA, un'ora prima con ora legale.",
+      "expected_effect": "Pendenza negativa di r_pc su r_stmt dal 2022 (correzione), positiva o nulla nel 2016-2019; nessuna relazione nelle riunioni 2016-2018 senza conferenza e nei mercoledì placebo.",
+      "null_hypothesis": "r_pc non dipende da r_stmt, oppure la relazione è uguale con e senza conferenza stampa e prima e dopo il 2022.",
+      "control_group": "Stesse finestre nelle riunioni 2016-2018 senza conferenza stampa e nei mercoledì senza riunione (placebo), con lo stesso orario in ET.",
+      "confounders": [
+        "Notizie non legate alla Fed nella stessa ora (discorsi di altri banchieri centrali, notizie politiche)",
+        "Chiusura della sessione azionaria USA alle 16:00 ET dopo la finestra",
+        "Ritorno meccanico dopo movimenti eccessivi causati da spread allargati sul bid",
+        "Riunioni con sorprese eccezionali (marzo 2020, 2022)"
+      ],
+      "invalidation": [
+        "Pendenza nulla o positiva anche dopo il 2022 per EURUSD e USDJPY",
+        "Stessa pendenza negativa nelle riunioni senza conferenza e nei placebo (semplice ritorno dopo un movimento brusco, non effetto della conferenza)",
+        "Movimento medio nella finestra della conferenza inferiore allo spread osservato su MT5 alle 14:20 ET"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD",
+          "USDJPY",
+          "XAUUSD"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Candele M1 bid Dukascopy in SpaceQuant (EURUSD, USDJPY e XAUUSD dal 2010)",
+          "Calendario FOMC di SpaceQuant con l'ora esatta dal 2016; elenco delle riunioni con conferenza stampa dal calendario ufficiale"
+        ],
+        "conditions": [
+          "Finestre definite in ora di New York e convertite data per data",
+          "Solo riunioni programmate; escluse le conferenze straordinarie",
+          "Riunioni 2016-2018 divise fra con e senza conferenza stampa"
+        ],
+        "horizon": "Gennaio 2016 - dicembre 2026; sotto-periodi 2016-2019, 2020-febbraio 2022, marzo 2022-2026",
+        "metrics": [
+          "Pendenza e correlazione di r_pc su r_stmt per sotto-periodo",
+          "Quota di riunioni in cui r_pc ha segno opposto a r_stmt",
+          "Movimento medio assoluto nelle due finestre in punti base"
+        ],
+        "sample_size": "Circa 76 riunioni con conferenza nel 2016-2026 (4 l'anno nel 2016-2018, 8 l'anno dal 2019), di cui circa 39 dal marzo 2022; 12 riunioni senza conferenza nel 2016-2018 e alcune centinaia di mercoledì placebo. Campione piccolo: intervalli di confidenza ampi.",
+        "baseline_comparison": "Relazione fra le stesse finestre nei mercoledì senza riunione e nelle riunioni senza conferenza.",
+        "robustness": [
+          "Finestra della conferenza ridotta a 14:30-15:15 ET",
+          "Finestra del comunicato 13:55-14:10 ET",
+          "Esclusione delle riunioni con |r_stmt| oltre il 99° percentile",
+          "Confronto fra EURUSD e USDJPY (stesso segno atteso sul dollaro)"
+        ],
+        "bias_controls": [
+          "Finestre fissate prima del test come nella USMPD (S3)",
+          "Data di separazione dei periodi presa dalle fonti (rialzo del 16 marzo 2022), non scelta sui dati",
+          "Correzione per test multipli su tre simboli"
+        ],
+        "costs_impact": "Operazione intraday di circa 70 minuti, senza swap. Subito dopo il comunicato lo spread può allargarsi molto e SpaceQuant usa solo lo spread mediano annuo: il backtest sottostima il costo. Per ogni simbolo va scritto il movimento medio della finestra della conferenza in punti base e confrontato con lo spread visto su MT5 alle 14:20 ET dei giorni FOMC più la commissione; la mossa utile deve superarli con margine."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD",
+          "USDJPY",
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_pc",
+            "role": "dependent",
+            "definition": "ln(bid 15:30 ET / bid 14:20 ET) nel giorno FOMC"
+          },
+          {
+            "name": "r_stmt",
+            "role": "independent",
+            "definition": "ln(bid 14:20 ET / bid 13:50 ET) nel giorno FOMC"
+          },
+          {
+            "name": "post_2022",
+            "role": "independent",
+            "definition": "1 dalle riunioni successive al 16 marzo 2022 incluso"
+          },
+          {
+            "name": "has_presser",
+            "role": "filter",
+            "definition": "1 se la riunione ha la conferenza stampa (sempre dal 2019; nel 2016-2018 solo riunioni con SEP)"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Solo riunioni programmate",
+          "Finestre in ora di New York"
+        ],
+        "events": [
+          {
+            "name": "Comunicato FOMC",
+            "rule": "Secondo giorno di riunione del calendario ufficiale, 14:00 America/New_York; finestra 13:50-14:20."
+          },
+          {
+            "name": "Conferenza stampa",
+            "rule": "Inizio alle 14:30 America/New_York nelle riunioni con conferenza; finestra 14:20-15:30."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Riunioni 2016-2018 senza conferenza",
+          "Mercoledì senza riunione, stesse finestre"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "Correzione (segno opposto) nella finestra della conferenza dal 2022, nessuna relazione nei controlli.",
+        "metrics": [
+          "Pendenza r_pc su r_stmt",
+          "Quota di segni opposti",
+          "Movimento medio in punti base"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date e ora dei comunicati FOMC (14:00 America/New_York)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (ora esatta dal 2016) / federalreserve.gov",
+              "timing": "annuale, con conferma a ogni riunione",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 di EURUSD, USDJPY o XAUUSD (un simbolo per EA)",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Finestra dentro la notizia: spread e regole prop da verificare.",
+          "group": "g1",
+          "group_note": "Un simbolo per EA, M1, calendario FOMC con l'ora esatta dal 2016. Le riunioni 2016-2018 con conferenza sono quelle con SEP: si segnano nel calendario o si usa solo il periodo dal 2019.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Quanto stare fuori: durata della volatilità anomala attorno alle 14:00 e alle 14:30 ET su EURUSD, USDJPY, GBPUSD, AUDUSD e XAUUSD",
+      "description": "Nei giorni FOMC 2016-2026 il range delle candele M1 (massimo meno minimo del bid, in punti base) è simile a quello dei giorni di controllo fino a pochi minuti prima delle 14:00 ET, sale di molte volte dalle 14:00, ha un secondo aumento dopo le 14:30 solo nelle riunioni con conferenza stampa e torna entro 1,5 volte il normale dopo un numero di minuti N misurabile; la finestra da evitare stimata nel 2016-2021 vale anche nel 2022-2026.",
+      "rationale": "Mueller et al. (S1) trovano volatilità dei cambi normale per gran parte del giorno FOMC e un picco all'annuncio; sull'S&P 500 c'è un secondo picco dopo le 14:30, all'inizio della conferenza (S5), e la volatilità durante le conferenze di Powell è tre volte quella dei predecessori (S4); sull'oro i salti si concentrano nell'ora 14:00-15:00 ET e l'aggiustamento dura oltre 5 minuti (S6, S7). Per un EA in una prop serve sapere quanti minuti prima e dopo il comunicato sospendere nuove operazioni: la misura sul range M1 non richiede tick né spread per fascia.",
+      "activation_conditions": "Tutti i giorni di annuncio programmato; per il secondo picco solo le riunioni con conferenza stampa.",
+      "independent_variables": [
+        "Minuto relativo al comunicato (da -60 a +120)",
+        "Dummy giorno FOMC",
+        "Dummy riunione con conferenza stampa",
+        "Sotto-periodo 2016-2021 / 2022-2026"
+      ],
+      "dependent_variable": "ratio_m = mediana del range M1 al minuto m nei giorni FOMC / mediana del range allo stesso minuto (ora di New York) nei giorni di controllo.",
+      "market": "EURUSD, USDJPY, GBPUSD, AUDUSD, XAUUSD",
+      "time_window": "13:00-16:00 ET del giorno dell'annuncio (18:00-21:00 UTC con ora solare USA, 17:00-20:00 UTC con ora legale)",
+      "expected_effect": "ratio vicino a 1 (o sotto) prima delle 13:55, molto sopra 1 fra le 14:00 e le 14:05, secondo rialzo dopo le 14:30 solo con conferenza stampa, ritorno sotto 1,5 entro un tempo N da misurare per simbolo; N simile nei due sotto-periodi.",
+      "null_hypothesis": "Il range M1 dei giorni FOMC non è diverso da quello dei giorni di controllo in nessun minuto della finestra, oppure N stimato nel 2016-2021 non vale nel 2022-2026.",
+      "control_group": "Stesso giorno della settimana nelle quattro settimane prima e dopo ogni riunione, esclusi altri giorni FOMC; riunioni 2016-2018 senza conferenza per il picco delle 14:30.",
+      "confounders": [
+        "Dati macro USA pubblicati alle 14:00 ET in giorni di controllo (rari, da escludere se noti)",
+        "Allargamento dello spread del fornitore sul bid, che gonfia il range attorno alla notizia",
+        "Diversa liquidità stagionale (fine anno, agosto)",
+        "Chiusura della sessione azionaria USA alle 16:00 ET"
+      ],
+      "invalidation": [
+        "Nessun picco visibile alle 14:00 su uno o più simboli",
+        "Picco delle 14:30 presente anche nelle riunioni senza conferenza (non legato alla conferenza)",
+        "N stimato nel 2016-2021 molto diverso da quello del 2022-2026 (filtro non stabile)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD",
+          "USDJPY",
+          "GBPUSD",
+          "AUDUSD",
+          "XAUUSD"
+        ],
+        "timeframe": "M1",
+        "datasets": [
+          "Candele M1 bid Dukascopy in SpaceQuant (AUDUSD dal 2015, gli altri da prima del 2016)",
+          "Calendario FOMC di SpaceQuant con l'ora esatta dal 2016"
+        ],
+        "conditions": [
+          "Minuti allineati all'ora di New York, convertiti data per data",
+          "Range espresso in punti base del prezzo per confrontare anni e simboli",
+          "Mediane invece di medie per limitare il peso delle riunioni estreme"
+        ],
+        "horizon": "Gennaio 2016 - dicembre 2026; stima di N su 2016-2021, verifica su 2022-2026",
+        "metrics": [
+          "Curva di ratio_m minuto per minuto con intervalli bootstrap",
+          "N_prima e N_dopo: minuti per cui ratio_m resta sopra 1,5 attorno alle 14:00 e alle 14:30",
+          "Confronto della curva con e senza conferenza stampa (2016-2018)",
+          "Effetto del filtro su una strategia già testata: risultato con e senza sospensione nella finestra"
+        ],
+        "sample_size": "Circa 88 giorni FOMC nel 2016-2026 per simbolo (meno per AUDUSD prima del 2016, non usato) contro circa 700 giorni di controllo; 181 minuti per giorno.",
+        "baseline_comparison": "Range M1 allo stesso minuto dei giorni di controllo.",
+        "robustness": [
+          "Soglia 2 invece di 1,5",
+          "Controlli presi solo il mercoledì",
+          "Esclusione di marzo 2020",
+          "Range a 5 minuti invece che a 1 minuto"
+        ],
+        "bias_controls": [
+          "Soglia e regola di stima di N fissate prima del test",
+          "N stimato su 2016-2021 e solo verificato su 2022-2026",
+          "Nessuna scelta del simbolo migliore a posteriori"
+        ],
+        "costs_impact": "Il filtro non apre operazioni: serve a evitare i minuti in cui spread e slittamento sono più alti, che SpaceQuant non modella perché usa lo spread mediano annuo. Va confrontato il risultato netto di una strategia con e senza la sospensione, sapendo che il backtest sottostima il costo delle operazioni dentro la finestra; i costi effettivi attorno alle 14:00 e alle 14:30 ET vanno osservati su MT5."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD",
+          "USDJPY",
+          "GBPUSD",
+          "AUDUSD",
+          "XAUUSD"
+        ],
+        "variables": [
+          {
+            "name": "range_bp",
+            "role": "dependent",
+            "definition": "(high - low) / close della candela M1 bid, in punti base"
+          },
+          {
+            "name": "minute_rel",
+            "role": "independent",
+            "definition": "Minuti dal comunicato delle 14:00 ET (da -60 a +120)"
+          },
+          {
+            "name": "is_fomc",
+            "role": "independent",
+            "definition": "1 nel giorno di annuncio programmato"
+          },
+          {
+            "name": "has_presser",
+            "role": "filter",
+            "definition": "1 se la riunione ha la conferenza stampa"
+          }
+        ],
+        "timeframe": "M1",
+        "conditions": [
+          "Solo riunioni programmate",
+          "Giorni di controllo senza riunioni FOMC"
+        ],
+        "events": [
+          {
+            "name": "Comunicato FOMC",
+            "rule": "Secondo giorno di riunione del calendario ufficiale, 14:00 America/New_York convertito nell'ora del server MT5."
+          },
+          {
+            "name": "Inizio conferenza stampa",
+            "rule": "14:30 America/New_York nelle riunioni con conferenza (tutte dal 2019)."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Stesso giorno della settimana, quattro settimane prima e dopo",
+          "Riunioni 2016-2018 senza conferenza"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "Picco alle 14:00, secondo picco dopo le 14:30 con conferenza, ritorno alla normalità dopo N minuti stabile nel tempo.",
+        "metrics": [
+          "ratio_m per minuto",
+          "N_prima e N_dopo",
+          "Effetto del filtro sul risultato netto di una strategia"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date e ora dei comunicati FOMC (14:00 America/New_York)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (ora esatta dal 2016) / federalreserve.gov",
+              "timing": "annuale, con conferma a ogni riunione",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M1 del simbolo dell'EA",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "È un filtro di rischio da aggiungere a un EA esistente.",
+          "group": "g1",
+          "group_note": "Un simbolo per EA, M1, solo calendario FOMC con l'ora esatta dal 2016; nell'EA diventa una finestra di sospensione da 14:00-N_prima a 14:30+N_dopo ET.",
+          "csv_bridge": false
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Candele M1 bid di EURUSD, GBPUSD, AUDUSD, USDJPY, XAUUSD",
+        "sources": "Dukascopy in SpaceQuant; broker MT5 in live",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "EURUSD, USDJPY e XAUUSD dal 2010, GBPUSD dal 2006, AUDUSD dal 2015",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Solo bid: niente spread per fascia oraria né tick. Il prezzo Dukascopy non coincide con le quotazioni interbancarie usate dagli studi e con quelle del proprio broker."
+      },
+      {
+        "data": "Calendario FOMC con data e ora del comunicato",
+        "sources": "Serie FOMC di SpaceQuant (nota in anticipo dal 2000, con l'ora dal 2016); federalreserve.gov",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Ora esatta dal 2016",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le date future sono provvisorie fino alla conferma; le riunioni straordinarie vanno escluse."
+      },
+      {
+        "data": "Riunioni con conferenza stampa nel 2016-2018",
+        "sources": "Calendario ufficiale federalreserve.gov (riunioni con proiezioni economiche, segnate con asterisco)",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "2016-2018 (dal 2019 tutte)",
+        "spacequant_usable": "partial",
+        "mt5_live": "yes",
+        "limitations": "Va segnato a mano; dal 2019 non serve perché ogni riunione ha la conferenza."
+      },
+      {
+        "data": "Sorprese di politica monetaria per comunicato e conferenza (USMPD)",
+        "sources": "Federal Reserve Bank of San Francisco, banca dati pubblica aggiornata dopo ogni riunione",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Dal 1994 (conferenze dal 2011)",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Solo per l'analisi (valori per evento importati, che l'EA non riceve): utile per capire se le correzioni di H2 seguono le sorprese sui tassi."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Lo yen non mostra alcun premio nei giorni FOMC (S1): l'effetto non riguarda il dollaro in generale ma le valute con tassi più alti.",
+      "Circa il 65% della deriva pre-annuncio dei cambi si restituisce entro 24 ore (S2): tenere la posizione oltre l'annuncio riduce o annulla il guadagno.",
+      "La correzione della conferenza stampa è documentata su tassi, azioni e Treasury (S3, S4), non su cambi e oro; prima del 2020 la conferenza tendeva a rafforzare il comunicato (S4).",
+      "La sensibilità del dollaro alle sorprese varia molto nel tempo (S11)."
+    ],
+    "data_limits": [
+      "Il premio sulle valute è documentato solo fino al 2013 (S1); nessuna fonte letta copre il 2014-2026 per i cambi.",
+      "Per S2 e S7 è stato letto solo l'abstract; S6 è un paper di convegno di un solo autore.",
+      "SpaceQuant ha solo candele bid M1: niente tick, niente spread per fascia oraria; il range attorno alla notizia può includere allargamenti dello spread del fornitore.",
+      "AUDUSD ha dati solo dal 2015; il calendario FOMC ha l'ora esatta solo dal 2016.",
+      "L'ora del server MT5 dipende dal broker e va convertita data per data."
+    ],
+    "assumptions": [
+      "Che il comunicato resti alle 14:00 ET e la conferenza alle 14:30 dopo ogni riunione.",
+      "Che le quotazioni del broker seguano il mercato interbancario anche nei minuti della notizia.",
+      "Che le regole della propria prop firm consentano di tenere o aprire posizioni attorno a notizie ad alto impatto: finestre vietate, obblighi di chiusura e limiti sulle operazioni nelle notizie variano da firma a firma e vanno verificati.",
+      "Che lo swap e il giorno triplo del broker siano noti per le posizioni che attraversano le 17:00 ET."
+    ],
+    "competing_mechanisms": [
+      "Dati macro USA delle 8:30 ET dello stesso giorno o del giorno dopo.",
+      "Decisioni di BCE, Bank of England e Banca del Giappone nella stessa settimana (S1 trova un effetto simile per la Banca del Giappone).",
+      "Flussi di fine mese al fix WMR delle 16:00 di Londra (ricerca 17) quando la riunione cade a fine mese.",
+      "Movimenti del rischio azionario attorno al FOMC (ricerca 24), che trascinano le valute ad alto rendimento."
+    ],
+    "decay_risk": "Medio-alto per H1: il premio sulle valute è pubblicato dal 2015-2017 ed è parzialmente restituito entro 24 ore secondo S2; se era un compenso per l'incertezza, con una Fed più prevedibile dovrebbe ridursi. Per H2 il segno della relazione è già cambiato una volta (positivo prima del 2020-2022, negativo dopo) e può cambiare con il Presidente. H3 è una misura di rischio, meno esposta al decadimento, ma la durata della volatilità dipende dal contenuto delle notizie.",
+    "backtest_useless_if": [
+      "Gli orari non vengono convertiti da New York all'ora del server tenendo conto delle due ore legali (USA ed Europa).",
+      "Nel campione entrano riunioni straordinarie o finestre che includono il comunicato per H1.",
+      "Si usa lo spread mediano annuo per giudicare operazioni dentro i minuti della notizia senza confrontarlo con lo spread visto su MT5.",
+      "Lo storico non copre almeno diversi anni dopo il 2016 per il simbolo testato."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 2,
+      "rationale": "Nessun operatore è obbligato a negoziare: sono fissati solo calendario, orario del comunicato e conferenza dopo ogni riunione."
+    },
+    "recurrence": {
+      "score": 8,
+      "rationale": "Otto riunioni programmate l'anno, tutte con conferenza dal 2019; date pubblicate con largo anticipo (2027 già online)."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Il FOMC è l'evento programmato che muove di più cambi e oro; il premio storico sulle valute (8-16 punti base al giorno) è piccolo ma si ripete otto volte l'anno."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Comunicato alle 14:00 ET e conferenza alle 14:30 documentati da fonti ufficiali aggiornate a dicembre 2026."
+    },
+    "direction_predictability": {
+      "score": 3,
+      "rationale": "La reazione all'annuncio dipende dalla sorpresa; il premio pre-annuncio è documentato solo fino al 2013 e in gran parte restituito; la correzione della conferenza non è documentata sui cambi."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Journal of Finance, working paper Fed di San Francisco 2026, IJCB 2026, FEDS 2026 e pagine ufficiali letti; due fonti lette solo nell'abstract e una fonte sull'oro di convegno."
+    },
+    "data_availability": {
+      "score": 8,
+      "rationale": "Candele M1 di tutti i simboli e calendario FOMC con l'ora in SpaceQuant; mancano tick e spread per fascia oraria."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Finestre deterministiche legate a un calendario che l'EA già legge; serve solo la conversione accurata degli orari."
+    }
+  },
+  "scientific_status": "hypothesis"
+}

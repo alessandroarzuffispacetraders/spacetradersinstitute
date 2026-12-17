@@ -1,0 +1,751 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Riguarda la stagionalità di ogni giorno dei rendimenti valutari legata a chi opera in quale fuso orario (valute più deboli nelle ore lavorative del proprio paese), con finestre orarie pure su tutti i giorni. Le ricerche 17 (fix WMR di fine mese), 21 (fix di Tokyo e gotobi) e 22 (cambio di giornata delle 17:00 di New York) trattano eventi specifici; qui le inversioni attorno ai fix documentate da Krohn, Mueller e Whelan sono un meccanismo concorrente da controllare, e le finestre sono scelte per non sovrapporsi ai fix. I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Valute più deboli nelle ore di casa: la stagionalità intraday di EURUSD, GBPUSD e USDJPY tra Londra, New York e Tokyo",
+  "subtitle": "Documentata su dati 1993-2007 e legata agli acquisti di valuta estera di banche e fondi nel proprio orario; studi successivi la collegano ai fix e la trovano rovesciata per lo yen. Effetti di pochi punti base: i costi del CFD decidono tutto",
+  "summary": "Ranaldo (dati 1993-2005) e Breedon e Ranaldo (dati EBS 1997-2007) documentano che euro, sterlina e franco tendono a deprezzarsi nelle ore lavorative europee e ad apprezzarsi in quelle di New York, perché gli operatori locali comprano valuta estera soprattutto nel proprio orario. L'effetto è di pochi punti base al giorno, sopravvive ai costi interbancari solo su EURUSD, e uno studio 1999-2019 lo lega ai fix e lo trova opposto per lo yen: la ricerca propone tre test con sole finestre orarie, il gruppo più semplice di SpaceQuant.",
+  "executive_summary": "Il mercato dei cambi è aperto 24 ore, ma chi opera non lo è: banche, fondi e imprese di ogni paese trattano soprattutto nelle proprie ore lavorative. Ranaldo (Banca nazionale svizzera, dati Reuters 1993-2005) documenta che le valute di casa si deprezzano sistematicamente nelle ore lavorative del proprio paese e si apprezzano in quelle del paese controparte: su EURUSD il dollaro sale dalle 8 alle 12 GMT e l'euro dalle 16 alle 22 GMT. Breedon e Ranaldo (dati EBS 1997-2007) confermano il fenomeno su sei coppie e mostrano che lo stesso andamento c'è nel flusso degli ordini: i clienti di una banca tendono a vendere la propria valuta nelle proprie ore (soprattutto banche e fondi d'investimento, non le imprese), e gli investitori di ogni paese sono compratori netti di azioni estere. È documentato il comportamento degli ordini; che la causa sia l'acquisto di attività estere con valuta di casa, unito alla segmentazione oraria, è la spiegazione proposta dagli autori.\n\nLe evidenze successive complicano il quadro. Krohn, Mueller e Whelan (1999-2019) trovano che il calo del dollaro nelle ore USA inizia solo dopo il fix di Londra delle 11:00 di New York, che le valute europee si deprezzano solo fino al fix BCE delle 14:15, e che lo yen si apprezza, non si deprezza, nelle ore asiatiche. Un bollettino BIS del giugno 2025 mostra che in aprile e maggio 2025 il dollaro è sceso soprattutto nelle ore asiatiche per le coperture valutarie degli investitori asiatici: stesso principio (chi opera nelle proprie ore), segno opposto, perché quegli investitori compravano la propria valuta. Il segno dipende quindi dalla direzione dei flussi di casa, che può cambiare.\n\nGli effetti sono piccoli: secondo Ranaldo circa 4 punti base al giorno per la mattina europea su EURUSD, con un costo di pareggio di 4 pip per operazione; Breedon e Ranaldo trovano strategie redditizie dopo i costi interbancari solo su EURUSD. La ricerca propone tre ipotesi g1 con sole finestre orarie nei fusi di Londra, New York e Tokyo (con l'ora legale), che non attraversano le 17:00 di New York: EURUSD (mattina europea e pomeriggio di New York), GBPUSD con USDCHF come estensione, USDJPY nella sessione di Tokyo, dove la direzione è contesa. Nessuna fonte copre sistematicamente il 2020-2026. Il guadagno medio per operazione va confrontato con spread e commissione visti su MT5 nelle stesse finestre.",
+  "canonical_en": "Banks, investment funds and other investors tend to buy foreign currency, selling their home currency, mainly during their own local working hours, so that the euro, sterling and Swiss franc historically depreciated against the dollar during European hours and appreciated during New York hours (1993-2007 data, a few basis points per day), while later 1999-2019 evidence ties the pattern to the ECB and London fixes and finds the yen appreciating, not depreciating, during Asian hours.",
+  "keywords": [
+    "stagionalità intraday",
+    "ore di contrattazione",
+    "flusso degli ordini",
+    "segmentazione del mercato",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "sessione di Tokyo"
+  ],
+  "classification": {
+    "primary_mechanism": "market_microstructure",
+    "mechanisms": [
+      "market_microstructure",
+      "liquidity_inventory",
+      "portfolio_allocation",
+      "currency_hedging"
+    ],
+    "participants": [
+      "commercial_banks",
+      "asset_managers",
+      "market_makers",
+      "multinational_corporations"
+    ],
+    "markets": [
+      "forex"
+    ],
+    "constraints": [
+      "operational",
+      "economic"
+    ],
+    "frequency": "intraday"
+  },
+  "mechanism": {
+    "operator": "Banche, fondi d'investimento e altri clienti che comprano o vendono valuta per conto di investitori del proprio paese, e i dealer che ne assorbono gli ordini. Nei dati di un market maker (BNP Paribas, 2005-2007) la tendenza a vendere la propria valuta nelle ore locali è più forte per banche e fondi, non per le imprese.",
+    "obligation_or_incentive": "Nessun obbligo. Incentivi e abitudini: gli investitori detengono soprattutto attività nella propria valuta e comprano attività estere con valuta di casa (domestic-currency bias, la preferenza per la valuta di casa); trattano nelle proprie ore lavorative (segmentazione oraria); i dealer non tengono posizioni aperte a lungo e richiedono un compenso per assorbire squilibri di inventario.",
+    "why_it_exists": "Secondo Ranaldo la causa principale è la combinazione di preferenza per la valuta di casa e segmentazione del mercato: gli ordini netti di vendita della valuta di casa nelle ore locali creano squilibri nell'inventario dei dealer, che spingono il prezzo. Breedon e Ranaldo aggiungono che i fondi internazionali ricevono afflussi netti in valuta di casa e li investono all'estero nelle proprie ore, e citano gli importatori che pagano in valuta estera. Krohn, Mueller e Whelan propongono invece che il ciclo giornaliero del dollaro sia legato alla copertura dei dealer attorno ai fix. Che queste siano le cause è un'interpretazione degli autori; è documentato l'andamento di prezzi e ordini.",
+    "activation_conditions": "Giorni lavorativi in entrambi i paesi della coppia; l'effetto dipende dalla direzione dei flussi di casa (acquisto di attività estere contro copertura o rimpatrio). Ranaldo riporta che quando un paese è in festa l'andamento cambia come previsto dalla segmentazione; Breedon e Ranaldo osservano che il dollaro si è apprezzato contro l'euro nel giorno festivo del 4 luglio in 15 delle 20 occasioni precedenti.",
+    "timing": "Finestre nel fuso della città, con l'ora legale. Europa: 8:00-12:00 di Londra (le 8-12 GMT di Ranaldo coincidono con l'ora solare; con l'ora legale le 8:00 di Londra sono le 7:00 UTC). New York: dalle 16:05 di Londra (dopo il fix WMR, di norma le 11:05 di New York) alle 16:00 di New York (21:00 UTC con l'ora solare, 20:00 UTC con l'ora legale), prima delle 17:00 di New York che chiudono la giornata valutaria. Tokyo: 9:00-15:00 di Tokyo (00:00-06:00 UTC tutto l'anno, il Giappone non ha l'ora legale). L'ora del server MT5 dipende dal broker e va convertita data per data.",
+    "exposure_to_adjust": "Acquisti netti di valuta estera per investire all'estero (azioni, obbligazioni) e, nel caso delle coperture, acquisti della propria valuta a termine; i dealer devono riequilibrare l'inventario entro la giornata.",
+    "market_pressure": "Pressione in vendita sulla valuta di casa nelle ore locali e in acquisto nelle ore del paese controparte; secondo Ranaldo su EURUSD circa 4 punti base nella mattina europea e 2,5 nel pomeriggio di New York per giorno (1999-2005). Pressione di segno opposto quando prevalgono coperture o rimpatri (aprile-maggio 2025 nelle ore asiatiche, secondo la BIS).",
+    "capital_involved": "Non documentato in termini di importi per finestra. Krohn, Mueller e Whelan stimano che le oscillazioni attorno ai fix implichino movimenti di valore superiori a un miliardo di dollari al giorno.",
+    "opposing_flows": "Dealer e operatori che intermediano tra le sessioni (Breedon e Ranaldo indicano che i dealer possono guadagnare proprio così); coperture valutarie e rimpatri degli investitori di casa; flussi ai fix (Tokyo 9:55, BCE 14:15 di Francoforte, WMR 16:00 di Londra); interventi e notizie macro.",
+    "statements": [
+      {
+        "text": "Nei dati Reuters 1993-2005 le valute di casa si deprezzano sistematicamente nelle ore lavorative del proprio paese e si apprezzano in quelle del paese controparte; l'andamento persiste negli anni anche tenendo conto degli effetti di calendario.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Su EUR/USD (1999-2005) il dollaro si apprezza in modo significativo dalle 8:00 alle 12:00 GMT e l'euro dalle 16:00 alle 22:00 GMT; su JPY/USD il dollaro si apprezza di notte (22:00-4:00 GMT) e lo yen dalle 12:00 alle 16:00 GMT.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Ranaldo attribuisce l'andamento alla preferenza degli investitori per la valuta di casa unita alla tendenza a trattare nelle proprie ore lavorative, che crea squilibri di inventario nei dealer.",
+        "nature": "incentivato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nelle regole semplici di Ranaldo su EUR/USD il dollaro comprato dalle 8 alle 12 GMT rende il 10,32% annualizzato (moltiplicando per 260 giorni, circa 4 punti base al giorno) con un costo di pareggio di 4,0 pip; la vendita del dollaro dalle 16 alle 20 GMT rende il 6,39% con pareggio a 2,5 pip; sul dollaro contro yen dalle 0 alle 4 GMT il pareggio è di 1,1 pip.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Con dati EBS 1997-2007 le valute di sei coppie tendono a deprezzarsi nelle ore locali; dopo i costi interbancari la strategia semplice è redditizia solo su EUR/USD (Sharpe 1,3 per la vendita del mattino europeo e 0,9 per l'acquisto del pomeriggio USA).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Lo stesso andamento compare nel flusso degli ordini su EBS e, dopo averne tenuto conto, non resta alcuna stagionalità nei rendimenti; nei dati dei clienti di BNP Paribas (2005-2007) banche e fondi d'investimento vendono la propria valuta nelle ore locali, le imprese no.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Secondo i dati del Treasury USA gli investitori locali sono compratori netti di azioni estere, e l'andamento intraday è più forte nei mesi in cui questi acquisti sono maggiori (in modo significativo su EUR/USD e AUD/USD).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il mercato valutario considera le 17:00 di New York la fine ufficiale della giornata di contrattazione.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Con dati 1999-2019 il calo del dollaro nelle ore USA inizia solo dopo il fix di Londra delle 11:00 di New York, le valute europee si deprezzano solo fino al fix BCE delle 14:15, e lo yen si apprezza nelle ore asiatiche contro il dollaro: l'affermazione che le valute si deprezzino nelle ore locali non vale in generale.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "In aprile e maggio 2025 i cali maggiori del dollaro sono avvenuti nelle ore asiatiche (00:00-08:59 UTC), attribuiti dalla BIS alle coperture valutarie degli investitori asiatici sui titoli in dollari.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il principio comune (gli investitori di casa operano nelle proprie ore) può produrre segni opposti: deprezzamento della valuta di casa quando comprano attività estere, apprezzamento quando coprono o rimpatriano; il segno su un periodo dipende da quale flusso prevale.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sui CFD valutari di MT5, con effetti di 1-4 punti base per finestra, il risultato netto dipende da spread e commissione nelle stesse finestre: va verificato se l'andamento esiste ancora nel 2010-2026 e se supera i costi.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Ranaldo (S1) e Breedon e Ranaldo (S2) trovano, con dati e fonti diversi (Reuters 1993-2005, EBS 1997-2007), che euro, marco, franco e sterlina si deprezzano nelle ore europee e si apprezzano in quelle USA.",
+      "S2, S3 e S4 collegano gli andamenti intraday ai flussi di operatori localizzati in un fuso orario (ordini dei clienti per luogo, dealer ai fix, coperture degli investitori asiatici).",
+      "S1 e S2 indicano che l'effetto è piccolo rispetto ai costi e che solo su EUR/USD sopravvive ai costi interbancari dell'epoca."
+    ],
+    "conflicting_behaviors": [
+      "Yen: S1 e S2 trovano il dollaro più forte nelle ore di Tokyo (effetto debole), S3 trova lo yen più forte nelle ore asiatiche nel 1999-2019, S4 il dollaro in calo nelle ore asiatiche in aprile-maggio 2025.",
+      "S3 sostiene che il calo del dollaro nelle ore USA inizi solo dopo il fix di Londra e il calo delle valute europee si fermi al fix BCE: parte dell'andamento attribuito alle ore locali sarebbe legato ai fix.",
+      "Su GBP/USD, USD/JPY e AUD/USD la strategia semplice di S2 è in perdita dopo i costi EBS (ma EBS copriva meno del 5% degli scambi in GBP/USD e AUD/USD)."
+    ],
+    "notes": "Le fonti principali sono working paper della Banca nazionale svizzera poi pubblicati (Journal of Banking & Finance 2009; Journal of Money, Credit and Banking 2013), letti nelle versioni SNB; S3 è la versione di luglio 2022 di un lavoro poi pubblicato nel Journal of Finance; S4 è un bollettino BIS del giugno 2025. Le serie analizzate finiscono nel 2005 (S1), 2007 (S2) e 2019 (S3); S4 riguarda solo aprile-maggio 2025. Nessuna fonte letta misura l'andamento per sessione nel 2020-2026. Le spiegazioni (preferenza per la valuta di casa, afflussi ai fondi, coperture dei dealer) sono interpretazioni degli autori; i dati sui flussi per luogo vengono da un solo market maker in 29 mesi."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/working-papers/2007/working_paper_2007_03/publications0_en/working_paper_2007_03.n.pdf",
+      "publisher": "Swiss National Bank - Angelo Ranaldo",
+      "title": "Segmentation and Time-of-Day Patterns in Foreign Exchange Markets",
+      "published": "December 21, 2006 (SNB Working Paper 2007-3)",
+      "version": "SNB Working Papers 2007-3; pubblicato poi nel Journal of Banking & Finance 33 (2009)",
+      "section": "Introduction; Section 2 (Figure 1, Table 3); Section 3 e Table 4",
+      "excerpt": "Home currencies depreciate systematically during domestic working hours and appreciate during the working hours of the foreign counterpart country.",
+      "relevance": "Studio originale sulla stagionalità per ore di lavoro (CHF/USD, DEM/USD, EUR/USD, JPY/EUR, JPY/USD, 1993-2005): finestre in GMT, spiegazione con preferenza per la valuta di casa e segmentazione, rendimenti delle regole semplici e costi di pareggio in pip.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/working-papers/2011/working_paper_2011_04/publications0_en/working_paper_2011_04.n.pdf",
+      "publisher": "Swiss National Bank - Francis Breedon, Angelo Ranaldo",
+      "title": "Intraday patterns in FX returns and order flow",
+      "published": "November 2010 (SNB Working Paper 2011-4)",
+      "version": "SNB Working Papers 2011-4; pubblicato poi nel Journal of Money, Credit and Banking 45 (2013)",
+      "section": "Sections 2-4; Tables 1-5",
+      "excerpt": "we present evidence of time‐of‐day effects in foreign exchange returns through a significant tendency for currencies to depreciate during local trading hours.",
+      "relevance": "Conferma con prezzi e ordini EBS 1997-2007 su EUR/USD, USD/JPY, GBP/USD, EUR/JPY, USD/CHF, AUD/USD; orari delle sessioni; rendimenti dopo i costi interbancari; dati dei clienti di BNP Paribas per luogo e tipo; legame con i flussi azionari del Treasury USA; fine giornata alle 17:00 di New York.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.wu.ac.at/fileadmin/wu/d/ri/isk/VSFX_2022/Paper/Session_III_1a_Krohn__foreign_Exchange_Fixings_Returns_Around_The_Clock_0712.pdf",
+      "publisher": "Ingomar Krohn, Philippe Mueller, Paul Whelan (Vienna Symposium on Foreign Exchange Markets 2022)",
+      "title": "Foreign Exchange Fixings and Returns Around the Clock",
+      "published": "July 2022",
+      "version": "Versione di lavoro di luglio 2022; pubblicato poi nel Journal of Finance",
+      "section": "Introduction; Related Literature",
+      "excerpt": "Moreover, the claim that local currencies depreciate during local hours is not generally true.",
+      "relevance": "Evidenza più recente su dati 1999-2019: lega il ciclo giornaliero del dollaro ai fix di Tokyo, BCE e Londra, trova lo yen più forte nelle ore asiatiche e colloca l'inizio e la fine dei movimenti attorno ai fix. Usata come evidenza contraria e per scegliere finestre che non si sovrappongano ai fix.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.bis.org/publications/bulletin-105-us-dollars-slide-april-2025-role-fx-hedging.pdf",
+      "publisher": "Bank for International Settlements - Hyun Song Shin, Philip Wooldridge, Dora Xia",
+      "title": "US dollar’s slide in April 2025: the role of FX hedging",
+      "published": "20 June 2025",
+      "version": "BIS Bulletin No 105",
+      "section": "Key takeaways; Graph 4",
+      "excerpt": "In April, the largest declines in the US dollar occurred during Asian trading hours, suggesting an important role for Asian investors.",
+      "relevance": "Unica evidenza recente letta sull'andamento per fasce orarie: nel 2025 gli investitori di una regione hanno mosso il dollaro nelle proprie ore, ma comprando la propria valuta (coperture); definisce le fasce in UTC.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "EURUSD: euro più debole nella mattina di Londra e più forte nel pomeriggio di New York (2010-2026)",
+      "description": "Nei giorni lavorativi 2010-2026 il rendimento medio di EURUSD dalle 8:00 alle 12:00 ora di Londra è negativo e quello dalle 16:05 di Londra alle 16:00 di New York è positivo, ciascuno in confronto al rendimento medio di una finestra di pari durata negli altri orari della giornata.",
+      "rationale": "È la regolarità più solida delle fonti: Ranaldo (S1, 1999-2005) e Breedon e Ranaldo (S2, 1997-2007) la trovano su EUR/USD con dati diversi, ed è l'unica coppia in cui la strategia semplice resta positiva dopo i costi interbancari (S2). Le finestre seguono S1 (8-12 GMT, 16-20 GMT) ma in ora locale con l'ora legale, perché il meccanismo è chi lavora quando; la seconda finestra parte dopo il fix di Londra, dove S3 colloca l'inizio del calo del dollaro, e la prima finisce prima del fix BCE delle 14:15 di Francoforte, oltre il quale S3 non trova più il deprezzamento europeo. Il periodo 2010-2026 è in gran parte fuori dai campioni di S1 e S2 e il 2020-2026 è fuori anche da S3. Nessuna finestra attraversa le 17:00 di New York: niente swap.",
+      "activation_conditions": "Giorni da lunedì a venerdì; esclusi i giorni in cui le quotazioni sono irregolari (Natale, Capodanno).",
+      "independent_variables": [
+        "Finestra europea (8:00-12:00 Europe/London) contro resto della giornata",
+        "Finestra di New York (16:05 Europe/London - 16:00 America/New_York) contro resto della giornata",
+        "Giorno della settimana (Ranaldo trova effetti più forti il lunedì e il giovedì: solo come analisi, non come filtro scelto a posteriori)"
+      ],
+      "dependent_variable": "Rendimento logaritmico di EURUSD (prezzo bid M1) in ciascuna finestra; per la strategia: vendita nella finestra europea, acquisto in quella di New York.",
+      "market": "EURUSD (CFD/spot su MT5)",
+      "time_window": "8:00-12:00 Europe/London (8:00-12:00 UTC con l'ora solare, 7:00-11:00 UTC con l'ora legale) e 16:05 Europe/London - 16:00 America/New_York (di norma 11:05-16:00 di New York; 16:05-21:00 UTC d'inverno, 15:05-20:00 UTC d'estate)",
+      "expected_effect": "Rendimento medio negativo nella mattina di Londra e positivo nel pomeriggio di New York. Riferimenti: circa 4 punti base al giorno e 2,5 punti base al giorno (S1, 1999-2005, conversione aritmetica dei rendimenti annualizzati per 260 giorni), con costi di pareggio di 4,0 e 2,5 pip.",
+      "null_hypothesis": "Il rendimento medio di EURUSD nelle due finestre è uguale a quello delle finestre di pari durata negli altri orari della giornata.",
+      "control_group": "Finestre di 4-5 ore nelle ore asiatiche (per esempio 0:00-4:00 UTC) e nella notte americana dopo le 18:00 di New York; le stesse finestre definite in UTC fisso invece che in ora locale.",
+      "confounders": [
+        "Fix WMR delle 16:00 di Londra, soprattutto l'ultimo giorno del mese (ricerca 17)",
+        "Dati macro USA della mattina di New York e annunci FOMC (14:00 di New York, ricerca 24) dentro la finestra di New York",
+        "Dati macro europei della mattina e decisioni BCE (comunicato alle 14:15 di Francoforte, dopo la finestra europea)",
+        "Tendenza generale di EURUSD nel campione"
+      ],
+      "invalidation": [
+        "Rendimenti medi nulli o di segno opposto nel 2010-2026",
+        "Effetto presente solo nel 2010-2014 e assente dopo",
+        "Effetto uguale nelle finestre di controllo",
+        "Effetto medio per operazione inferiore a spread più commissione"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD"
+        ],
+        "timeframe": "M15 (M1 per i prezzi esatti di inizio e fine finestra)",
+        "datasets": [
+          "Candele M1 Dukascopy di EURUSD dal 2010 in SpaceQuant",
+          "Serie FOMC di SpaceQuant (giorni da escludere nella variante)",
+          "wmr_fine_mese.csv (ultimo giorno del mese, variante)"
+        ],
+        "conditions": [
+          "Orari in Europe/London e America/New_York con l'ora legale, convertiti nell'ora del server data per data",
+          "Chiusura di ogni posizione entro le 16:00 di New York (prima delle 17:00)",
+          "Esclusi 24-26 dicembre e 31 dicembre-2 gennaio"
+        ],
+        "horizon": "2010-2026, sotto-periodi 2010-2014, 2015-2019 (coperto da S3), 2020-2026 (non coperto da nessuna fonte)",
+        "metrics": [
+          "Rendimento medio per finestra in punti base e in pip",
+          "t-stat robusta e quota di giorni con il segno atteso",
+          "Rendimento medio annuo per sotto-periodo",
+          "Risultato netto di spread mediano e commissione"
+        ],
+        "sample_size": "Circa 4.300 giorni lavorativi nel 2010-2026 per finestra; con effetti di pochi punti base e volatilità di decine di punti base per finestra servono molti anni per distinguere l'effetto da zero.",
+        "baseline_comparison": "Rendimento medio delle finestre di pari durata negli altri orari; rendimento medio giornaliero diviso per le ore.",
+        "robustness": [
+          "Finestre fisse in UTC (8:00-12:00 e 16:00-20:00, come S1) contro finestre in ora locale: il confronto nelle settimane in cui cambia l'ora legale dice se conta l'orario di lavoro",
+          "Finestra europea 7:00-13:00 di Londra (sessioni di S2) e 8:00 di Londra - 14:10 di Francoforte",
+          "Esclusione dei giorni FOMC e dell'ultimo giorno del mese",
+          "Solo le due gambe separate e la combinazione"
+        ],
+        "bias_controls": [
+          "Finestre prese dalle fonti e fissate prima del test, nessuna ricerca della finestra migliore",
+          "Filtri sul giorno della settimana solo come analisi descrittiva",
+          "Verifica fuori campione: stima 2010-2017, verifica 2018-2026",
+          "Correzione per test multipli con H2 e H3"
+        ],
+        "costs_impact": "Effetto documentato: circa 4 e 2,5 punti base per operazione (S1, 1999-2005), costo di pareggio di 4,0 e 2,5 pip per andata e ritorno; S2 lo trova positivo dopo gli spread EBS del 1997-2007. Esempio aritmetico: a un cambio di 1,10 un pip vale circa 0,9 punti base, quindi servirebbe un costo totale (spread nella finestra all'ingresso e all'uscita più commissione per lotto convertita in pip) sotto i 2-4 pip, e un effetto rimasto della stessa dimensione. SpaceQuant usa la mediana annua dello spread: confrontare il guadagno medio per operazione con lo spread visto su MT5 alle 8:00 e alle 12:00 di Londra e alle 11:05 e 16:00 di New York. Nessuno swap: le finestre non attraversano le 17:00 di New York."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_eu_morning",
+            "role": "dependent",
+            "definition": "log(prezzo alle 12:00 / prezzo alle 8:00), Europe/London"
+          },
+          {
+            "name": "r_ny_afternoon",
+            "role": "dependent",
+            "definition": "log(prezzo alle 16:00 America/New_York / prezzo alle 16:05 Europe/London)"
+          },
+          {
+            "name": "window_id",
+            "role": "independent",
+            "definition": "Finestra europea, finestra di New York, finestre di controllo"
+          },
+          {
+            "name": "fomc_day",
+            "role": "filter",
+            "definition": "1 se è un giorno di annuncio FOMC (serie di SpaceQuant), variante con esclusione"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Giorni da lunedì a venerdì",
+          "Posizioni chiuse entro le 16:00 di New York"
+        ],
+        "events": [
+          {
+            "name": "Finestra europea",
+            "rule": "Ogni giorno da lunedì a venerdì, 8:00-12:00 Europe/London (con l'ora legale britannica)."
+          },
+          {
+            "name": "Finestra di New York",
+            "rule": "Ogni giorno da lunedì a venerdì, dalle 16:05 Europe/London alle 16:00 America/New_York."
+          }
+        ],
+        "horizon": "2010-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Finestre di pari durata nelle ore asiatiche e nella notte americana",
+          "Stesse finestre in UTC fisso"
+        ],
+        "datasets": [
+          "M1 Dukascopy EURUSD",
+          "Serie FOMC di SpaceQuant (facoltativa)"
+        ],
+        "expected_behavior": "Rendimento medio negativo nella finestra europea e positivo in quella di New York se l'andamento persiste; nessuna differenza se è stato assorbito o se dipendeva dai fix.",
+        "metrics": [
+          "Rendimento medio per finestra",
+          "Hit rate",
+          "Risultato netto dei costi",
+          "Stabilità per anno"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Finestre orarie in Europe/London e America/New_York con l'ora legale",
+              "kind": "calendar",
+              "source": "Regola di sola data e orario",
+              "timing": "Fissa",
+              "optional": false
+            },
+            {
+              "name": "Giorni FOMC (esclusione facoltativa)",
+              "kind": "calendar",
+              "source": "Serie FOMC di SpaceQuant",
+              "timing": "Nota in anticipo",
+              "optional": true
+            },
+            {
+              "name": "Prezzi M15 di EURUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "Tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Effetto di pochi punti base: il risultato dipende dallo spread reale del conto.",
+          "group": "g1",
+          "group_note": "Il caso più semplice: un simbolo, solo orari nel fuso delle città. L'esclusione dei giorni FOMC è facoltativa; quella dei festivi USA o britannici resta nel backtest (g2). Prima ipotesi consigliata.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "GBPUSD (e USDCHF): la stessa regolarità sulla sterlina e sul franco",
+      "description": "Nei giorni lavorativi 2010-2026 GBPUSD ha in media un rendimento negativo dalle 8:00 alle 12:00 di Londra e positivo dalle 16:05 di Londra alle 16:00 di New York; come estensione, USDCHF (2015-2026) ha rendimenti di segno opposto nelle stesse finestre (dollaro forte nella mattina europea, debole nel pomeriggio di New York).",
+      "rationale": "S2 trova su GBP/USD un deprezzamento della sterlina nella sessione europea e un apprezzamento in quella USA, entrambi significativi all'1%, e su USD/CHF il dollaro in rialzo nella sessione svizzera e in calo in quella USA; S1 trova lo stesso su CHF/USD con dati Reuters 1993-2005. Ma S2 trova la strategia semplice in perdita su GBP/USD dopo i costi EBS (EBS copriva meno del 5% degli scambi in sterline, quindi gli spread misurati possono non essere rappresentativi). Il test separa la conferma del meccanismo, utile anche se non redditizio, dall'uso operativo. AUDUSD non è proposto: in S2 l'effetto è debole e molto negativo dopo i costi.",
+      "activation_conditions": "Giorni da lunedì a venerdì; storico GBPUSD dal 2006 e USDCHF dal 2015 in SpaceQuant.",
+      "independent_variables": [
+        "Finestra europea (8:00-12:00 Europe/London) contro resto della giornata",
+        "Finestra di New York (16:05 Europe/London - 16:00 America/New_York) contro resto della giornata"
+      ],
+      "dependent_variable": "Rendimento logaritmico di GBPUSD (e di USDCHF) in ciascuna finestra.",
+      "market": "GBPUSD; estensione USDCHF (un EA per simbolo)",
+      "time_window": "Come H1: 8:00-12:00 Europe/London e 16:05 Europe/London - 16:00 America/New_York",
+      "expected_effect": "GBPUSD: negativo la mattina di Londra, positivo il pomeriggio di New York; USDCHF: positivo la mattina, negativo il pomeriggio. Dimensione per operazione non convertibile con certezza dai dati di S2 (rendimenti annualizzati senza fattore indicato); per CHF/USD S1 riporta costi di pareggio di 2-3 pip per le regole giornaliere.",
+      "null_hypothesis": "I rendimenti medi di GBPUSD e USDCHF nelle due finestre sono uguali a quelli delle finestre di pari durata negli altri orari.",
+      "control_group": "Finestre di pari durata nelle ore asiatiche; stesse finestre in UTC fisso; EURUSD della stessa giornata come confronto (non come segnale).",
+      "confounders": [
+        "Dati macro britannici della mattina e decisioni della Bank of England",
+        "Fix WMR delle 16:00 di Londra all'inizio della finestra di New York",
+        "Correlazione elevata fra USDCHF ed EURUSD (non è un'evidenza indipendente)",
+        "Interventi della Banca nazionale svizzera sul franco"
+      ],
+      "invalidation": [
+        "Rendimenti medi nulli o di segno opposto nel periodo",
+        "Effetto solo nei primi anni del campione",
+        "Effetto medio inferiore ai costi per operazione (per l'uso operativo)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "GBPUSD",
+          "USDCHF"
+        ],
+        "timeframe": "M15",
+        "datasets": [
+          "Candele M1 Dukascopy di GBPUSD dal 2006 e USDCHF dal 2015 in SpaceQuant"
+        ],
+        "conditions": [
+          "Orari in Europe/London e America/New_York con l'ora legale",
+          "Posizioni chiuse entro le 16:00 di New York",
+          "Variante senza i giorni con i movimenti più estremi (per esempio i 10 rendimenti giornalieri assoluti più ampi per coppia)"
+        ],
+        "horizon": "GBPUSD 2006-2026 (sotto-periodi 2006-2007 coperto da S2, 2008-2019, 2020-2026); USDCHF 2015-2026",
+        "metrics": [
+          "Rendimento medio per finestra in punti base e pip",
+          "t-stat robusta",
+          "Risultato netto di spread mediano e commissione"
+        ],
+        "sample_size": "Circa 5.300 giorni lavorativi per GBPUSD e 3.100 per USDCHF.",
+        "baseline_comparison": "Finestre di pari durata negli altri orari della giornata.",
+        "robustness": [
+          "Finestre in UTC fisso",
+          "Esclusione dei giorni con i movimenti più estremi",
+          "Esclusione dei giorni FOMC e dell'ultimo giorno del mese"
+        ],
+        "bias_controls": [
+          "Stesse finestre di H1, nessuna ottimizzazione per coppia",
+          "Verifica fuori campione per sotto-periodi",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "S2 trova la strategia semplice su GBP/USD in perdita dopo gli spread EBS del 1997-2007; su un CFD lo spread di GBPUSD e USDCHF è in genere superiore a quello di EURUSD (da verificare sul proprio conto). Il guadagno medio per operazione deve superare spread nella finestra più commissione: per l'uso operativo serve un effetto di più pip per operazione, superiore a quello storico di CHF/USD (pareggio 2-3 pip in S1). Nessuno swap: le finestre non attraversano le 17:00 di New York."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "GBPUSD",
+          "USDCHF"
+        ],
+        "variables": [
+          {
+            "name": "r_eu_morning",
+            "role": "dependent",
+            "definition": "log(prezzo alle 12:00 / prezzo alle 8:00), Europe/London"
+          },
+          {
+            "name": "r_ny_afternoon",
+            "role": "dependent",
+            "definition": "log(prezzo alle 16:00 America/New_York / prezzo alle 16:05 Europe/London)"
+          },
+          {
+            "name": "window_id",
+            "role": "independent",
+            "definition": "Finestra europea, finestra di New York, controlli"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Giorni da lunedì a venerdì",
+          "Un EA per simbolo; USDCHF con segno della posizione invertito rispetto a GBPUSD"
+        ],
+        "events": [
+          {
+            "name": "Finestra europea",
+            "rule": "Ogni giorno da lunedì a venerdì, 8:00-12:00 Europe/London."
+          },
+          {
+            "name": "Finestra di New York",
+            "rule": "Ogni giorno da lunedì a venerdì, dalle 16:05 Europe/London alle 16:00 America/New_York."
+          }
+        ],
+        "horizon": "2006-01 (GBPUSD) / 2015-01 (USDCHF) - ultimo dato disponibile",
+        "control_groups": [
+          "Finestre di pari durata nelle ore asiatiche",
+          "Stesse finestre in UTC fisso"
+        ],
+        "datasets": [
+          "M1 Dukascopy GBPUSD, USDCHF"
+        ],
+        "expected_behavior": "Stesso segno delle fonti se l'andamento persiste; GBPUSD probabilmente non redditizio dopo i costi anche se il segno è confermato.",
+        "metrics": [
+          "Rendimento medio per finestra",
+          "Hit rate",
+          "Risultato netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Finestre orarie in Europe/London e America/New_York con l'ora legale",
+              "kind": "calendar",
+              "source": "Regola di sola data e orario",
+              "timing": "Fissa",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di GBPUSD o USDCHF",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "Tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Soprattutto conferma del meccanismo: dopo i costi l'esito storico era negativo su GBP/USD.",
+          "group": "g1",
+          "group_note": "Solo orari nel fuso delle città, un simbolo per EA; USDCHF ha storico dal 2015.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "USDJPY nella sessione di Tokyo: lo yen si indebolisce o si rafforza nelle ore di casa?",
+      "description": "Nei giorni lavorativi 2010-2026 il rendimento medio di USDJPY dalle 9:00 alle 15:00 ora di Tokyo è diverso da zero; le fonti ne prevedono segni opposti: positivo (yen debole nelle ore di casa) secondo S1 e S2, negativo (yen forte nelle ore asiatiche) secondo S3 e, per aprile-maggio 2025, S4. Il test stabilisce quale prevale e se è cambiato nel tempo.",
+      "rationale": "È il caso in cui il principio «chi opera nelle proprie ore» dà segni diversi a seconda dei flussi: acquisti di attività estere degli investitori giapponesi (yen venduto) contro coperture e rimpatri (yen comprato). S1 trova il dollaro più forte nella notte GMT (ore di Tokyo), S2 un effetto piccolo ma significativo nella stessa direzione e in perdita dopo i costi, S3 lo yen più forte nelle ore asiatiche nel 1999-2019, S4 il dollaro in calo soprattutto nelle ore asiatiche nel 2025. La finestra contiene il fix di Tokyo delle 9:55, attorno al quale S3 documenta un'inversione (ricerca 21): la scomposizione 9:00-9:55 e 9:55-15:00 separa i due fenomeni. Il Giappone non ha l'ora legale e la finestra (00:00-06:00 UTC) non attraversa le 17:00 di New York.",
+      "activation_conditions": "Giorni da lunedì a venerdì; il controllo sui festivi giapponesi (Tokyo chiusa, resto del mondo aperto) è l'esperimento naturale che distingue i flussi di casa da altri effetti.",
+      "independent_variables": [
+        "Sessione di Tokyo (9:00-15:00 Asia/Tokyo) contro resto della giornata",
+        "Segmento prima e dopo il fix delle 9:55",
+        "Giorno festivo giapponese (solo nel backtest)",
+        "Sotto-periodo"
+      ],
+      "dependent_variable": "Rendimento logaritmico di USDJPY dalle 9:00 alle 15:00 ora di Tokyo e nei due segmenti.",
+      "market": "USDJPY (CFD/spot su MT5)",
+      "time_window": "9:00-15:00 Asia/Tokyo (00:00-06:00 UTC tutto l'anno; 19:00-1:00 di New York con l'ora solare USA, 20:00-2:00 con l'ora legale)",
+      "expected_effect": "Segno conteso. Ordine di grandezza storico piccolo: la regola di S1 sul dollaro contro yen dalle 0 alle 4 GMT rende il 2,73% annualizzato (circa 1 punto base al giorno, conversione per 260 giorni) con un costo di pareggio di 1,1 pip.",
+      "null_hypothesis": "Il rendimento medio di USDJPY nella sessione di Tokyo è uguale a quello delle finestre di pari durata negli altri orari.",
+      "control_group": "Finestre di 6 ore nelle ore europee e americane; stessa sessione nei giorni festivi giapponesi in cui il resto del mondo lavora (solo backtest); giorni non gotobi contro gotobi.",
+      "confounders": [
+        "Fix di Tokyo delle 9:55 e giorni gotobi (ricerca 21)",
+        "Interventi o dichiarazioni delle autorità giapponesi sul cambio",
+        "Dati macro e decisioni della Bank of Japan nella mattina di Tokyo",
+        "Carry trade e variazioni dei differenziali di tasso"
+      ],
+      "invalidation": [
+        "Rendimento medio nullo in tutti i sotto-periodi",
+        "Segno instabile senza legame con fasi documentate di acquisti o coperture",
+        "Andamento identico nei festivi giapponesi (non legato agli operatori di casa)",
+        "Effetto inferiore ai costi (per l'uso operativo)"
+      ],
+      "test_plan": {
+        "instruments": [
+          "USDJPY"
+        ],
+        "timeframe": "M15 (M1 per i prezzi alle 9:00, 9:55 e 15:00)",
+        "datasets": [
+          "Candele M1 Dukascopy di USDJPY dal 2010 in SpaceQuant",
+          "tokyo_gotobi.csv (variante senza giorni gotobi)",
+          "Elenco dei festivi giapponesi (solo backtest; non c'è ancora una lista CSV)"
+        ],
+        "conditions": [
+          "Ora di Tokyo fissa (UTC+9), convertita nell'ora del server MT5 che di solito cambia con l'ora legale",
+          "Esclusi 31 dicembre-3 gennaio",
+          "Direzione dichiarata prima del test: long (ipotesi delle ore di casa di S1 e S2); un risultato significativo di segno opposto conferma S3"
+        ],
+        "horizon": "2010-2026, sotto-periodi 2010-2019 (coperto da S3) e 2020-2026",
+        "metrics": [
+          "Rendimento medio della sessione e dei due segmenti",
+          "Differenza fra giorni lavorativi e festivi giapponesi",
+          "t-stat robusta",
+          "Risultato netto dei costi"
+        ],
+        "sample_size": "Circa 4.300 giorni di sessione nel 2010-2026; come controllo i festivi giapponesi (S3 ne conta 304 nel 1999-2019, circa 14 l'anno).",
+        "baseline_comparison": "Finestre di 6 ore negli altri orari; sessione di Tokyo nei festivi giapponesi.",
+        "robustness": [
+          "Finestra 8:00-13:00 di Tokyo (vicina alla notte GMT di S1, senza attraversare le 17:00 di New York)",
+          "Esclusione dei giorni gotobi e dell'ultimo giorno del mese",
+          "Esclusione dei giorni di decisione della Bank of Japan e di intervento noto",
+          "Anni con differenziale di tasso alto e basso"
+        ],
+        "bias_controls": [
+          "Direzione e finestra fissate prima del test",
+          "Nessun cambio di direzione a posteriori sul campione intero: un segno opposto va verificato sul sotto-periodo successivo",
+          "Correzione per test multipli con H1 e H2"
+        ],
+        "costs_impact": "Effetto storico molto piccolo: circa 1 punto base al giorno e pareggio a 1,1 pip (S1); S2 trova la strategia in perdita dopo gli spread EBS. Esempio aritmetico: a un cambio di 150 un pip vale circa 0,67 punti base. Su un CFD lo spread di USDJPY nella mattina asiatica può essere più ampio che in sessione europea: il guadagno medio per operazione va confrontato con lo spread visto su MT5 alle 9:00 e alle 15:00 di Tokyo più la commissione. Il test vale soprattutto per capire la direzione; un uso operativo richiede un effetto di più pip. Nessuno swap: la finestra è tra le 19:00/20:00 e l'1:00/2:00 di New York, dopo il cambio di giornata."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "USDJPY"
+        ],
+        "variables": [
+          {
+            "name": "r_tokyo",
+            "role": "dependent",
+            "definition": "log(prezzo alle 15:00 / prezzo alle 9:00), Asia/Tokyo"
+          },
+          {
+            "name": "r_prefix",
+            "role": "dependent",
+            "definition": "log(prezzo alle 9:55 / prezzo alle 9:00), Asia/Tokyo"
+          },
+          {
+            "name": "r_postfix",
+            "role": "dependent",
+            "definition": "log(prezzo alle 15:00 / prezzo alle 9:55), Asia/Tokyo"
+          },
+          {
+            "name": "gotobi",
+            "role": "filter",
+            "definition": "1 se il giorno è nella lista tokyo_gotobi.csv (variante con esclusione)"
+          },
+          {
+            "name": "jp_holiday",
+            "role": "control",
+            "definition": "1 se è un festivo giapponese feriale (solo backtest)"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Giorni da lunedì a venerdì",
+          "Posizione aperta alle 9:00 e chiusa alle 15:00 di Tokyo"
+        ],
+        "events": [
+          {
+            "name": "Sessione di Tokyo",
+            "rule": "Ogni giorno da lunedì a venerdì, 9:00-15:00 Asia/Tokyo (00:00-06:00 UTC, nessuna ora legale)."
+          },
+          {
+            "name": "Fix di Tokyo (separazione dei segmenti)",
+            "rule": "9:55 Asia/Tokyo di ogni giorno lavorativo giapponese."
+          }
+        ],
+        "horizon": "2010-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Finestre di 6 ore negli altri orari",
+          "Festivi giapponesi (solo backtest)"
+        ],
+        "datasets": [
+          "M1 Dukascopy USDJPY",
+          "tokyo_gotobi.csv"
+        ],
+        "expected_behavior": "Segno conteso: positivo se prevale l'acquisto di valuta estera degli operatori giapponesi nelle proprie ore, negativo se prevalgono coperture e rimpatri (S3, S4); in entrambi i casi l'andamento dovrebbe sparire nei festivi giapponesi se dipende dagli operatori di casa.",
+        "metrics": [
+          "Rendimento medio di sessione e segmenti",
+          "Differenza lavorativi/festivi",
+          "Risultato netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Finestra 9:00-15:00 Asia/Tokyo",
+              "kind": "calendar",
+              "source": "Regola di sola data e orario",
+              "timing": "Fissa",
+              "optional": false
+            },
+            {
+              "name": "Giorni gotobi (variante con esclusione)",
+              "kind": "calendar",
+              "source": "calendari/tokyo_gotobi.csv",
+              "timing": "Noto in anticipo",
+              "optional": true
+            },
+            {
+              "name": "Prezzi M15 di USDJPY",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "Tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Direzione contesa nelle fonti: è un test prima che una strategia.",
+          "group": "g1",
+          "group_note": "Solo orario di Tokyo (senza ora legale), un simbolo; gotobi dalla lista CSV già pronta. Il controllo sui festivi giapponesi resta nel backtest (g2): manca la lista CSV.",
+          "csv_bridge": false
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Candele M1 di EURUSD, GBPUSD, USDJPY, USDCHF",
+        "sources": "Dukascopy in SpaceQuant (EURUSD e USDJPY dal 2010, GBPUSD dal 2006, USDCHF dal 2015); broker MT5 in live",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "2006/2010/2015 - oggi",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Prezzi bid, non i prezzi medi o eseguibili interbancari degli studi; niente spread per fascia oraria (SpaceQuant usa la mediana annua)."
+      },
+      {
+        "data": "Flusso degli ordini per luogo e tipo di cliente",
+        "sources": "EBS, dati di singole banche (usati da S2), dati del Treasury USA sui flussi di capitale",
+        "cost": "paid",
+        "granularity": "Orario / mensile",
+        "history_depth": "Non disponibile in SpaceQuant",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Il meccanismo non è verificabile direttamente con i dati disponibili: si testa solo l'andamento dei prezzi."
+      },
+      {
+        "data": "Calendari di controllo (FOMC, ultimo giorno del mese, gotobi, festivi giapponesi e USA)",
+        "sources": "Serie FOMC di SpaceQuant; calendari/wmr_fine_mese.csv e tokyo_gotobi.csv; festivi da calendari ufficiali",
+        "cost": "free",
+        "granularity": "Per giorno",
+        "history_depth": "Tutto il periodo",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Festivi giapponesi e USA non ancora come lista CSV: restano controlli di solo backtest."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Krohn, Mueller e Whelan (1999-2019) trovano lo yen più forte nelle ore asiatiche e legano gli andamenti europei e USA ai fix, non alle ore di lavoro in sé (S3).",
+      "Dopo i costi interbancari del 1997-2007 solo EUR/USD resta positivo; GBP/USD, USD/JPY e AUD/USD sono in perdita (S2).",
+      "Nell'aprile-maggio 2025 il dollaro è sceso soprattutto nelle ore asiatiche per le coperture degli investitori asiatici: i flussi di casa possono avere segno opposto (S4)."
+    ],
+    "data_limits": [
+      "Le serie degli studi finiscono nel 2005, 2007 e 2019; nessuna fonte misura l'andamento per sessione nel 2020-2026.",
+      "S1 usa quotazioni indicative Reuters, S2 i prezzi EBS: entrambi diversi dai prezzi bid dei CFD.",
+      "Gli spread per fascia oraria non sono in SpaceQuant: la mediana annua può sottostimare il costo all'apertura delle sessioni.",
+      "I dati sui flussi per luogo vengono da un solo market maker in 29 mesi."
+    ],
+    "assumptions": [
+      "Che il comportamento degli operatori (trattare nelle proprie ore lavorative) non sia cambiato con il trading elettronico continuo.",
+      "Che i prezzi del CFD seguano il mercato interbancario anche all'apertura delle sessioni.",
+      "Che le regole della propria prop firm consentano molte operazioni brevi al giorno e operazioni durante i dati macro (alcune firme vietano di aprire o chiudere a ridosso delle notizie ad alto impatto, per esempio i dati USA della mattina o il FOMC nella finestra di New York): le regole variano da firma a firma."
+    ],
+    "competing_mechanisms": [
+      "Inversioni attorno ai fix di Tokyo, BCE e Londra (S3; ricerche 17 e 21).",
+      "Orario dei dati macro e delle decisioni delle banche centrali nelle finestre.",
+      "Tendenza di fondo del dollaro nel campione e differenziali di tasso (carry).",
+      "Cambio di giornata delle 17:00 di New York e spread del rollover (ricerca 22), evitati dalle finestre ma presenti nei controlli notturni."
+    ],
+    "decay_risk": "Medio-alto. L'andamento è pubblico dal 1995 (Cornett e coautori, citati in S2) e dal 2009 (S1); i dealer possono guadagnarci intermediando fra le sessioni (S2) e questo tende a ridurlo; il passaggio dagli acquisti di attività estere alle coperture può invertirne il segno, come nel 2025 nelle ore asiatiche (S4).",
+    "backtest_useless_if": [
+      "Le finestre vengono definite nell'ora del server senza convertire Londra, New York e Tokyo con le rispettive ore legali.",
+      "Le finestre attraversano le 17:00 di New York senza contare swap e spread del rollover.",
+      "Non si confronta il guadagno medio per operazione con lo spread reale del conto all'ingresso e all'uscita.",
+      "Si sceglie a posteriori la finestra o il giorno della settimana migliore senza verifica fuori campione."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 2,
+      "rationale": "Nessun obbligo: abitudini e incentivi (operare nelle proprie ore, investire all'estero con valuta di casa) documentati come comportamento, non come regola."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Ogni giorno lavorativo, su più coppie."
+    },
+    "economic_relevance": {
+      "score": 4,
+      "rationale": "Flussi grandi ma effetto di pochi punti base per finestra; sopravviveva ai costi interbancari solo su EUR/USD."
+    },
+    "timing_predictability": {
+      "score": 7,
+      "rationale": "Finestre orarie note, ma il mercato non ha orari precisi (S2) e gli estremi dipendono anche dai fix (S3)."
+    },
+    "direction_predictability": {
+      "score": 4,
+      "rationale": "Coerente per euro e sterlina nel 1993-2007; conteso per lo yen; nessuna evidenza sistematica dopo il 2019."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Due working paper della Banca nazionale svizzera poi pubblicati, un lavoro poi pubblicato nel Journal of Finance e un bollettino BIS; dati per lo più vecchi e meccanismo interpretato dagli autori."
+    },
+    "data_availability": {
+      "score": 8,
+      "rationale": "Dati M1 di tutte le coppie in SpaceQuant; mancano i dati sugli ordini e gli spread per fascia oraria."
+    },
+    "automatability": {
+      "score": 9,
+      "rationale": "Solo finestre orarie nel fuso delle città: il caso più semplice del g1."
+    }
+  },
+  "scientific_status": "hypothesis"
+}

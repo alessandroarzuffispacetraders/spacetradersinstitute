@@ -1,0 +1,868 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Stesso operatore della ricerca 13 (archiviata), ma un'ipotesi diversa e testabile in SpaceQuant. La 13 costruiva lo scostamento di un portafoglio 60/40 azioni-Treasury e dipendeva dal rendimento del Treasury decennale, che in SpaceQuant è un dato di livello C (solo studio, g3). Qui il segnale usa solo il rendimento da inizio mese dello stesso indice (US500, USTEC), calcolabile nell'EA dalle barre, più l'ultima seduta NYSE del mese dalla lista CSV: si testano gli ultimi quattro giorni di borsa, la prima seduta del mese successivo e l'amplificazione a fine trimestre. È distinta anche dal turn-of-month legato ai pagamenti (14), che prevede vendite di fine mese a prescindere da come è andato il mese, e dal window dressing di fine trimestre (15): qui il segno atteso dipende dal rendimento del mese. I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Ribilanciamento di fine mese misurato solo con l'azionario: rendimento del mese di US500 e ultimi giorni di borsa",
+  "subtitle": "Fondi pensione, fondi sovrani e fondi target-date riportano i pesi azioni-obbligazioni ai target a fine mese: dopo un mese forte per le azioni USA vendono, dopo un mese debole comprano. Un segnale fatto solo con il rendimento da inizio mese dell'indice e l'ultima seduta NYSE, senza i dati sul Treasury che avevano fermato la ricerca 13",
+  "summary": "Molti fondi con pesi azioni-obbligazioni fissi ribilanciano a fine mese, e Harvey, Mazzoleni e Melone (versione del 14 gennaio 2026) trovano che, quando le azioni sono sovrappesate, l'S&P 500 rende meno negli ultimi giorni del mese (circa 17 punti base il giorno dopo per una deviazione standard del segnale, dati 1997-2023), con uno scostamento proporzionale alla differenza fra rendimento azionario e obbligazionario dall'ultimo ribilanciamento. La ricerca propone di testare su US500 e USTEC un segnale fatto solo con il rendimento da inizio mese dell'indice e la lista CSV delle ultime sedute NYSE, sugli ultimi quattro giorni di borsa, sulla prima seduta del mese successivo e sui mesi di fine trimestre.",
+  "executive_summary": "Chi ribilancia e come, secondo documenti letti. Il mandato del fondo sovrano norvegese GPFG (versione al 4 settembre 2026) fissa al 70% la quota azionaria strategica e stabilisce che il ribilanciamento scatta se la quota azionaria dell'indice effettivo si scosta di oltre due punti nell'ultimo giorno di borsa del mese; Norges Bank scriveva nel 2018 che l'aggiustamento si fa a fine mese, con il primo aggiustamento nel mese successivo e un rientro graduale con metodo non pubblicato. Vanguard (dicembre 2024) scrive che fra i gestori di fondi target-date il ribilanciamento a calendario, di solito mensile o trimestrale (un 60/40 mensile torna al 60/40 alla fine di ogni mese), è prevalente perché è semplice; Vanguard stesso usa invece una soglia di 200 punti base, con rientro a 175 dal 18 dicembre 2024. Un fondo pensione pubblico USA (Montgomery County, 2015) documenta un processo di ribilanciamento a fine mese con ordini sopra 1,5 milioni di dollari affidati a un overlay manager. L'intensità non è totale: i fondi pensione olandesi ribilanciavano in media il 39% degli extra-rendimenti azionari (dati trimestrali 1999-2006).\n\nL'effetto sui prezzi è documentato da Harvey, Mazzoleni e Melone (Duke/Ohio State, working paper NBER 33554, versione del 14 gennaio 2026, non ancora pubblicato su rivista). Simulano un portafoglio 60/40 S&P 500 - Treasury decennale ribilanciato l'ultimo giorno lavorativo del mese: nel 1997-2023 il segnale prevede rendimenti azionari più bassi solo nell'ultima settimana, con un picco negli ultimi quattro giorni e meno scambi proprio l'ultimo giorno; una deviazione standard del segnale vale circa 16,9 punti base di rendimento dell'S&P 500 il giorno dopo; l'effetto cresce verso la fine del trimestre, rientra quasi del tutto in due settimane, è significativo solo dai primi anni 2000 e si estende agli indici esteri. Nelle slide del febbraio 2026 lo stesso risultato regge su un campione 1997-2025. Lo scostamento di un 60/40 è circa 0,24 volte la differenza fra rendimento azionario e obbligazionario dall'ultimo ribilanciamento: quando le obbligazioni si muovono poco, conta soprattutto il rendimento azionario del mese. Su questo si basa, come inferenza da verificare, il segnale solo azionario.\n\nPer SpaceQuant si propongono tre ipotesi nel gruppo g2 con lista CSV (ultima seduta NYSE del mese, fino a novembre 2027): H1, il rendimento di US500 dalle 15:30 ET della quarta seduta prima dell'ultima fino alle 15:30 dell'ultima, in funzione del rendimento del mese fino a quel momento; H2, la prima seduta del mese successivo, a due code (rientro secondo la strategia del paper, oppure vendite che continuano come il primo aggiustamento del GPFG); H3, l'amplificazione nel secondo e terzo mese del trimestre e la replica su USTEC e US30. Le posizioni attraversano più volte le 17:00 di New York (swap) e spesso un fine settimana. Limiti principali: nessuna fonte testa un segnale solo azionario, i mesi in cui le obbligazioni si muovono molto lo rendono impreciso, gli operatori conoscono il fenomeno e lo anticipano, e il 2026 non è coperto da nessuna fonte.",
+  "canonical_en": "Pension funds, sovereign wealth funds and target-date/balanced funds that rebalance to fixed equity-bond weights at month-end sell US equities in the last four NYSE trading days of a month in which stocks have risen strongly (and buy after a strong fall), so the S&P 500/Nasdaq-100 month-to-date return measured four sessions before the last NYSE trading day should predict weaker (stronger) index returns into month-end and a partial reversal on the first trading day of the next month.",
+  "keywords": [
+    "ribilanciamento di fine mese",
+    "fondi pensione",
+    "fondi target-date",
+    "60/40",
+    "rendimento da inizio mese",
+    "ultima seduta del mese",
+    "US500",
+    "USTEC"
+  ],
+  "classification": {
+    "primary_mechanism": "institutional_rebalancing",
+    "mechanisms": [
+      "institutional_rebalancing",
+      "portfolio_allocation"
+    ],
+    "participants": [
+      "pension_funds",
+      "sovereign_wealth_funds",
+      "asset_managers"
+    ],
+    "markets": [
+      "equity_indices"
+    ],
+    "constraints": [
+      "contractual",
+      "regulatory",
+      "discretionary"
+    ],
+    "frequency": "monthly"
+  },
+  "mechanism": {
+    "operator": "Fondi con pesi strategici azioni-obbligazioni fissi che ribilanciano a calendario o a soglia: fondi pensione pubblici e privati (spesso tramite un overlay manager che usa futures su indici azionari e Treasury), fondi sovrani come il GPFG norvegese, fondi target-date e bilanciati, dotazioni universitarie. Secondo le slide degli autori gestiscono circa 20.000 miliardi di dollari in azioni e obbligazioni quotate. Dall'altro lato chi anticipa i ribilanciamenti: hedge fund e, secondo il paper, i desk interni degli stessi fondi.",
+    "obligation_or_incentive": "Obbligo di mandato documentato per il GPFG: il ribilanciamento scatta se la quota azionaria dell'indice effettivo si scosta di oltre due punti dal 70% strategico nell'ultimo giorno di borsa del mese. Per i fondi target-date il ribilanciamento a calendario (mensile o trimestrale, alla fine del periodo) è prevalente secondo Vanguard, che però usa per i propri fondi una soglia di 200 punti base. Per i fondi pensione USA le politiche combinano calendario e bande di tolleranza: un memo di Montgomery County descrive il ribilanciamento a fine mese; altri memo (Seattle 2020, Sacramento 2024) sono riportati dal paper ma non letti. Incentivo: limitare lo scostamento dal rischio approvato e il tracking error verso benchmark ribilanciati a fine mese, e coordinare gli scambi con il fabbisogno di cassa del fondo (memo di Montgomery County).",
+    "why_it_exists": "Senza ribilanciamento il peso dell'attività salita cresce e il portafoglio si allontana dal profilo di rischio deciso. Il calendario di fine mese è semplice da applicare, coincide con il ribilanciamento dei benchmark e con le esigenze di cassa; le bande riducono i costi di transazione. Poiché la direzione dei ribilanciamenti dipende da rendimenti passati che tutti vedono, gli ordini sono in parte prevedibili: gli autori stimano un costo di circa 16 miliardi di dollari l'anno per gli investitori e mostrano che date di ribilanciamento casuali lo ridurrebbero a circa 0,6 punti base.",
+    "activation_conditions": "Ogni fine mese; direzione e intensità dipendono da quanto le azioni hanno reso rispetto alle obbligazioni dall'ultimo ribilanciamento: per un 60/40 lo scostamento è circa 0,24 volte la differenza di rendimento (un +10% delle azioni con obbligazioni ferme porta la quota azionaria al 62,26% e richiede di vendere azioni per il 2,4% del portafoglio). Secondo il paper la prevedibilità è maggiore nel secondo e terzo mese del trimestre, più forte quando lo scostamento è grande e assente fuori dall'ultima settimana. Per i fondi a soglia (GPFG, Vanguard) serve che lo scostamento superi la banda.",
+    "timing": "Ultima settimana di borsa del mese, con picco negli ultimi quattro giorni e meno scambi proprio l'ultimo giorno (paper, campione 1997-2023). GPFG: verifica nell'ultimo giorno di borsa del mese; nel 2018 il primo aggiustamento avveniva nel mese successivo. Ultima seduta NYSE dal file calendari/nyse_ultima_seduta_mese.csv (fuso America/New_York, ultima riga 30/11/2027). Il paper usa prezzi di chiusura e riporta risultati simili con i prezzi delle 15:30 ET (analisi non tabulata fornita da un gestore). Le 15:30 ET sono le 20:30 UTC con l'ora solare USA e le 19:30 UTC con l'ora legale; l'ora del server MT5 dipende dal broker.",
+    "exposure_to_adjust": "Quota azionaria contro quota obbligazionaria: dopo un mese di sovraperformance azionaria vendita di azioni o futures azionari (S&P 500, indici esteri) e acquisto di Treasury; il contrario dopo un mese di sottoperformance.",
+    "market_pressure": "Rendimenti dell'S&P 500 più bassi negli ultimi giorni dei mesi forti per le azioni e più alti in quelli deboli, con pressione che tocca il massimo dopo circa due giorni e rientra quasi del tutto entro due settimane; effetto simile sugli indici azionari esteri con un giorno di ritardo. Il paper costruisce la propria strategia con un rientro nella prima seduta del mese successivo.",
+    "capital_involved": "Circa 20.000 miliardi di dollari in azioni e obbligazioni quotate detenuti da fondi che ribilanciano (stima degli autori); costo per gli investitori stimato in circa 16 miliardi di dollari l'anno (stima, non un flusso osservato). Il controvalore dei ribilanciamenti di un singolo mese non è documentato nelle fonti lette.",
+    "opposing_flows": "Chi anticipa i ribilanciamenti (nel paper i fondi pensione intervistati sanno di essere anticipati e alcuni affidano il problema ai propri desk); investitori momentum e trend-following (il momentum ha coefficiente positivo nel paper); afflussi e pagamenti di inizio mese (ricerca 14); fondi a soglia che ribilanciano in date diverse (Vanguard); ribilanciamento solo parziale (39% nei fondi olandesi 1999-2006).",
+    "statements": [
+      {
+        "text": "Nel mandato del GPFG (versione al 4 settembre 2026) la quota azionaria dell'indice strategico è il 70% e il ribilanciamento scatta quando la quota azionaria dell'indice effettivo si scosta di oltre due punti percentuali da quella strategica nell'ultimo giorno di borsa del mese.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Nel 2018 Norges Bank descriveva l'aggiustamento della quota azionaria a fine mese, con il primo aggiustamento nel mese successivo a quello in cui si verifica la condizione e un rientro graduale con metodo non pubblicato.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Secondo Vanguard (dicembre 2024) il ribilanciamento a calendario, di solito mensile o trimestrale, è prevalente fra i gestori di fondi target-date; con il ribilanciamento mensile un 60/40 torna al 60/40 alla fine di ogni mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "I fondi target-date di Vanguard usano una soglia di 200 punti base con rientro a 175 (in vigore dal 18 dicembre 2024) e benchmark che seguono la stessa regola; prima il benchmark si ribilanciava ogni giorno.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Il fondo pensione dei dipendenti delle scuole di Montgomery County (Maryland) descriveva nel 2015 un processo di ribilanciamento a fine mese basato sui saldi di fine mese e sul fabbisogno di cassa, con gli ordini sopra 1,5 milioni di dollari affidati a un overlay manager.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Nel paper il segnale di calendario (60/40 ribilanciato l'ultimo giorno lavorativo del mese) prevede i rendimenti solo nell'ultima settimana del mese, con un picco negli ultimi quattro giorni; secondo gli autori i fondi evitano di concentrare gli scambi proprio nell'ultimo giorno.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Una deviazione standard in meno del segnale di calendario corrisponde a circa 16,9 punti base in più di rendimento dell'S&P 500 e a 2,3 punti base in meno del Treasury decennale il giorno successivo (futures, 10 settembre 1997 - 17 marzo 2023).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il coefficiente del segnale di calendario nell'ultima settimana non è significativo nel primo mese del trimestre ed è significativo nel secondo e nel terzo; la pressione tocca il massimo dopo circa due giorni e non è più significativa dal sesto giorno.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Per un 60/40 lo scostamento della quota azionaria è circa 0,24 volte la differenza fra rendimento azionario e obbligazionario dall'ultimo ribilanciamento: con le azioni a +10% e le obbligazioni ferme bisogna vendere azioni per il 2,4% del portafoglio.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nella strategia del paper, il primo giorno lavorativo del mese la posizione prende il segno opposto a quella dell'ultima settimana, usando il segnale di quattro giorni prima, per catturare il rientro; nelle settimane 1 e 3 del mese il coefficiente è positivo, coerente con un rientro.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "La prevedibilità diventa significativa nei primi anni 2000; i segnali calcolati su azioni e obbligazioni USA, ritardati di un giorno, prevedono anche i rendimenti degli indici azionari esteri; il paper riporta risultati simili usando i prezzi delle 15:30 invece della chiusura (analisi non tabulata).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il paper riporta il risultato di Parker, Schoar e Sun: i ribilanciamenti dei fondi target-date influenzano i rendimenti dei singoli titoli, ma con le dimensioni attuali di questi fondi l'effetto sull'intero mercato sarebbe trascurabile.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Nelle slide del febbraio 2026 la tabella di lungo periodo aggiunge il campione 1997-2025, in cui il segnale di calendario nell'ultima settimana resta negativo e significativo; nel 1961-1997 non lo è.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Nei dati trimestrali 1999-2006 i fondi pensione olandesi ribilanciavano in media circa il 39% degli extra-rendimenti azionari, lasciando fluttuare il resto.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Il ciclo mensile dei pagamenti produce andamenti sistematici nei mercati liquidi di tutto il mondo attorno alle date legate al fabbisogno di cassa di fine mese: è un effetto concorrente, che non dipende da come è andato il mese.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Se il rendimento obbligazionario del mese è piccolo rispetto a quello azionario, il rendimento da inizio mese dell'indice approssima il segnale di calendario; nei mesi in cui le obbligazioni si muovono molto (o nella stessa direzione delle azioni) il segnale solo azionario classifica male il mese.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Su US500 e USTEC, un rendimento da inizio mese alto misurato quattro sedute prima dell'ultima dovrebbe precedere rendimenti più bassi fino all'ultima seduta, e uno basso rendimenti più alti; nessuna fonte ha testato questo segnale solo azionario.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti istituzionali concordano che i fondi con pesi fissi ribilanciano con regole meccaniche, a calendario (spesso a fine mese o trimestre) o a soglia (S1, S3, S4, S5, S7).",
+      "La fine del mese è il momento di verifica o di esecuzione in più documenti: mandato GPFG (S3), lettera Norges Bank (S4), fondi target-date a calendario (S5), memo di Montgomery County (S7).",
+      "Il paper e le slide trovano lo stesso segno (vendite di azioni dopo la sovraperformance) su campioni fino al 2023 e al 2025 (S1, S2)."
+    ],
+    "conflicting_behaviors": [
+      "Vanguard, per i propri fondi target-date, ribilancia quando lo scostamento supera la soglia, non a una data fissa di fine mese (S6): non tutti i grandi gestori concentrano i ribilanciamenti nell'ultima settimana.",
+      "Il ribilanciamento è parziale (39% nei fondi olandesi, S8) e il GPFG agisce solo oltre una banda di due punti, con aggiustamento graduale nel mese successivo (S3, S4).",
+      "Secondo Parker, Schoar e Sun, riportati dal paper, l'effetto aggregato dei fondi target-date sarebbe trascurabile (S1).",
+      "Prima seduta del mese: il paper la tratta come rientro (S1), mentre il primo aggiustamento del GPFG nel mese successivo (S4) farebbe pensare a vendite che continuano."
+    ],
+    "notes": "L'unica evidenza diretta sui prezzi è il working paper di Harvey, Mazzoleni e Melone (versione del 14 gennaio 2026, presentato all'AFA 2026, non ancora pubblicato su rivista), letto nella copia ospitata da EDHEC perché il sito NBER blocca il download; le slide del febbraio 2026 estendono un risultato a fine 2025. Il segnale del paper usa anche il Treasury decennale: nessuna fonte letta testa un segnale costruito solo con l'indice azionario. I memo di Seattle, Sacramento e San Francisco e il sondaggio NASRA sono citati dal paper ma non sono stati letti. Il 2026 non è coperto da nessuna fonte. Tutte le misure sono su futures o indici, non sui CFD."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf",
+      "publisher": "Campbell R. Harvey, Michele G. Mazzoleni, Alessandro Melone (Duke University, Capital Group, Ohio State University; copia ospitata da EDHEC)",
+      "title": "The Unintended Consequences of Rebalancing",
+      "published": "January 14, 2026",
+      "version": "Dice Center WP 2025-01; Fisher College WP 2025-03-001 (anche NBER WP 33554)",
+      "section": "Introduction; 1.1-1.2; Tables 1-3; Figures 3-4; 3.1, 3.5; Section 4",
+      "excerpt": "Calendar predictability peaks in the last four days of the month, consistent with liquidity-driven trading by pension funds.",
+      "relevance": "Fonte principale: costruisce il segnale di calendario di un 60/40 ribilanciato l'ultimo giorno lavorativo del mese, misura l'effetto sull'S&P 500 (circa 17 punti base per deviazione standard), la concentrazione negli ultimi giorni, l'amplificazione verso fine trimestre, il rientro, la relazione 0,24 con il rendimento azionario e la pratica dei fondi pensione.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.edhec.edu/sites/default/files/2026-03/slides_EDHEC_Michele%20Mazzoleni%20%281%29.pdf",
+      "publisher": "Campbell R. Harvey, Michele G. Mazzoleni, Alessandro Melone - EDHEC Speaker Series",
+      "title": "The Unintended Consequences of Rebalancing (slide)",
+      "published": "February 10, 2026",
+      "version": "Slide della presentazione",
+      "section": "Motivation; Appendix: Long-Term Evidence; International Equity",
+      "excerpt": "Rebalancers include pension funds, TDFs, sovereign wealth funds, university endowments — managing about $20 trillion in public equity and fixed income",
+      "relevance": "Indica chi ribilancia e quanto capitale gestisce; la tabella di lungo periodo estende la stima al 1997-2025 (rendimento azioni meno Treasury), il dato più recente letto.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.regjeringen.no/contentassets/9d68c55c272c41e99f0bf45d24397d8c/gpfg_mandate_updated_translation.pdf",
+      "publisher": "Ministero delle Finanze norvegese (traduzione non ufficiale)",
+      "title": "Management mandate for the Government Pension Fund Global",
+      "published": "",
+      "version": "As of 4 September 2026",
+      "section": "Section 1-5 (2); Section 1-6 (3)-(4)",
+      "excerpt": "Rebalancing is triggered when the equity share of the actual benchmark index deviates by more than two percentage points from the equity share of the strategic benchmark index on the last trading day of the month.",
+      "relevance": "Fonte primaria e aggiornata di un obbligo di ribilanciamento verificato l'ultimo giorno di borsa del mese (quota azionaria strategica 70%, soglia due punti).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.nbim.no/contentassets/3f031ac9e3884cbca21e9d898c022b51/20180828-letter-to-mof-rebalancing.pdf",
+      "publisher": "Norges Bank Investment Management",
+      "title": "The rule for rebalancing the equity share in the Government Pension Fund Global (lettera al Ministero delle Finanze)",
+      "published": "28.08.2018",
+      "version": "",
+      "section": "Nota 5",
+      "excerpt": "The first adjustment is made in the month after the condition for rebalancing is met.",
+      "relevance": "Descrive i tempi pratici: aggiustamento a fine mese, primo intervento nel mese successivo, rientro graduale con metodo non pubblicato; dato del 2018.",
+      "role": "context"
+    },
+    {
+      "ref": "S5",
+      "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/the_rebalancing_edge_optimizing_target_date_fund_rebalancing_through_threshold_based_strategies.pdf",
+      "publisher": "Vanguard - Yu Zhang, Harshdeep Ahluwalia, Ankul Daga, Yiran Zi",
+      "title": "The rebalancing edge: Optimizing target-date fund rebalancing through threshold-based strategies",
+      "published": "December 2024",
+      "version": "Vanguard research",
+      "section": "Introduction to target-date funds; approcci di ribilanciamento",
+      "excerpt": "Calendar-based rebalancing is prevalent among TDF providers due to its ease of implementation",
+      "relevance": "Documenta da un grande gestore che il ribilanciamento a calendario mensile o trimestrale è la prassi prevalente fra i fondi target-date, e che un 60/40 mensile torna ai pesi alla fine di ogni mese.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S6",
+      "url": "https://workplace.vanguard.com/insights-and-research/perspective/portfolio-rebalancing-navigating-volatility-in-vanguard-target-retirement-funds.html",
+      "publisher": "Vanguard",
+      "title": "Portfolio rebalancing: Navigating volatility in Vanguard Target Retirement Funds",
+      "published": "August 20, 2025",
+      "version": "",
+      "section": "Our approach to target-date fund rebalancing",
+      "excerpt": "Our research has revalidated that a threshold of 200 basis points (bps) is suitable across our vintages, but it also determined that a destination of 175 bps",
+      "relevance": "Evidenza contraria sul calendario: i fondi target-date di Vanguard ribilanciano a soglia (200/175 punti base) dal 18 dicembre 2024, non a fine mese.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S7",
+      "url": "https://montgomeryschoolsmd.org/uploadedFiles/departments/ersc/about/rebalancing_portfolio.pdf",
+      "publisher": "Montgomery County Public Schools, Employee and Retiree Service Center",
+      "title": "Portfolio Rebalance",
+      "published": "1/21/2015",
+      "version": "Revised November 2014",
+      "section": "Rebalancing the Pension Portfolio at month-end",
+      "excerpt": "Trades orders greater $1.5m are submitted to overlay manager",
+      "relevance": "Documento operativo di un fondo pensione pubblico USA: ribilanciamento a fine mese basato sui saldi di fine mese e sul fabbisogno di cassa, con overlay manager per gli ordini grandi. Fondo piccolo e documento del 2015: solo un esempio della prassi.",
+      "role": "context"
+    },
+    {
+      "ref": "S8",
+      "url": "https://www.ijcb.org/sites/default/files/journal/v6n2/ijcb-v6n2-stock-market-performance-and-pension-fund-investment-policy-rebalancing-free-float-or.pdf",
+      "publisher": "Jacob A. Bikker, Dirk W.G.A. Broeders, Jan de Dreu (International Journal of Central Banking)",
+      "title": "Stock Market Performance and Pension Fund Investment Policy: Rebalancing, Free Float, or Market Timing?",
+      "published": "June 2010",
+      "version": "Vol. 6 No. 2",
+      "section": "4.1 Empirical Results of Rebalancing",
+      "excerpt": "The results show that pension funds rebalance, on average, around 39 percent of excess equity returns, leaving 61 percent for free floating.",
+      "relevance": "Ridimensiona l'intensità: su dati trimestrali di fondi pensione olandesi 1999-2006 il ribilanciamento è parziale. Dato vecchio.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S9",
+      "url": "https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf",
+      "publisher": "Erkko Etula, Kalle Rinne, Matti Suominen, Lauri Vaittinen - Review of Financial Studies (versione dell'editore, licenza CC BY, archivio Aalto University)",
+      "title": "Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs",
+      "published": "2020",
+      "version": "Review of Financial Studies 33(1), pp. 75-111",
+      "section": "Abstract",
+      "excerpt": "We present broad-based evidence that the monthly payment cycle induces systematic patterns in liquid markets around the globe.",
+      "relevance": "Meccanismo concorrente di fine mese (vendite per esigenze di cassa, già trattato nella ricerca 14): va separato dal ribilanciamento confrontando mesi forti e deboli invece del rendimento medio di fine mese.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Ultime quattro sedute del mese: US500 dopo un mese forte o debole",
+      "description": "Sia T l'ultima seduta NYSE del mese (dalla lista CSV) e T-4 la quarta seduta prima. Il rendimento di US500 da inizio mese, misurato dalle 15:30 ET dell'ultima seduta del mese precedente alle 15:30 ET di T-4, è correlato negativamente con il rendimento di US500 dalle 15:30 ET di T-4 alle 15:30 ET di T: nei mesi del terzile più alto (azioni salite molto) la finestra rende meno che nei mesi del terzile più basso. La stessa relazione non c'è in una finestra di quattro sedute a metà mese.",
+      "rationale": "Nel paper la prevedibilità del segnale di calendario si concentra nell'ultima settimana con un picco negli ultimi quattro giorni (S1), e lo scostamento di un 60/40 è circa 0,24 volte la differenza fra rendimento azionario e obbligazionario dall'ultimo ribilanciamento (S1): per i ribilanciatori mensili l'ultimo ribilanciamento è l'ultima seduta del mese precedente, quindi il rendimento azionario da inizio mese ne è la parte principale quando le obbligazioni si muovono poco (inferenza). La pratica del calendario di fine mese è documentata (S3, S5, S7). Rispetto alla ricerca 13 non serve il Treasury.",
+      "activation_conditions": "Ogni mese; segnale calcolato alle 15:30 ET di T-4 solo con prezzi già noti; posizione da T-4 a T.",
+      "independent_variables": [
+        "Rendimento di US500 da inizio mese alle 15:30 ET di T-4 (continuo e in terzili, soglie dai soli mesi precedenti)",
+        "Mese di fine trimestre (controllo)",
+        "Riunione FOMC fra T-4 e T (controllo)",
+        "Volatilità realizzata dei 20 giorni precedenti"
+      ],
+      "dependent_variable": "Rendimento logaritmico di US500 dalle 15:30 ET di T-4 alle 15:30 ET di T.",
+      "market": "US500 (CFD su MT5); replica su USTEC in H3",
+      "time_window": "Dalle 15:30 ET di T-4 alle 15:30 ET di T, l'ultima seduta NYSE del mese (20:30 UTC con l'ora solare USA, 19:30 UTC con l'ora legale)",
+      "expected_effect": "Pendenza negativa fra rendimento da inizio mese e rendimento della finestra; terzile alto meno terzile basso negativo. Riferimento: circa 17 punti base al giorno per una deviazione standard del segnale 60/40 nel 1997-2023 (S1), su un segnale diverso da quello del test.",
+      "null_hypothesis": "Il rendimento della finestra T-4 → T non dipende dal rendimento da inizio mese misurato a T-4.",
+      "control_group": "La stessa finestra di quattro sedute a metà mese (dalla quattordicesima alla decima seduta prima di T), con il rendimento da inizio mese misurato al suo inizio; i mesi con rendimento da inizio mese nel terzile centrale.",
+      "confounders": [
+        "Turn-of-month: l'ultima seduta del mese ha in media rendimenti positivi (ricerca 14, S9)",
+        "Vendite per esigenze di cassa prima della fine del mese, indipendenti dal rendimento del mese (S9)",
+        "Momentum di breve e medio periodo (coefficiente positivo nel paper)",
+        "Riunioni FOMC che cadono nell'ultima settimana di alcuni mesi (drift pre-FOMC, ricerca 24)",
+        "Window dressing di fine trimestre (ricerca 15)",
+        "Mesi in cui le obbligazioni si muovono molto, che rendono impreciso il segnale solo azionario"
+      ],
+      "invalidation": [
+        "Pendenza nulla o positiva nel 2015-2026",
+        "Pendenza uguale nella finestra di metà mese (semplice inversione di breve periodo, non legata alla fine del mese)",
+        "Risultato dovuto a pochi mesi estremi (2020) che sparisce escludendoli",
+        "Effetto medio per operazione inferiore a spread, commissione e swap delle notti"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500"
+        ],
+        "timeframe": "M15 per i prezzi delle 15:30 ET; D1 per la robustezza",
+        "datasets": [
+          "Candele M1 Dukascopy di US500 in SpaceQuant (dal 2015)",
+          "calendari/nyse_ultima_seduta_mese.csv (fuso America/New_York, ultima riga 30/11/2027)",
+          "calendari/nyse_chiusure_anticipate.csv per le mezze sedute",
+          "Calendario ufficiale FOMC come controllo"
+        ],
+        "conditions": [
+          "Ultima seduta del mese presa dalla lista CSV; T-4 contata sulle sedute effettive nel backtest",
+          "Soglie dei terzili calcolate solo sui mesi precedenti",
+          "Se T-4 o T è una mezza seduta (chiusura alle 13:00 ET) usare le 12:45 ET",
+          "Orari convertiti da America/New_York all'ora del server MT5 data per data"
+        ],
+        "horizon": "Gennaio 2015 - ultimo mese disponibile (circa 143 mesi fino a novembre 2026)",
+        "metrics": [
+          "Pendenza della regressione del rendimento della finestra sul rendimento da inizio mese, con errore standard robusto",
+          "Rendimento medio della finestra per terzile e differenza alto meno basso",
+          "Stessa misura nella finestra di controllo a metà mese",
+          "Guadagno medio per operazione in punti indice e netto di spread, commissione e swap"
+        ],
+        "sample_size": "Circa 12 osservazioni l'anno: circa 143 mesi per US500 nel 2015-2026, circa 48 per terzile. Campione piccolo: la potenza statistica è bassa e conviene affiancare USTEC dal 2011 (H3).",
+        "baseline_comparison": "Rendimento della stessa finestra nei mesi del terzile centrale e rendimento di quattro sedute a metà mese.",
+        "robustness": [
+          "Finestra T-3 → T-1 (esclude l'ultima seduta, in cui secondo S1 i fondi scambiano meno)",
+          "Finestra T-5 → T (ultima settimana di cinque sedute come nel paper)",
+          "Prezzi di chiusura delle 16:00 ET invece delle 15:30",
+          "Solo i mesi con rendimento da inizio mese oltre ±3% (scostamenti grandi)",
+          "Esclusione del 2020 e dei mesi con riunione FOMC nella finestra"
+        ],
+        "bias_controls": [
+          "Finestra, orario e terzili fissati prima del test sulla base di S1",
+          "Nessun uso del rendimento del mese successivo a T-4 nel segnale",
+          "Correzione per test multipli sulle varianti di finestra",
+          "Stima 2015-2020 e verifica separata 2021-2026"
+        ],
+        "costs_impact": "Riferimento del paper: circa 17 punti base al giorno per una deviazione standard del segnale 60/40 (S1), cioè circa 10 punti con l'indice a 6.000 (esempio aritmetico), ma su un segnale diverso. La posizione resta aperta quattro sedute e quasi sempre un fine settimana: si pagano spread e commissione una volta e lo swap di ogni notte che attraversa le 17:00 di New York, compreso il fine settimana (il giorno dell'addebito triplo dipende dal broker). Le 15:30 ET sono in piena seduta USA, quindi la mediana annua dello spread usata da SpaceQuant è un riferimento ragionevole; lo swap va preso dalle condizioni del broker."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500"
+        ],
+        "variables": [
+          {
+            "name": "r_last4",
+            "role": "dependent",
+            "definition": "log(prezzo alle 15:30 ET di T / prezzo alle 15:30 ET di T-4), T = ultima seduta NYSE del mese"
+          },
+          {
+            "name": "mtd_ret",
+            "role": "independent",
+            "definition": "log(prezzo alle 15:30 ET di T-4 / prezzo alle 15:30 ET dell'ultima seduta del mese precedente)"
+          },
+          {
+            "name": "mtd_tercile",
+            "role": "filter",
+            "definition": "Terzile di mtd_ret con soglie calcolate sui soli mesi precedenti"
+          },
+          {
+            "name": "fomc_in_window",
+            "role": "control",
+            "definition": "1 se fra T-4 e T c'è un annuncio FOMC programmato"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "T dalla lista CSV delle ultime sedute NYSE",
+          "Segnale calcolato solo con prezzi noti alle 15:30 ET di T-4"
+        ],
+        "events": [
+          {
+            "name": "Ultima seduta NYSE del mese (T)",
+            "rule": "Data dalla lista calendari/nyse_ultima_seduta_mese.csv (fuso America/New_York, annunciata dal 1990-01-01); uscita alle 15:30 ET di T convertita nell'ora del server MT5."
+          },
+          {
+            "name": "Ingresso a T-4",
+            "rule": "Nel backtest quarta seduta NYSE prima di T; nell'EA quarto giorno feriale prima di T. Ingresso alle 15:30 ET dopo aver calcolato mtd_ret."
+          }
+        ],
+        "horizon": "2015-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Finestra di quattro sedute a metà mese",
+          "Mesi del terzile centrale"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di US500",
+          "Lista CSV delle ultime sedute NYSE del mese",
+          "Calendario FOMC"
+        ],
+        "expected_behavior": "Rendimento della finestra più basso dopo mesi forti e più alto dopo mesi deboli, se i ribilanciamenti di fine mese pesano su US500 e il segnale solo azionario li coglie.",
+        "metrics": [
+          "Pendenza su mtd_ret",
+          "Differenza terzile alto meno basso",
+          "Confronto con la finestra di metà mese",
+          "Rendimento netto di spread, commissione e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Ultima seduta NYSE del mese",
+              "kind": "calendar",
+              "source": "calendari/nyse_ultima_seduta_mese.csv (fino al 30/11/2027)",
+              "timing": "date note in anticipo",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di US500",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Chiusure anticipate NYSE",
+              "kind": "calendar",
+              "source": "calendari/nyse_chiusure_anticipate.csv",
+              "timing": "annuale",
+              "optional": true
+            },
+            {
+              "name": "Date FOMC (controllo)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (federalreserve.gov)",
+              "timing": "annuale",
+              "optional": true
+            }
+          ],
+          "note": "Posizione su più notti e spesso sul fine settimana: verificare swap e regole della prop sul weekend.",
+          "group": "g2",
+          "group_note": "T arriva con la lista CSV. Nell'EA T-4 è il quarto giorno feriale prima di T: sbaglia di un giorno se un festivo NYSE cade fra T-4 e T (Memorial Day a maggio, Thanksgiving a novembre, Natale a dicembre, a volte Venerdì Santo a marzo).",
+          "csv_bridge": true
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "Prima seduta del mese successivo: rientro o vendite che continuano?",
+      "description": "Il rendimento di US500 dalle 15:30 ET dell'ultima seduta del mese (T) alle 15:30 ET della prima seduta del mese successivo (T+1) dipende dal rendimento da inizio mese misurato a T-4. Il test è a due code: secondo la strategia di Harvey, Mazzoleni e Melone dopo un mese forte ci si aspetta un recupero (rientro della pressione di vendita); se invece parte dei ribilanciamenti viene eseguita all'inizio del mese successivo, come il primo aggiustamento descritto da Norges Bank, ci si aspetta debolezza.",
+      "rationale": "S1 costruisce la propria strategia con un segno opposto nel primo giorno lavorativo del mese, usando il segnale di quattro giorni prima, e trova coefficienti positivi nelle settimane 1 e 3; S4 riporta che il GPFG fa il primo aggiustamento nel mese successivo a quello in cui la condizione si verifica. Le due fonti indicano direzioni opposte per la prima seduta: il test le separa. Il rendimento medio della prima seduta è influenzato dal turn-of-month (ricerca 14, S9), quindi si confrontano mesi forti e deboli invece della media.",
+      "activation_conditions": "Ogni cambio di mese; segnale noto da T-4; posizione da T a T+1, la prima seduta che l'EA vede dopo T.",
+      "independent_variables": [
+        "Rendimento di US500 da inizio mese alle 15:30 ET di T-4 (continuo e in terzili)",
+        "Rendimento della finestra T-4 → T (per verificare se il rientro dipende dalla pressione appena osservata)",
+        "Giorno della settimana di T+1 e presenza di dati macro alle 8:30 o alle 10:00 ET"
+      ],
+      "dependent_variable": "Rendimento logaritmico di US500 dalle 15:30 ET di T alle 15:30 ET di T+1.",
+      "market": "US500; replica su USTEC",
+      "time_window": "Dalle 15:30 ET dell'ultima seduta del mese alle 15:30 ET della prima seduta del mese successivo",
+      "expected_effect": "Secondo S1 pendenza positiva (più alto dopo i mesi forti, rientro); secondo la lettura basata su S4 pendenza negativa. Nessuna fonte stima l'effetto su questo singolo giorno.",
+      "null_hypothesis": "Il rendimento T → T+1 non dipende dal rendimento da inizio mese misurato a T-4.",
+      "control_group": "La seduta successiva a T+1 (T+1 → T+2) con lo stesso segnale; i mesi del terzile centrale.",
+      "confounders": [
+        "Turn-of-month positivo in media nei primi giorni del mese (ricerca 14)",
+        "Dati macro della prima seduta (indice ISM alle 10:00 ET, occupazione USA il primo venerdì)",
+        "Afflussi di inizio mese verso i fondi",
+        "Fine settimana fra T e T+1 quando T è un venerdì"
+      ],
+      "invalidation": [
+        "Pendenza vicina a zero in entrambe le direzioni nel 2015-2026",
+        "Pendenza dello stesso segno anche nella seduta T+1 → T+2 (effetto non legato al cambio di mese)",
+        "Effetto medio inferiore a spread, commissione e swap di una notte"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "M15 per i prezzi delle 15:30 ET",
+        "datasets": [
+          "Candele M1 Dukascopy di US500 (dal 2015) e USTEC (dal 2011)",
+          "calendari/nyse_ultima_seduta_mese.csv",
+          "calendari/nyse_chiusure_anticipate.csv"
+        ],
+        "conditions": [
+          "T dalla lista CSV; T+1 è la prima seduta successiva osservata nei dati",
+          "Segnale misurato a T-4, prima dell'ingresso",
+          "Mezze sedute trattate con l'orario delle 12:45 ET"
+        ],
+        "horizon": "US500 2015-2026; USTEC 2011-2026",
+        "metrics": [
+          "Pendenza del rendimento T → T+1 sul rendimento da inizio mese",
+          "Rendimento medio per terzile e differenza alto meno basso",
+          "Guadagno medio per operazione netto di spread, commissione e swap"
+        ],
+        "sample_size": "Circa 143 cambi di mese per US500 e 190 per USTEC fino a fine 2026: campione piccolo, adatto a stimare il segno più che l'ampiezza.",
+        "baseline_comparison": "Rendimento medio della prima seduta in tutti i mesi e rendimento della seduta successiva.",
+        "robustness": [
+          "Segnale misurato a T invece che a T-4",
+          "Finestra dalla chiusura delle 16:00 ET di T alla chiusura di T+1",
+          "Prime due sedute del mese invece della prima",
+          "Esclusione del 2020"
+        ],
+        "bias_controls": [
+          "Test a due code dichiarato prima di guardare i dati",
+          "Soglie dei terzili dai soli mesi precedenti",
+          "Correzione per test multipli con H1 e H3"
+        ],
+        "costs_impact": "La posizione attraversa una volta le 17:00 di New York (tre notti di swap se T è un venerdì, secondo le regole del broker): si pagano spread e commissione una volta e lo swap. Nessuna fonte stima l'effetto sulla sola prima seduta: per essere utile il guadagno medio per operazione deve superare spread, commissione e swap, da misurare sul proprio conto. Le 15:30 ET sono in seduta USA, dove la mediana annua dello spread usata da SpaceQuant è un riferimento ragionevole."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_first_day",
+            "role": "dependent",
+            "definition": "log(prezzo alle 15:30 ET di T+1 / prezzo alle 15:30 ET di T)"
+          },
+          {
+            "name": "mtd_ret_t4",
+            "role": "independent",
+            "definition": "Rendimento da inizio mese alle 15:30 ET di T-4, come in H1"
+          },
+          {
+            "name": "r_last4",
+            "role": "control",
+            "definition": "Rendimento della finestra T-4 → T"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "T dalla lista CSV delle ultime sedute NYSE",
+          "Segnale noto prima dell'ingresso"
+        ],
+        "events": [
+          {
+            "name": "Cambio di mese",
+            "rule": "Ingresso alle 15:30 ET dell'ultima seduta NYSE del mese (lista calendari/nyse_ultima_seduta_mese.csv), uscita alle 15:30 ET della prima seduta successiva, convertite nell'ora del server MT5."
+          }
+        ],
+        "horizon": "2011-01 (USTEC) / 2015-01 (US500) - ultimo dato disponibile",
+        "control_groups": [
+          "Seduta T+1 → T+2",
+          "Mesi del terzile centrale"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di US500 e USTEC",
+          "Lista CSV delle ultime sedute NYSE"
+        ],
+        "expected_behavior": "Rendimento della prima seduta più alto dopo i mesi forti se prevale il rientro (S1), più basso se le vendite continuano nel mese successivo (S4).",
+        "metrics": [
+          "Pendenza su mtd_ret_t4",
+          "Differenza terzile alto meno basso",
+          "Rendimento netto di costi e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Ultima seduta NYSE del mese",
+              "kind": "calendar",
+              "source": "calendari/nyse_ultima_seduta_mese.csv (fino al 30/11/2027)",
+              "timing": "date note in anticipo",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di US500 o USTEC",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Chiusure anticipate NYSE",
+              "kind": "calendar",
+              "source": "calendari/nyse_chiusure_anticipate.csv",
+              "timing": "annuale",
+              "optional": true
+            }
+          ],
+          "note": "Direzione attesa non univoca nelle fonti: test a due code.",
+          "group": "g2",
+          "group_note": "T arriva con la lista CSV; la prima seduta successiva l'EA la riconosce in tempo reale. Il segnale a T-4 usa i giorni feriali come in H1.",
+          "csv_bridge": true
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Fine trimestre più forte e replica su USTEC e US30",
+      "description": "La relazione negativa di H1 fra rendimento da inizio mese e rendimento delle ultime quattro sedute è più forte nel secondo e terzo mese di ogni trimestre che nel primo (gennaio, aprile, luglio, ottobre), e si ritrova su USTEC (dal 2011) e US30, non solo su US500.",
+      "rationale": "Nel paper il coefficiente del segnale di calendario nell'ultima settimana non è significativo nel primo mese del trimestre ed è significativo nel secondo e nel terzo (S1); i fondi pensione USA descritti dal paper ribilanciano anche a fine trimestre. Il paper trova l'effetto su indici di grandi e piccole società ma non sulla differenza fra titoli value e growth: USTEC, più concentrato sulle grandi società tecnologiche, è un controllo utile. USTEC dal 2011 allunga il campione di circa quattro anni.",
+      "activation_conditions": "Come H1, con il mese classificato per posizione nel trimestre (regola di data).",
+      "independent_variables": [
+        "Rendimento da inizio mese a T-4 (come H1)",
+        "Posizione del mese nel trimestre: primo, secondo, terzo",
+        "Indice: US500, USTEC, US30"
+      ],
+      "dependent_variable": "Rendimento logaritmico dalle 15:30 ET di T-4 alle 15:30 ET di T, per ciascun indice.",
+      "market": "US500, USTEC, US30",
+      "time_window": "Come H1: dalle 15:30 ET di T-4 alle 15:30 ET dell'ultima seduta NYSE del mese",
+      "expected_effect": "Pendenza negativa più marcata nei mesi 2 e 3 del trimestre che nel mese 1 (nel paper, coefficienti significativi solo nel secondo e terzo mese, S1); segno negativo su tutti e tre gli indici.",
+      "null_hypothesis": "La pendenza è la stessa nei tre mesi del trimestre e su tutti gli indici, oppure è nulla.",
+      "control_group": "Mesi di inizio trimestre; finestra di metà mese come in H1.",
+      "confounders": [
+        "Window dressing e flussi di fine trimestre (ricerca 15)",
+        "Scadenze trimestrali dei derivati e ribilanciamento trimestrale dell'S&P 500 nel terzo venerdì di marzo, giugno, settembre e dicembre (ricerca 20)",
+        "Riunioni FOMC nell'ultima settimana di alcuni mesi di inizio trimestre (ricerca 24)",
+        "Stagione degli utili delle grandi società tecnologiche (pesa su USTEC)"
+      ],
+      "invalidation": [
+        "Pendenza uguale o più forte nel primo mese del trimestre",
+        "Segno opposto fra US500 e USTEC",
+        "Effetto presente solo su un indice e solo in pochi anni"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "timeframe": "M15 per i prezzi delle 15:30 ET",
+        "datasets": [
+          "Candele M1 Dukascopy: US500 dal 2015, USTEC dal 2011, US30 dal catalogo di SpaceQuant",
+          "calendari/nyse_ultima_seduta_mese.csv e calendari/nyse_ultima_seduta_trimestre.csv"
+        ],
+        "conditions": [
+          "Stesse regole di H1 per T, T-4 e segnale",
+          "Posizione del mese nel trimestre dalla data (gennaio = 1, febbraio = 2, marzo = 3 e così via)"
+        ],
+        "horizon": "USTEC 2011-2026; US500 2015-2026; US30 dal primo anno disponibile",
+        "metrics": [
+          "Pendenza per posizione nel trimestre e per indice",
+          "Differenza di pendenza fra mesi 2-3 e mese 1",
+          "Rendimento netto di spread, commissione e swap"
+        ],
+        "sample_size": "Circa 4 mesi l'anno per gruppo: circa 64 mesi per gruppo su USTEC nel 2011-2026 e 48 su US500. Molto piccolo: serve un panel dei tre indici, che però sono molto correlati fra loro.",
+        "baseline_comparison": "Pendenza nei mesi di inizio trimestre e nella finestra di metà mese.",
+        "robustness": [
+          "Solo i mesi di fine trimestre contro tutti gli altri",
+          "Esclusione dei mesi con riunione FOMC nella finestra",
+          "Esclusione del 2020"
+        ],
+        "bias_controls": [
+          "Raggruppamento dei mesi fissato prima del test, come in S1",
+          "Correzione per test multipli su tre indici e tre gruppi"
+        ],
+        "costs_impact": "Come H1: posizione su quattro sedute e di solito un fine settimana, con spread e commissione una volta e lo swap di ogni notte oltre le 17:00 di New York. Lo spread di USTEC e US30 in punti indice è diverso da quello di US500: confrontare per ogni simbolo il guadagno medio per operazione con i costi del proprio conto."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC",
+          "US30"
+        ],
+        "variables": [
+          {
+            "name": "r_last4",
+            "role": "dependent",
+            "definition": "Come H1, per ciascun indice"
+          },
+          {
+            "name": "mtd_ret",
+            "role": "independent",
+            "definition": "Come H1, calcolato sullo stesso indice"
+          },
+          {
+            "name": "month_in_quarter",
+            "role": "independent",
+            "definition": "1, 2 o 3 secondo la posizione del mese nel trimestre solare"
+          }
+        ],
+        "timeframe": "M15",
+        "conditions": [
+          "Stesse regole di H1",
+          "Un indice per EA"
+        ],
+        "events": [
+          {
+            "name": "Ultima seduta NYSE del mese con posizione nel trimestre",
+            "rule": "Data dalla lista calendari/nyse_ultima_seduta_mese.csv; posizione nel trimestre dal numero del mese (3, 6, 9, 12 = terzo mese; vedi anche nyse_ultima_seduta_trimestre.csv)."
+          }
+        ],
+        "horizon": "2011-01 (USTEC) / 2015-01 (US500) - ultimo dato disponibile",
+        "control_groups": [
+          "Mesi di inizio trimestre",
+          "Finestra di metà mese"
+        ],
+        "datasets": [
+          "Candele M1 Dukascopy di US500, USTEC, US30",
+          "Liste CSV delle ultime sedute NYSE del mese e del trimestre"
+        ],
+        "expected_behavior": "Relazione negativa più forte nel secondo e terzo mese del trimestre e presente su tutti e tre gli indici, se l'effetto viene dai ribilanciamenti dei portafogli bilanciati.",
+        "metrics": [
+          "Pendenza per gruppo di mesi e per indice",
+          "Differenza mesi 2-3 meno mese 1",
+          "Rendimento netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Ultima seduta NYSE del mese",
+              "kind": "calendar",
+              "source": "calendari/nyse_ultima_seduta_mese.csv (fino al 30/11/2027)",
+              "timing": "date note in anticipo",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M15 di US500, USTEC o US30",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            },
+            {
+              "name": "Chiusure anticipate NYSE",
+              "kind": "calendar",
+              "source": "calendari/nyse_chiusure_anticipate.csv",
+              "timing": "annuale",
+              "optional": true
+            }
+          ],
+          "note": "US30 è nel catalogo di SpaceQuant; non tutte le prop offrono gli stessi indici.",
+          "group": "g2",
+          "group_note": "Come H1: T con la lista CSV, T-4 in giorni feriali nell'EA; la posizione nel trimestre è una regola di data. Un indice per EA.",
+          "csv_bridge": true
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Candele M1 di US500, USTEC e US30",
+        "sources": "Dukascopy nel catalogo di SpaceQuant (US500 dal 2015, USTEC dal 2011, US30); storico del broker MT5",
+        "cost": "free",
+        "granularity": "M1, aggregato a M15",
+        "history_depth": "US500 dal 2015, USTEC dal 2011; US30 secondo il catalogo",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Solo prezzi bid; i CFD derivano dai futures e non coincidono con l'indice a pronti o i futures usati dal paper. Campione di pochi mesi per gruppo."
+      },
+      {
+        "data": "Ultima seduta NYSE di ogni mese (e di ogni trimestre)",
+        "sources": "calendari/nyse_ultima_seduta_mese.csv e nyse_ultima_seduta_trimestre.csv, dalle tabelle di SpaceQuant",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Gennaio 2005 - novembre 2027",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le liste finiscono con le tabelle di borsa (ultima riga 30/11/2027) e vanno rigenerate; la quarta seduta prima di T nell'EA è approssimata con i giorni feriali."
+      },
+      {
+        "data": "Mezze sedute NYSE",
+        "sources": "calendari/nyse_chiusure_anticipate.csv",
+        "cost": "free",
+        "granularity": "Per evento, con l'ora di chiusura",
+        "history_depth": "Come le tabelle di borsa di SpaceQuant",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Serve solo a spostare l'orario quando T-4, T o T+1 chiudono alle 13:00 ET."
+      },
+      {
+        "data": "Rendimento giornaliero del Treasury decennale (per la versione 60/40 del paper)",
+        "sources": "FRED o curva del Tesoro",
+        "cost": "free",
+        "granularity": "D1",
+        "history_depth": "Molti anni",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "In SpaceQuant è un dato di livello C (orario stimato, solo studio): è il motivo per cui questa ricerca usa solo l'indice azionario. Può servire solo come confronto fuori dall'EA."
+      },
+      {
+        "data": "Calendario FOMC (controllo)",
+        "sources": "federalreserve.gov, già in SpaceQuant",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Dal 2000 (con l'ora dal 2016)",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Solo per escludere i mesi con un annuncio nella finestra."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "I fondi target-date di Vanguard ribilanciano quando lo scostamento supera una soglia, non a una data fissa di fine mese (S6).",
+      "Il ribilanciamento dei fondi pensione olandesi era parziale, circa il 39% (S8, dati 1999-2006).",
+      "Il paper riporta che per Parker, Schoar e Sun l'effetto aggregato dei fondi target-date sarebbe trascurabile (S1).",
+      "Nel 1961-1997 il segnale di calendario non è significativo (S2): l'effetto dipende dalla struttura recente del risparmio previdenziale e può cambiare."
+    ],
+    "data_limits": [
+      "Nessuna fonte letta testa un segnale costruito solo con l'indice azionario: il legame con il segnale 60/40 è un'inferenza.",
+      "Il paper è un working paper non ancora pubblicato su rivista; il campione principale arriva al marzo 2023, quello delle slide al 2025; il 2026 non è coperto.",
+      "Campioni piccoli sui CFD: circa 143 mesi per US500 e 190 per USTEC fino a fine 2026.",
+      "I memo dei fondi pensione citati dal paper (Seattle, Sacramento, San Francisco) e il sondaggio NASRA non sono stati letti."
+    ],
+    "assumptions": [
+      "Che nei mesi del campione le obbligazioni si muovano poco rispetto alle azioni, così che il rendimento azionario da inizio mese approssimi lo scostamento dei portafogli bilanciati.",
+      "Che una parte rilevante dei ribilanciatori agisca negli ultimi giorni del mese e non a soglia in date diverse.",
+      "Che il CFD rifletta i futures sull'indice alle 15:30 ET.",
+      "Che le regole della propria prop firm consentano di tenere posizioni per più giorni e sul fine settimana: limiti sul weekend, sullo swap e sulle notizie (dati macro della prima seduta del mese) variano da firma a firma e vanno verificati."
+    ],
+    "competing_mechanisms": [
+      "Vendite per esigenze di cassa prima della fine del mese e acquisti a inizio mese (S9, ricerca 14).",
+      "Inversione di breve periodo dei rendimenti, indipendente dal calendario: va controllata con la finestra di metà mese.",
+      "Momentum, che spinge nella direzione opposta al ribilanciamento.",
+      "Window dressing di fine trimestre (ricerca 15) e drift pre-FOMC quando la riunione cade nell'ultima settimana (ricerca 24)."
+    ],
+    "decay_risk": "Medio-alto. Il fenomeno è noto agli operatori (nel paper i fondi pensione dicono di sapere di essere anticipati) ed è ora pubblicato: chi lo anticipa sposta la pressione prima dell'ultima settimana. Il passaggio di grandi gestori come Vanguard a regole a soglia riduce la concentrazione a fine mese. In senso opposto, secondo gli autori l'aumento della prevedibilità negli ultimi vent'anni riflette la crescita dei fondi che ribilanciano: se continua a crescere, la pressione può aumentare.",
+    "backtest_useless_if": [
+      "Il rendimento da inizio mese viene calcolato con prezzi successivi all'ingresso (look-ahead).",
+      "Le soglie dei terzili vengono calcolate su tutto il campione.",
+      "Non si includono swap e fine settimana nel costo delle posizioni su più giorni.",
+      "Non si confronta la finestra di fine mese con quella di metà mese: un'inversione generica verrebbe scambiata per ribilanciamento.",
+      "La lista CSV delle ultime sedute non viene aggiornata dopo novembre 2027."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 6,
+      "rationale": "Obbligo di mandato documentato per il GPFG con verifica l'ultimo giorno di borsa del mese e prassi di calendario prevalente fra i fondi target-date; l'esecuzione resta però discrezionale, parziale e per alcuni grandi gestori a soglia."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Ogni mese, con date di fine mese note in anticipo nella lista CSV."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Circa 20.000 miliardi di dollari gestiti da fondi che ribilanciano e circa 17 punti base al giorno per deviazione standard del segnale nel paper; il flusso di un singolo mese non è documentato e l'effetto riguarda un segnale 60/40, non quello solo azionario."
+    },
+    "timing_predictability": {
+      "score": 6,
+      "rationale": "Finestra degli ultimi quattro giorni documentata nel paper e ultima seduta nota; i giorni esatti di esecuzione variano fra fondi e il GPFG può agire nel mese successivo."
+    },
+    "direction_predictability": {
+      "score": 5,
+      "rationale": "Il segno dipende dal rendimento del mese, osservabile in tempo reale; il segnale solo azionario non è testato in letteratura e sulla prima seduta del mese le fonti indicano direzioni opposte."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Working paper recente (gennaio 2026) con slide fino al 2025, mandato ufficiale GPFG, lettera Norges Bank, documenti Vanguard, studio IJCB e paper RFS; manca la revisione paritaria del lavoro principale e manca qualsiasi test del segnale solo azionario."
+    },
+    "data_availability": {
+      "score": 8,
+      "rationale": "Bastano i prezzi di US500, USTEC e US30 e le liste CSV già pronte; il Treasury non serve."
+    },
+    "automatability": {
+      "score": 7,
+      "rationale": "Regole semplici su un simbolo, ma servono la lista CSV dell'ultima seduta, l'approssimazione di T-4 in giorni feriali e la gestione di posizioni su più giorni con swap."
+    }
+  },
+  "scientific_status": "documented"
+}

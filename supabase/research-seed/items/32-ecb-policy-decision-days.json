@@ -1,0 +1,885 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Riguarda le decisioni di politica monetaria della BCE (comunicato alle 14:15 e conferenza stampa alle 14:45, ora di Francoforte) e il loro effetto su EURUSD, GER40 ed EU50 nel giorno della decisione e in quello dopo. La ricerca 24 tratta solo la finestra prima del comunicato FOMC sugli indici USA ed europei (e usa i giorni BCE come semplice controllo), la 30 tratta il FOMC su cambi e oro: qui l'evento, la struttura in due tempi (comunicato, poi conferenza) e le evidenze sono quelle della BCE. I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Giorni di decisione BCE: comunicato delle 14:15, conferenza stampa delle 14:45 e cosa succede a EURUSD, GER40 ed EU50 il giorno dopo",
+  "subtitle": "Calendario pubblicato con mesi di anticipo e orari fissi; un drift prima dell'annuncio simile a quello del FOMC si è visto solo nella crisi dell'euro (2010-2015) e si annullava dopo l'annuncio; le informazioni che contano per i giorni successivi arrivano soprattutto dalla conferenza stampa",
+  "summary": "La BCE annuncia le decisioni di politica monetaria in un comunicato alle 14:15 di Francoforte (13:45 fino al 20 luglio 2022) e le spiega in una conferenza stampa che inizia 30 minuti dopo; gli studi letti non trovano un premio prima dell'annuncio paragonabile a quello del FOMC, salvo nel 2010-2015, e indicano che la reazione della conferenza stampa tende a proseguire nei giorni seguenti. La ricerca propone due test «del giorno dopo» con la serie BCE già in SpaceQuant e uno sul giorno stesso che richiede una lista CSV delle riunioni con orario.",
+  "executive_summary": "Il Consiglio direttivo della BCE tiene otto riunioni di politica monetaria l'anno (ciclo di sei settimane dal gennaio 2015) secondo un calendario pubblicato con largo anticipo: il 16 dicembre 2026 il sito della BCE riporta già le date fino al 2028, con la prossima decisione il 17 dicembre 2026. La comunicazione avviene in due tempi: il comunicato con la decisione esce alle 14:15 (fino al 20 luglio 2022 alle 13:45) e la presidenza della BCE la spiega in una conferenza stampa che inizia alle 14:45 (fino al 2022 alle 14:30), con domande dei giornalisti. La BCE scrive «CET» anche per le riunioni estive: gli orari vanno letti come ora di Francoforte, cioè 13:15 UTC con l'ora solare e 12:15 UTC con l'ora legale.\n\nC'è un drift prima dell'annuncio come quello del FOMC? Le fonti lette dicono di no nel lungo periodo: Brusa, Savor e Wilson (1999-2016) non trovano alcun premio azionario attorno alle decisioni BCE, nemmeno in Germania (-0,7 punti base sui due giorni), mentre lo trovano ovunque attorno al FOMC. La tesi di Jakobs (KIT, 2020) misura un rialzo dell'Euro Stoxx 50 di 27 punti base nelle 24 ore prima dell'annuncio nel 2000-2015, ma concentrato nella crisi dell'euro (0,55% per riunione nel 2010-2015, zero nel 2000-2009) e annullato entro due ore dall'annuncio, quindi invisibile sui prezzi di chiusura. Sulla reazione, il database di eventi della BCE (Altavilla e coautori) mostra che il comunicato muove soprattutto i tassi a brevissimo, mentre la conferenza stampa porta le informazioni su tassi futuri e acquisti di titoli; l'euro reagisce in entrambe le finestre, molto di più nella conferenza negli anni recenti del campione (fino al 2018). Un poster all'AFA 2023 (Valentin) riporta che gli indici europei continuano a muoversi fino a 20 giorni nella direzione della reazione alla conferenza stampa, non a quella del comunicato.\n\nIn SpaceQuant la serie BCE integrata ha le date ma non l'ora ed è considerata nota solo a fine giornata. La ricerca propone quindi due ipotesi g1 sul giorno dopo (EU50 o GER40, poi EURUSD, un simbolo per EA): entrare all'apertura del giorno successivo nella direzione della reazione misurata il giorno della decisione. Il test sul giorno stesso (drift delle 24 ore prima del comunicato e ritorno dopo la conferenza) richiede invece una lista CSV delle riunioni con data di pubblicazione e orario, non ancora preparata (g2). Nessuna fonte letta copre gli anni dopo il 2020 per il drift successivo né dopo il 2015 per quello precedente: i test 2016-2026 sono fuori campione. Le regole delle prop firm sulle notizie ad alto impatto variano e vanno verificate.",
+  "canonical_en": "The ECB Governing Council announces its scheduled monetary policy decisions eight times a year in a press release at 14:15 Frankfurt time (13:45 before 21 July 2022), followed 30 minutes later by the President's press conference, on dates published months in advance; euro area equities showed a pre-announcement run-up only during the 2010-2015 euro crisis, while the press-conference reaction of euro area stocks tends to continue over the following days.",
+  "keywords": [
+    "BCE",
+    "politica monetaria",
+    "conferenza stampa",
+    "drift pre-annuncio",
+    "drift post-annuncio",
+    "EURUSD",
+    "GER40",
+    "EU50"
+  ],
+  "classification": {
+    "primary_mechanism": "monetary_policy",
+    "mechanisms": [
+      "monetary_policy",
+      "market_microstructure"
+    ],
+    "participants": [
+      "central_banks",
+      "asset_managers",
+      "hedge_funds",
+      "other_institutional"
+    ],
+    "markets": [
+      "forex",
+      "equity_indices"
+    ],
+    "constraints": [
+      "operational",
+      "economic",
+      "discretionary"
+    ],
+    "frequency": "event_driven"
+  },
+  "mechanism": {
+    "operator": "La Banca centrale europea (Consiglio direttivo), che decide e comunica la politica monetaria dell'area euro a date e orari prefissati. Gli operatori di mercato che reagiscono (gestori, banche, hedge fund) non sono obbligati a negoziare: le fonti descrivono reazioni aggregate dei prezzi, non flussi di una categoria precisa.",
+    "obligation_or_incentive": "Obbligo procedurale della BCE: calendario delle riunioni pubblicato in anticipo (indicativo), comunicato a orario fisso e conferenza stampa subito dopo, periodo di silenzio (quiet period) che finisce con l'annuncio. Nessun obbligo di negoziare per gli investitori: l'incentivo è riposizionarsi sulle nuove informazioni sui tassi attuali e futuri, sugli acquisti di titoli e sullo stato dell'economia.",
+    "why_it_exists": "La BCE separa la decisione (comunicato) dalla sua spiegazione (conferenza stampa con domande): il mercato riceve due blocchi di informazioni in 30 minuti. Le spiegazioni proposte per il drift prima dell'annuncio (premio per l'incertezza che si risolve, «compra sulla voce, vendi sulla notizia») spiegano solo in parte il caso BCE 2010-2015. Per il drift dopo la conferenza il poster di Valentin propone il disaccordo fra investitori, che rallenta l'incorporazione delle informazioni nei prezzi. Fughe di notizie anonime prima e, dal 2015, soprattutto dopo le riunioni aggiungono informazioni nei giorni vicini.",
+    "activation_conditions": "Solo riunioni di politica monetaria programmate (giorno 2 delle riunioni di due giorni); le riunioni straordinarie e le riunioni non di politica monetaria non rientrano. Il contenuto del comunicato è cambiato: fino a dicembre 2014 riguardava solo i tassi, da marzo 2016 include anche le misure non convenzionali. Secondo le fonti, la reazione azionaria dipende da come il mercato interpreta la sorpresa (shock di politica monetaria o informazione sull'economia).",
+    "timing": "Giorno della decisione (D): comunicato alle 14:15 ora di Francoforte dal 21 luglio 2022 (13:45 prima), conferenza stampa dalle 14:45 (14:30 prima), dichiarazione di politica monetaria alle 15:00. In UTC: 13:15 con l'ora solare europea, 12:15 con l'ora legale (la BCE scrive «CET» anche in settembre, quando a Francoforte vale CEST: inferenza da verificare sui dati M1). A New York di norma le 8:15, ma le 9:15 nelle settimane in cui USA ed Europa non hanno allineato l'ora legale (per esempio la riunione del 18 marzo 2027). Prossime decisioni: 17/12/2026; nel 2027: 4/2, 18/3, 29/4, 10/6, 22/7, 9/9, 28/10, 16/12. La serie BCE di SpaceQuant è nota solo a fine giornata: un EA che la usa può agire dal giorno D+1. L'ora del server MT5 dipende dal broker.",
+    "exposure_to_adjust": "Non documentata in termini di flussi. Gli investitori riprezzano tassi, euro e azioni sulle sorprese del comunicato (tassi a brevissimo) e della conferenza stampa (tassi futuri, acquisti di titoli, valutazione dell'economia).",
+    "market_pressure": "Il giorno D: salti di prezzo e di volume attorno al comunicato e di nuovo all'inizio della conferenza stampa; l'euro si apprezza quando i tassi attesi salgono. Nel 2010-2015 rialzo medio delle azioni europee nelle 24 ore prima e ritorno entro due ore dall'annuncio. Nei giorni dopo: prosecuzione della reazione azionaria alla conferenza stampa secondo un poster AFA; su EURUSD una prosecuzione o un ritorno nei giorni seguenti non è documentato nelle fonti lette.",
+    "capital_involved": "Non documentato.",
+    "opposing_flows": "Operatori che anticipano o sfruttano le regolarità note (il drift pre-annuncio 2010-2015 si annullava dopo l'annuncio); fughe di notizie e discorsi dei membri del Consiglio dopo la riunione; dati macro e decisioni di altre banche centrali (FOMC, Bank of England) negli stessi giorni; flussi legati a scadenze e ribilanciamenti.",
+    "statements": [
+      {
+        "text": "Dal 21 luglio 2022 la BCE pubblica le decisioni di politica monetaria alle 14:15 CET invece che alle 13:45; le conferenze stampa iniziano alle 14:45 invece che alle 14:30 e la dichiarazione di politica monetaria esce alle 15:00.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Le decisioni di politica monetaria della BCE sono pubblicate in un comunicato alle 14:15 CET nel giorno della riunione del Consiglio direttivo.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Il calendario delle riunioni del Consiglio direttivo è pubblicato con largo anticipo: al 16 dicembre 2026 comprende le riunioni di politica monetaria fino al 2028, ciascuna in due giorni con conferenza stampa al secondo giorno.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Dal gennaio 2015 le riunioni di politica monetaria si tengono ogni sei settimane invece che una volta al mese; il calendario indicativo del 2015 fu pubblicato il 17 luglio 2014.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Il comunicato del 10 settembre 2026, quando a Francoforte vale l'ora legale, annuncia la conferenza stampa «alle 14:45 CET»: l'etichetta CET indica l'ora locale di Francoforte.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Il database di eventi della BCE (EA-MPD) misura le variazioni dei prezzi separatamente attorno al comunicato e attorno alla conferenza stampa: le informazioni del comunicato muovono soprattutto i tassi a brevissimo, quelle della conferenza riguardano i tempi delle prossime mosse, la forward guidance e gli acquisti di titoli.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Nel 2002-2018 l'euro contro dollaro reagisce in modo significativo alle sorprese sia nella finestra del comunicato sia in quella della conferenza stampa; nella conferenza la reazione diventa molto più forte negli anni recenti (0,21-0,22% per deviazione standard delle sorprese su tempi e forward guidance nel 2014-2018, con R² di 0,64).",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Fino a dicembre 2014 il comunicato riguardava solo i tassi e le misure non convenzionali venivano annunciate in conferenza stampa; da marzo 2016 anche le misure non convenzionali sono nel comunicato.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Nel 1999-2016 non c'è un premio azionario attorno alle decisioni BCE, nemmeno nell'area euro (Germania -0,7 punti base sui due giorni giorno prima più giorno della decisione), mentre attorno al FOMC il premio è presente in quasi tutti i mercati; il volume del DAX salta dopo il comunicato e di nuovo all'inizio della conferenza stampa.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Nel 2000-2015 l'Euro Stoxx 50 sale in media di 27 punti base nelle 24 ore prima dell'annuncio BCE (dalle 13:30 del giorno prima alle 13:30 del giorno della decisione); nel 2010-2015 il rialzo è di 0,55% per riunione, nel 2000-2009 non è diverso da zero, e si annulla entro due ore dall'annuncio, quindi non si vede sui rendimenti da chiusura a chiusura.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S8"
+      },
+      {
+        "text": "Il poster di Valentin (AFA 2023, 190 riunioni) riporta che gli indici europei proseguono fino a 20 giorni nella direzione della reazione intraday alla conferenza stampa, mentre la finestra del comunicato non contiene informazioni utili per i rendimenti futuri; il risultato regge escludendo le riunioni precedute da un annuncio FOMC.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S9"
+      },
+      {
+        "text": "Le fughe di notizie anonime sulla politica monetaria dell'area euro (2002-2021) si concentrano attorno alle riunioni e dal 2015 si sono spostate da prima a dopo le riunioni; il periodo di silenzio della BCE finisce con l'annuncio, mentre quello della Fed comprende anche il giorno dopo.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S10"
+      },
+      {
+        "text": "Uno studio della Banque de France (riunioni dal 2002 a gennaio 2024) usa per gli annunci dal 21 luglio 2022 i prezzi dalle 14:05 alle 16:00 e osserva, per la riunione del 15 dicembre 2022, un aumento della variabilità dei prezzi poco prima del comunicato delle 14:15 e di nuovo dopo l'inizio della conferenza stampa delle 14:45.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S11"
+      },
+      {
+        "text": "Se la reazione alla conferenza stampa viene incorporata lentamente, la direzione del movimento del giorno D dovrebbe prevedere, almeno in parte, il rendimento del giorno D+1 su EU50 e GER40; su EURUSD questa relazione non è documentata.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      },
+      {
+        "text": "Con la serie BCE nota solo a fine giornata, un EA può usare la reazione del giorno D (misurata a posteriori su orari fissi) per operare dal giorno D+1 senza conoscere in anticipo la data: il test sul giorno stesso richiede invece una lista delle riunioni con la data di pubblicazione.",
+        "nature": "osservato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Le fonti concordano sulla struttura in due tempi (comunicato, poi conferenza stampa) e sul fatto che la conferenza porti informazioni diverse e rilevanti per i prezzi (S6, S7, S9, S11).",
+      "Nessuna fonte trova un premio pre-annuncio BCE stabile come quello del FOMC: nel 1999-2016 su base giornaliera è assente (S7), nel 2000-2009 è nullo e nel 2010-2015 è presente ma si annulla dopo l'annuncio (S8).",
+      "Calendario e orari sono documentati da fonti ufficiali aggiornate al dicembre 2026 (S1-S5)."
+    ],
+    "conflicting_behaviors": [
+      "Brusa, Savor e Wilson (S7) non trovano un premio attorno alle decisioni BCE su base giornaliera; Jakobs (S8), con dati intraday, trova un rialzo di 24 ore nel 2010-2015 che il dato giornaliero non vede perché si annulla dopo l'annuncio: le conclusioni dipendono dalla finestra oraria e dal periodo.",
+      "Il drift dopo la conferenza stampa (S9) è documentato solo in un poster di convegno, senza revisione paritaria e senza le date esatte del campione; il drift pre-annuncio del 2010-2015 (S8) è in una tesi di dottorato.",
+      "Su EURUSD le fonti lette documentano la reazione immediata (S6), non cosa succede il giorno dopo."
+    ],
+    "notes": "Orari, calendario e cambio d'orario del 2022 sono documentati da pagine ufficiali della BCE (consultate il 16/12/2026). Le evidenze di prezzo coprono: 1999-2016 (S7), 2000-2015 (S8), 2002-2018 (S6), circa 2002-2020 (S9, il grafico del poster arriva al 2020), 2002-gennaio 2024 per la sola scomposizione delle sorprese (S11). Nessuna fonte letta misura il drift pre-annuncio dopo il 2015, il drift successivo dopo il 2020 o il comportamento di EURUSD il giorno dopo; nessuna usa il nuovo orario delle 14:15 per misurare rendimenti. La versione pubblicata di Brusa, Savor e Wilson (Review of Finance, 2020) non è scaricabile: è stata letta la versione di marzo 2019 nell'archivio dell'Università di Oxford. Il testo completo del lavoro di Valentin non è scaricabile: è stato letto il poster AFA 2023."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html",
+      "publisher": "European Central Bank",
+      "title": "New times for ECB’s monetary policy decisions and press conference",
+      "published": "27 June 2022",
+      "version": "",
+      "section": "",
+      "excerpt": "Starting from 21 July, monetary policy decisions will be published at 14:15 CET (instead of 13:45). The press conferences will begin at 14:45 CET (instead of 14:30).",
+      "relevance": "Data e contenuto del cambio d'orario: comunicato dalle 13:45 alle 14:15, conferenza dalle 14:30 alle 14:45, dichiarazione alle 15:00, dal 21 luglio 2022.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html",
+      "publisher": "European Central Bank",
+      "title": "Monetary policy decisions",
+      "published": "",
+      "version": "Pagina consultata il 16/12/2026",
+      "section": "",
+      "excerpt": "The ECB’s monetary policy decisions are published in a press release at 14:15 CET on the day of the Governing Council monetary policy meeting.",
+      "relevance": "Conferma l'orario attuale del comunicato.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+      "publisher": "European Central Bank",
+      "title": "Meetings of the Governing Council and the General Council",
+      "published": "",
+      "version": "Pagina consultata il 16/12/2026",
+      "section": "Schedules for the meetings of the Governing Council and General Council of the ECB and related press conferences",
+      "excerpt": "04/02/2027 Governing Council of the ECB: monetary policy meeting in Frankfurt (Day 2), followed by press conference",
+      "relevance": "Date ufficiali delle riunioni di politica monetaria dal 16-17 dicembre 2026 al 2028, con la conferenza stampa al secondo giorno: fonte per datare gli eventi futuri e per la lista CSV.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2014/html/pr140717_1.en.html",
+      "publisher": "European Central Bank",
+      "title": "ECB publishes indicative calendar for Governing Council Meetings and reserve maintenance periods in 2015",
+      "published": "17 July 2014",
+      "version": "",
+      "section": "",
+      "excerpt": "The Governing Council decided this month that meetings dedicated to monetary policy will be held every six weeks instead of once in a month, starting in January 2015.",
+      "relevance": "Passaggio al ciclo di sei settimane dal 2015 ed esempio di calendario indicativo pubblicato con circa sei mesi di anticipo (data d'annuncio per la lista CSV).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+      "publisher": "European Central Bank",
+      "title": "Monetary policy decisions",
+      "published": "10 September 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "The President of the ECB will comment on the considerations underlying these decisions at a press conference starting at 14:45 CET today.",
+      "relevance": "Comunicato recente: conferma la conferenza alle 14:45 e mostra che la BCE scrive «CET» anche in periodo di ora legale (settembre), cioè ora locale di Francoforte.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2281~3303fd281b.en.pdf",
+      "publisher": "European Central Bank - Carlo Altavilla, Luca Brugnolini, Refet S. Gürkaynak, Roberto Motto, Giuseppe Ragusa",
+      "title": "Measuring euro area monetary policy",
+      "published": "May 2019",
+      "version": "ECB Working Paper Series No 2281 (pubblicato poi nel Journal of Monetary Economics, 2019)",
+      "section": "Non-technical summary; Section 2; Section 4.2 e Table 10 (cambio euro-dollaro)",
+      "excerpt": "This database, which contains intraday asset price changes around the policy decision announcement as well as around the press conference",
+      "relevance": "Definisce le finestre del comunicato e della conferenza (13:25-13:35 → 14:00-14:15; 14:15-14:25 → 15:40-15:50 con il vecchio orario), mostra che le due finestre contengono informazioni diverse e misura la reazione di EURUSD e dell'Euro Stoxx 50 nel 2002-2018.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S7",
+      "url": "https://ora.ox.ac.uk/objects/uuid:61ef4010-7f35-40e2-abbf-f1d6db4a010b/files/m8adfe6006d9f9f76c9ed3d4904d69f9e",
+      "publisher": "Francesca Brusa, Pavel Savor, Mungo Wilson - Oxford University Research Archive",
+      "title": "One Central Bank to Rule Them All",
+      "published": "March 2019",
+      "version": "Versione di lavoro; pubblicato poi nella Review of Finance, vol. 24, 2020",
+      "section": "Introduction; Section 3 e nota 18",
+      "excerpt": "Investors in Germany, Japan, and the United Kingdom seem to demand a high premium for risks associated with FOMC decisions but no premium at all for risks associated with decisions",
+      "relevance": "Confronto Fed, BCE, BoE, BoJ nel 1998-2016 (1999-2016 per la BCE): nessun premio attorno alle decisioni BCE nemmeno in Germania; segnala che il drift pre-BCE trovato da altri sull'Euro Stoxx 50 dipende dal periodo 2010-12 e si inverte dopo l'annuncio.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S8",
+      "url": "https://publikationen.bibliothek.kit.edu/1000117609/62764278",
+      "publisher": "Elmar Jakobs - Karlsruher Institut für Technologie (KIT), tesi di dottorato (relatore Maxim Ulrich)",
+      "title": "The ECB Announcement Returns",
+      "published": "Febbraio 2020",
+      "version": "Dissertation; il capitolo 2 riprende il working paper «The Euro Crisis and the 24h Pre-ECB Announcement Return» di Ulrich e coautori (2019)",
+      "section": "Chapter 1; Chapter 2, Sections 2.3-2.4 e Tables 2.1-2.3",
+      "excerpt": "For the period 2010 - 2015, the 24h pre-ECB announcement premium adds up to an average of 0.55% per meeting with a robust t-statistic of 3.6.",
+      "relevance": "Unica misura intraday letta del drift pre-BCE: 27 punti base nel 2000-2015, 0,55% nel 2010-2015, nullo nel 2000-2009, annullato entro due ore dall'annuncio; finestra 13:30-13:30 con il comunicato delle 13:45.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S9",
+      "url": "https://aeaweb.org/conference/2023/program/paper/52E2ERbB",
+      "publisher": "Alexander Valentin, Goethe University Frankfurt - poster AFA 2023 (American Economic Association, programma ASSA 2023)",
+      "title": "The Post-ECB Announcement Drift",
+      "published": "AFA 2023 Annual Meeting, January 6-8, 2023",
+      "version": "Poster di convegno; testo completo non scaricabile",
+      "section": "Figure 1; Tables 1-2; Robustness",
+      "excerpt": "Direction of drift depends on intraday price reaction during press conference.",
+      "relevance": "Evidenza di un drift degli indici europei nei giorni dopo la riunione nella direzione della reazione alla conferenza stampa (dati EA-MPD, 190 riunioni), assente per la finestra del comunicato: base delle ipotesi «del giorno dopo».",
+      "role": "supporting"
+    },
+    {
+      "ref": "S10",
+      "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp2846~30dc1682a8.en.pdf",
+      "publisher": "European Central Bank - Michael Ehrmann, Phillipp Gnan, Kilian Rieder",
+      "title": "Central bank communication by ??? The economics of public policy leaks",
+      "published": "2023",
+      "version": "ECB Working Paper Series No 2846",
+      "section": "Introduction; Section 5",
+      "excerpt": "We also observe a notable shift in the timing of leaks from before the monetary policy meetings to after the meetings since 2015.",
+      "relevance": "Documenta il periodo di silenzio della BCE (finisce con l'annuncio) e lo spostamento delle fughe di notizie dopo le riunioni dal 2015: fonte di informazione, e di rumore, nei giorni dopo la decisione.",
+      "role": "context"
+    },
+    {
+      "ref": "S11",
+      "url": "https://www.banque-france.fr/system/files/2026-08/WP1061.pdf",
+      "publisher": "Banque de France - Christoph Grosse-Steffen, Daniel J. Lewis, Stéphane Lhuissier",
+      "title": "The Missing Surprise: Transmission Protection in Central Bank Announcements",
+      "published": "August 2026",
+      "version": "Banque de France Working Paper 1061",
+      "section": "Section 2 e Section 2.1",
+      "excerpt": "Accordingly, for these later announcements, we use prices from 14:05 – ten minutes before the 14:15 announcement – until 16:00.",
+      "relevance": "Fonte più recente letta (riunioni fino a gennaio 2024): adotta il nuovo orario delle 14:15 e mostra salti di variabilità sia al comunicato sia alla conferenza stampa.",
+      "role": "context"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "EU50 e GER40 il giorno dopo la decisione: prosecuzione della reazione alla conferenza stampa",
+      "description": "Nelle riunioni di politica monetaria programmate dal 2013 (GER40) o dall'inizio dello storico disponibile (EU50) al 2026, il rendimento del CFD nella sessione del giorno dopo la decisione (D+1, dalle 9:05 alle 17:25 ora di Francoforte) ha in media lo stesso segno del rendimento misurato il giorno D nella finestra della conferenza stampa.",
+      "rationale": "Il poster di Valentin (S9) riporta che gli indici europei continuano a muoversi fino a 20 giorni nella direzione della reazione intraday alla conferenza stampa, non a quella del comunicato; Altavilla e coautori (S6) mostrano che la conferenza porta informazioni su tassi futuri e acquisti di titoli a cui le azioni reagiscono. Con la serie BCE di SpaceQuant, nota solo a fine giornata, l'EA scopre la sera del giorno D che c'è stata una decisione, misura a posteriori il movimento del giorno D su orari fissi e opera dal mattino di D+1: è il test più semplice che sta nel g1. D+1 non contiene il comunicato, quindi evita le finestre vietate di molte prop sulle notizie.",
+      "activation_conditions": "Giorno D presente nella serie BCE (riunioni programmate); D+1 giorno di borsa Xetra aperto; finestra della conferenza con prezzi validi.",
+      "independent_variables": [
+        "Segno (e ampiezza) del rendimento del giorno D nella finestra della conferenza stampa: dalle 14:25 alle 15:50 fino al 20/7/2022, dalle 14:40 alle 16:05 dal 21/7/2022 (ora di Francoforte)",
+        "Variante: rendimento dal prima del comunicato (13:40 o 14:10) alle 17:25 del giorno D",
+        "Ampiezza della reazione rispetto alle riunioni precedenti (solo dati passati)"
+      ],
+      "dependent_variable": "Rendimento logaritmico del CFD dalle 9:05 alle 17:25 ora di Francoforte del giorno D+1, moltiplicato per il segno della reazione del giorno D.",
+      "market": "EU50 e GER40 (CFD su MT5), un EA per simbolo",
+      "time_window": "Misura: giorno D, finestra della conferenza stampa. Posizione: D+1, 9:05-17:25 Europe/Berlin (7:05-15:25 UTC con l'ora legale, 8:05-16:25 UTC con l'ora solare)",
+      "expected_effect": "Rendimento medio positivo della posizione «nella direzione della conferenza» se il drift del poster S9 persiste; il poster riporta per gli shock informativi una deriva cumulata di 139 punti base (-116 per gli shock negativi) nei giorni successivi e una strategia semplice con rendimento annuo del 4,8% e Sharpe 0,45 sull'indice (campione fino al 2020 circa). Il D+1 ne coglie solo una parte.",
+      "null_hypothesis": "Il rendimento del giorno D+1, moltiplicato per il segno della reazione alla conferenza del giorno D, ha media zero.",
+      "control_group": "Giorni D+1 placebo: il giorno dopo un giovedì senza riunione, con il segno preso dalla stessa finestra oraria del giorno prima; giorni dopo le riunioni BCE non di politica monetaria.",
+      "confounders": [
+        "Decisioni FOMC o Bank of England e dati macro USA nello stesso D+1",
+        "Fughe di notizie e discorsi dei membri del Consiglio dopo la riunione (S10)",
+        "Scadenze Eurex del terzo venerdì vicine alle riunioni",
+        "Momentum o inversione a un giorno presenti in tutti i giorni (non specifici della BCE)"
+      ],
+      "invalidation": [
+        "Media nulla o negativa nel 2013-2026 su entrambi gli indici",
+        "Effetto uguale nei giorni placebo",
+        "Effetto dovuto a poche riunioni estreme che scompare escludendole",
+        "Effetto medio inferiore a spread e commissione di un'operazione"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EU50",
+          "GER40"
+        ],
+        "timeframe": "M5 per la misura nella finestra del giorno D; M15 per l'operazione di D+1",
+        "datasets": [
+          "Candele M1 Dukascopy di GER40 (dal 2013) ed EU50 (da scaricare) in SpaceQuant",
+          "Serie BCE delle decisioni integrata in SpaceQuant (date, nota a fine giornata)",
+          "Calendario ufficiale ecb.europa.eu per i controlli"
+        ],
+        "conditions": [
+          "Orari in Europe/Berlin convertiti nell'ora del server data per data",
+          "Finestra della conferenza con l'orario in vigore alla data (cambio del 21/7/2022)",
+          "Escludere riunioni straordinarie e giorni D+1 con borsa chiusa",
+          "Verificare che la propria prop consenta l'operatività nei giorni dopo le notizie ad alto impatto (in genere sì, ma le regole variano)"
+        ],
+        "horizon": "2013-2026 (GER40); EU50 dal primo anno disponibile in SpaceQuant; sotto-periodi 2013-2019 e 2020-2026",
+        "metrics": [
+          "Rendimento medio e mediano per operazione in punti base e in punti indice",
+          "Quota di operazioni vincenti",
+          "t-stat robusta e test non parametrico",
+          "Risultato netto di spread mediano e commissione"
+        ],
+        "sample_size": "Circa 24 riunioni nel 2013-2014 (mensili) e 8 l'anno dal 2015: circa 120 eventi nel 2013-2026 per GER40 (meno per EU50 se lo storico è più corto); la potenza statistica è bassa, gli intervalli saranno ampi.",
+        "baseline_comparison": "Stessa regola applicata ai giorni placebo e a tutti i giorni di borsa (momentum a un giorno generico).",
+        "robustness": [
+          "Segnale dalla finestra completa (pre-comunicato → 17:25) invece che dalla sola conferenza",
+          "Solo reazioni ampie (terzile superiore, soglia calcolata sulle riunioni precedenti)",
+          "Orizzonte D+1 → D+3 e D+1 → D+5 (passaggio delle notti e del fine settimana)",
+          "Esclusione delle riunioni con FOMC nella stessa settimana",
+          "Prima e dopo il cambio d'orario del luglio 2022"
+        ],
+        "bias_controls": [
+          "Finestre fissate dalle fonti (S6, S9) prima di guardare i dati",
+          "Nessuna informazione successiva all'apertura di D+1 nel segnale",
+          "Solo riunioni presenti nella serie, nessuna esclusione a posteriori",
+          "Correzione per test multipli (due indici, più varianti)"
+        ],
+        "costs_impact": "Effetto documentato solo come deriva su più giorni (S9) e su dati fino al 2020 circa; per una sola sessione l'effetto per operazione non è documentato. Esempio aritmetico: su un indice a 5.000 punti 10 punti base sono 5 punti indice; il guadagno medio per operazione deve superare spread mediano più commissione di un'andata e ritorno in sessione (SpaceQuant usa la mediana annua dello spread). Nella variante a più giorni si aggiunge lo swap di ogni notte e, se D è un giovedì, il fine settimana."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EU50",
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "r_conf_D",
+            "role": "independent",
+            "definition": "log(prezzo alle 15:50 / prezzo alle 14:25) del giorno D fino al 20/7/2022; log(prezzo alle 16:05 / prezzo alle 14:40) dal 21/7/2022, ora di Francoforte"
+          },
+          {
+            "name": "r_D1",
+            "role": "dependent",
+            "definition": "log(prezzo alle 17:25 / prezzo alle 9:05) del giorno D+1, ora di Francoforte"
+          },
+          {
+            "name": "signed_r_D1",
+            "role": "dependent",
+            "definition": "r_D1 moltiplicato per il segno di r_conf_D"
+          },
+          {
+            "name": "big_reaction",
+            "role": "filter",
+            "definition": "1 se |r_conf_D| supera il terzile superiore delle riunioni precedenti (solo dati passati)"
+          }
+        ],
+        "timeframe": "M5",
+        "conditions": [
+          "Giorno D nella serie BCE di SpaceQuant",
+          "Operazione solo il giorno D+1, chiusa entro le 17:25"
+        ],
+        "events": [
+          {
+            "name": "Decisione BCE (serie integrata)",
+            "rule": "Giorno D della serie BCE di SpaceQuant (data senza ora, considerata nota a fine giornata); corrisponde al secondo giorno delle riunioni di politica monetaria del calendario ecb.europa.eu (2026: 17/12; 2027: 4/2, 18/3, 29/4, 10/6, 22/7, 9/9, 28/10, 16/12)."
+          },
+          {
+            "name": "Finestra della conferenza stampa del giorno D",
+            "rule": "14:25-15:50 Europe/Berlin fino al 20/7/2022; 14:40-16:05 Europe/Berlin dal 21/7/2022 (regola di sola data e orario)."
+          },
+          {
+            "name": "Sessione del giorno dopo",
+            "rule": "Primo giorno di borsa Xetra dopo D, 9:05-17:25 Europe/Berlin."
+          }
+        ],
+        "horizon": "2013-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni placebo senza riunione",
+          "Tutti i giorni di borsa con la stessa regola"
+        ],
+        "datasets": [
+          "M1 Dukascopy GER40, EU50",
+          "Serie BCE di SpaceQuant"
+        ],
+        "expected_behavior": "Rendimento medio positivo della posizione nella direzione della reazione alla conferenza se il drift persiste; nessuna differenza dai placebo se è un effetto del campione storico.",
+        "metrics": [
+          "Rendimento medio per operazione",
+          "Hit rate",
+          "Differenza dai placebo",
+          "Risultato netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date delle decisioni di politica monetaria BCE",
+              "kind": "calendar",
+              "source": "Serie BCE di SpaceQuant (ecb.europa.eu)",
+              "timing": "Nota a fine del giorno della decisione",
+              "optional": false
+            },
+            {
+              "name": "Orari della conferenza stampa (14:30 fino al 20/7/2022, 14:45 dopo)",
+              "kind": "calendar",
+              "source": "Regola fissa da ecb.europa.eu",
+              "timing": "Fissa",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M5 di EU50 o GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "Tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "EU50 non è in tutte le prop; le regole sulle notizie ad alto impatto variano da firma a firma.",
+          "group": "g1",
+          "group_note": "Un simbolo per EA (EU50 o GER40); serie BCE integrata, nota a fine giornata: si opera da D+1. EU50 dal catalogo da scaricare. Prima ipotesi consigliata, su GER40.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "EURUSD il giorno dopo la decisione: prosecuzione o ritorno della reazione del giorno D",
+      "description": "Nelle riunioni programmate 2010-2026, il rendimento di EURUSD dalle 9:00 alle 17:00 ora di Francoforte del giorno D+1 è correlato con il rendimento del giorno D dalla vigilia del comunicato alla fine della conferenza stampa; la direzione della relazione non è documentata e va stabilita sul primo sotto-periodo e verificata sul secondo.",
+      "rationale": "L'euro reagisce in modo significativo sia al comunicato sia alla conferenza stampa, con reazioni molto più forti alla conferenza negli anni recenti del campione 2002-2018 (S6); per gli indici europei un poster AFA documenta una prosecuzione nei giorni dopo (S9), ma nessuna fonte letta studia il cambio nei giorni successivi. È quindi un test esplorativo a due code, utile perché EURUSD è il simbolo più liquido e con lo storico più lungo in SpaceQuant fra quelli legati alla BCE. La finestra di D+1 finisce prima delle 17:00 di New York: niente swap.",
+      "activation_conditions": "Giorno D nella serie BCE; D+1 giorno lavorativo (lunedì-venerdì).",
+      "independent_variables": [
+        "Rendimento di EURUSD il giorno D dalle 13:40 alle 15:50 (fino al 20/7/2022) o dalle 14:10 alle 16:05 (dal 21/7/2022), ora di Francoforte",
+        "Variante: solo finestra della conferenza stampa",
+        "Dummy: annuncio FOMC nella stessa settimana"
+      ],
+      "dependent_variable": "Rendimento logaritmico di EURUSD dalle 9:00 alle 17:00 ora di Francoforte del giorno D+1 (prezzo bid M1), con il segno della reazione del giorno D.",
+      "market": "EURUSD (CFD/spot su MT5)",
+      "time_window": "Misura: giorno D, dal pre-comunicato alla fine della conferenza. Posizione: D+1, 9:00-17:00 Europe/Berlin (prima delle 17:00 di New York, che a Francoforte sono di norma le 23:00)",
+      "expected_effect": "Non documentato. Se vale la lenta incorporazione delle informazioni vista sulle azioni, rendimento medio dello stesso segno della reazione del giorno D; un segno opposto indicherebbe un ritorno.",
+      "null_hypothesis": "Il rendimento di D+1 è indipendente dalla reazione del giorno D (media zero del rendimento con il segno della reazione).",
+      "control_group": "Stessa regola nei giorni dopo un giorno senza riunione BCE (stesso giorno della settimana); stessa regola sui giorni dopo le riunioni non di politica monetaria.",
+      "confounders": [
+        "Dati macro USA del pomeriggio europeo del giorno D+1",
+        "Decisioni FOMC nella stessa settimana",
+        "Fughe di notizie e discorsi dei membri del Consiglio dopo la riunione (S10)",
+        "Fix BCE delle 14:15 di Francoforte e fix WMR delle 16:00 di Londra nella finestra (ricerche 33 e 17)"
+      ],
+      "invalidation": [
+        "Correlazione nulla nel sotto-periodo di verifica",
+        "Segno della relazione diverso tra sotto-periodo di stima e di verifica",
+        "Effetto uguale nei giorni placebo",
+        "Effetto medio inferiore a spread più commissione"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EURUSD"
+        ],
+        "timeframe": "M5 per la misura del giorno D; M15 per D+1",
+        "datasets": [
+          "Candele M1 Dukascopy di EURUSD dal 2010 in SpaceQuant",
+          "Serie BCE delle decisioni di SpaceQuant"
+        ],
+        "conditions": [
+          "Orari in Europe/Berlin convertiti nell'ora del server",
+          "Orario del comunicato in vigore alla data",
+          "Escludere riunioni straordinarie",
+          "Chiusura obbligatoria prima delle 17:00 America/New_York"
+        ],
+        "horizon": "2010-2026; stima della direzione sul 2010-2017, verifica sul 2018-2026",
+        "metrics": [
+          "Correlazione e regressione del rendimento di D+1 sulla reazione di D",
+          "Rendimento medio della regola «stesso segno» e della regola «segno opposto»",
+          "Hit rate",
+          "Risultato netto dei costi"
+        ],
+        "sample_size": "Circa 150 riunioni nel 2010-2026 (mensili fino al 2014, otto l'anno dal 2015); circa 70 nel periodo di verifica 2018-2026.",
+        "baseline_comparison": "Relazione fra rendimenti di giorni consecutivi negli altri giorni dell'anno nelle stesse fasce orarie.",
+        "robustness": [
+          "Solo reazioni ampie (soglia dalle riunioni precedenti)",
+          "Finestra D+1 dalle 9:00 alle 13:00 (prima dei dati USA)",
+          "Esclusione delle settimane con FOMC",
+          "Prima e dopo il luglio 2022"
+        ],
+        "bias_controls": [
+          "Direzione decisa sul periodo di stima e non più cambiata",
+          "Nessun dato successivo alle 9:00 di D+1 nel segnale",
+          "Correzione per test multipli con H1"
+        ],
+        "costs_impact": "L'effetto non è documentato: serve che il guadagno medio per operazione superi spread mediano più commissione di un'andata e ritorno su EURUSD in sessione europea. Esempio aritmetico: a un cambio di 1,10 un pip vale circa 0,9 punti base, quindi un effetto medio di 3 punti base varrebbe circa 3,3 pip prima dei costi. Nessuno swap perché la posizione si chiude prima delle 17:00 di New York."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EURUSD"
+        ],
+        "variables": [
+          {
+            "name": "r_event_D",
+            "role": "independent",
+            "definition": "log(prezzo a fine conferenza / prezzo pre-comunicato) del giorno D: 13:40→15:50 fino al 20/7/2022, 14:10→16:05 dopo, ora di Francoforte"
+          },
+          {
+            "name": "r_D1",
+            "role": "dependent",
+            "definition": "log(prezzo alle 17:00 / prezzo alle 9:00) del giorno D+1, ora di Francoforte"
+          },
+          {
+            "name": "fomc_week",
+            "role": "control",
+            "definition": "1 se nella stessa settimana c'è un annuncio FOMC (serie FOMC di SpaceQuant)"
+          }
+        ],
+        "timeframe": "M5",
+        "conditions": [
+          "Giorno D nella serie BCE",
+          "Posizione aperta e chiusa nel giorno D+1 prima delle 17:00 di New York"
+        ],
+        "events": [
+          {
+            "name": "Decisione BCE (serie integrata)",
+            "rule": "Giorno D della serie BCE di SpaceQuant, nota a fine giornata."
+          },
+          {
+            "name": "Finestra dell'evento del giorno D",
+            "rule": "13:40-15:50 Europe/Berlin fino al 20/7/2022; 14:10-16:05 Europe/Berlin dal 21/7/2022."
+          },
+          {
+            "name": "Sessione europea del giorno dopo",
+            "rule": "Primo giorno lavorativo dopo D, 9:00-17:00 Europe/Berlin."
+          }
+        ],
+        "horizon": "2010-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni dopo un giorno senza riunione",
+          "Giorni dopo riunioni non di politica monetaria"
+        ],
+        "datasets": [
+          "M1 Dukascopy EURUSD",
+          "Serie BCE e serie FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "Relazione non documentata: se esiste deve avere lo stesso segno nei due sotto-periodi.",
+        "metrics": [
+          "Correlazione",
+          "Rendimento medio per operazione",
+          "Risultato netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date delle decisioni di politica monetaria BCE",
+              "kind": "calendar",
+              "source": "Serie BCE di SpaceQuant (ecb.europa.eu)",
+              "timing": "Nota a fine del giorno della decisione",
+              "optional": false
+            },
+            {
+              "name": "Orari del comunicato e della conferenza (cambio del 21/7/2022)",
+              "kind": "calendar",
+              "source": "Regola fissa da ecb.europa.eu",
+              "timing": "Fissa",
+              "optional": false
+            },
+            {
+              "name": "Date FOMC (controllo)",
+              "kind": "calendar",
+              "source": "Serie FOMC di SpaceQuant",
+              "timing": "Nota in anticipo",
+              "optional": true
+            },
+            {
+              "name": "Prezzi M5 di EURUSD",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "Tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Test esplorativo: la direzione non è documentata.",
+          "group": "g1",
+          "group_note": "Un simbolo; serie BCE nota a fine giornata, quindi si opera solo da D+1. Il controllo FOMC è facoltativo.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "Giorno della decisione: drift di EU50 e GER40 nelle 24 ore prima del comunicato e ritorno dopo la conferenza stampa (2016-2026)",
+      "description": "Nelle riunioni programmate 2016-2026, il rendimento di EU50 e GER40 dalle 14:00 del giorno prima alle 14:00 del giorno della decisione (13:30-13:30 fino al 20/7/2022), ora di Francoforte, è in media superiore a quello delle stesse finestre di 24 ore negli altri giorni, e il movimento si annulla dall'inizio della conferenza stampa alla chiusura delle 17:30.",
+      "rationale": "Jakobs (S8) misura sull'Euro Stoxx 50 un rialzo di 0,55% per riunione nel 2010-2015, nullo nel 2000-2009, che si annulla dopo l'annuncio; Brusa, Savor e Wilson (S7) non trovano alcun premio su base giornaliera nel 1999-2016 e attribuiscono il drift trovato da altri al 2010-12. Il periodo 2016-2026, con il ciclo di sei settimane, il nuovo orario e il rialzo dei tassi del 2026, non è coperto da nessuna fonte: è il test fuori campione della domanda «esiste un pre-BCE come il pre-FOMC?».",
+      "activation_conditions": "Riunioni programmate note in anticipo; finestra che termina 15 minuti prima del comunicato; borsa aperta nei due giorni.",
+      "independent_variables": [
+        "Dummy pre-BCE (la finestra termina il giorno della decisione)",
+        "Livello di incertezza prima della riunione (volatilità realizzata dell'indice a 20 giorni)",
+        "Sotto-periodo prima e dopo il cambio d'orario del 2022"
+      ],
+      "dependent_variable": "Rendimento logaritmico del CFD dalle 14:00 di D-1 alle 14:00 di D (13:30-13:30 fino al 20/7/2022) e, separatamente, dall'inizio della conferenza stampa alle 17:25 di D.",
+      "market": "EU50 e GER40 (CFD su MT5), un EA per simbolo",
+      "time_window": "Pre-annuncio: 14:00 di D-1 → 14:00 di D Europe/Berlin (12:00-12:00 UTC d'estate, 13:00-13:00 d'inverno). Ritorno: 14:45 → 17:25 di D (14:30 → 17:25 fino al 20/7/2022)",
+      "expected_effect": "Se il drift era un fenomeno della crisi dell'euro (S7, S8), nessuna differenza nel 2016-2026; se dipende dall'incertezza, possibile rialzo nelle riunioni ad alta volatilità seguito da ritorno dopo la conferenza.",
+      "null_hypothesis": "Il rendimento medio delle 24 ore prima del comunicato è uguale a quello delle stesse finestre negli altri giorni di borsa.",
+      "control_group": "Tutte le altre finestre 14:00-14:00 nei giorni di borsa non adiacenti a riunioni BCE o FOMC; finestre placebo una settimana prima di ogni riunione.",
+      "confounders": [
+        "Annunci FOMC nella stessa settimana (pre-FOMC drift, ricerca 24)",
+        "Dati macro dell'area euro la mattina del giorno D",
+        "Fughe di notizie nel periodo di silenzio (S10)",
+        "Tendenza generale del mercato nel campione"
+      ],
+      "invalidation": [
+        "Differenza media nulla nel 2016-2026",
+        "Effetto presente solo in poche riunioni estreme",
+        "Effetto uguale nelle finestre placebo",
+        "Effetto inferiore al costo dell'operazione più lo swap di una notte"
+      ],
+      "test_plan": {
+        "instruments": [
+          "EU50",
+          "GER40"
+        ],
+        "timeframe": "M5",
+        "datasets": [
+          "Candele M1 Dukascopy di GER40 ed EU50 in SpaceQuant",
+          "Lista CSV delle riunioni programmate con data di pubblicazione del calendario e ora del comunicato (da preparare da ecb.europa.eu)"
+        ],
+        "conditions": [
+          "La data di ogni riunione deve essere nota all'EA prima dell'inizio della finestra (data d'annuncio nella lista)",
+          "Fine della finestra 15 minuti prima del comunicato, con l'orario in vigore alla data",
+          "Escludere riunioni straordinarie",
+          "Verificare le regole della prop: posizione aperta la notte prima di una notizia ad alto impatto e chiusa prima del comunicato"
+        ],
+        "horizon": "2016-2026, con sotto-periodi 2016-2019, 2020-2022, 2023-2026",
+        "metrics": [
+          "Rendimento medio pre-annuncio e differenza dagli altri giorni",
+          "Rendimento medio dall'inizio della conferenza alla chiusura",
+          "t-stat robusta",
+          "Risultato netto di spread, commissione e swap"
+        ],
+        "sample_size": "Otto riunioni l'anno: circa 88 eventi nel 2016-2026; poche decine per sotto-periodo.",
+        "baseline_comparison": "Finestre 14:00-14:00 negli altri giorni e finestre placebo.",
+        "robustness": [
+          "Finestra 9:00 di D → 14:00 di D (solo mattina)",
+          "Riunioni ad alta e bassa volatilità separate",
+          "Esclusione delle settimane con FOMC",
+          "EURUSD come controllo (nessun effetto atteso documentato)"
+        ],
+        "bias_controls": [
+          "Finestra copiata da S8 e spostata di 30 minuti con il nuovo orario, decisa prima del test",
+          "Lista delle riunioni presa dal calendario ufficiale senza esclusioni a posteriori",
+          "Correzione per test multipli"
+        ],
+        "costs_impact": "Nel 2010-2015 il rialzo era di 0,55% per riunione (S8): esempio aritmetico, su un indice a 5.000 punti circa 27 punti indice, ampiamente sopra i costi tipici; nel 2000-2009 era nullo e nessuna fonte misura gli anni dopo il 2015. La posizione resta aperta una notte: si sommano spread mediano, commissione e swap di una notte; lo spread attorno alle 14:00 del giorno della decisione può essere più ampio del normale."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "EU50",
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "r_pre_ecb",
+            "role": "dependent",
+            "definition": "log(prezzo alle 14:00 di D / prezzo alle 14:00 di D-1), 13:30-13:30 fino al 20/7/2022, ora di Francoforte"
+          },
+          {
+            "name": "r_post_conf",
+            "role": "dependent",
+            "definition": "log(prezzo alle 17:25 di D / prezzo all'inizio della conferenza stampa di D)"
+          },
+          {
+            "name": "is_pre_ecb",
+            "role": "independent",
+            "definition": "1 se la finestra termina il giorno di una decisione programmata"
+          },
+          {
+            "name": "vol_20d",
+            "role": "control",
+            "definition": "Deviazione standard dei rendimenti giornalieri dell'indice nei 20 giorni prima di D-1"
+          }
+        ],
+        "timeframe": "M5",
+        "conditions": [
+          "Riunione nota in anticipo dalla lista CSV",
+          "Finestra chiusa 15 minuti prima del comunicato"
+        ],
+        "events": [
+          {
+            "name": "Decisione BCE con ora (lista CSV)",
+            "rule": "Secondo giorno delle riunioni di politica monetaria del calendario ecb.europa.eu; ora 13:45 fino al 20/7/2022 e 14:15 dal 21/7/2022, Europe/Berlin; data d'annuncio = data di pubblicazione del calendario indicativo dell'anno (per il 2015: 17/7/2014)."
+          },
+          {
+            "name": "Inizio della finestra pre-annuncio",
+            "rule": "Giorno di borsa precedente a D, 30 minuti prima dell'orario del comunicato."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Altre finestre 14:00-14:00",
+          "Finestre placebo una settimana prima"
+        ],
+        "datasets": [
+          "M1 Dukascopy GER40, EU50",
+          "Lista CSV delle riunioni BCE con data d'annuncio e ora"
+        ],
+        "expected_behavior": "Nessuna differenza se il drift era legato alla crisi dell'euro; rialzo seguito da ritorno dopo la conferenza se è un premio per l'incertezza.",
+        "metrics": [
+          "Rendimento medio pre-annuncio",
+          "Rendimento medio dopo la conferenza",
+          "Differenza dai placebo",
+          "Risultato netto dei costi"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Lista CSV delle decisioni BCE con data d'annuncio e ora",
+              "kind": "calendar",
+              "source": "ecb.europa.eu (calendari indicativi pubblicati in anticipo e comunicati)",
+              "timing": "Annuale, con aggiornamenti",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M5 di EU50 o GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "Tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Posizione aperta la notte prima di una notizia ad alto impatto: controlla le regole della prop.",
+          "group": "g2",
+          "group_note": "La serie BCE di SpaceQuant non ha l'ora ed è nota solo a fine giornata: serve una lista CSV delle riunioni con data d'annuncio e ora (13:45/14:15), non ancora preparata in calendari/. Con la lista passa al g1.",
+          "csv_bridge": true
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Candele M1 di EURUSD, GER40, EU50",
+        "sources": "Dukascopy in SpaceQuant (EURUSD dal 2010, GER40 dal 2013, EU50 da scaricare); broker MT5 in live",
+        "cost": "free",
+        "granularity": "M1",
+        "history_depth": "2010/2013 - oggi; EU50 da verificare",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Prezzi bid; i CFD sugli indici seguono i futures e non coincidono con l'indice a pronti degli studi; niente spread per fascia oraria (SpaceQuant usa la mediana annua)."
+      },
+      {
+        "data": "Date delle decisioni di politica monetaria BCE",
+        "sources": "Serie BCE integrata in SpaceQuant; ecb.europa.eu",
+        "cost": "free",
+        "granularity": "Per evento (data senza ora)",
+        "history_depth": "Tutto il periodo di test",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Nota solo a fine giornata: utilizzabile per operare dal giorno dopo, non per il giorno stesso."
+      },
+      {
+        "data": "Lista CSV delle riunioni con data di pubblicazione del calendario e ora del comunicato",
+        "sources": "Calendari indicativi e comunicati su ecb.europa.eu",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Da ricostruire anno per anno",
+        "spacequant_usable": "partial",
+        "mt5_live": "partial",
+        "limitations": "Non ancora preparata; le date di pubblicazione dei calendari degli anni passati vanno cercate nei comunicati della BCE (esempio: 17/7/2014 per il 2015)."
+      },
+      {
+        "data": "Sorprese di politica monetaria (EA-MPD) per analisi di controllo",
+        "sources": "Database EA-MPD della BCE (Altavilla e coautori)",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Dal 1999; aggiornamenti periodici",
+        "spacequant_usable": "no",
+        "mt5_live": "no",
+        "limitations": "Valori per evento importabili solo come studio (g3); l'EA non li riceve."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Nessun premio azionario attorno alle decisioni BCE nel 1999-2016 su base giornaliera, nemmeno in Germania (S7).",
+      "Il drift pre-BCE è nullo nel 2000-2009 e presente solo nel 2010-2015, durante la crisi dell'euro (S8).",
+      "Il drift dopo la conferenza è documentato solo in un poster di convegno (S9)."
+    ],
+    "data_limits": [
+      "Nessuna fonte letta misura rendimenti con l'orario delle 14:15 (dal luglio 2022) né copre il drift pre-annuncio dopo il 2015.",
+      "Lo storico SpaceQuant di GER40 parte dal 2013 e quello di EU50 va verificato: poche decine di riunioni per sotto-periodo.",
+      "Niente spread per fascia oraria: lo spread attorno alle 14:15 e alle 14:45 del giorno D può essere molto più ampio della mediana annua.",
+      "Testo completo di S9 e versione pubblicata di S7 non scaricabili."
+    ],
+    "assumptions": [
+      "Che la serie BCE di SpaceQuant contenga solo le riunioni programmate di politica monetaria e sia allineata alle date ufficiali.",
+      "Che l'etichetta «CET» della BCE indichi l'ora locale di Francoforte tutto l'anno (inferenza da S5, da verificare sui salti di volatilità nei dati M1).",
+      "Che i CFD su GER40 ed EU50 seguano i futures anche nei minuti dell'annuncio.",
+      "Che le regole della propria prop firm consentano di operare il giorno dopo una notizia ad alto impatto e, per H3, di tenere posizioni la notte prima: le regole sulle notizie (finestre vietate, obblighi di chiusura, fine settimana) variano da firma a firma."
+    ],
+    "competing_mechanisms": [
+      "Pre-FOMC drift e reazioni al FOMC nelle stesse settimane (ricerche 24 e 30).",
+      "Momentum o inversione a un giorno generici, non legati alla BCE.",
+      "Fughe di notizie e discorsi dei membri del Consiglio dopo la riunione (S10).",
+      "Scadenze Eurex e ribilanciamenti vicini ad alcune riunioni (ricerche 04 e 27)."
+    ],
+    "decay_risk": "Medio-alto. Il drift pre-BCE era legato a un periodo di crisi e non si è visto prima; il drift dopo la conferenza è un risultato recente e non ancora confermato da studi pubblicati. Cambi di comunicazione (orari, contenuto del comunicato, frequenza delle riunioni) hanno già modificato in passato quali informazioni arrivano in quale finestra.",
+    "backtest_useless_if": [
+      "Gli orari non vengono convertiti da Francoforte all'ora del server tenendo conto dell'ora legale e del cambio del 21/7/2022.",
+      "Nel campione entrano riunioni straordinarie o non di politica monetaria.",
+      "Per H3 si usa la serie BCE integrata invece della lista con data d'annuncio (look-ahead).",
+      "Lo spread reale attorno alle 14:15-16:05 e quello del mattino di D+1 non vengono confrontati con il guadagno medio per operazione."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 3,
+      "rationale": "Sono obbligatori solo calendario, orari e periodo di silenzio della BCE; nessun operatore è obbligato a negoziare."
+    },
+    "recurrence": {
+      "score": 7,
+      "rationale": "Otto decisioni l'anno dal 2015, con calendario pubblicato fino al 2028."
+    },
+    "economic_relevance": {
+      "score": 6,
+      "rationale": "Le decisioni BCE muovono in modo significativo euro e azioni europee (S6, S7), ma le regolarità sfruttabili sono piccole o legate a periodi specifici."
+    },
+    "timing_predictability": {
+      "score": 9,
+      "rationale": "Date ufficiali note con mesi di anticipo e orari fissi documentati (14:15 e 14:45 dal luglio 2022)."
+    },
+    "direction_predictability": {
+      "score": 3,
+      "rationale": "Nessun drift pre-annuncio stabile; il drift successivo dipende dal segno della reazione ed è documentato solo in un poster; su EURUSD la direzione del giorno dopo non è documentata."
+    },
+    "evidence_quality": {
+      "score": 6,
+      "rationale": "Pagine ufficiali BCE aggiornate, working paper BCE e Banque de France, versione d'archivio di un articolo pubblicato; le evidenze sui drift vengono da una tesi e da un poster, e nessuna copre il 2021-2026."
+    },
+    "data_availability": {
+      "score": 7,
+      "rationale": "EURUSD dal 2010 e GER40 dal 2013 in SpaceQuant, EU50 da scaricare, serie BCE integrata; manca la lista con orario per i test sul giorno stesso."
+    },
+    "automatability": {
+      "score": 8,
+      "rationale": "Regole di data e orario fisse; H1 e H2 stanno nel g1 con la serie integrata, H3 richiede la lista CSV."
+    }
+  },
+  "scientific_status": "hypothesis"
+}

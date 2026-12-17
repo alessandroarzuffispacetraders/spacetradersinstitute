@@ -1,0 +1,783 @@
+{
+  "decision": "publish_candidate",
+  "discard_reason": "",
+  "relation": {
+    "type": "new_mechanism",
+    "mechanism_id": "",
+    "parent_article_id": "",
+    "rationale": "Anomalia di calendario sull'intero intervallo fra due riunioni FOMC, non sul solo annuncio: la ricerca 24 studia il rialzo nelle 24 ore prima del comunicato, che qui cade dentro la settimana 0; le ipotesi separano la settimana 0 dalle settimane 2, 4 e 6 per non duplicare la 24. La ricerca 30 riguarda cambi e oro nel giorno dell'annuncio. I collegamenti con l'archivio li calcola l'import."
+  },
+  "title": "Il ciclo FOMC a settimane alterne: l'azionario USA saliva nelle settimane pari dall'ultima riunione Fed, ma dopo il 2016 l'effetto sparisce o si inverte",
+  "subtitle": "Cieslak, Morse e Vissing-Jorgensen (Journal of Finance 2019) trovano tutto il premio azionario 1994-2016 nelle settimane 0, 2, 4 e 6 del ciclo; Uppal (2025) e la rassegna Fed del 2026 non lo ritrovano dopo il 2016: test fuori campione su US500, USTEC e GER40 con il solo calendario FOMC",
+  "summary": "Dal 1994 al 2016 tutto il rendimento in eccesso dell'azionario USA è stato realizzato nelle settimane pari del ciclo FOMC, contate in giorni feriali dall'ultimo annuncio (12 punti base al giorno in più che nelle settimane dispari), un fatto che gli autori collegano alle deliberazioni quindicinali della Fed e alla comunicazione informale. Due studi successivi lo trovano assente nel 2017-2023 e anzi invertito nel 2017-2021: la ricerca propone un test fuori campione 2016-2026 su US500 e USTEC, una variante dopo settimane negative e un controllo su GER40.",
+  "executive_summary": "Cieslak, Morse e Vissing-Jorgensen (Journal of Finance 2019; letta la versione del 12 febbraio 2018 sul sito di Berkeley) contano i giorni feriali dal giorno dell'annuncio FOMC e dividono il periodo fra due riunioni in settimane: la settimana 0 va dal giorno prima dell'annuncio a tre giorni dopo, le settimane pari successive sono la 2, la 4 e la 6. Nel 1994-2016 (184 riunioni) il rendimento delle azioni USA sopra i titoli di Stato a breve è stato in media di 0,57% nella settimana 0, 0,33% nella 2, 0,46% nella 4 e 0,60% nella 6, mentre nelle settimane dispari è stato nullo o negativo: 12 punti base al giorno in più nelle settimane pari, effetto confermato nel 2014-2016 dopo la prima stesura e presente il giorno dopo anche negli indici MSCI dei mercati sviluppati fuori dagli USA e degli emergenti. Gli autori lo collegano alla Fed: cambi dei tassi fra una riunione e l'altra concentrati nelle settimane pari prima del 1994, rendimenti più alti nei giorni che seguono le riunioni del Board sul tasso di sconto (le Federal Reserve Banks per legge fissano il tasso di sconto ogni 14 giorni, soggetto al Board) e una comunicazione informale con stampa e operatori.\n\nLe verifiche successive non reggono. Uppal (Imperial College, marzo 2025) aggiorna i dati al 2023: nel 2017-2023 il coefficiente della settimana 0 è -0,139 e quello delle settimane 2, 4 e 6 è circa zero; l'effetto perde significatività già dal 2004, quando le riunioni del Board smettono di essere quindicinali, nel 1994-2003 dipende da pochi giorni anomali e su Regno Unito e Giappone sparisce controllando l'effetto pre-annuncio. La rassegna della Fed di Knox e Vissing-Jorgensen (FEDS 2026-023) trova nel 2017-2021 un ciclo opposto statisticamente significativo, con rendimenti più bassi nelle settimane pari, e ritiene improbabile che il ciclo sia soprattutto un premio al rischio: lo legge come notizie dalla Fed migliori del previsto nel 1994-2016 e peggiori nel 2017-2021. Nel 2026 le riunioni del Board sul tasso di sconto lette nei comunicati ufficiali (17 agosto, 9 e 16 settembre, 19 e 28 ottobre) non hanno cadenza regolare di 14 giorni.\n\nLa ricerca propone di ritestare il ciclo sui CFD con il solo calendario FOMC, che l'EA già conosce: settimane pari contro dispari su US500 e USTEC nel 2016-2026 (con USTEC dal 2011 per verificare che i dati riproducano il periodo originale), separando la settimana 0 dal drift pre-FOMC della ricerca 24; la variante che secondo gli autori era tre volte più forte, cioè le settimane pari dopo una settimana negativa; e GER40 il giorno dopo. Nessuna fonte letta copre il 2024-2026. Le posizioni restano aperte per giorni: swap ogni notte e fine settimana sempre compreso (le settimane del ciclo vanno di norma da martedì a lunedì), con regole delle prop sul mantenimento nel weekend da verificare.",
+  "canonical_en": "Counting business days from each scheduled FOMC announcement, US stock excess returns in 1994-2016 were earned entirely in even weeks of the FOMC cycle (weeks 0, 2, 4 and 6), a pattern the authors tie to the Fed's biweekly internal deliberations, including Board discount-rate meetings on Reserve Bank rate requests due every 14 days, and to informal communication; later studies find no even-week effect after 2016 and a reversed cycle in 2017-2021.",
+  "keywords": [
+    "ciclo FOMC",
+    "settimane pari",
+    "Cieslak Morse Vissing-Jorgensen",
+    "tasso di sconto",
+    "comunicazione informale Fed",
+    "US500",
+    "USTEC",
+    "anomalia di calendario"
+  ],
+  "classification": {
+    "primary_mechanism": "monetary_policy",
+    "mechanisms": [
+      "monetary_policy",
+      "market_structure"
+    ],
+    "participants": [
+      "central_banks",
+      "asset_managers",
+      "hedge_funds",
+      "other_institutional"
+    ],
+    "markets": [
+      "equity_indices"
+    ],
+    "constraints": [
+      "regulatory",
+      "discretionary"
+    ],
+    "frequency": "weekly"
+  },
+  "mechanism": {
+    "operator": "Nessuno è obbligato a negoziare. La fonte proposta del ciclo è la Federal Reserve: il Board of Governors e le dodici Federal Reserve Banks, che deliberano sul tasso di sconto con cadenza quindicinale, e il FOMC che fissa il calendario delle riunioni. Gli acquirenti nelle settimane pari sono investitori in aggregato, non una categoria documentata.",
+    "obligation_or_incentive": "Documentato è solo l'obbligo istituzionale: per il Federal Reserve Act (sezione 14) ogni Federal Reserve Bank deve fissare i propri tassi di sconto ogni quattordici giorni, o più spesso se il Board lo ritiene necessario, soggetti a revisione e decisione del Board; secondo Cieslak, Morse e Vissing-Jorgensen queste richieste vengono discusse in riunioni del Board annunciate in anticipo (Sunshine Act), che creano un ritmo quindicinale di discussione allineato al ciclo FOMC. Il passaggio dell'informazione al mercato attraverso la comunicazione informale è un'ipotesi degli autori, non un obbligo.",
+    "why_it_exists": "Per Cieslak, Morse e Vissing-Jorgensen il ciclo riflette notizie sulla politica monetaria che nel 1994-2016 sono state in media più accomodanti del previsto (anche una «Fed put» più forte dopo i ribassi di borsa), arrivate al mercato con cadenza quindicinale tramite comunicazione informale. Knox e Vissing-Jorgensen (2026) ritengono improbabile che sia soprattutto un premio al rischio (nessuno lo conosceva prima della pubblicazione, il premio azionario stimato non è più alto nei giorni delle settimane pari salvo il giorno 0) e notano che nel 2017-2021 le notizie sarebbero state in media peggiori del previsto. Uppal (2025) sostiene che il meccanismo cessa dopo il 2004 perché le riunioni del Board non sono più quindicinali e che prima dipende da pochi giorni anomali.",
+    "activation_conditions": "Solo il ciclo delle riunioni programmate dal 1994, quando il FOMC ha cominciato ad annunciare le decisioni. Nel campione originale l'effetto era circa tre volte più forte quando la settimana precedente era andata male (ultimo quintile del rendimento dei 5 giorni precedenti), coerente con una Fed che reagisce ai ribassi. Con il calendario attuale (riunioni ogni 6-7 settimane) le settimane pari sono di fatto la 0, la 2 e la 4: la 6 esiste solo con intervalli di almeno 8 settimane.",
+    "timing": "Giorno 0 = giorno dell'annuncio (secondo giorno di riunione). Gli autori omettono i fine settimana e tengono i festivi con rendimento zero, quindi si contano i giorni feriali: settimana -1 = giorni da -6 a -2, settimana 0 = da -1 a 3, settimana 1 = 4-8, 2 = 9-13, 3 = 14-18, 4 = 19-23, 5 = 24-28, 6 = 29-33. Con l'annuncio di mercoledì ogni settimana del ciclo va da martedì a lunedì e comprende un fine settimana. Rendimenti giornalieri da chiusura a chiusura della borsa USA (16:00 ET, le 21:00 UTC con ora solare e le 20:00 UTC con ora legale); per i mercati fuori dagli USA gli autori usano il rendimento del giorno dopo. Il calendario 2027 chiude con l'annuncio del 17 novembre e la riunione successiva è il 25-26 gennaio 2028: circa dieci settimane, con giorni oltre il 33 da escludere.",
+    "exposure_to_adjust": "Non documentata: nessuna posizione deve essere modificata per regola.",
+    "market_pressure": "Nel 1994-2016 rendimenti azionari medi positivi nelle settimane pari (0,33-0,60% per settimana) e nulli o negativi nelle dispari, negli USA e il giorno dopo negli indici MSCI fuori dagli USA. Dopo il 2016 nessuna differenza (Uppal, 2017-2023) o differenza di segno opposto (Knox e Vissing-Jorgensen, 2017-2021). Nessun effetto nelle settimane pari su Treasury, futures sui Fed funds ed Eurodollar secondo Uppal.",
+    "capital_involved": "Non documentato.",
+    "opposing_flows": "Operatori che sfruttano o anticipano il ciclo dopo la pubblicazione (circola dal 2014 e ne hanno scritto stampa finanziaria e riviste); flussi di fine mese e scadenze trimestrali di derivati che in alcuni anni cadono sistematicamente nella stessa settimana del ciclo; stagioni degli utili; dati macro USA.",
+    "statements": [
+      {
+        "text": "Nel 1994-2016 il rendimento in eccesso delle azioni USA (e dei mercati fuori dagli USA) è stato realizzato interamente nelle settimane 0, 2, 4 e 6 del ciclo FOMC, contate dall'ultima riunione; nei giorni delle settimane pari il rendimento è stato in media 12 punti base più alto che in quelle dispari, con differenza significativa all'1%.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Sulle 184 riunioni del 1994-2016 il rendimento in eccesso medio a 5 giorni è stato 0,57% nella settimana 0, 0,33% nella 2, 0,46% nella 4 e 0,60% nella 6, contro circa zero nella settimana -1, -0,18% nella 1 e nella 3 e -0,09% nella 5; i giorni sono 920 nella settimana 0, 924 nella 2, 831 nella 4 e solo 120 nella 6.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Gli autori contano i giorni omettendo i fine settimana e tenendo i festivi con rendimento zero; definiscono la settimana 0 dal giorno -1 al giorno 3 e la settimana -1 dai giorni -6 a -2, ed escludono i pochi giorni oltre il 33.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "L'effetto è confermato nel 2014-2016, dopo la prima stesura del 2014; negli indici MSCI dei mercati sviluppati fuori dagli USA e degli emergenti compare nel rendimento del giorno dopo (per gli emergenti 16,9 punti base al giorno in più nelle settimane 2, 4 e 6); una strategia investita solo nelle settimane pari avrebbe trasformato 1 dollaro del 1994 in 15,22 a fine 2016 contro 7,68 restando sempre investiti.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Come prove del legame con la Fed gli autori indicano che i cambi dei tassi fra una riunione e l'altra cadevano soprattutto nelle settimane pari, che i rendimenti dei futures sui Fed funds scendevano in media nelle settimane pari e che i rendimenti alti si concentrano nei giorni dopo le riunioni del Board sul tasso di sconto; il canale proposto è la comunicazione informale con stampa e operatori.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S1"
+      },
+      {
+        "text": "Il Federal Reserve Act (sezione 14) prevede che ogni Federal Reserve Bank fissi i propri tassi di sconto ogni quattordici giorni, o più spesso se il Board lo ritiene necessario, soggetti a revisione e decisione del Board of Governors.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S4"
+      },
+      {
+        "text": "Nel 2026 il Board si è riunito sul tasso di sconto il 17 agosto, il 9 e il 16 settembre (intervalli di 23 e 7 giorni); il 16 settembre è anche il giorno dell'annuncio FOMC.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S5"
+      },
+      {
+        "text": "Le riunioni successive del Board sul tasso di sconto sono del 19 e del 28 ottobre 2026 (33 giorni dopo il 16 settembre e 9 giorni fra loro); il 28 ottobre è anche il giorno dell'annuncio FOMC. Gli intervalli osservati nel 2026 non sono di 14 giorni.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S6"
+      },
+      {
+        "text": "Uppal (marzo 2025), con dati fino al 2023, trova che il ciclo non regge fuori campione: nel 2017-2023 il coefficiente della settimana 0 è -0,139 (t -1,58) e quello delle settimane 2, 4 e 6 è -0,008 (t -0,13); l'effetto perde significatività già dal 2004, nel 1994-2003 dipende da pochi giorni anomali e non c'è effetto nelle settimane pari su Treasury, futures sui Fed funds ed Eurodollar.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Lo stesso studio trova che il ciclo FOMC non spiega i rendimenti azionari di Regno Unito e Giappone quando si controlla per l'effetto pre-annuncio delle banche centrali locali.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S2"
+      },
+      {
+        "text": "Knox e Vissing-Jorgensen (Fed, 2026) riportano che nel 2017-2021 c'è un ciclo opposto statisticamente significativo, con rendimenti più bassi nelle settimane pari, e che in gran parte del periodo dopo il 2016 il ciclo è negativo; secondo gli autori questo indica che il risultato 1994-2016 non è solo frutto di ricerca a posteriori nei dati.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Secondo la stessa rassegna, nel 1994-2016 l'effetto delle settimane pari era circa tre volte più forte se la settimana precedente era andata male: 34 punti base al giorno in più nei giorni delle settimane pari rispetto a quelli delle dispari, entrambi preceduti da un rendimento dei 5 giorni nell'ultimo quintile.",
+        "nature": "osservato",
+        "basis": "fatto_documentato",
+        "source_ref": "S3"
+      },
+      {
+        "text": "Il FOMC tiene otto riunioni programmate l'anno e le date restano provvisorie fino alla conferma nella riunione precedente; il calendario 2027 è già pubblicato.",
+        "nature": "obbligatorio",
+        "basis": "fatto_documentato",
+        "source_ref": "S7"
+      },
+      {
+        "text": "Se il ciclo dipendeva da deliberazioni quindicinali del Board, la cadenza irregolare delle riunioni sul tasso di sconto osservata nel 2026 fa attendere un ciclo debole o assente oggi.",
+        "nature": "incentivato",
+        "basis": "inferenza_teorica",
+        "source_ref": ""
+      },
+      {
+        "text": "Sui CFD un eventuale effetto di pochi punti base al giorno, tenuto per settimane intere, va confrontato con uno spread di ingresso e uscita per settimana e con lo swap di ogni notte, fine settimana compreso: è da verificare.",
+        "nature": "osservato",
+        "basis": "ipotesi_sperimentale",
+        "source_ref": ""
+      }
+    ]
+  },
+  "evidence_summary": {
+    "common_behaviors": [
+      "Tutte le fonti concordano che nel 1994-2016 le settimane pari del ciclo FOMC hanno avuto rendimenti azionari USA medi più alti delle dispari (S1, S2, S3).",
+      "Tutte le fonti successive al 2016 trovano che l'effetto non si ripete dopo il 2016: assente (S2) o invertito (S3).",
+      "Le Federal Reserve Banks devono fissare il tasso di sconto ogni 14 giorni e il Board ne discute in riunioni pubbliche nei verbali (S4, S5, S6)."
+    ],
+    "conflicting_behaviors": [
+      "Cieslak et al. leggono il ciclo come effetto causale delle notizie dalla Fed e lo trovano più forte nel 2014-2016 (S1); Uppal lo trova debole già dal 2004 e guidato da pochi giorni anomali prima (S2).",
+      "Knox e Vissing-Jorgensen vedono nel ciclo opposto 2017-2021 la prova che il fenomeno non è casuale ma dipende dal segno delle notizie (S3); Uppal non trova effetto nel 2017-2023 e lo considera non generalizzabile (S2).",
+      "Per i mercati fuori dagli USA Cieslak et al. trovano l'effetto negli indici MSCI (S1), Uppal lo vede sparire per Regno Unito e Giappone controllando gli annunci locali (S2)."
+    ],
+    "notes": "Del paper originale è stata letta la versione del 12 febbraio 2018 sul sito di Adair Morse (Berkeley), con dati 1994-2016, non il testo dell'editore (Wiley non è scaricabile). Lo studio di Uppal è il working paper del marzo 2025 sul sito dell'autore. La rassegna di Knox e Vissing-Jorgensen riporta anche un risultato di Nagel e Xu (effetto di 8,2 punti base sul 1994-2023), non letto direttamente. Il periodo 2024-2026 non è coperto da nessuna fonte letta. Le date delle riunioni del Board sul tasso di sconto vengono dai comunicati ufficiali del 2026; per gli anni precedenti vanno ricostruite dai verbali pubblicati dalla Fed."
+  },
+  "sources": [
+    {
+      "ref": "S1",
+      "url": "https://faculty.haas.berkeley.edu/morse/research/papers/cycle_paper_cieslak_morse_vissingjorgensen.pdf",
+      "publisher": "Anna Cieslak, Adair Morse, Annette Vissing-Jorgensen (copia sul sito di Adair Morse, UC Berkeley Haas)",
+      "title": "Stock Returns over the FOMC Cycle",
+      "published": "Current draft: February 12, 2018 (first draft: April 23, 2014)",
+      "version": "Versione di lavoro del paper pubblicato nel Journal of Finance, vol. 74, n. 5, 2019",
+      "section": "Abstract; Section 2 (The new fact), Table 1-2; Conclusion",
+      "excerpt": "We document that since 1994 the equity premium realized in the US and worldwide is earned entirely in weeks 0, 2, 4 and 6 in FOMC cycle time, i.e. in even weeks starting from the last FOMC meeting.",
+      "relevance": "Studio originale: definizione delle settimane del ciclo in giorni feriali, rendimenti per settimana 1994-2016, conferma 2014-2016, effetto internazionale, prove sul legame con la Fed (riunioni del Board sul tasso di sconto, comunicazione informale).",
+      "role": "supporting"
+    },
+    {
+      "ref": "S2",
+      "url": "https://aliuppal.me/files/papers/Ali_Uppal_CB_Cycles.pdf",
+      "publisher": "Ali Uppal - Imperial College London (working paper sul sito dell'autore)",
+      "title": "Does the FOMC Cycle Still Drive Stock Returns? New Evidence from the US, UK, and Japan",
+      "published": "March 2025",
+      "version": "Working paper",
+      "section": "Abstract; Section 3.1 (Out-of-Sample Robustness), Table 3; Section 5",
+      "excerpt": "Updating their data, I show this result does not hold out-of-sample, weakening as early as 2004.",
+      "relevance": "Replica e aggiornamento al 2023: nessun effetto nel 2017-2023, indebolimento dal 2004 legato alla fine delle riunioni quindicinali del Board, risultato internazionale che sparisce per Regno Unito e Giappone.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S3",
+      "url": "https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf",
+      "publisher": "Board of Governors of the Federal Reserve System - Benjamin Knox, Annette Vissing-Jorgensen",
+      "title": "The Effect of the Federal Reserve on the Stock Market: Magnitudes, Channels and Shocks",
+      "published": "Finance and Economics Discussion Series 2026-023",
+      "version": "FEDS 2026-023",
+      "section": "Section 6 (The FOMC Cycle in Average Stock Returns), Table 5-6",
+      "excerpt": "in the subsequent 5-year period from 2017 to 2021, there is a statistically significant opposite cycle in stock returns, with average returns lower in even weeks",
+      "relevance": "Rassegna Fed più recente, con una coautrice del paper originale: ciclo opposto nel 2017-2021, argomenti contro la lettura come premio al rischio, effetto tre volte più forte dopo settimane negative nel 1994-2016.",
+      "role": "contrary"
+    },
+    {
+      "ref": "S4",
+      "url": "https://www.federalreserve.gov/aboutthefed/section14.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Federal Reserve Act, Section 14. Open-Market Operations",
+      "published": "",
+      "version": "Testo della legge (12 USC 357, come modificato nel 1935)",
+      "section": "Section 14(d)",
+      "excerpt": "each such bank shall establish such rates every fourteen days, or oftener if deemed necessary by the Board",
+      "relevance": "Documenta l'obbligo quindicinale delle Federal Reserve Banks sul tasso di sconto, base istituzionale del ritmo di deliberazione indicato dagli autori.",
+      "role": "supporting"
+    },
+    {
+      "ref": "S5",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+      "published": "October 13, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Today's minutes cover the Board meetings that occurred on August 17, September 9, and September 16, 2026.",
+      "relevance": "Date ufficiali delle riunioni del Board sul tasso di sconto nel 2026: servono a verificare se il ritmo quindicinale su cui poggia il meccanismo esiste ancora.",
+      "role": "context"
+    },
+    {
+      "ref": "S6",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "published": "November 24, 2026",
+      "version": "",
+      "section": "",
+      "excerpt": "Today's minutes cover the Board meetings that occurred on October 19 and October 28, 2026.",
+      "relevance": "Completa la sequenza 2026 delle riunioni del Board sul tasso di sconto (una coincide con l'annuncio FOMC del 28 ottobre).",
+      "role": "context"
+    },
+    {
+      "ref": "S7",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Meeting calendars and information",
+      "published": "Last Update: December 09, 2026",
+      "version": "",
+      "section": "2026 FOMC Meetings; 2027 FOMC Meetings",
+      "excerpt": "Each meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "relevance": "Fonte ufficiale delle date 2021-2027 da cui si contano le settimane del ciclo; indica anche la riunione del 25-26 gennaio 2028.",
+      "role": "supporting"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "H1",
+      "title": "Settimane pari contro dispari su US500 e USTEC fuori campione (2016-2026), con USTEC 2011-2015 come verifica sul periodo originale",
+      "description": "Nel 2016-2026 il rendimento giornaliero dei CFD su US500 e USTEC (da chiusura a chiusura delle 16:00 ET) è in media più alto nei giorni delle settimane 2, 4 e 6 del ciclo FOMC che in quelli delle settimane dispari (-1, 1, 3, 5); la settimana 0, che contiene il drift pre-FOMC della ricerca 24, si misura a parte.",
+      "rationale": "Cieslak et al. (S1) trovano 12 punti base al giorno in più nelle settimane pari nel 1994-2016; Uppal (S2) non trova nulla nel 2017-2023 e Knox e Vissing-Jorgensen (S3) un ciclo opposto nel 2017-2021. Il 2024-2026 non è coperto da nessuna fonte. Con USTEC, che in SpaceQuant parte dal 2011, si può prima verificare che i dati CFD riproducano l'effetto nel 2011-2016, dentro il campione originale. Il conteggio delle settimane richiede solo le date FOMC e il conto dei giorni feriali (i festivi contano come giorni, come nello studio originale), quindi niente calendario di borsa.",
+      "activation_conditions": "Tutti i giorni feriali assegnati a una settimana del ciclo da -1 a 6; esclusi i giorni oltre il 33.",
+      "independent_variables": [
+        "Dummy settimana 0",
+        "Dummy settimane 2, 4 o 6",
+        "Sotto-periodo (2011-2016 in campione; 2017-2021; 2022-2023; 2024-2026)"
+      ],
+      "dependent_variable": "r_day = ln(bid 16:00 ET del giorno t / bid 16:00 ET del giorno feriale precedente); nei festivi USA il rendimento si pone a zero come nello studio originale.",
+      "market": "US500, USTEC (CFD su MT5)",
+      "time_window": "Da chiusura a chiusura alle 16:00 ET (21:00 UTC con ora solare USA, 20:00 UTC con ora legale), ogni giorno feriale.",
+      "expected_effect": "Se il ciclo esiste ancora: circa 10-12 punti base al giorno in più nelle settimane 2, 4 e 6 (S1, 1994-2016). Se hanno ragione S2 e S3: differenza nulla (2017-2023) o negativa (2017-2021). Il test serve a dire quale delle due descrive il 2016-2026.",
+      "null_hypothesis": "Il rendimento medio giornaliero nelle settimane 2, 4 e 6 è uguale a quello delle settimane dispari.",
+      "control_group": "Giorni delle settimane dispari; cicli placebo ottenuti spostando tutte le date FOMC di una settimana in avanti e indietro.",
+      "confounders": [
+        "Tendenza rialzista generale (va confrontata la differenza pari-dispari, non il rendimento assoluto)",
+        "Effetto di inizio e fine mese (ricerca 14) che in alcuni anni cade sempre nella stessa settimana del ciclo",
+        "Scadenze trimestrali di opzioni e futures e ribilanciamenti S&P (ricerca 20)",
+        "Stagione degli utili, che pesa su USTEC",
+        "Giorni di crisi (marzo 2020, 2022) che dominano le medie"
+      ],
+      "invalidation": [
+        "Nessuna differenza nel 2011-2016 su USTEC (i dati CFD non riproducono il fatto originale: il test fuori campione non è informativo)",
+        "Differenza nulla o negativa nel 2016-2026 per settimane 2, 4 e 6",
+        "Differenza di pari intensità nei cicli placebo",
+        "Effetto che scompare togliendo i 10 giorni più estremi"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "H1 (prezzo alla chiusura delle 16:00 ET); analisi su rendimenti giornalieri",
+        "datasets": [
+          "Candele H1 bid Dukascopy in SpaceQuant (US500 dal 2015, USTEC dal 2011)",
+          "Calendario FOMC di SpaceQuant (date note in anticipo dal 2000)"
+        ],
+        "conditions": [
+          "Settimane del ciclo calcolate con la regola dei giorni feriali e fissate prima del test",
+          "Ora delle 16:00 ET convertita nell'ora del server MT5 data per data",
+          "Rendimento posto a zero nei festivi USA (regola dello studio) oppure giorno escluso, come verifica",
+          "Verificare le regole della propria prop sul mantenimento delle posizioni nel fine settimana"
+        ],
+        "horizon": "USTEC: 2011-2016 come verifica, 2017-2026 fuori campione. US500: 2016-2026. Sotto-periodi 2017-2021 (S3), 2017-2023 (S2), 2024-2026 (non coperto)",
+        "metrics": [
+          "Differenza media giornaliera settimane 2-4-6 contro dispari, in punti base, con t-stat robuste",
+          "Stessa differenza per la settimana 0",
+          "Rendimento cumulato di «solo settimane pari» contro «sempre investiti» e contro «solo dispari»",
+          "Risultato netto di spread, commissione e swap"
+        ],
+        "sample_size": "Circa 2.800 giorni feriali nel 2016-2026 per simbolo, poco meno della metà nelle settimane pari; circa 1.300 giorni in più per USTEC nel 2011-2015. Sono molti giorni ma solo circa 88 cicli: le osservazioni dello stesso ciclo non sono indipendenti.",
+        "baseline_comparison": "Rendimento medio delle settimane dispari e dei cicli placebo; rendimento di chi resta sempre investito.",
+        "robustness": [
+          "Esclusione dei giorni dal -1 al +1 attorno all'annuncio (per togliere drift pre-FOMC e reazione all'annuncio)",
+          "Errori standard raggruppati per settimana del ciclo",
+          "Esclusione del 2020",
+          "Confronto fra US500 e USTEC",
+          "Controllo del meccanismo: assegnare alle settimane del ciclo le date delle riunioni del Board sul tasso di sconto pubblicate dalla Fed e verificare se cadono ancora soprattutto nelle settimane pari"
+        ],
+        "bias_controls": [
+          "Regola delle settimane, simboli e sotto-periodi fissati prima di guardare i risultati",
+          "Date future del calendario usate solo se pubblicate prima del giorno considerato",
+          "Nessuna scelta a posteriori della settimana migliore",
+          "Correzione per test multipli su due simboli e quattro sotto-periodi"
+        ],
+        "costs_impact": "Esempio aritmetico: con US500 a 6.000 punti, 12 punti base al giorno (S1) sono circa 7 punti indice, circa 36 per una settimana di 5 giorni. Una strategia «solo settimane pari» apre e chiude circa tre volte per ciclo (24 volte l'anno): ogni volta spread mediano più commissione, più lo swap di ogni notte (circa 5 notti a settimana, fine settimana compreso secondo la regola del broker; il giorno triplo dipende dal broker). Se l'effetto è nullo (S2) o negativo (S3) i costi rendono il risultato negativo."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_day",
+            "role": "dependent",
+            "definition": "ln(bid 16:00 ET di t / bid 16:00 ET del giorno feriale precedente), zero nei festivi USA"
+          },
+          {
+            "name": "cycle_week",
+            "role": "independent",
+            "definition": "Settimana del ciclo FOMC da -1 a 6 secondo la regola dei giorni feriali"
+          },
+          {
+            "name": "even_246",
+            "role": "independent",
+            "definition": "1 se cycle_week è 2, 4 o 6"
+          },
+          {
+            "name": "week0",
+            "role": "control",
+            "definition": "1 se cycle_week è 0 (contiene il drift pre-FOMC della ricerca 24)"
+          }
+        ],
+        "timeframe": "H1",
+        "conditions": [
+          "Solo calendario delle riunioni programmate",
+          "Giorni oltre il 33 esclusi"
+        ],
+        "events": [
+          {
+            "name": "Annuncio FOMC programmato",
+            "rule": "Secondo giorno di ogni riunione del calendario ufficiale (2026: 28/1, 18/3, 29/4, 17/6, 29/7, 16/9, 28/10, 9/12; 2027: 27/1, 17/3, 28/4, 9/6, 28/7, 15/9, 27/10, 17/11; poi 26/1/2028), provvisorie fino alla conferma."
+          },
+          {
+            "name": "Settimana del ciclo",
+            "rule": "Giorno 0 = giorno dell'annuncio (secondo giorno della riunione). Si contano i giorni feriali lun-ven, festivi compresi. Settimana -1 = giorni da -6 a -2 rispetto all'annuncio successivo; 0 = da -1 a 3; 1 = 4-8; 2 = 9-13; 3 = 14-18; 4 = 19-23; 5 = 24-28; 6 = 29-33 dall'ultimo annuncio. I giorni da -6 a -1 rispetto all'annuncio successivo hanno la precedenza (scelta da fissare prima del test); i giorni oltre il 33 si escludono."
+          }
+        ],
+        "horizon": "2011-01 (USTEC) / 2016-01 (US500) - ultimo dato disponibile",
+        "control_groups": [
+          "Settimane dispari",
+          "Cicli placebo spostati di una settimana"
+        ],
+        "datasets": [
+          "Candele H1 Dukascopy di SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "Differenza pari-dispari positiva nel 2011-2016 su USTEC; nel 2017-2026 positiva se il ciclo è tornato, nulla o negativa se valgono S2 e S3.",
+        "metrics": [
+          "Differenza pari-dispari in punti base",
+          "t-stat raggruppate per settimana",
+          "Rendimento netto di spread e swap"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date degli annunci FOMC programmati (passati e successivi)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (noto in anticipo dal 2000) / federalreserve.gov",
+              "timing": "annuale, con conferma a ogni riunione",
+              "optional": false
+            },
+            {
+              "name": "Prezzi H1 di US500 o USTEC (un simbolo per EA)",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "Posizioni di più giorni: swap ogni notte e weekend sempre compreso.",
+          "group": "g1",
+          "group_note": "Un simbolo per EA, H1, solo date FOMC e conto dei giorni feriali (i festivi contano come giorni): niente calendario di borsa. Prima ipotesi consigliata per la prova di parità, su USTEC.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H2",
+      "title": "La variante «Fed put»: settimane pari dopo una settimana negativa su US500 e USTEC",
+      "description": "Nel 2016-2026, fra i giorni preceduti da un rendimento dei 5 giorni precedenti nel quintile più basso (soglia calcolata solo sul passato), quelli che cadono nelle settimane pari del ciclo FOMC hanno in media un rendimento giornaliero più alto di quelli che cadono nelle settimane dispari.",
+      "rationale": "Secondo Knox e Vissing-Jorgensen (S3), nel campione di Cieslak et al. l'effetto delle settimane pari era circa tre volte più forte dopo una settimana negativa: 34 punti base al giorno in più, coerente con una Fed che reagisce ai ribassi di borsa (S1). Se il ciclo sopravvive in qualche forma dopo il 2016, è plausibile che resti in questi giorni; se anche qui la differenza è nulla, il meccanismo della reazione della Fed non passa più per il ciclo. La condizione usa solo il prezzo dello stesso simbolo, quindi resta in un EA a un simbolo.",
+      "activation_conditions": "Giorni con rendimento dei 5 giorni precedenti sotto il 20° percentile della distribuzione dei 2 anni precedenti (finestra mobile, senza dati futuri).",
+      "independent_variables": [
+        "Dummy settimane pari (0, 2, 4, 6)",
+        "Dummy rendimento dei 5 giorni precedenti nel quintile più basso",
+        "Interazione fra le due"
+      ],
+      "dependent_variable": "r_day come in H1 (chiusura-chiusura alle 16:00 ET).",
+      "market": "US500, USTEC",
+      "time_window": "Giorno t, condizionato al rendimento dei giorni da t-5 a t-1.",
+      "expected_effect": "Nel campione originale circa 34 punti base al giorno in più nelle settimane pari tra i giorni dopo una settimana negativa (S3 su dati 1994-2016); fuori campione differenza positiva se la reazione della Fed ai ribassi passa ancora per il ciclo.",
+      "null_hypothesis": "Fra i giorni dopo una settimana negativa il rendimento medio è uguale nelle settimane pari e dispari.",
+      "control_group": "Giorni dopo una settimana negativa nelle settimane dispari; giorni non condizionati (H1).",
+      "confounders": [
+        "Rimbalzo dopo i ribassi indipendente dalla Fed (ritorno verso la media a breve)",
+        "Periodi di crisi in cui i giorni condizionati si concentrano (2020, 2022)",
+        "Interventi straordinari della Fed fuori calendario"
+      ],
+      "invalidation": [
+        "Differenza nulla o negativa nel 2016-2026",
+        "Rimbalzo uguale nelle settimane pari e dispari (semplice ritorno verso la media)",
+        "Risultato dovuto a una sola crisi"
+      ],
+      "test_plan": {
+        "instruments": [
+          "US500",
+          "USTEC"
+        ],
+        "timeframe": "H1 (prezzo alle 16:00 ET); rendimenti giornalieri",
+        "datasets": [
+          "Candele H1 bid Dukascopy in SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "conditions": [
+          "Soglia del quintile calcolata ogni giorno sui 2 anni precedenti",
+          "Stessa regola delle settimane di H1",
+          "Come verifica, USTEC 2013-2016 (dentro il campione originale; i primi 2 anni servono alla soglia)"
+        ],
+        "horizon": "2016-2026 fuori campione (US500 dal 2017 per avere 2 anni di soglia); USTEC 2013-2016 come verifica",
+        "metrics": [
+          "Differenza media pari-dispari nei giorni condizionati",
+          "Numero di giorni e di cicli coinvolti",
+          "Risultato netto di costi e swap"
+        ],
+        "sample_size": "Circa il 20% dei giorni: circa 550 giorni nel 2016-2026 per simbolo, divisi fra settimane pari e dispari; spesso raggruppati nelle stesse crisi, quindi pochi episodi indipendenti.",
+        "baseline_comparison": "Giorni condizionati nelle settimane dispari e rendimento medio dopo settimane negative in generale.",
+        "robustness": [
+          "Soglia al 10° e al 30° percentile",
+          "Rendimento dei 10 giorni precedenti invece che dei 5",
+          "Esclusione di marzo 2020"
+        ],
+        "bias_controls": [
+          "Soglia mobile solo sul passato, nessun quintile calcolato sull'intero campione",
+          "Parametri fissati prima del test",
+          "Confronto con H1 per non presentare la variante migliore come scoperta"
+        ],
+        "costs_impact": "Operazioni più rare ma in periodi di volatilità, quando gli spread sui CFD sono in genere più ampi: lo spread mediano annuo di SpaceQuant può sottostimare il costo; va confrontato con lo spread visto su MT5 nei giorni di forte ribasso. Le posizioni restano aperte uno o più giorni: swap per ogni notte."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "US500",
+          "USTEC"
+        ],
+        "variables": [
+          {
+            "name": "r_day",
+            "role": "dependent",
+            "definition": "Rendimento chiusura-chiusura alle 16:00 ET"
+          },
+          {
+            "name": "even_week",
+            "role": "independent",
+            "definition": "1 se il giorno è nelle settimane 0, 2, 4 o 6 del ciclo FOMC"
+          },
+          {
+            "name": "bad_week",
+            "role": "filter",
+            "definition": "1 se il rendimento dei 5 giorni precedenti è sotto il 20° percentile dei 2 anni precedenti"
+          }
+        ],
+        "timeframe": "H1",
+        "conditions": [
+          "Soglia calcolata solo con dati passati",
+          "Stessa regola delle settimane di H1"
+        ],
+        "events": [
+          {
+            "name": "Annuncio FOMC programmato",
+            "rule": "Come in H1."
+          },
+          {
+            "name": "Settimana del ciclo",
+            "rule": "Giorno 0 = giorno dell'annuncio (secondo giorno della riunione). Si contano i giorni feriali lun-ven, festivi compresi. Settimana -1 = giorni da -6 a -2 rispetto all'annuncio successivo; 0 = da -1 a 3; 1 = 4-8; 2 = 9-13; 3 = 14-18; 4 = 19-23; 5 = 24-28; 6 = 29-33 dall'ultimo annuncio. I giorni da -6 a -1 rispetto all'annuncio successivo hanno la precedenza (scelta da fissare prima del test); i giorni oltre il 33 si escludono."
+          }
+        ],
+        "horizon": "2016-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni dopo settimane negative nelle settimane dispari"
+        ],
+        "datasets": [
+          "Candele H1 Dukascopy di SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "Differenza pari-dispari più ampia che in H1 se la reazione della Fed ai ribassi passa ancora per il ciclo.",
+        "metrics": [
+          "Differenza pari-dispari nei giorni condizionati",
+          "Rendimento netto"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date degli annunci FOMC programmati (passati e successivi)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (noto in anticipo dal 2000) / federalreserve.gov",
+              "timing": "annuale, con conferma a ogni riunione",
+              "optional": false
+            },
+            {
+              "name": "Prezzi H1 di US500 o USTEC (un simbolo per EA)",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "",
+          "group": "g1",
+          "group_note": "Un simbolo per EA, H1; la condizione usa solo il prezzo dello stesso simbolo e le date FOMC.",
+          "csv_bridge": false
+        }
+      }
+    },
+    {
+      "code": "H3",
+      "title": "GER40 il giorno dopo: il ciclo FOMC sull'azionario tedesco, settimana 0 esclusa",
+      "description": "Nel 2014-2026 il rendimento del CFD GER40 da una chiusura Xetra alla successiva (17:30 ora di Francoforte) del giorno t+1 è in media più alto quando il giorno t cade nelle settimane 2, 4 o 6 del ciclo FOMC che quando cade nelle settimane dispari.",
+      "rationale": "Cieslak et al. (S1) trovano il ciclo negli indici MSCI dei mercati sviluppati fuori dagli USA usando il rendimento del giorno dopo, perché le notizie USA arrivano dopo la chiusura europea; Uppal (S2) vede sparire il risultato per Regno Unito e Giappone controllando gli annunci delle banche centrali locali. GER40 è un CFD molto usato in prop e con dati dal 2013 in SpaceQuant. La settimana 0 si esclude perché il rendimento europeo del giorno dell'annuncio è già trattato nella ricerca 24 (H3).",
+      "activation_conditions": "Giorni con borsa tedesca aperta in t+1; giorno t assegnato alle settimane da -1 a 6 escluse la 0 e i giorni oltre il 33.",
+      "independent_variables": [
+        "Dummy settimane 2, 4 o 6 del giorno t",
+        "Rendimento di US500 nel giorno t (controllo della trasmissione dagli USA)",
+        "Dummy riunione BCE in t+1 (solo come analisi)"
+      ],
+      "dependent_variable": "r_eu = ln(prezzo GER40 alle 17:30 Europe/Berlin di t+1 / prezzo alle 17:30 del giorno di borsa precedente).",
+      "market": "GER40 (CFD su MT5)",
+      "time_window": "Chiusura Xetra 17:30 ora di Francoforte (16:30 UTC con ora solare, 15:30 UTC con ora legale) del giorno t+1.",
+      "expected_effect": "Rendimento più alto dopo i giorni delle settimane 2, 4 e 6 se la trasmissione internazionale del ciclo esiste ancora (S1); nessuna differenza se vale S2.",
+      "null_hypothesis": "Il rendimento medio di GER40 in t+1 non dipende dalla settimana del ciclo FOMC del giorno t.",
+      "control_group": "Giorni t nelle settimane dispari; cicli placebo spostati di una settimana.",
+      "confounders": [
+        "Decisioni BCE e dati europei",
+        "Scadenze Eurex del terzo venerdì (ricerca 27) e revisioni DAX (ricerca 04)",
+        "Movimento dell'euro (gli indici MSCI dello studio erano in dollari, GER40 è in euro)",
+        "Andamento degli USA nel giorno t, che domina la mattina europea"
+      ],
+      "invalidation": [
+        "Differenza nulla o negativa nel 2014-2026",
+        "Differenza che sparisce controllando il rendimento USA del giorno t",
+        "Effetto uguale nei cicli placebo"
+      ],
+      "test_plan": {
+        "instruments": [
+          "GER40",
+          "US500"
+        ],
+        "timeframe": "M30 (prezzo alla chiusura Xetra delle 17:30); rendimenti giornalieri",
+        "datasets": [
+          "Candele M30 bid Dukascopy in SpaceQuant (GER40 dal 2013)",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "conditions": [
+          "Orario 17:30 Europe/Berlin convertito nell'ora del server data per data",
+          "Giorni di borsa tedesca chiusa esclusi come t+1",
+          "Settimana del ciclo assegnata al giorno t secondo la regola di H1"
+        ],
+        "horizon": "Gennaio 2014 - dicembre 2026 (2014-2016 dentro il campione originale, 2017-2026 fuori)",
+        "metrics": [
+          "Differenza media di r_eu fra settimane pari (2, 4, 6) e dispari",
+          "Stessa differenza controllando il rendimento di US500 in t",
+          "Risultato netto di spread e swap"
+        ],
+        "sample_size": "Circa 3.200 giorni di borsa nel 2014-2026, di cui circa un sesto esclusi perché in settimana 0; circa 104 cicli.",
+        "baseline_comparison": "Rendimento medio di GER40 dopo i giorni delle settimane dispari e nei cicli placebo.",
+        "robustness": [
+          "Rendimento dall'apertura alla chiusura Xetra di t+1",
+          "Esclusione dei giorni con riunione BCE",
+          "Sotto-periodi 2014-2016 e 2017-2026"
+        ],
+        "bias_controls": [
+          "Regola delle settimane identica a H1, fissata prima",
+          "Nessuna scelta a posteriori dell'indice europeo migliore",
+          "Controllo con il rendimento USA già noto in t"
+        ],
+        "costs_impact": "Una posizione per giorno di borsa da chiusura a chiusura: spread di ingresso e uscita alle 17:30 (fine della sessione principale) più uno swap per notte. Con effetti dell'ordine di 10 punti base al giorno come nel campione originale i costi possono essere coperti; se l'effetto è nullo, no. Va confrontato il guadagno medio per operazione con lo spread visto su MT5 alle 17:30."
+      },
+      "spacequant_spec": {
+        "markets": [
+          "GER40"
+        ],
+        "variables": [
+          {
+            "name": "r_eu",
+            "role": "dependent",
+            "definition": "Rendimento di GER40 da chiusura Xetra a chiusura Xetra (17:30 Europe/Berlin) di t+1"
+          },
+          {
+            "name": "even_246_t",
+            "role": "independent",
+            "definition": "1 se il giorno t è nelle settimane 2, 4 o 6 del ciclo FOMC"
+          },
+          {
+            "name": "week0_t",
+            "role": "filter",
+            "definition": "Giorni t nella settimana 0 esclusi"
+          },
+          {
+            "name": "us_ret_t",
+            "role": "control",
+            "definition": "Rendimento di US500 nel giorno t (solo nell'analisi)"
+          }
+        ],
+        "timeframe": "M30",
+        "conditions": [
+          "Settimana 0 esclusa",
+          "Giorni di borsa tedesca aperta"
+        ],
+        "events": [
+          {
+            "name": "Annuncio FOMC programmato",
+            "rule": "Come in H1."
+          },
+          {
+            "name": "Settimana del ciclo del giorno t",
+            "rule": "Giorno 0 = giorno dell'annuncio (secondo giorno della riunione). Si contano i giorni feriali lun-ven, festivi compresi. Settimana -1 = giorni da -6 a -2 rispetto all'annuncio successivo; 0 = da -1 a 3; 1 = 4-8; 2 = 9-13; 3 = 14-18; 4 = 19-23; 5 = 24-28; 6 = 29-33 dall'ultimo annuncio. I giorni da -6 a -1 rispetto all'annuncio successivo hanno la precedenza (scelta da fissare prima del test); i giorni oltre il 33 si escludono."
+          }
+        ],
+        "horizon": "2014-01 - ultimo dato disponibile",
+        "control_groups": [
+          "Giorni t nelle settimane dispari",
+          "Cicli placebo"
+        ],
+        "datasets": [
+          "Candele M30 Dukascopy di SpaceQuant",
+          "Calendario FOMC di SpaceQuant"
+        ],
+        "expected_behavior": "Rendimento europeo più alto dopo i giorni delle settimane pari se la trasmissione del ciclo persiste.",
+        "metrics": [
+          "Differenza pari-dispari",
+          "Rendimento netto"
+        ],
+        "live": {
+          "level": "mt5",
+          "inputs": [
+            {
+              "name": "Date degli annunci FOMC programmati (passati e successivi)",
+              "kind": "calendar",
+              "source": "Calendario FOMC di SpaceQuant (noto in anticipo dal 2000) / federalreserve.gov",
+              "timing": "annuale, con conferma a ogni riunione",
+              "optional": false
+            },
+            {
+              "name": "Prezzi M30 di GER40",
+              "kind": "mt5",
+              "source": "Broker MT5",
+              "timing": "tempo reale",
+              "optional": false
+            }
+          ],
+          "note": "",
+          "group": "g1",
+          "group_note": "Un simbolo per EA. Il controllo con US500 resta nel backtest. I festivi tedeschi in t+1 senza calendario di borsa: si salta il giorno se il CFD non quota.",
+          "csv_bridge": false
+        }
+      }
+    }
+  ],
+  "data_requirements": {
+    "items": [
+      {
+        "data": "Candele H1/M30 bid di US500, USTEC, GER40",
+        "sources": "Dukascopy in SpaceQuant; broker MT5 in live",
+        "cost": "free",
+        "granularity": "M30-H1",
+        "history_depth": "USTEC dal 2011, GER40 dal 2013, US500 dal 2015",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "I CFD non includono i dividendi e non coincidono con gli indici usati dagli studi (rendimento in eccesso sui titoli di Stato a breve): la differenza pari-dispari non dipende però da un tasso costante. Orari di quotazione e pause dipendono dal broker."
+      },
+      {
+        "data": "Calendario delle riunioni FOMC programmate",
+        "sources": "Serie FOMC di SpaceQuant (nota in anticipo dal 2000); federalreserve.gov",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Tutto il periodo di test",
+        "spacequant_usable": "yes",
+        "mt5_live": "yes",
+        "limitations": "Le date future sono provvisorie fino alla conferma; la regola di precedenza fra fine ciclo e settimana -1 del ciclo successivo va fissata prima del test."
+      },
+      {
+        "data": "Date delle riunioni del Board sul tasso di sconto",
+        "sources": "Verbali pubblicati da federalreserve.gov (comunicati periodici)",
+        "cost": "free",
+        "granularity": "Per evento",
+        "history_depth": "Da ricostruire anno per anno",
+        "spacequant_usable": "partial",
+        "mt5_live": "no",
+        "limitations": "Serve solo a verificare il meccanismo (gruppo di studio): l'EA non ne ha bisogno."
+      }
+    ]
+  },
+  "limitations": {
+    "contrary_evidence": [
+      "Uppal non trova effetto nel 2017-2023 e lo vede indebolito già dal 2004 (S2).",
+      "Knox e Vissing-Jorgensen trovano nel 2017-2021 un ciclo opposto significativo e un ciclo negativo in gran parte del periodo dopo il 2016 (S3).",
+      "Fuori dagli USA il risultato sparisce per Regno Unito e Giappone controllando gli annunci locali (S2).",
+      "Nel 2026 le riunioni del Board sul tasso di sconto non hanno cadenza quindicinale (S5, S6), quindi il meccanismo proposto è indebolito."
+    ],
+    "data_limits": [
+      "Nessuna fonte letta copre il 2024-2026.",
+      "Letta la versione di lavoro del 2018 del paper originale, non il testo dell'editore.",
+      "US500 parte dal 2015 e GER40 dal 2013 in SpaceQuant: solo USTEC permette una verifica dentro il campione originale (2011-2016).",
+      "I CFD non coincidono con gli indici degli studi (dividendi, finanziamento, orari)."
+    ],
+    "assumptions": [
+      "Che la regola dei giorni feriali (festivi contati con rendimento zero) riproduca la definizione degli autori.",
+      "Che il calendario FOMC resti di otto riunioni l'anno a 6-7 settimane di distanza.",
+      "Che le regole della propria prop firm consentano di tenere posizioni per più giorni e nel fine settimana: le settimane del ciclo vanno di norma da martedì a lunedì e comprendono sempre un weekend; i limiti sul mantenimento nel weekend e sulle notizie variano da firma a firma."
+    ],
+    "competing_mechanisms": [
+      "Drift pre-FOMC e reazione all'annuncio dentro la settimana 0 (ricerca 24).",
+      "Effetto di inizio e fine mese (ricerca 14) e scadenze trimestrali (ricerche 09 e 20).",
+      "Tendenza generale del mercato e poche giornate estreme (S2 indica che prima del 2004 il risultato dipende da pochi giorni anomali).",
+      "Rimbalzo dopo i ribassi indipendente dalla Fed (per H2)."
+    ],
+    "decay_risk": "Molto alto. Il fatto è pubblico dal 2014, ne hanno scritto stampa finanziaria e riviste, e le due verifiche successive lette non lo ritrovano dopo il 2016 (una lo trova invertito). Il meccanismo istituzionale proposto, le riunioni quindicinali del Board, risulta irregolare già nei dati ufficiali del 2026. Le ipotesi servono soprattutto a stabilire se il fatto esiste ancora sui CFD, non a sfruttarlo.",
+    "backtest_useless_if": [
+      "La regola di assegnazione delle settimane viene cambiata dopo aver visto i risultati.",
+      "Si usano date FOMC conosciute solo dopo il giorno considerato (le date future vanno prese come pubblicate allora).",
+      "Lo swap e lo spread di ogni ingresso non vengono contati su posizioni tenute per giorni.",
+      "La chiusura delle 16:00 ET (o delle 17:30 di Francoforte) non viene convertita correttamente nell'ora del server."
+    ]
+  },
+  "scores": {
+    "obligation": {
+      "score": 3,
+      "rationale": "Documentato solo l'obbligo delle Federal Reserve Banks di fissare il tasso di sconto ogni 14 giorni; nessun operatore è obbligato a comprare o vendere azioni e il legame con il ciclo è un'ipotesi degli autori."
+    },
+    "recurrence": {
+      "score": 9,
+      "rationale": "Ogni giorno feriale appartiene a una settimana del ciclo; otto cicli l'anno con date pubblicate con largo anticipo."
+    },
+    "economic_relevance": {
+      "score": 5,
+      "rationale": "Nel 1994-2016 il ciclo spiegava tutto il premio azionario USA, ma dopo il 2016 l'effetto misurato è nullo o di segno opposto."
+    },
+    "timing_predictability": {
+      "score": 8,
+      "rationale": "Le settimane si calcolano solo dalle date FOMC note in anticipo; resta da fissare la regola fra fine ciclo e settimana -1 del ciclo successivo."
+    },
+    "direction_predictability": {
+      "score": 2,
+      "rationale": "Positiva nel 1994-2016, nulla nel 2017-2023 e negativa nel 2017-2021 secondo le fonti: la direzione attuale non è nota."
+    },
+    "evidence_quality": {
+      "score": 7,
+      "rationale": "Paper del Journal of Finance (versione di lavoro 2018), rassegna FEDS 2026, replica indipendente del 2025 e fonti ufficiali Fed lette; nessuna copre il 2024-2026."
+    },
+    "data_availability": {
+      "score": 9,
+      "rationale": "Prezzi H1 di US500, USTEC e GER40 e calendario FOMC già in SpaceQuant; USTEC dal 2011 permette anche una verifica nel periodo originale."
+    },
+    "automatability": {
+      "score": 9,
+      "rationale": "Regola deterministica basata su date note in anticipo e sul conto dei giorni feriali, senza calendario di borsa."
+    }
+  },
+  "scientific_status": "hypothesis"
+}

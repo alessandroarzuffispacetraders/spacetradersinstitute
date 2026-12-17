@@ -249,6 +249,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(HERE, '..', 'bundle.json'))
     ap.add_argument('--only', action='append', default=[])
+    # Un lotto nuovo: le ricerche già in produzione non servono nel file di import
+    # (e alcune fonti vecchie nel tempo cambiano o bloccano il download).
+    ap.add_argument('--lotto', action='store_true', help='con --only scrive il file di import con le sole ricerche indicate')
     a = ap.parse_args()
 
     files = sorted(glob.glob(os.path.join(ITEMS, '*.json')))
@@ -300,8 +303,8 @@ def main() -> int:
     if failed:
         print(f'\n{failed} ricerche con errori: file di import NON generato.')
         return 1
-    if a.only:
-        print('\nControllo parziale superato (con --only il file di import non viene scritto).')
+    if a.only and not a.lotto:
+        print('\nControllo parziale superato (con --only il file di import non viene scritto; aggiungi --lotto per scriverlo).')
         return 0
     bundle = {'format': 'ist-research-import', 'version': 1,
               'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'items': items}

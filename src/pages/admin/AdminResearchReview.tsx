@@ -7,7 +7,7 @@ import { Btn, ErrorLine, Labeled, Select, TextArea, TextInput, Toggle } from '..
 import ChangeCard from '../../components/research/ChangeCard'
 import {
   useAdminArticles, useArticle, useMarketChanges, useTaxonomy, updateArticle, updateMarketChange, updateHypothesis,
-  addResult, setArticleTags, invokeEngine, formatDate, scheduleArticle, formatSlot, DIMENSIONS, DIMENSION_LABELS, SCIENTIFIC_LABELS,
+  addResult, setArticleTags, invokeEngine, formatDate, scheduleArticle, formatSlot, useScheduledStock, DIMENSIONS, DIMENSION_LABELS, SCIENTIFIC_LABELS,
   HYPOTHESIS_LABELS, RELATION_LABELS, SQ_GROUPS, SQ_GROUP_LABELS, SQ_GROUP_SHORT, SQ_GROUP_HINTS, SQ_GROUP_COLORS, liveOf, articleGroups,
   type AdminArticle, type EditorialStatus, type ScientificStatus,
   type Hypothesis, type ArticleTag, type HypothesisStatus, type SqGroup,
@@ -34,6 +34,8 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
     ? [...shown].sort((a, b) => (a.scheduled_for ?? '').localeCompare(b.scheduled_for ?? ''))
     : shown
   const [openId, setOpenId] = useState<string | null>(focusArticleId)
+  // Scorta: con meno di una settimana di uscite è ora di preparare un nuovo lotto.
+  const stock = useScheduledStock(articles)
 
   useEffect(() => { if (focusArticleId) setOpenId(focusArticleId) }, [focusArticleId])
 
@@ -51,6 +53,15 @@ export default function ReviewTab({ focusArticleId }: { focusArticleId: string |
         <Chip active={filter === 'published'} onClick={() => setFilter('published')}>Pubblicate</Chip>
         <Chip active={filter === 'archived'} onClick={() => setFilter('archived')}>Archiviate e scartate</Chip>
       </div>
+      {stock && (
+        <Notice tone={stock.count < 7 ? 'warn' : 'info'}>
+          <CalendarClock size={12} className="inline -mt-0.5 mr-1" />
+          {stock.count === 0
+            ? 'Nessuna ricerca in calendario: è ora di preparare un nuovo lotto.'
+            : <>In calendario <b>{stock.count}</b> {stock.count === 1 ? 'ricerca' : 'ricerche'}, l'ultima esce {formatSlot(stock.last)}.
+                {stock.count < 7 && ' Meno di una settimana di uscite: è ora di preparare un nuovo lotto.'}</>}
+        </Notice>
+      )}
       <div className="flex gap-1.5 flex-wrap items-center">
         <span className="text-[11px] font-bold uppercase tracking-[0.12em] mr-1" style={{ color: 'var(--ist-text-dim)' }}>SpaceQuant</span>
         <Chip active={group === 'all'} onClick={() => setGroup('all')}>Tutte</Chip>
