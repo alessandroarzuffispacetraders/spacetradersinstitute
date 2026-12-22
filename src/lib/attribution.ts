@@ -6,16 +6,18 @@
 // registrazione finiscono nei user_metadata → profiles_private → CRM.
 //
 // Regole:
-// • un valore vuoto o assente NON sovrascrive mai quello già salvato;
-// • arrivo CON UTM: aggiorna le UTM presenti, landing_url e (se c'è) referrer;
-// • arrivo SENZA UTM: landing_url/referrer si salvano solo se non c'è ancora
-//   niente (primo ingresso), così il CRM ha un ripiego per gli accessi diretti.
+// • arrivo CON UTM: il nuovo link SOSTITUISCE in blocco le UTM vecchie (così
+//   un utm_content di un altro post non resta appeso), con data/ora di arrivo
+//   (utm_arrived_at), landing_url e referrer;
+// • arrivo SENZA UTM: non si cancella niente; landing_url/referrer si salvano
+//   solo se non c'è ancora nulla (primo ingresso), come ripiego per il CRM;
+// • dopo la registrazione riuscita i dati si tolgono dal browser (clearAttribution).
 //
 // Mai dati personali: di landing_url teniamo solo indirizzo + parametri utm_*
 // (niente token dei link email, niente hash); del referrer solo dominio e percorso.
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const
-const ALL_KEYS = [...UTM_KEYS, 'referrer', 'landing_url'] as const
+const ALL_KEYS = [...UTM_KEYS, 'utm_arrived_at', 'referrer', 'landing_url'] as const
 type Key = typeof ALL_KEYS[number]
 export type Attribution = Partial<Record<Key, string>>
 
@@ -67,24 +69,36 @@ function cleanReferrer(ref: string): string | undefined {
 export function captureAttribution(): void {
   try {
     const params = new URLSearchParams(window.location.search)
-    const incoming: Attribution = {}
+    const utm: Attribution = {}
     for (const k of UTM_KEYS) {
       const v = params.get(k)?.trim()
-      if (v) incoming[k] = v.slice(0, MAX_LEN)
+      if (v) utm[k] = v.slice(0, MAX_LEN)
     }
     const stored = readStoredAttribution()
-    const hasUtm = Object.keys(incoming).length > 0
-    const firstVisit = !stored.landing_url
+    const landing = cleanLandingUrl(window.location.href)
+    const referrer = cleanReferrer(document.referrer)
 
-    if (hasUtm || firstVisit) {
-      const landing = cleanLandingUrl(window.location.href)
-      const referrer = cleanReferrer(document.referrer)
-      if (landing) incoming.landing_url = landing.slice(0, MAX_LEN)
-      if (referrer) incoming.referrer = referrer.slice(0, MAX_LEN)
+    let next: Attribution
+    if (Object.keys(utm).length > 0) {
+      // Link nuovo: sostituisce le UTM vecchie in blocco.
+      next = { ...utm, utm_arrived_at: new Date().toISOString() }
+      if (landing) next.landing_url = landing.slice(0, MAX_LEN)
+      next.referrer = referrer?.slice(0, MAX_LEN) ?? stored.referrer
+      if (!next.referrer) delete next.referrer
+    } else if (!stored.landing_url && landing) {
+      // Primo ingresso senza UTM: solo il ripiego landing/referrer.
+      next = { ...stored, landing_url: landing.slice(0, MAX_LEN) }
+      if (referrer) next.referrer = referrer.slice(0, MAX_LEN)
+    } else {
+      return
     }
-    if (Object.keys(incoming).length === 0) return
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...stored, ...incoming }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
   } catch {
     /* localStorage non disponibile (es. navigazione privata restrittiva): pazienza */
   }
+}
+
+/** Dopo la registrazione riuscita: i dati sono già sul profilo, li togliamo dal browser. */
+export function clearAttribution(): void {
+  try { localStorage.removeItem(STORAGE_KEY) } catch { /* pazienza */ }
 }

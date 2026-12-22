@@ -5,7 +5,7 @@ import { User, UserRole } from '../types'
 import { recordAccess } from '../lib/accessLog'
 import { releaseNativePush } from '../lib/nativePush'
 import { releaseWebPush } from '../lib/push'
-import { readStoredAttribution } from '../lib/attribution'
+import { readStoredAttribution, clearAttribution } from '../lib/attribution'
 import { logAuthEvent, markExplicitSignOut, wasExplicitSignOut } from '../lib/authDebug'
 import {
   recoveryUrl,
@@ -242,6 +242,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       options: { data: { name, phone: phone.trim(), role: 'student', ...readStoredAttribution() } },
     })
     if (error) return { error: error.message }
+    clearAttribution()
     return { error: null }
   }
 
