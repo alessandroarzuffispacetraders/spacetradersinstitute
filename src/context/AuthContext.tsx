@@ -5,6 +5,7 @@ import { User, UserRole } from '../types'
 import { recordAccess } from '../lib/accessLog'
 import { releaseNativePush } from '../lib/nativePush'
 import { releaseWebPush } from '../lib/push'
+import { readStoredAttribution } from '../lib/attribution'
 import { logAuthEvent, markExplicitSignOut, wasExplicitSignOut } from '../lib/authDebug'
 import {
   recoveryUrl,
@@ -233,12 +234,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const signup = async (email: string, password: string, name: string, phone: string): Promise<{ error: string | null }> => {
-    // `phone` finisce nei user_metadata: il trigger handle_new_user lo salva in
-    // profiles_private (tabella riservata, leggibile solo da self+admin).
+    // `phone`, UTM, referrer e landing_url finiscono nei user_metadata: il trigger handle_new_user li
+    // salva in profiles_private (tabella riservata, leggibile solo da self+admin).
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { name, phone: phone.trim(), role: 'student' } },
+      options: { data: { name, phone: phone.trim(), role: 'student', ...readStoredAttribution() } },
     })
     if (error) return { error: error.message }
     return { error: null }

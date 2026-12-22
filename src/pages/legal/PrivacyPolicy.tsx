@@ -46,6 +46,8 @@ export default function PrivacyPolicy() {
         <Section title="2. Dati che raccogliamo">
           <ul style={{ paddingLeft: 20, listStyle: 'disc' }}>
             <li><strong style={{ color: '#dfe5ec' }}>Dati dell'account:</strong> indirizzo email, nome visualizzato e password (conservata in forma cifrata dal nostro fornitore di autenticazione).</li>
+            <li><strong style={{ color: '#dfe5ec' }}>Telefono:</strong> il numero di telefono indicato in registrazione.</li>
+            <li><strong style={{ color: '#dfe5ec' }}>Provenienza dell'iscrizione:</strong> i parametri della campagna da cui sei arrivato (utm_source, utm_medium, utm_campaign, utm_content), il sito di provenienza e la pagina di arrivo, salvati anche nella memoria locale del browser, e la data di iscrizione. Questi dati, insieme a nome, email e telefono, sono registrati nel nostro gestionale contatti interno.</li>
             <li><strong style={{ color: '#dfe5ec' }}>Dati del profilo:</strong> immagine del profilo (foto caricata o avatar), ruolo e stato dell'account.</li>
             <li><strong style={{ color: '#dfe5ec' }}>Contenuti generati:</strong> messaggi di chat, messaggi vocali, immagini e file allegati, voci del diario di trading, consegne dei compiti e relativi materiali.</li>
             <li><strong style={{ color: '#dfe5ec' }}>Dati di utilizzo e sicurezza:</strong> registro degli accessi con indirizzo IP, posizione approssimativa (città e paese ricavati dall'IP), tipo di dispositivo e browser, data e ora. Sono usati per la sicurezza dell'account e per rilevare accessi anomali/condivisione di credenziali.</li>
@@ -58,7 +60,8 @@ export default function PrivacyPolicy() {
         <Section title="3. Finalità e basi giuridiche">
           Trattiamo i dati per: fornire ed erogare il servizio di coaching e le funzionalità dell'App
           (esecuzione del contratto); garantire sicurezza, prevenzione delle frodi e corretto uso
-          dell'account (legittimo interesse); inviarti notifiche di servizio (consenso, revocabile
+          dell'account (legittimo interesse); capire da quali
+          canali arrivano gli iscritti (legittimo interesse); inviarti notifiche di servizio (consenso, revocabile
           in qualsiasi momento dalle impostazioni del dispositivo).
         </Section>
 
