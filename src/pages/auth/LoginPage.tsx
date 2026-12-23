@@ -4,6 +4,8 @@ import { useAuth } from '../../context/AuthContext'
 import ISTLogo from '../../components/ui/ISTLogo'
 import { upsellSuppressed } from '../../lib/freeTier'
 import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_EIN, COMPANY_EMAIL } from '../../lib/companyInfo'
+import { Capacitor } from '@capacitor/core'
+import LoginShowcase, { useFreePreview } from '../../components/auth/LoginShowcase'
 
 type Mode = 'login' | 'signup' | 'signup-done' | 'forgot' | 'forgot-done'
 
@@ -23,6 +25,11 @@ export default function LoginPage() {
   // iOS = app "companion" per gli iscritti al coaching 1:1 (App Review 3.1.1):
   // niente registrazione/prova gratuita in-app, solo login. Web e Android invariati.
   const allowSignup = !upsellSuppressed()
+  // Vetrina della versione gratuita: solo sul sito web (nelle app native il
+  // login resta essenziale).
+  const showcase = !Capacitor.isNativePlatform()
+  const preview = useFreePreview()
+  const backdrop = showcase ? preview.courses[0]?.poster_url : null
 
   const switchMode = (next: Mode) => {
     setMode(next)
@@ -73,17 +80,43 @@ export default function LoginPage() {
   return (
     <div
       data-inverted="true"
-      className={`min-h-screen flex flex-col items-center px-6 overflow-y-auto transition-all duration-200 ${kbFocus ? 'justify-start pt-8 pb-8 lg:justify-center lg:pt-0' : 'justify-center'}`}
+      className="relative min-h-screen overflow-y-auto overflow-x-hidden"
       style={{
-        background: 'radial-gradient(circle at 20% 10%, rgba(90,154,177,0.28) 0%, transparent 34%), radial-gradient(circle at 80% 20%, rgba(40,102,128,0.22) 0%, transparent 32%), linear-gradient(135deg, #070812 0%, #0B1020 52%, #061D2A 100%)',
+        background: 'radial-gradient(circle at 20% 10%, rgba(90,154,177,0.22) 0%, transparent 34%), radial-gradient(circle at 80% 20%, rgba(40,102,128,0.18) 0%, transparent 32%), #05070d',
       }}
     >
+      {/* Sfondo in stile app: la locandina del corso gratuito, sfumata. */}
+      {backdrop && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[85vh] overflow-hidden" aria-hidden="true">
+          <img src={backdrop} alt="" className="w-full h-full object-cover opacity-[0.28] scale-110 blur-[2px]" draggable={false} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(5,7,13,0.2) 0%, rgba(5,7,13,0.75) 55%, #05070d 100%), linear-gradient(to right, rgba(5,7,13,0.85), transparent 60%)', WebkitMaskImage: 'linear-gradient(to bottom, #000 70%, transparent)', maskImage: 'linear-gradient(to bottom, #000 70%, transparent)' }} />
+        </div>
+      )}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(90,154,177,0.20) 0%, transparent 65%)' }}
       />
 
-      <div className="relative z-10 w-full max-w-sm flex flex-col items-center">
+      <div className="relative z-10 min-h-screen flex flex-col">
+      <main
+        className={`flex-1 w-full mx-auto px-6 grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-16 ${showcase ? 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_400px] items-center py-10 lg:py-16' : 'max-w-sm'} ${!showcase && !kbFocus ? 'content-center' : ''} ${!showcase && kbFocus ? 'pt-8 pb-8 lg:content-center' : ''}`}
+      >
+      {showcase && (
+        <section className="order-2 lg:order-1 min-w-0">
+          <LoginShowcase courses={preview.courses} videos={preview.videos} />
+        </section>
+      )}
+      <section
+        className={`order-1 lg:order-2 w-full flex flex-col items-center ${showcase ? 'rounded-[30px] px-6 py-8 sm:px-8 lg:py-10' : ''}`}
+        style={showcase ? {
+          background: 'linear-gradient(160deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02))',
+          border: '1px solid rgba(255,255,255,0.10)',
+          boxShadow: '0 30px 80px rgba(0,0,0,0.45)',
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+        } : undefined}
+      >
+      <div className="relative w-full max-w-sm flex flex-col items-center">
         {/* Logo */}
         <ISTLogo size={64} showText={false} className="mb-6" />
         <p className="text-ist-300 text-xs font-semibold tracking-[0.3em] uppercase mb-1">Institute</p>
@@ -299,13 +332,16 @@ export default function LoginPage() {
           </>
         )}
       </div>
+      </section>
+      </main>
 
-      <div className="absolute bottom-8 text-center text-xs flex flex-col items-center gap-1.5" style={{ color: '#56636F' }}>
+      <footer className="px-6 pb-8 pt-4 text-center text-xs flex flex-col items-center gap-1.5" style={{ color: '#56636F' }}>
         <a href="/privacy" style={{ color: '#7CBBD0' }}>Privacy Policy</a>
         <span>{COMPANY_NAME}</span>
         <span>{COMPANY_ADDRESS} · EIN {COMPANY_EIN}</span>
         <a href={`mailto:${COMPANY_EMAIL}`} style={{ color: '#7CBBD0' }}>{COMPANY_EMAIL}</a>
         <span>© 2024 IST — Space Traders Institute</span>
+      </footer>
       </div>
     </div>
   )

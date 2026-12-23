@@ -3,7 +3,7 @@ import {
   Hash, Megaphone, ChevronDown, ChevronRight,
   Send, ArrowLeft, Search, Pin, MessageCircle, UsersRound, Loader2, X,
   Edit2, Trash2, SmilePlus, ImagePlus, Plus, Mic, Paperclip, FileText, Clapperboard,
-  VolumeX, Volume2, Reply, Clock, AlertCircle, Bell, BellOff,
+  VolumeX, Volume2, Reply, Clock, AlertCircle, Bell, BellOff, Play,
 } from 'lucide-react'
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
@@ -1813,7 +1813,21 @@ function BachecaPostCard({
         {linkify(post.content)}
       </p>
 
-      {post.imageUrls.length > 0 && (
+      {post.linkUrl && /^https:\/\//.test(post.linkUrl) && post.imageUrls.length > 0 ? (
+        // Post con link (es. video YouTube): copertina cliccabile con il play.
+        <a href={post.linkUrl} target="_blank" rel="noopener noreferrer"
+          className="group relative block overflow-hidden rounded-2xl" style={{ background: 'var(--ist-w6)' }}
+          aria-label={post.title ? `Guarda: ${post.title}` : 'Apri il video'}>
+          <img src={post.imageUrls[0]} alt="" loading="lazy" draggable={false}
+            className="w-full object-cover transition-transform group-hover:scale-[1.02]" style={{ aspectRatio: '16 / 9' }} />
+          <span className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.18)' }}>
+            <span className="w-14 h-14 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
+              style={{ background: 'rgba(5,7,13,0.72)', border: '1px solid rgba(255,255,255,0.25)', backdropFilter: 'blur(6px)' }}>
+              <Play size={22} strokeWidth={2.5} fill="white" style={{ color: 'white', marginLeft: 3 }} />
+            </span>
+          </span>
+        </a>
+      ) : post.imageUrls.length > 0 && (
         <div className={`grid gap-1.5 ${post.imageUrls.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {post.imageUrls.map((url, i) => (
             <TapToOpen key={url} onOpen={() => openImages(post.imageUrls, i)}

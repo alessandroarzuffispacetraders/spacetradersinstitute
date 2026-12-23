@@ -15,6 +15,7 @@ export interface BachecaPost {
   createdAt: string
   imageUrls: string[]          // fino a 4 immagini allegate
   liveEventId: string | null   // live condivisa (scheda nel post)
+  linkUrl: string | null       // se presente, la copertina apre questo link (es. video YouTube)
 }
 
 export interface NewBachecaPost {
@@ -30,7 +31,7 @@ interface RawPost {
   id: string; channel_id: string; author_id: string; author_name: string
   author_role: MemberRole; title: string | null; content: string
   tag: string | null; pinned: boolean; created_at: string
-  image_urls?: string[] | null; live_event_id?: string | null
+  image_urls?: string[] | null; live_event_id?: string | null; link_url?: string | null
 }
 
 function mapPost(r: RawPost): BachecaPost {
@@ -39,6 +40,7 @@ function mapPost(r: RawPost): BachecaPost {
     authorRole: r.author_role, title: r.title, content: r.content, tag: r.tag,
     pinned: r.pinned, createdAt: r.created_at,
     imageUrls: r.image_urls ?? [], liveEventId: r.live_event_id ?? null,
+    linkUrl: r.link_url ?? null,
   }
 }
 
