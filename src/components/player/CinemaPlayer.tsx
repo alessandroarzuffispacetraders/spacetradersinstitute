@@ -179,21 +179,29 @@ export default function CinemaPlayer({
       if (cancelled) return
       if (w > 0 && h > 0) setAspect(w / h)
       if (d > 0) setDuration(d)
-      // Riprendi dall'ultimo punto (se non è praticamente finito).
-      if (startAt > 3 && (!d || startAt < d - 15)) {
-        await player.setCurrentTime(startAt).catch(() => {})
-        if (!cancelled) setTime(startAt)
-      }
       setReady(true)
       // Parte da solo; se il browser blocca l'autoplay resta il grande ▶.
       player.play().catch(() => {})
+      // Riprendi dall'ultimo punto (se non è praticamente finito). NON va
+      // atteso prima di play(): Vimeo spesso completa setCurrentTime solo a
+      // riproduzione avviata, e aspettarlo bloccava la lezione per sempre in
+      // caricamento (le lezioni già iniziate, su ogni dispositivo). Il salto
+      // resta in sospeso e scatta appena il video parte (anche al tocco su ▶);
+      // intanto seekTarget fa ignorare i timeupdate da 0.
+      if (startAt > 3 && (!d || startAt < d - 15)) {
+        seekTarget.current = startAt
+        setTime(startAt)
+        player.setCurrentTime(startAt).catch(() => { seekTarget.current = null })
+        // Rete di sicurezza: se il salto non arriva mai, la barra non resta ferma.
+        window.setTimeout(() => { if (!cancelled && seekTarget.current === startAt) seekTarget.current = null }, 15000)
+      }
     }).catch(() => {})
 
     // Quando parte, i comandi restano visibili qualche secondo e poi spariscono
     // (anche su telefono, dove non c'è il movimento del mouse a farlo).
     player.on('play', () => { setPlaying(true); setEnded(false); poke() })
     player.on('playing', () => { setBuffering(false); setPlaying(true); setEnded(false) })
-    player.on('pause', (d: TimeData) => { pausedAt.current = Date.now(); setPlaying(false); if (onProgressRef.current) save(d.seconds) })
+    player.on('pause', (d: TimeData) => { pausedAt.current = Date.now(); setPlaying(false); if (onProgressRef.current && seekTarget.current === null) save(d.seconds) })
     player.on('ended', () => { setPlaying(false); setEnded(true); onEndedRef.current?.() })
     let prevTick = -1
     player.on('timeupdate', (d: TimeData) => {
@@ -222,7 +230,9 @@ export default function CinemaPlayer({
 
     return () => {
       cancelled = true
-      if (onProgressRef.current && latest > lastSaved) onProgressRef.current(latest)
+      // Con il salto al punto di ripresa ancora in sospeso, `latest` è il tempo
+      // "da 0": salvarlo cancellerebbe il punto di ripresa.
+      if (onProgressRef.current && latest > lastSaved && seekTarget.current === null) onProgressRef.current(latest)
       player.destroy().catch(() => {})
       host.remove()
       playerRef.current = null
