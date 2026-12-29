@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Radio, Bell, CalendarPlus, ChevronRight, Clock, Loader2, X, Play, Info, CalendarDays } from 'lucide-react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Radio, Bell, CalendarPlus, ChevronRight, Clock, Loader2, X, Play, Info, CalendarDays, Video, Brain } from 'lucide-react'
 import LiveCalendar, { eventTone, sameDate } from '../../components/ui/LiveCalendar'
 import { useLiveEvents, liveDurationLabel, LiveEvent } from '../../lib/live'
 import { googleCalendarUrl, downloadIcs } from '../../lib/calendarExport'
+import { Call, callToEvent, canJoin, useCalls } from '../../lib/calls'
+import { useAuth } from '../../context/AuthContext'
+import { useCallsUi } from '../../context/CallsContext'
 import { useCinemaMode, useCoverTone } from '../../context/ThemeContext'
 import { Reveal, useNow, countdownLabel } from '../../components/home/motion'
 
@@ -52,7 +55,8 @@ function Thumb({ e, className }: { e: LiveEvent; className: string }) {
   if (img && e.eventType !== 'reminder') return <img src={img} alt="" className={`object-cover ${className}`} />
   return (
     <span className={`flex items-center justify-center ${className}`} style={{ background: `radial-gradient(circle at 30% 30%, ${t.bg}, rgba(5,7,13,0.9))` }}>
-      {e.eventType === 'reminder' ? <Bell size={20} style={{ color: t.color }} /> : <Radio size={20} style={{ color: t.color }} />}
+      {e.eventType === 'reminder' ? <Bell size={20} style={{ color: t.color }} /> : e.callKind === 'mental' ? <Brain size={22} style={{ color: t.color }} />
+        : e.eventType === 'call' ? <Video size={22} style={{ color: t.color }} /> : <Radio size={20} style={{ color: t.color }} />}
     </span>
   )
 }
@@ -61,7 +65,7 @@ function EventRow({ e, onOpen }: { e: LiveEvent; onOpen: (e: LiveEvent) => void 
   const t = eventTone(e)
   return (
     <div role="button" tabIndex={0} onClick={() => onOpen(e)} onKeyDown={k => { if (k.key === 'Enter') onOpen(e) }} className="cal-row group w-full rounded-2xl p-2.5 flex items-center gap-3 cursor-pointer">
-      <span className="relative w-24 lg:w-28 aspect-video rounded-xl overflow-hidden flex-shrink-0">
+      <span className={`relative rounded-xl overflow-hidden flex-shrink-0 ${e.eventType === 'call' ? 'w-12 h-12 lg:w-10 lg:h-10' : 'w-24 lg:w-28 aspect-video'}`}>
         <Thumb e={e} className="absolute inset-0 w-full h-full" />
       </span>
       <span className="flex-1 min-w-0">
@@ -79,14 +83,14 @@ function EventRow({ e, onOpen }: { e: LiveEvent; onOpen: (e: LiveEvent) => void 
 }
 
 // Il prossimo appuntamento in grande, con conto alla rovescia.
-function NextEvent({ e, onOpen }: { e: LiveEvent; onOpen: (e: LiveEvent) => void }) {
+function NextEvent({ e, call, onOpen }: { e: LiveEvent; call?: Call; onOpen: (e: LiveEvent) => void }) {
   const now = useNow(1000)
   const cd = countdownLabel(e.startsAt, now)
   const d = e.startsAt ? new Date(e.startsAt) : null
   const t = eventTone(e)
   return (
     <div className="cal-next rounded-[28px] overflow-hidden flex flex-col md:flex-row">
-      <div className="relative md:w-[46%] aspect-video md:aspect-auto md:min-h-[280px] flex-shrink-0">
+      <div className={`relative flex-shrink-0 md:aspect-auto ${e.eventType === 'call' ? 'h-32 md:h-auto md:w-[180px] md:min-h-[150px]' : 'aspect-video md:w-[46%] md:min-h-[280px]'}`}>
         <Thumb e={e} className="absolute inset-0 w-full h-full" />
         <div className="absolute inset-0 hidden md:block" style={{ background: 'linear-gradient(90deg, rgba(5,7,13,0) 55%, rgba(10,14,23,0.96) 100%)' }} />
         <div className="absolute inset-0 md:hidden" style={{ background: 'linear-gradient(to top, rgba(10,14,23,1) 0%, rgba(10,14,23,0) 55%)' }} />
@@ -97,17 +101,22 @@ function NextEvent({ e, onOpen }: { e: LiveEvent; onOpen: (e: LiveEvent) => void
           </div>
         )}
       </div>
-      <div className="relative flex-1 p-5 lg:p-7 flex flex-col justify-center -mt-10 md:mt-0">
+      <div className={`relative flex-1 p-5 lg:p-7 flex flex-col justify-center md:mt-0 ${e.eventType === 'call' ? '' : '-mt-10'}`}>
         <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] flex-wrap" style={{ color: t.color }}>
-          <span className="cal-dot" style={{ background: t.color }} /> {e.status === 'live' ? 'In diretta ora' : e.eventType === 'reminder' ? 'Prossimo promemoria' : 'Prossima live'}
+          <span className="cal-dot" style={{ background: t.color }} /> {e.status === 'live' ? 'In diretta ora' : e.eventType === 'reminder' ? 'Prossimo promemoria' : e.eventType === 'call' ? 'La tua prossima call' : 'Prossima live'}
           {cd && <span className="px-2 py-0.5 rounded-md text-white tabular-nums" style={{ background: 'rgba(255,255,255,0.12)' }}>{cd}</span>}
         </p>
-        <h2 className="mt-2 text-2xl lg:text-[32px] font-extrabold tracking-tight leading-tight text-white" style={{ textWrap: 'balance' }}>{e.title}</h2>
+        <h2 className={`mt-2 text-2xl ${e.eventType === 'call' ? 'lg:text-[22px]' : 'lg:text-[32px]'} font-extrabold tracking-tight leading-tight text-white`} style={{ textWrap: 'balance' }}>{e.title}</h2>
         <p className="mt-2 text-sm flex items-center gap-2 flex-wrap" style={{ color: 'rgba(255,255,255,0.7)' }}>
           <Clock size={14} /> {d ? `${dayLabel(d)} · ${timeLabel(e.startsAt!)}` : 'Data da definire'}{liveDurationLabel(e) && ` · ${liveDurationLabel(e)}`}
         </p>
-        {e.host && <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.5)' }}>con {e.host}</p>}
+        {e.host && e.eventType !== 'call' && <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.5)' }}>con {e.host}</p>}
         <div className="mt-5 flex items-center gap-2.5 flex-wrap">
+          {call && canJoin(call) && (
+            <a href={call.meeting_url!} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 h-11 px-5 rounded-xl text-sm font-bold text-white transition-all active:scale-[0.97]" style={{ background: 'linear-gradient(135deg, #5A9AB1, #286680)' }}>
+              <Video size={17} strokeWidth={2.4} /> Entra nella call
+            </a>
+          )}
           <button onClick={() => onOpen(e)} className="inline-flex items-center gap-2 h-11 px-5 rounded-xl text-sm font-bold transition-all active:scale-[0.97] hover:opacity-90" style={{ background: '#fff', color: '#0b0f18' }}>
             {e.status === 'live' ? <Play size={17} strokeWidth={2.5} fill="currentColor" /> : <Info size={17} strokeWidth={2.4} />}
             {e.status === 'live' ? 'Entra ora' : 'Dettagli'}
@@ -119,19 +128,39 @@ function NextEvent({ e, onOpen }: { e: LiveEvent; onOpen: (e: LiveEvent) => void
   )
 }
 
-// Calendario: il prossimo appuntamento in grande, il mese con gli eventi
+// Calendario: le live della community e le proprie call con coach e mental
+// coach. Il prossimo appuntamento in grande, il mese con gli eventi
 // scritti dentro i giorni, il giorno scelto e la lista di quelli in arrivo.
 export default function StudentCalendario() {
   useCinemaMode()
   const navigate = useNavigate()
-  const { events: allEvents, loading } = useLiveEvents()
+  const { events: allEvents, loading: livesLoading } = useLiveEvents()
+  const { user } = useAuth()
+  const { openDetail } = useCallsUi()
+  const { calls, loading: callsLoading } = useCalls(true)
+  const [params, setParams] = useSearchParams()
+  const loading = livesLoading || callsLoading
   const [detail, setDetail] = useState<LiveEvent | null>(null)
   const [selected, setSelected] = useState<Date | null>(null)
   // Le live del mental coach vivono nell'Area Mental Coach; i promemoria sempre.
-  const events = allEvents.filter(e => e.hostRole !== 'mental_coach' || e.eventType === 'reminder')
+  const now = Date.now()
+  const callEvents = calls.map(c => callToEvent(c, { id: user?.id ?? '', staff: false }))
+  // Una call finita resta nel calendario ma non tra gli appuntamenti in arrivo.
+  const over = new Set(calls.filter(c => c.status !== 'scheduled' || new Date(c.starts_at).getTime() + c.duration_minutes * 60_000 < now).map(c => c.id))
+  const events = [...allEvents.filter(e => e.hostRole !== 'mental_coach' || e.eventType === 'reminder'), ...callEvents]
+
+  // Arrivo da una notifica: ?call=… apre il dettaglio di quella call.
+  const callParam = params.get('call')
+  useEffect(() => {
+    if (!callParam || loading) return
+    const c = calls.find(x => x.id === callParam)
+    if (c) openDetail(c)
+    setParams({}, { replace: true })
+  }, [callParam, loading]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0)
   const upcoming = events
+    .filter(e => !over.has(e.id))
     .filter(e => (e.status === 'live') || (e.startsAt && new Date(e.startsAt) >= startOfToday && e.status !== 'replay'))
     .sort((a, b) => (a.status === 'live' ? -1 : b.status === 'live' ? 1 : (a.startsAt ?? '').localeCompare(b.startsAt ?? '')))
   const next = upcoming[0] ?? null
@@ -145,7 +174,9 @@ export default function StudentCalendario() {
   const selEvents = selected ? events.filter(e => e.startsAt && sameDate(new Date(e.startsAt), selected)).sort((a, b) => (a.startsAt ?? '').localeCompare(b.startsAt ?? '')) : []
 
   const openEvent = (e: LiveEvent) => {
-    if (e.eventType === 'reminder') setDetail(e)
+    const c = e.eventType === 'call' ? calls.find(x => x.id === e.id) : null
+    if (c) openDetail(c)
+    else if (e.eventType === 'reminder') setDetail(e)
     else navigate(`/student/live/${e.id}`)
   }
 
@@ -158,7 +189,7 @@ export default function StudentCalendario() {
       <section className="journey-hero">
         <div className="cinema-px pt-8 lg:pt-12 pb-6 lg:pb-8">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--ist-media-accent)' }}>Calendario</p>
-          <h1 className="mt-1.5 text-[34px] lg:text-[52px] font-extrabold tracking-tight leading-[1.02] text-white">Le prossime live</h1>
+          <h1 className="mt-1.5 text-[34px] lg:text-[52px] font-extrabold tracking-tight leading-[1.02] text-white">I tuoi appuntamenti</h1>
           <p className="mt-2 text-sm lg:text-base" style={{ color: 'rgba(255,255,255,0.65)' }}>
             {upcoming.length === 0 ? 'Nessun appuntamento in programma al momento.' : `${upcoming.length} ${upcoming.length === 1 ? 'appuntamento' : 'appuntamenti'} in arrivo · aggiungili al tuo calendario per non perderli`}
           </p>
@@ -166,7 +197,7 @@ export default function StudentCalendario() {
       </section>
 
       <div className="cinema-px flex flex-col gap-8 lg:gap-10">
-        {next && <Reveal><NextEvent e={next} onOpen={openEvent} /></Reveal>}
+        {next && <Reveal><NextEvent e={next} call={calls.find(c => c.id === next.id)} onOpen={openEvent} /></Reveal>}
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
           <Reveal>
@@ -187,7 +218,7 @@ export default function StudentCalendario() {
             )}
 
             <div>
-              <h2 className="text-[22px] lg:text-[26px] font-extrabold tracking-tight text-white mb-3">In arrivo</h2>
+              <h2 className="text-[22px] lg:text-lg font-extrabold lg:font-bold tracking-tight text-white mb-3">In arrivo</h2>
               {groups.length === 0 ? (
                 <div className="cal-row rounded-2xl px-5 py-8 text-center">
                   <CalendarDays size={26} strokeWidth={1.6} className="mx-auto mb-2" style={{ color: 'rgba(255,255,255,0.4)' }} />

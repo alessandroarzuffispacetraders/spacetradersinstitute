@@ -12,7 +12,7 @@ const SECTIONS: Record<string, { title: string; description: string }> = {
   '/student/chat': { title: '💬 Community', description: 'I canali della community e i messaggi privati con coach e mental coach.' },
   '/student/mental-coach': { title: '🧠 Mental Coach', description: 'Materiali utili e la tua checklist per il lavoro mentale, più le sessioni.' },
   '/student/live': { title: '🔴 Live & Replay', description: 'Le dirette Zoom e le registrazioni delle sessioni.' },
-  '/student/calendario': { title: '📅 Calendario', description: 'Il calendario delle live, così non ti perdi nulla.' },
+  '/student/calendario': { title: '📅 Calendario', description: 'Le live e le tue call con coach e mental coach, tutte in un posto.' },
   '/student/progressi': { title: '📈 Progressi', description: 'I tuoi badge e traguardi raggiunti man mano che avanzi.' },
   '/student/journal': { title: '🔗 Protocol Journal', description: 'Lo strumento esterno per tracciare le tue performance di trading.' },
 }

@@ -202,6 +202,33 @@ Deno.serve(async (req) => {
       message?: { id?: string; channel_id?: string; user_id?: string; author_name?: string; content?: string }
       notify?: NotifyBody
       bacheca_post?: { id?: string; nonce?: string }
+      call_push?: { id?: string; nonce?: string }
+    }
+
+    // Notifica di una call (nuova, spostata, promemoria, esito da compilare):
+    // chiamata dal DATABASE (phase_calls.sql) con codice monouso. Destinatario,
+    // testo e link li decide claim_call_push, una volta sola.
+    if (payload.call_push) {
+      const { id, nonce } = payload.call_push
+      if (typeof id !== 'string' || !UUID_RE.test(id) || typeof nonce !== 'string' || !UUID_RE.test(nonce)) {
+        return jsonRes({ error: 'bad request' }, 400)
+      }
+      const claimRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/claim_call_push`, {
+        method: 'POST',
+        headers: { ...REST_HEADERS, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_id: id, p_nonce: nonce }),
+      })
+      if (!claimRes.ok) {
+        console.error('claim_call_push failed:', claimRes.status, await claimRes.text().catch(() => ''))
+        return jsonRes({ error: 'claim failed' }, 500)
+      }
+      const claim = await claimRes.json() as {
+        ok: boolean; reason?: string; title?: string; body?: string; url?: string; subs?: Sub[]
+      }
+      if (!claim.ok || !claim.title) return jsonRes({ sent: 0, reason: claim.reason ?? 'not_sent' })
+      const subs = Array.isArray(claim.subs) ? claim.subs : []
+      if (subs.length === 0) return jsonRes({ sent: 0 })
+      return jsonRes(await dispatch(subs, { title: claim.title, body: claim.body ?? '', url: claim.url }))
     }
 
     // Nuovo post in bacheca: chiamata dal DATABASE (trigger su bacheca_posts,

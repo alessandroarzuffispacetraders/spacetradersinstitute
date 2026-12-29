@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Loader2, AlertTriangle, ChevronRight } from 'lucide-react'
 import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
+import TodayPanel from '../../components/calls/TodayPanel'
 import { GradientCard } from '../../components/ui/Card'
 import { useAdminDashboard } from '../../lib/adminStats'
 import { useAdminFlags } from '../../lib/coaching'
@@ -29,8 +30,8 @@ export default function AdminDashboard() {
   const openHigh = flags.filter(f => !f.resolved && f.severity === 'high').length
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <div className="mb-8">
+    <div className="staff-dash p-6 max-w-6xl mx-auto">
+      <div className="mb-8 lg:mb-5">
         <p className="text-sm font-medium" style={{ color: '#8495A3' }}>Pannello Amministrazione</p>
         <h1 className="text-2xl font-bold text-white mt-0.5">IST Dashboard</h1>
       </div>
@@ -58,6 +59,8 @@ export default function AdminDashboard() {
         </button>
       )}
 
+      <TodayPanel />
+
       {loading || !data ? (
         <div className="flex items-center justify-center py-24">
           <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ist-accent-text)' }} />
@@ -79,7 +82,7 @@ export default function AdminDashboard() {
               blob1="bg-[#7CBBD0]/50"
               blob2="bg-[#155A72]/70"
               onClick={() => navigate('/admin/utenti')}
-              className="h-36"
+              className="staff-link h-36"
             />
             <GradientCard
               title="Contenuti"
@@ -88,7 +91,7 @@ export default function AdminDashboard() {
               blob1="bg-[#5A9AB1]/40"
               blob2="bg-[#0A3346]/80"
               onClick={() => navigate('/admin/contenuti')}
-              className="h-36"
+              className="staff-link h-36"
             />
             <GradientCard
               title="Statistiche"
@@ -97,7 +100,7 @@ export default function AdminDashboard() {
               blob1="bg-[#5dc4a0]/60"
               blob2="bg-[#1a6045]/80"
               onClick={() => navigate('/admin/statistiche')}
-              className="h-36"
+              className="staff-link h-36"
             />
           </div>
 

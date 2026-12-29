@@ -104,6 +104,8 @@ export function useMentalNotes(myId: string, studentId?: string) {
 }
 
 // ─── Mental coach sessions ──────────────────────────────────────────────────────
+// Le sessioni 1 e 2 si aggiornano da sole dalle call «mental» (phase_calls.sql):
+// qui restano in sola lettura, per il percorso e l'area Mental Coach.
 
 export type SessionStatus = 'scheduled' | 'completed' | 'pending' | 'cancelled'
 
@@ -120,47 +122,6 @@ export interface MentalSession {
   created_at: string
   updated_at: string
   student?: { name: string } | null
-}
-
-// Coach view: all sessions for the mental coach, with student name
-export function useMentalSessions(myId: string) {
-  const [sessions, setSessions] = useState<MentalSession[]>([])
-  const [loading, setLoading] = useState(true)
-
-  const load = useCallback(async () => {
-    if (!myId) { setLoading(false); return }
-    setLoading(true)
-    const { data } = await supabase
-      .from('mental_coach_sessions')
-      .select('*, student:student_id(name)')
-      .eq('mental_coach_id', myId)
-      .order('session_number', { ascending: true })
-    setSessions((data as MentalSession[]) ?? [])
-    setLoading(false)
-  }, [myId])
-
-  useEffect(() => { load() }, [load])
-
-  const upsertSession = useCallback(async (
-    student_id: string,
-    session_number: number,
-    fields: Partial<Pick<MentalSession, 'status' | 'scheduled_at' | 'completed_at' | 'notes' | 'type'>>,
-  ) => {
-    if (!myId) return false
-    const existing = sessions.find(s => s.student_id === student_id && s.session_number === session_number)
-    if (existing) {
-      const { error } = await supabase.from('mental_coach_sessions').update(fields).eq('id', existing.id)
-      if (!error) await load()
-      return !error
-    }
-    const { error } = await supabase.from('mental_coach_sessions').insert({
-      mental_coach_id: myId, student_id, session_number, ...fields,
-    })
-    if (!error) await load()
-    return !error
-  }, [myId, sessions, load])
-
-  return { sessions, loading, upsertSession, reload: load }
 }
 
 // Student view: own sessions (read-only)

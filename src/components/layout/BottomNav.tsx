@@ -3,7 +3,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Map, BookOpen, BookMarked, MessageCircle,
   Brain, Radio, TrendingUp, ExternalLink, Users, ClipboardList,
-  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library,
+  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library, GraduationCap,
   MoreHorizontal, X, Sun, Moon, LogOut, Compass, SlidersHorizontal, Lock, ChevronRight,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -25,7 +25,7 @@ import { useNews, NewsDot } from '../../context/NewsContext'
 const ICON_MAP: Record<string, ElementType> = {
   LayoutDashboard, Map, BookOpen, BookMarked, MessageCircle,
   Brain, Radio, TrendingUp, ExternalLink, Users, ClipboardList,
-  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library, QuantBrain: QuantBrainIcon,
+  AlertTriangle, CalendarDays, FileText, Package, BarChart3, Library, GraduationCap, QuantBrain: QuantBrainIcon,
 }
 
 function NavIcon({ name, size = 20, dot = false, locked = false }: { name: string; size?: number; dot?: boolean; locked?: boolean }) {

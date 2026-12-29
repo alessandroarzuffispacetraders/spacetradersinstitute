@@ -7,7 +7,9 @@ import { isMissingCoverColumn } from './covers'
 
 export type LiveStatus = 'live' | 'upcoming' | 'replay'
 export type LiveRole = 'student' | 'coach' | 'mental_coach' | 'admin'
-export type EventType = 'live' | 'reminder'   // 'reminder' = solo promemoria in calendario
+// 'reminder' = solo promemoria in calendario; 'call' = call con coach/mental
+// (non sta in live_events: arriva da calls.ts, solo per il calendario)
+export type EventType = 'live' | 'reminder' | 'call'
 export type LiveAudience = 'all' | 'full' | 'free' // chi partecipa/riceve l'annuncio Zoom
 
 export interface LiveEvent {
@@ -18,6 +20,7 @@ export interface LiveEvent {
   hostRole: LiveRole
   status: LiveStatus
   eventType: EventType
+  callKind?: 'coaching' | 'mental' | 'closing' | 'team'
   isExternal: boolean            // live su Zoom esterno (nessun embed in-app)
   audience: LiveAudience
   notify: boolean                // promemoria: manda 1 push all'orario (default true)

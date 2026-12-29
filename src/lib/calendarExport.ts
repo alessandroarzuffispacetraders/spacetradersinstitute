@@ -13,8 +13,11 @@ function range(e: LiveEvent): { start: Date; end: Date } | null {
   return { start, end }
 }
 
-const liveUrl = (e: LiveEvent) => `${window.location.origin}/student/live/${e.id}`
-const details = (e: LiveEvent) => [e.description, e.eventType === 'reminder' ? '' : `Apri la live: ${liveUrl(e)}`].filter(Boolean).join('\n\n')
+const liveUrl = (e: LiveEvent) => e.eventType === 'call' ? e.zoomUrl : `${window.location.origin}/student/live/${e.id}`
+const details = (e: LiveEvent) => [
+  e.description,
+  e.eventType === 'reminder' || !liveUrl(e) ? '' : `${e.eventType === 'call' ? 'Entra nella call' : 'Apri la live'}: ${liveUrl(e)}`,
+].filter(Boolean).join('\n\n')
 
 export function googleCalendarUrl(e: LiveEvent): string | null {
   const r = range(e); if (!r) return null
@@ -31,7 +34,7 @@ export function downloadIcs(e: LiveEvent): void {
     'BEGIN:VEVENT',
     `UID:${e.id}@ist`, `DTSTAMP:${utc(new Date())}`, `DTSTART:${utc(r.start)}`, `DTEND:${utc(r.end)}`,
     `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(details(e))}`,
-    ...(e.eventType === 'reminder' ? [] : [`URL:${liveUrl(e)}`]),
+    ...(e.eventType === 'reminder' || !liveUrl(e) ? [] : [`URL:${liveUrl(e)}`]),
     'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.title)}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n')

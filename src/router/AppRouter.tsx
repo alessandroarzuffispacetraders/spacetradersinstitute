@@ -32,17 +32,19 @@ import StudentResearchDetail from '../pages/student/StudentResearchDetail'
 // Shared
 import ChatPage from '../pages/shared/ChatPage'
 
+// Staff (coach, mental coach, admin): call e schede studente
+import StaffCalendario from '../pages/staff/StaffCalendario'
+import StaffStudenti from '../pages/staff/StaffStudenti'
+import StaffScheda from '../pages/staff/StaffScheda'
+
 // Coach pages
 import CoachDashboard from '../pages/coach/CoachDashboard'
-import CoachStudenti from '../pages/coach/CoachStudenti'
 import CoachReview from '../pages/coach/CoachReview'
 import CoachSegnalazioni from '../pages/coach/CoachSegnalazioni'
 import CoachLive from '../pages/coach/CoachLive'
 
 // Mental Coach pages
 import MentalCoachDashboard from '../pages/mental-coach/MentalCoachDashboard'
-import MentalCoachStudenti from '../pages/mental-coach/MentalCoachStudenti'
-import MentalCoachSessioni from '../pages/mental-coach/MentalCoachSessioni'
 import MentalCoachNote from '../pages/mental-coach/MentalCoachNote'
 import MentalCoachLive from '../pages/mental-coach/MentalCoachLive'
 import MentalCoachSegnalazioni from '../pages/mental-coach/MentalCoachSegnalazioni'
@@ -101,10 +103,17 @@ function PrivateRoutes() {
           <Route path="/student/journal" element={<StudentJournal />} />
         </Route>
 
+        {/* Call e schede studente — tutto lo staff */}
+        <Route element={<RequireRole roles={['coach', 'mental_coach', 'admin']} />}>
+          <Route path="/staff/calendario" element={<StaffCalendario />} />
+          <Route path="/staff/studenti" element={<StaffStudenti />} />
+          <Route path="/staff/studenti/:studentId" element={<StaffScheda />} />
+        </Route>
+
         {/* Coach — solo ruolo coach */}
         <Route element={<RequireRole roles={['coach']} />}>
           <Route path="/coach" element={<CoachDashboard />} />
-          <Route path="/coach/studenti" element={<CoachStudenti />} />
+          <Route path="/coach/studenti" element={<Navigate to="/staff/studenti" replace />} />
           <Route path="/coach/review" element={<CoachReview />} />
           <Route path="/coach/live" element={<CoachLive />} />
           <Route path="/coach/segnalazioni" element={<CoachSegnalazioni />} />
@@ -114,8 +123,8 @@ function PrivateRoutes() {
         {/* Mental Coach — solo ruolo mental_coach */}
         <Route element={<RequireRole roles={['mental_coach']} />}>
           <Route path="/mental-coach" element={<MentalCoachDashboard />} />
-          <Route path="/mental-coach/studenti" element={<MentalCoachStudenti />} />
-          <Route path="/mental-coach/sessioni" element={<MentalCoachSessioni />} />
+          <Route path="/mental-coach/studenti" element={<Navigate to="/staff/studenti" replace />} />
+          <Route path="/mental-coach/sessioni" element={<Navigate to="/staff/calendario" replace />} />
           <Route path="/mental-coach/live" element={<MentalCoachLive />} />
           <Route path="/mental-coach/note" element={<MentalCoachNote />} />
           <Route path="/mental-coach/segnalazioni" element={<MentalCoachSegnalazioni />} />

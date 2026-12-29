@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
+import TodayPanel from '../../components/calls/TodayPanel'
 import { GradientCard } from '../../components/ui/Card'
 import { useAssignedStudents, useCoachFlags } from '../../lib/coaching'
 import { useCoachAssignments, displayStatus } from '../../lib/assignments'
@@ -47,11 +48,13 @@ export default function CoachDashboard() {
     .slice(0, 5)
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <div className="mb-8">
+    <div className="staff-dash p-6 max-w-6xl mx-auto">
+      <div className="mb-8 lg:mb-5">
         <p className="text-sm font-medium" style={{ color: '#8495A3' }}>Area Coach</p>
         <h1 className="text-2xl font-bold text-white mt-0.5">Ciao, {user?.name?.split(' ')[0]} 👋</h1>
       </div>
+
+      <TodayPanel />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard label="Studenti assegnati" value={String(students.length)} icon="👥" />
@@ -67,8 +70,8 @@ export default function CoachDashboard() {
           gradient="from-[#5A9AB1] via-[#286680] to-[#0A3346]"
           blob1="bg-[#7CBBD0]/50"
           blob2="bg-[#155A72]/70"
-          onClick={() => navigate('/coach/studenti')}
-          className="h-36"
+          onClick={() => navigate('/staff/studenti')}
+          className="staff-link h-36"
         />
         <GradientCard
           title="Compiti"
@@ -77,7 +80,7 @@ export default function CoachDashboard() {
           blob1="bg-[#5A9AB1]/40"
           blob2="bg-[#0A3346]/80"
           onClick={() => navigate('/coach/review')}
-          className="h-36"
+          className="staff-link h-36"
         />
         <GradientCard
           title="Segnalazioni"
@@ -86,7 +89,7 @@ export default function CoachDashboard() {
           blob1="bg-[#FF6B7A]/20"
           blob2="bg-[#8a2d2d]/40"
           onClick={() => navigate('/coach/segnalazioni')}
-          className="h-36"
+          className="staff-link h-36"
         />
       </div>
 

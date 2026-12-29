@@ -5,6 +5,7 @@ import Sidebar from './Sidebar'
 import BottomNav from './BottomNav'
 import { UIProvider, useUI, hasStoredNavMode } from '../../context/UIContext'
 import { NewsProvider } from '../../context/NewsContext'
+import { CallsProvider } from '../../context/CallsContext'
 import ProfileModal from '../ui/ProfileModal'
 import AppPrompts from '../ui/AppPrompts'
 import AppDownloadPrompt from '../ui/AppDownloadPrompt'
@@ -143,6 +144,7 @@ function AppShell() {
 
   return (
     <NewsProvider>
+      <CallsProvider>
       <div className="app-shell" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <Sidebar />
         <main className="ist-page lg:pl-[108px] pb-28 lg:pb-0 min-h-screen">
@@ -158,6 +160,7 @@ function AppShell() {
         <PushNavigationBridge />
         <NativePushBridge />
       </div>
+      </CallsProvider>
     </NewsProvider>
   )
 }

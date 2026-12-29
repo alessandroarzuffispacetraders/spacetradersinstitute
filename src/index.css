@@ -685,3 +685,63 @@ html.cinema-mode .nav-scope {
   }
   .rq-tab.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #7CBBD0; }
 }
+
+/* ===== Call: pannelli (nuova call, esito, dettaglio) ===== */
+.call-overlay { background: rgba(0,0,0,0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: call-fade 160ms ease; }
+.call-sheet { background: #0d121d; border: 1px solid var(--ist-border-strong); box-shadow: 0 -10px 60px rgba(0,0,0,0.5); color-scheme: dark; animation: call-up 240ms cubic-bezier(0.22,1,0.36,1); }
+.light .call-sheet { background: #ffffff; box-shadow: 0 -10px 50px rgba(15,40,60,0.2); color-scheme: light; }
+.call-input { background: var(--ist-w7); border: 1px solid var(--ist-w10); color: var(--ist-text); transition: border-color 150ms ease; }
+.call-input:focus { border-color: #7CBBD0; }
+.call-input::placeholder { color: var(--ist-text-muted); }
+.call-sheet button:focus-visible, .call-sheet a:focus-visible, .call-row:focus-visible { outline: 2px solid #7CBBD0; outline-offset: 2px; }
+.call-row { background: var(--ist-w5); border: 1px solid var(--ist-w7); transition: border-color 150ms ease, background 150ms ease; }
+@media (hover: hover) { .call-row:hover { border-color: rgba(124,187,208,0.35); background: var(--ist-w7); } }
+.call-range { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; touch-action: pan-y; }
+.call-range::-webkit-slider-runnable-track { height: 10px; border-radius: 9999px; background: linear-gradient(90deg, var(--range-color) var(--range-pct), var(--ist-w12) var(--range-pct)); }
+.call-range::-moz-range-track { height: 10px; border-radius: 9999px; background: linear-gradient(90deg, var(--range-color) var(--range-pct), var(--ist-w12) var(--range-pct)); }
+.call-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 9999px; background: #fff; border: 3px solid var(--range-color); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+.call-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 9999px; background: #fff; border: 3px solid var(--range-color); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+@keyframes call-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes call-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .call-overlay, .call-sheet { animation: none; } }
+
+/* Da computer: strumenti di lavoro compatti. Un pannello piatto con bordo
+   sottile, righe in un'unica lista separate da linee, mese a griglia. */
+@media (min-width: 1024px) {
+  .cal-card.desk-panel { background: #080c14; border-color: rgba(255,255,255,0.09); border-radius: 0.875rem; box-shadow: none; }
+  .call-list { gap: 0; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--ist-w10); }
+  .call-list:empty { display: none; }
+  .cinema-page .call-list { background: #080c14; border-color: rgba(255,255,255,0.09); }
+  .call-list > .call-row { border: 0; border-radius: 0; background: transparent; padding: 0.5rem 0.75rem; min-height: 46px; }
+  .call-list > * + .call-row { border-top: 1px solid var(--ist-w7); }
+  .call-list > .call-row:hover { background: var(--ist-w5); }
+  .call-list > .call-row:focus-visible { outline-offset: -2px; }
+  .call-list > p { padding: 0.75rem; }
+  .call-input, .call-input input, .call-sheet input, .call-sheet textarea, .call-sheet select { font-size: 13px !important; }
+  .call-range { height: 24px; }
+  .call-range::-webkit-slider-runnable-track { height: 6px; }
+  .call-range::-moz-range-track { height: 6px; }
+  .call-range::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -6px; border-width: 2px; }
+  .call-range::-moz-range-thumb { width: 16px; height: 16px; border-width: 2px; }
+  .cal-grid { border: 1px solid rgba(255,255,255,0.07); border-radius: 0.625rem; overflow: hidden; }
+  .cal-grid > * { border: 0; border-radius: 0; box-shadow: inset -1px -1px 0 rgba(255,255,255,0.06); }
+  .cal-grid > .cal-day, .cal-grid > .cal-day.has-events { background: transparent; }
+  .cal-grid > .cal-day:hover { background: rgba(255,255,255,0.03); }
+  .cal-grid > .cal-day.is-selected { background: rgba(124,187,208,0.09); box-shadow: inset 0 0 0 1px rgba(124,187,208,0.55); }
+  .cal-grid .cal-today-num { min-width: 20px; height: 20px; }
+
+  /* Home di coach, mental coach e admin: stesse misure delle pagine nuove. */
+  .staff-dash .ist-card { border-radius: 0.875rem !important; box-shadow: none !important; }
+  .staff-dash .stat-card { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.75rem 1rem; }
+  .staff-dash .stat-card > :first-child { display: none; }
+  .staff-dash .stat-card > p { margin: 0; font-size: 13px; line-height: 1.4; }
+  .staff-dash .stat-card > p:nth-child(2) { font-size: 17px; font-weight: 600; }
+  .staff-dash .staff-link { height: 52px; border-radius: 0.875rem; }
+  .staff-dash .staff-link > .rounded-full { display: none; }
+  .staff-dash .staff-link > .top-4 { display: flex; top: 10px; right: 10px; background: transparent !important; }
+  .staff-dash .staff-link > .z-10:last-child { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 0.625rem; height: 100%; padding: 0 1rem; }
+  .staff-dash .staff-link h3 { font-size: 14px; font-weight: 600; }
+  .staff-dash .staff-link .z-10 > span { margin: 0; font-size: 11px; font-weight: 500; }
+}
+/* Tema chiaro: etichette più scure, altrimenti giallo e verde non si leggono. */
+.light .call-tag { color: color-mix(in srgb, var(--tag) 58%, #000) !important; }

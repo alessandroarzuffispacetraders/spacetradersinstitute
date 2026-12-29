@@ -9,7 +9,7 @@ interface StatCardProps {
 export default function StatCard({ label, value, icon, trend, trendUp }: StatCardProps) {
   return (
     <div
-      className="ist-card rounded-4xl p-5 motion-card"
+      className="stat-card ist-card rounded-4xl p-5 motion-card"
       style={{
         borderRadius: '2rem',
         background: 'var(--ist-card-bg)',

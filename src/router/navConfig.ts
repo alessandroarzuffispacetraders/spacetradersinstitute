@@ -31,23 +31,29 @@ const USE_NAV: NavItem[] = [
 const USE_MOBILE_PRIMARY = ['/student', '/student/corsi', '/student/chat', '/student/live']
 
 // ─── GESTIONE ──────────────────────────────────────────────────────────────────
+// Calendario delle call e schede studente: comuni a tutto lo staff.
+const CALLS_NAV: NavItem[] = [
+  { label: 'Calendario', path: '/staff/calendario', icon: 'CalendarDays' },
+  { label: 'Studenti', path: '/staff/studenti', icon: 'GraduationCap' },
+]
+
 // Strumenti gestionali per ciascun ruolo (esclusa la dashboard, gestita a parte).
 const MANAGE_BY_ROLE: Record<UserRole, NavItem[]> = {
   student: [],
   coach: [
-    { label: 'Studenti', path: '/coach/studenti', icon: 'Users' },
+    ...CALLS_NAV,
     { label: 'Compiti', path: '/coach/review', icon: 'ClipboardList' },
     { label: 'Live', path: '/coach/live', icon: 'Radio' },
     { label: 'Segnalazioni', shortLabel: 'Segnal.', path: '/coach/segnalazioni', icon: 'AlertTriangle' },
   ],
   mental_coach: [
-    { label: 'Studenti', path: '/mental-coach/studenti', icon: 'Users' },
-    { label: 'Sessioni', path: '/mental-coach/sessioni', icon: 'CalendarDays' },
+    ...CALLS_NAV,
     { label: 'Live', path: '/mental-coach/live', icon: 'Radio' },
     { label: 'Note', path: '/mental-coach/note', icon: 'FileText' },
     { label: 'Segnalazioni', shortLabel: 'Segnal.', path: '/mental-coach/segnalazioni', icon: 'AlertTriangle' },
   ],
   admin: [
+    ...CALLS_NAV,
     { label: 'Utenti', path: '/admin/utenti', icon: 'Users' },
     { label: 'Contenuti', shortLabel: 'Contenuti', path: '/admin/contenuti', icon: 'Package' },
     { label: 'Programma', path: '/admin/programma', icon: 'Map' },
