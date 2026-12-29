@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useCallsUi } from '../../context/CallsContext'
 import { useCinemaMode } from '../../context/ThemeContext'
 import { normalizeRoles } from '../../router/navConfig'
-import { addDays, callToEvent, cap, dayDiff, hhmm, isOver, longDay, useCalls } from '../../lib/calls'
+import { addDays, callToEvent, cap, dayDiff, hhmm, isOver, longDay, useCallDirectory, useCalls } from '../../lib/calls'
 import { LiveEvent, useLiveEvents } from '../../lib/live'
 
 // Calendario dello staff: le proprie call (o anche quelle degli studenti
@@ -24,16 +24,19 @@ export default function StaffCalendario() {
   const [mine, setMine] = useState(true)
   const [person, setPerson] = useState('')
   const { calls: raw, loading, error } = useCalls(mine)
+  const { people: directory } = useCallDirectory(isAdmin && !mine)
   const { events: lives } = useLiveEvents()
   const [selected, setSelected] = useState<Date>(new Date())
   const [params, setParams] = useSearchParams()
 
   const calls = useMemo(() => (person ? raw.filter(c => c.host_id === person || c.people.some(p => p.id === person)) : raw), [raw, person])
   const staff = useMemo(() => {
+    // L'admin vede tutto lo staff, anche chi non ha ancora nessuna call.
     const m = new Map<string, string>()
+    if (isAdmin) directory.forEach(p => { if (p.side === 'staff') m.set(p.id, p.name) })
     raw.forEach(c => { if (c.host_id && c.host_name) m.set(c.host_id, c.host_name) })
     return [...m].sort((a, b) => a[1].localeCompare(b[1]))
-  }, [raw])
+  }, [raw, directory, isAdmin])
 
   // Arrivo da una notifica: ?esiti=1 apre gli esiti, ?call=… quella call.
   const callParam = params.get('call'); const outcomesParam = params.get('esiti')
